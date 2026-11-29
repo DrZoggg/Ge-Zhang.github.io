@@ -362,7 +362,7 @@
 ## Space Dentistry Combined With Remote and AI Technologies, a Necessity for Long-Term Stays: Thoughts of US Astronauts' Unexpected Stay
 - Journal: Oral Diseases
 - Year: 2025
-- Type: Article
+- Type: Letter
 - DOI: 10.1111/odi.70054
 - HTML: https://drgezhang.com/papers/doi-10-1111-odi-70054.html
 - Markdown: https://drgezhang.com/papers/doi-10-1111-odi-70054.md
