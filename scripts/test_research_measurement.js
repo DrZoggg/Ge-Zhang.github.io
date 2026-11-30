@@ -18,6 +18,7 @@ const expectedTargets = [
   '/research/atherosclerosis-cell-mechanisms.html',
   '/research/cancer-omics-validation.html',
   '/research/gist-resection-evidence.html',
+  '/research/pulmonary-hypertension-cell-state-evidence.html',
   '/research/topics/tumour-immunity-therapy.html',
   '/research/topics/vascular-biomaterials-engineering.html',
   '/research/topics/microbiome-imaging-cardiovascular-risk.html',
