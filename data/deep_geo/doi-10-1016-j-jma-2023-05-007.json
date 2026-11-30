@@ -164,6 +164,26 @@
         }
       ],
       "source_locator": "Publisher VOR PDF: Methods §2.12 The SD rat experiment, PDF p.6 (printed 4993); Results and Figure 12, PDF pp.15–16 (printed 5002–5003)."
+    },
+    {
+      "id": "KF7",
+      "claim": "Blood-contact assays showed lower platelet coverage on MgF2–PDA/exosome than on bare Mg alloy.",
+      "context": "These are laboratory blood-contact readouts. Figure 6B–E quantitative panels report mean ± SD, n=3.",
+      "evidence": [
+        {
+          "label": "Platelet-covered area",
+          "value": "More than 13% on bare Mg alloy versus about 8% on MgF2–PDA/exosome."
+        },
+        {
+          "label": "Hemolysis",
+          "value": "About 5.6% for bare alloy; below 4.5% for all tested coatings."
+        },
+        {
+          "label": "Fibrinogen",
+          "value": "Adsorption and denaturation were lower on MgF2–PDA/exosome than on the other tested surfaces."
+        }
+      ],
+      "source_locator": "Publisher VOR PDF pp.9–10 (printed 4996–4997), §3.5 The blood compatibility; Figure 6A–E."
     }
   ],
   "what_this_adds": [

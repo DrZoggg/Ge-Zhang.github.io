@@ -20324,6 +20324,17 @@
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
+      "category": "Key finding",
+      "text": "Blood-contact assays showed lower platelet coverage on MgF2–PDA/exosome than on bare Mg alloy.\nThese are laboratory blood-contact readouts. Figure 6B–E quantitative panels report mean ± SD, n=3.\nPlatelet-covered area\nMore than 13% on bare Mg alloy versus about 8% on MgF2–PDA/exosome.\nHemolysis\nAbout 5.6% for bare alloy; below 4.5% for all tested coatings.\nFibrinogen\nAdsorption and denaturation were lower on MgF2–PDA/exosome than on the other tested surfaces.\nPublisher VOR PDF pp.9–10 (printed 4996–4997), §3.5 The blood compatibility; Figure 6A–E.",
+      "url": "https://drgezhang.com/papers/doi-10-1016-j-jma-2023-05-007.html#kf7",
+      "limitation": false,
+      "paper_status_label": "Deep GEO · Complete"
+    },
+    {
+      "id": 1848,
+      "result_kind": "paper",
+      "doi": "10.1016/j.jma.2023.05.007",
+      "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
       "category": "Q&A",
       "text": "Was this a human cardiovascular stent trial?\nNo. The reported work used material tests, cultured cells and 15 rats implanted with alloy wires in the abdominal aorta. No treated human patients or clinical efficacy endpoint were reported.",
       "url": "https://drgezhang.com/papers/doi-10-1016-j-jma-2023-05-007.html#qa-1",
@@ -20331,7 +20342,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1848,
+      "id": 1849,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20342,7 +20353,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1849,
+      "id": 1850,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20353,7 +20364,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1850,
+      "id": 1851,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20364,7 +20375,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1851,
+      "id": 1852,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20375,7 +20386,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1852,
+      "id": 1853,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20386,7 +20397,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1853,
+      "id": 1854,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20397,7 +20408,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1854,
+      "id": 1855,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20408,7 +20419,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1855,
+      "id": 1856,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20419,7 +20430,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1856,
+      "id": 1857,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20430,7 +20441,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1857,
+      "id": 1858,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20441,7 +20452,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1858,
+      "id": 1859,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -20452,7 +20463,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1859,
+      "id": 1860,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20463,7 +20474,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1860,
+      "id": 1861,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20474,7 +20485,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1861,
+      "id": 1862,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20485,7 +20496,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1862,
+      "id": 1863,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20496,7 +20507,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1863,
+      "id": 1864,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20507,7 +20518,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1864,
+      "id": 1865,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20518,7 +20529,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1865,
+      "id": 1866,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20529,7 +20540,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1866,
+      "id": 1867,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20540,7 +20551,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1867,
+      "id": 1868,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20551,7 +20562,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1868,
+      "id": 1869,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20562,7 +20573,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1869,
+      "id": 1870,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20573,7 +20584,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1870,
+      "id": 1871,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20584,7 +20595,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1871,
+      "id": 1872,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20595,7 +20606,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1872,
+      "id": 1873,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20606,7 +20617,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1873,
+      "id": 1874,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20617,7 +20628,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1874,
+      "id": 1875,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20628,7 +20639,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1875,
+      "id": 1876,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20639,7 +20650,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1876,
+      "id": 1877,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20650,7 +20661,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1877,
+      "id": 1878,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20661,7 +20672,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1878,
+      "id": 1879,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20672,7 +20683,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1879,
+      "id": 1880,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20683,7 +20694,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1880,
+      "id": 1881,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20694,7 +20705,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1881,
+      "id": 1882,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20705,7 +20716,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1882,
+      "id": 1883,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20716,7 +20727,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1883,
+      "id": 1884,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20727,7 +20738,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1884,
+      "id": 1885,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20738,7 +20749,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1885,
+      "id": 1886,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20749,7 +20760,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1886,
+      "id": 1887,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -20760,7 +20771,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1887,
+      "id": 1888,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20771,7 +20782,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1888,
+      "id": 1889,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20782,7 +20793,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1889,
+      "id": 1890,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20793,7 +20804,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1890,
+      "id": 1891,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20804,7 +20815,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1891,
+      "id": 1892,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20815,7 +20826,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1892,
+      "id": 1893,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20826,7 +20837,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1893,
+      "id": 1894,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20837,7 +20848,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1894,
+      "id": 1895,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20848,7 +20859,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1895,
+      "id": 1896,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20859,7 +20870,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1896,
+      "id": 1897,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20870,7 +20881,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1897,
+      "id": 1898,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20881,7 +20892,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1898,
+      "id": 1899,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20892,7 +20903,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1899,
+      "id": 1900,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20903,7 +20914,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1900,
+      "id": 1901,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20914,7 +20925,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1901,
+      "id": 1902,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20925,7 +20936,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1902,
+      "id": 1903,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20936,7 +20947,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1903,
+      "id": 1904,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20947,7 +20958,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1904,
+      "id": 1905,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20958,7 +20969,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1905,
+      "id": 1906,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20969,7 +20980,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1906,
+      "id": 1907,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20980,7 +20991,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1907,
+      "id": 1908,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -20991,7 +21002,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1908,
+      "id": 1909,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -21002,7 +21013,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1909,
+      "id": 1910,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -21013,7 +21024,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1910,
+      "id": 1911,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -21024,7 +21035,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1911,
+      "id": 1912,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -21035,7 +21046,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1912,
+      "id": 1913,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -21046,7 +21057,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1913,
+      "id": 1914,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21057,7 +21068,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1914,
+      "id": 1915,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21068,7 +21079,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1915,
+      "id": 1916,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21079,7 +21090,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1916,
+      "id": 1917,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21090,7 +21101,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1917,
+      "id": 1918,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21101,7 +21112,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1918,
+      "id": 1919,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21112,7 +21123,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1919,
+      "id": 1920,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21123,7 +21134,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1920,
+      "id": 1921,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21134,7 +21145,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1921,
+      "id": 1922,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21145,7 +21156,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1922,
+      "id": 1923,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21156,7 +21167,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1923,
+      "id": 1924,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21167,7 +21178,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1924,
+      "id": 1925,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21178,7 +21189,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1925,
+      "id": 1926,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21189,7 +21200,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1926,
+      "id": 1927,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21200,7 +21211,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1927,
+      "id": 1928,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21211,7 +21222,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1928,
+      "id": 1929,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21222,7 +21233,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1929,
+      "id": 1930,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21233,7 +21244,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1930,
+      "id": 1931,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21244,7 +21255,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1931,
+      "id": 1932,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21255,7 +21266,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1932,
+      "id": 1933,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21266,7 +21277,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1933,
+      "id": 1934,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21277,7 +21288,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1934,
+      "id": 1935,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21288,7 +21299,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1935,
+      "id": 1936,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21299,7 +21310,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1936,
+      "id": 1937,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21310,7 +21321,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1937,
+      "id": 1938,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21321,7 +21332,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1938,
+      "id": 1939,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21332,7 +21343,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1939,
+      "id": 1940,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21343,7 +21354,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1940,
+      "id": 1941,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -21354,7 +21365,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1941,
+      "id": 1942,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21365,7 +21376,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1942,
+      "id": 1943,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21376,7 +21387,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1943,
+      "id": 1944,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21387,7 +21398,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1944,
+      "id": 1945,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21398,7 +21409,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1945,
+      "id": 1946,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21409,7 +21420,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1946,
+      "id": 1947,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21420,7 +21431,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1947,
+      "id": 1948,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21431,7 +21442,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1948,
+      "id": 1949,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21442,7 +21453,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1949,
+      "id": 1950,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21453,7 +21464,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1950,
+      "id": 1951,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21464,7 +21475,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1951,
+      "id": 1952,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21475,7 +21486,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1952,
+      "id": 1953,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21486,7 +21497,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1953,
+      "id": 1954,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21497,7 +21508,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1954,
+      "id": 1955,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21508,7 +21519,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1955,
+      "id": 1956,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21519,7 +21530,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1956,
+      "id": 1957,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21530,7 +21541,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1957,
+      "id": 1958,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21541,7 +21552,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1958,
+      "id": 1959,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21552,7 +21563,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1959,
+      "id": 1960,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21563,7 +21574,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1960,
+      "id": 1961,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21574,7 +21585,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1961,
+      "id": 1962,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21585,7 +21596,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1962,
+      "id": 1963,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21596,7 +21607,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1963,
+      "id": 1964,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21607,7 +21618,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1964,
+      "id": 1965,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21618,7 +21629,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1965,
+      "id": 1966,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21629,7 +21640,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1966,
+      "id": 1967,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21640,7 +21651,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1967,
+      "id": 1968,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21651,7 +21662,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1968,
+      "id": 1969,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21662,7 +21673,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1969,
+      "id": 1970,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21673,7 +21684,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1970,
+      "id": 1971,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -21684,7 +21695,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1971,
+      "id": 1972,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21695,7 +21706,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1972,
+      "id": 1973,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21706,7 +21717,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1973,
+      "id": 1974,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21717,7 +21728,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1974,
+      "id": 1975,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21728,7 +21739,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1975,
+      "id": 1976,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21739,7 +21750,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1976,
+      "id": 1977,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21750,7 +21761,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1977,
+      "id": 1978,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21761,7 +21772,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1978,
+      "id": 1979,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21772,7 +21783,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1979,
+      "id": 1980,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21783,7 +21794,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1980,
+      "id": 1981,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21794,7 +21805,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1981,
+      "id": 1982,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21805,7 +21816,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1982,
+      "id": 1983,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21816,7 +21827,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1983,
+      "id": 1984,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21827,7 +21838,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1984,
+      "id": 1985,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21838,7 +21849,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1985,
+      "id": 1986,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21849,7 +21860,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1986,
+      "id": 1987,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21860,7 +21871,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1987,
+      "id": 1988,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21871,7 +21882,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1988,
+      "id": 1989,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21882,7 +21893,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1989,
+      "id": 1990,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21893,7 +21904,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1990,
+      "id": 1991,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21904,7 +21915,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1991,
+      "id": 1992,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21915,7 +21926,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1992,
+      "id": 1993,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21926,7 +21937,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1993,
+      "id": 1994,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21937,7 +21948,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1994,
+      "id": 1995,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21948,7 +21959,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1995,
+      "id": 1996,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21959,7 +21970,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1996,
+      "id": 1997,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21970,7 +21981,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1997,
+      "id": 1998,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21981,7 +21992,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1998,
+      "id": 1999,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -21992,7 +22003,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 1999,
+      "id": 2000,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -22003,7 +22014,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2000,
+      "id": 2001,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22014,7 +22025,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2001,
+      "id": 2002,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22025,7 +22036,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2002,
+      "id": 2003,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22036,7 +22047,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2003,
+      "id": 2004,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22047,7 +22058,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2004,
+      "id": 2005,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22058,7 +22069,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2005,
+      "id": 2006,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22069,7 +22080,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2006,
+      "id": 2007,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22080,7 +22091,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2007,
+      "id": 2008,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22091,7 +22102,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2008,
+      "id": 2009,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22102,7 +22113,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2009,
+      "id": 2010,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22113,7 +22124,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2010,
+      "id": 2011,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22124,7 +22135,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2011,
+      "id": 2012,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22135,7 +22146,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2012,
+      "id": 2013,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22146,7 +22157,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2013,
+      "id": 2014,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22157,7 +22168,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2014,
+      "id": 2015,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22168,7 +22179,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2015,
+      "id": 2016,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22179,7 +22190,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2016,
+      "id": 2017,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22190,7 +22201,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2017,
+      "id": 2018,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22201,7 +22212,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2018,
+      "id": 2019,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22212,7 +22223,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2019,
+      "id": 2020,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22223,7 +22234,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2020,
+      "id": 2021,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22234,7 +22245,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2021,
+      "id": 2022,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -22245,7 +22256,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2022,
+      "id": 2023,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22256,7 +22267,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2023,
+      "id": 2024,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22267,7 +22278,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2024,
+      "id": 2025,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22278,7 +22289,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2025,
+      "id": 2026,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22289,7 +22300,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2026,
+      "id": 2027,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22300,7 +22311,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2027,
+      "id": 2028,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22311,7 +22322,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2028,
+      "id": 2029,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22322,7 +22333,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2029,
+      "id": 2030,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22333,7 +22344,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2030,
+      "id": 2031,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22344,7 +22355,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2031,
+      "id": 2032,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22355,7 +22366,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2032,
+      "id": 2033,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22366,7 +22377,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2033,
+      "id": 2034,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22377,7 +22388,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2034,
+      "id": 2035,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22388,7 +22399,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2035,
+      "id": 2036,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22399,7 +22410,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2036,
+      "id": 2037,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22410,7 +22421,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2037,
+      "id": 2038,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22421,7 +22432,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2038,
+      "id": 2039,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22432,7 +22443,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2039,
+      "id": 2040,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22443,7 +22454,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2040,
+      "id": 2041,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22454,7 +22465,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2041,
+      "id": 2042,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22465,7 +22476,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2042,
+      "id": 2043,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22476,7 +22487,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2043,
+      "id": 2044,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22487,7 +22498,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2044,
+      "id": 2045,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22498,7 +22509,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2045,
+      "id": 2046,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22509,7 +22520,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2046,
+      "id": 2047,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22520,7 +22531,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2047,
+      "id": 2048,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22531,7 +22542,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2048,
+      "id": 2049,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22542,7 +22553,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2049,
+      "id": 2050,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -22553,7 +22564,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2050,
+      "id": 2051,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22563,7 +22574,7 @@
       "limitation": false
     },
     {
-      "id": 2051,
+      "id": 2052,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22573,7 +22584,7 @@
       "limitation": false
     },
     {
-      "id": 2052,
+      "id": 2053,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22583,7 +22594,7 @@
       "limitation": false
     },
     {
-      "id": 2053,
+      "id": 2054,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22593,7 +22604,7 @@
       "limitation": true
     },
     {
-      "id": 2054,
+      "id": 2055,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22603,7 +22614,7 @@
       "limitation": false
     },
     {
-      "id": 2055,
+      "id": 2056,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22613,7 +22624,7 @@
       "limitation": false
     },
     {
-      "id": 2056,
+      "id": 2057,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22623,7 +22634,7 @@
       "limitation": false
     },
     {
-      "id": 2057,
+      "id": 2058,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22633,7 +22644,7 @@
       "limitation": false
     },
     {
-      "id": 2058,
+      "id": 2059,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22643,7 +22654,7 @@
       "limitation": false
     },
     {
-      "id": 2059,
+      "id": 2060,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22653,7 +22664,7 @@
       "limitation": false
     },
     {
-      "id": 2060,
+      "id": 2061,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22663,7 +22674,7 @@
       "limitation": false
     },
     {
-      "id": 2061,
+      "id": 2062,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22673,7 +22684,7 @@
       "limitation": true
     },
     {
-      "id": 2062,
+      "id": 2063,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22683,7 +22694,7 @@
       "limitation": false
     },
     {
-      "id": 2063,
+      "id": 2064,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22693,7 +22704,7 @@
       "limitation": false
     },
     {
-      "id": 2064,
+      "id": 2065,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22703,7 +22714,7 @@
       "limitation": false
     },
     {
-      "id": 2065,
+      "id": 2066,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22713,7 +22724,7 @@
       "limitation": false
     },
     {
-      "id": 2066,
+      "id": 2067,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22723,7 +22734,7 @@
       "limitation": true
     },
     {
-      "id": 2067,
+      "id": 2068,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22733,7 +22744,7 @@
       "limitation": false
     },
     {
-      "id": 2068,
+      "id": 2069,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22743,7 +22754,7 @@
       "limitation": false
     },
     {
-      "id": 2069,
+      "id": 2070,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22753,7 +22764,7 @@
       "limitation": false
     },
     {
-      "id": 2070,
+      "id": 2071,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22763,7 +22774,7 @@
       "limitation": false
     },
     {
-      "id": 2071,
+      "id": 2072,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22773,7 +22784,7 @@
       "limitation": true
     },
     {
-      "id": 2072,
+      "id": 2073,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22783,7 +22794,7 @@
       "limitation": false
     },
     {
-      "id": 2073,
+      "id": 2074,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22793,7 +22804,7 @@
       "limitation": false
     },
     {
-      "id": 2074,
+      "id": 2075,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22803,7 +22814,7 @@
       "limitation": false
     },
     {
-      "id": 2075,
+      "id": 2076,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22813,7 +22824,7 @@
       "limitation": true
     },
     {
-      "id": 2076,
+      "id": 2077,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22823,7 +22834,7 @@
       "limitation": false
     },
     {
-      "id": 2077,
+      "id": 2078,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22833,7 +22844,7 @@
       "limitation": true
     },
     {
-      "id": 2078,
+      "id": 2079,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22843,7 +22854,7 @@
       "limitation": false
     },
     {
-      "id": 2079,
+      "id": 2080,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22853,7 +22864,7 @@
       "limitation": false
     },
     {
-      "id": 2080,
+      "id": 2081,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22863,7 +22874,7 @@
       "limitation": false
     },
     {
-      "id": 2081,
+      "id": 2082,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22873,7 +22884,7 @@
       "limitation": true
     },
     {
-      "id": 2082,
+      "id": 2083,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22883,7 +22894,7 @@
       "limitation": false
     },
     {
-      "id": 2083,
+      "id": 2084,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22893,7 +22904,7 @@
       "limitation": true
     },
     {
-      "id": 2084,
+      "id": 2085,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22903,7 +22914,7 @@
       "limitation": false
     },
     {
-      "id": 2085,
+      "id": 2086,
       "result_kind": "guide",
       "doi": "",
       "title": "DCM-HF circulating biomarkers: selected plasma protein and extracellular-vesicle RNA studies",
@@ -22913,7 +22924,7 @@
       "limitation": false
     },
     {
-      "id": 2086,
+      "id": 2087,
       "result_kind": "paper",
       "doi": "10.1016/j.colsurfb.2026.116261",
       "title": "Engineered ZFP36-overexpressing AC16 cell-derived extracellular vesicles attenuate ferroptosis-related endothelial injury and functionalize NiTi vascular interfaces",
@@ -22924,7 +22935,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2087,
+      "id": 2088,
       "result_kind": "paper",
       "doi": "10.1007/s10238-026-02130-6",
       "title": "A gene interaction network-based molecular taxonomy of dilated cardiomyopathy highlighting immune and inflammatory heterogeneity",
@@ -22935,7 +22946,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2088,
+      "id": 2089,
       "result_kind": "paper",
       "doi": "10.1007/s11426-026-3629-x",
       "title": "A redox-responsive reversible photoacoustic molecular probe for visualizing atherosclerotic plaque redox status in vivo",
@@ -22946,7 +22957,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2089,
+      "id": 2090,
       "result_kind": "paper",
       "doi": "10.3389/fcvm.2025.1724572",
       "title": "Allostatic load-cardiovascular disease associations and the mediating effect of inflammatory factors: a prospective cohort study",
@@ -22957,7 +22968,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2090,
+      "id": 2091,
       "result_kind": "paper",
       "doi": "10.1056/nejmc2518964",
       "title": "Aspirin after PCI in Acute Coronary Syndromes",
@@ -22968,7 +22979,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2091,
+      "id": 2092,
       "result_kind": "paper",
       "doi": "10.1002/mdr2.70052",
       "title": "Circadian Immunity and Vascular Inflammation in Cardiovascular Disease Chronotherapy Windows: Time for a Re-Assessment",
@@ -22979,7 +22990,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2092,
+      "id": 2093,
       "result_kind": "paper",
       "doi": "10.15212/bioi-2026-0017",
       "title": "Combining Insulin Resistance and Renal Function to Predict Cardiovascular Events: A Multicenter Cohort Study",
@@ -22990,7 +23001,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2093,
+      "id": 2094,
       "result_kind": "paper",
       "doi": "10.1177/00368504261499186",
       "title": "Endothelial dysfunction and long-term survival in cardiovascular-kidney-metabolic syndrome stages 0-3: An EASIX-based national cohort study",
@@ -23001,7 +23012,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2094,
+      "id": 2095,
       "result_kind": "paper",
       "doi": "10.1002/ggn2.202500053",
       "title": "From Disease-Specific Models to Broad Clinical Utility: A Perspective on AI Hybrid Ensemble Frameworks",
@@ -23012,7 +23023,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2095,
+      "id": 2096,
       "result_kind": "paper",
       "doi": "10.1016/j.medd.2026.100004",
       "title": "Multimodal AI for cardiovascular care must learn when not to predict",
@@ -23023,7 +23034,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2096,
+      "id": 2097,
       "result_kind": "paper",
       "doi": "10.1097/re9.0000000000000037",
       "title": "Multimodal Artificial Intelligence for Microbiome-Informed Precision Cardiovascular Medicine",
@@ -23034,7 +23045,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2097,
+      "id": 2098,
       "result_kind": "paper",
       "doi": "10.1155/humu/5591097",
       "title": "PAPPA2 c.392G>C Heterozygous Mutation Associates Primary Open-Angle Glaucoma in a Chinese Family",
@@ -23045,7 +23056,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2098,
+      "id": 2099,
       "result_kind": "paper",
       "doi": "10.1371/journal.pone.0346326",
       "title": "Real-world safety of aliskiren in primary hypertension: A cross-database study",
@@ -23056,7 +23067,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2099,
+      "id": 2100,
       "result_kind": "paper",
       "doi": "10.1126/science.aek9583",
       "title": "Recording results from single-patient trials",
@@ -23067,7 +23078,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2100,
+      "id": 2101,
       "result_kind": "paper",
       "doi": "10.1038/s41698-026-01699-1",
       "title": "System biology analysis reveals circadian rhythm disorder associated with development and progression in colorectal cancer",
@@ -23078,7 +23089,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2101,
+      "id": 2102,
       "result_kind": "paper",
       "doi": "10.1111/jdi.70462",
       "title": "The cholesterol, high-density lipoprotein, and glucose index and its derivatives related to obesity and inflammation as novel metabolic markers for predicting new-onset cardiovascular-liver-metabolic multimorbidity: A prospective cohort study",
@@ -23089,7 +23100,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2102,
+      "id": 2103,
       "result_kind": "paper",
       "doi": "10.1002/mdr2.70073",
       "title": "Transforming Musculoskeletal Disorder Management With Multimodal AI Platform for Early Diagnosis, Self-Screening, and Personalized Care",
@@ -23100,7 +23111,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2103,
+      "id": 2104,
       "result_kind": "paper",
       "doi": "10.1016/j.gendis.2026.102480",
       "title": "Trustworthy AI for disease pathogenesis and precision medicine: A disease-agnostic framework from data to deployment",
@@ -23111,7 +23122,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2104,
+      "id": 2105,
       "result_kind": "paper",
       "doi": "10.1172/jci194175",
       "title": "Vascular smooth muscle cell-derived KIF13B inhibits proinflammatory responses to protect against atherosclerosis",
@@ -23122,7 +23133,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2105,
+      "id": 2106,
       "result_kind": "paper",
       "doi": "10.1002/ctm2.70900",
       "title": "What one patient can teach the next",
@@ -23133,7 +23144,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2106,
+      "id": 2107,
       "result_kind": "paper",
       "doi": "10.1016/j.curpro.2025.100054",
       "title": "A Multimodal artificial intelligence framework for mechanistic discovery and digital twin construction in cardiovascular medicine",
@@ -23144,7 +23155,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2107,
+      "id": 2108,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.70475",
       "title": "A Novel Disulfidptosis-Related Diagnostic Gene Signature and Differential Expression Validation in Ischaemic Cardiomyopathy",
@@ -23155,7 +23166,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2108,
+      "id": 2109,
       "result_kind": "paper",
       "doi": "10.1016/j.isci.2025.114320",
       "title": "ABCA1 acts as a protective modulator in amyotrophic lateral sclerosis",
@@ -23166,7 +23177,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2109,
+      "id": 2110,
       "result_kind": "paper",
       "doi": "10.3389/fnut.2025.1658286",
       "title": "Association between higher estimated glucose disposal rate and reduced prevalence of hyperuricemia and gout",
@@ -23177,7 +23188,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2110,
+      "id": 2111,
       "result_kind": "paper",
       "doi": "10.3389/fpubh.2025.1521372",
       "title": "Association between sleep duration, sleep trouble and all-cause mortality in individuals with hyperuricemia in the United States",
@@ -23188,7 +23199,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2111,
+      "id": 2112,
       "result_kind": "paper",
       "doi": "10.32604/or.2025.059290",
       "title": "Current status, hotspots, and trends in cancer prevention, screening, diagnosis, treatment, and rehabilitation: A bibliometric analysis",
@@ -23199,7 +23210,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2112,
+      "id": 2113,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.70725",
       "title": "Deciphering the Proteomic Landscape of Circulating Extracellular Vesicles in Human Abdominal Aortic Aneurysm",
@@ -23210,7 +23221,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2113,
+      "id": 2114,
       "result_kind": "paper",
       "doi": "10.2147/cia.s493841",
       "title": "Developing a LASSO Regression-Based Nomogram to Predict Outcomes in Abdominal Aortic Aneurysm Patients Post-Endovascular Aneurysm Repair",
@@ -23221,7 +23232,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2114,
+      "id": 2115,
       "result_kind": "paper",
       "doi": "10.1038/s41598-025-98859-3",
       "title": "Endoscopic versus laparoscopic resection of gastrointestinal stromal tumors at the esophagogastric junction using propensity score matching analysis",
@@ -23232,7 +23243,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2115,
+      "id": 2116,
       "result_kind": "paper",
       "doi": "10.2147/jir.s495784",
       "title": "Identification of Cardiometabolic Protein Biomarkers for Acute Myocardial Infarction Using Olink Proteomics",
@@ -23243,7 +23254,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2116,
+      "id": 2117,
       "result_kind": "paper",
       "doi": "10.1016/j.joim.2025.06.003",
       "title": "Integrated-omics analysis defines subtypes of hepatocellular carcinoma based on circadian rhythm",
@@ -23254,7 +23265,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2117,
+      "id": 2118,
       "result_kind": "paper",
       "doi": "10.1186/s12915-025-02400-x",
       "title": "Machine learning combined with omics-based approaches reveals T-lymphocyte cellular fate imbalance in abdominal aortic aneurysm",
@@ -23265,7 +23276,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2118,
+      "id": 2119,
       "result_kind": "paper",
       "doi": "10.71321/fy14v342",
       "title": "Mapping heterogeneous molecular subtypes of circadian misalignment underlying lung adenocarcinoma risk",
@@ -23276,7 +23287,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2119,
+      "id": 2120,
       "result_kind": "paper",
       "doi": "10.1016/j.cbi.2025.111421",
       "title": "Modeling Diabetic Cardiomyopathy Using Human Cardiac Organoids: Effects of High Glucose and Lipid Conditions",
@@ -23287,7 +23298,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2120,
+      "id": 2121,
       "result_kind": "paper",
       "doi": "10.1136/jitc-2024-010787",
       "title": "Novel post-translational modification learning signature reveals B4GALT2 as an immune exclusion regulator in lung adenocarcinoma",
@@ -23298,7 +23309,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2121,
+      "id": 2122,
       "result_kind": "paper",
       "doi": "10.1002/mdr2.70004",
       "title": "Optimized Dynamic Network Biomarker Deciphers a High-Resolution Heterogeneity Within Thyroid Cancer Molecular Subtypes",
@@ -23309,7 +23320,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2122,
+      "id": 2123,
       "result_kind": "paper",
       "doi": "10.1200/po-24-00875",
       "title": "Reply to: Addressing Bias in Feature Importance: A Hybrid Approach for Risk Prediction in Prognostic Survival Models",
@@ -23320,7 +23331,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2123,
+      "id": 2124,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2025.1538574",
       "title": "Resolving tumor microenvironment heterogeneity to forecast immunotherapy response in triple-negative breast cancer through multi-scale analysis",
@@ -23331,7 +23342,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2124,
+      "id": 2125,
       "result_kind": "paper",
       "doi": "10.1111/odi.70054",
       "title": "Space Dentistry Combined With Remote and AI Technologies, a Necessity for Long-Term Stays: Thoughts of US Astronauts' Unexpected Stay",
@@ -23342,7 +23353,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2125,
+      "id": 2126,
       "result_kind": "paper",
       "doi": "10.2147/ijn.s522157",
       "title": "Targeted Delivery of Exosome-Derived miRNA-185-5p Inhibitor via Liposomes Alleviates Apoptosis and Cuproptosis in Dilated Cardiomyopathy",
@@ -23353,7 +23364,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2126,
+      "id": 2127,
       "result_kind": "paper",
       "doi": "10.1136/jitc-2024-010127",
       "title": "Targeting the NLRP3 inflammasome abrogates cardiotoxicity of immune checkpoint blockers",
@@ -23364,7 +23375,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2127,
+      "id": 2128,
       "result_kind": "paper",
       "doi": "10.1093/eurheartj/ehaf523",
       "title": "The macrophage-derived motor protein KIF13B enhances MERTK-mediated efferocytosis and prevents atherosclerosis in mice",
@@ -23375,7 +23386,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2128,
+      "id": 2129,
       "result_kind": "paper",
       "doi": "10.1002/tox.24284",
       "title": "Advancing predictive markers in lung adenocarcinoma: A machine learning-based immunotherapy prognostic prediction signature",
@@ -23386,7 +23397,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2129,
+      "id": 2130,
       "result_kind": "paper",
       "doi": "10.1038/s41467-024-50415-9",
       "title": "AI hybrid survival assessment for advanced heart failure patients with renal dysfunction",
@@ -23397,7 +23408,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2130,
+      "id": 2131,
       "result_kind": "paper",
       "doi": "10.18632/aging.205564",
       "title": "An assessment system for clinical and biological interpretability in ulcerative colitis",
@@ -23408,7 +23419,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2131,
+      "id": 2132,
       "result_kind": "paper",
       "doi": "10.1200/po.24.00089",
       "title": "Artificial Intelligence Hybrid Survival Assessment System for Robot-Assisted Proctectomy: A Retrospective Cohort Study",
@@ -23419,7 +23430,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2132,
+      "id": 2133,
       "result_kind": "paper",
       "doi": "10.1186/s10020-024-00963-z",
       "title": "Assessing personalized molecular portraits underlying endothelial-to-mesenchymal transition within pulmonary arterial hypertension",
@@ -23430,7 +23441,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2133,
+      "id": 2134,
       "result_kind": "paper",
       "doi": "10.1002/clc.70019",
       "title": "Associations Between Cardiovascular Health (Life's Essential 8) and Mental Disorders",
@@ -23441,7 +23452,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2134,
+      "id": 2135,
       "result_kind": "paper",
       "doi": "10.1016/j.jtemb.2024.127543",
       "title": "Associations between magnesium depletion score and depression among individuals aged 20 to 60 years",
@@ -23452,7 +23463,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2135,
+      "id": 2136,
       "result_kind": "paper",
       "doi": "10.15212/cvia.2024.0023",
       "title": "Causal Associations Between the Gut Microbiome and Aortic Aneurysm: A Mendelian Randomization Study",
@@ -23463,7 +23474,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2136,
+      "id": 2137,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.18408",
       "title": "Deciphering lung adenocarcinoma evolution: Integrative single-cell genomics identifies the prognostic lung progression associated signature",
@@ -23474,7 +23485,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2137,
+      "id": 2138,
       "result_kind": "paper",
       "doi": "10.1007/s10238-024-01439-4",
       "title": "Deciphering the prognostic role of endoplasmic reticulum stress in lung adenocarcinoma: integrating prognostic prediction and immunotherapy strategies",
@@ -23485,7 +23496,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2138,
+      "id": 2139,
       "result_kind": "paper",
       "doi": "10.1186/s12943-024-02047-2",
       "title": "Deciphering the tumor immune microenvironment from a multidimensional omics perspective: insight into next-generation CAR-T cell immunotherapy and beyond",
@@ -23496,7 +23507,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2139,
+      "id": 2140,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.70258",
       "title": "Differential Expression Spectrum of circRNA in Plasma Exosomes in Dilated Cardiomyopathy With Heart Failure",
@@ -23507,7 +23518,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2140,
+      "id": 2141,
       "result_kind": "paper",
       "doi": "10.1186/s12931-024-02978-w",
       "title": "Exploring the diagnostic and immune infiltration roles of disulfidptosis related genes in pulmonary hypertension",
@@ -23518,7 +23529,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2141,
+      "id": 2142,
       "result_kind": "paper",
       "doi": "10.1016/j.intimp.2024.112574",
       "title": "Identification of diagnostic signature and immune infiltration for ischemic cardiomyopathy based on cuproptosis-related genes through bioinformatics analysis and experimental validation",
@@ -23529,7 +23540,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2142,
+      "id": 2143,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2024.1425895",
       "title": "Identification of potential biomarkers for lung adenocarcinoma: a study based on bioinformatics analysis combined with validation experiments",
@@ -23540,7 +23551,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2143,
+      "id": 2144,
       "result_kind": "paper",
       "doi": "10.1093/hmg/ddae189",
       "title": "Integrated multi-omics analysis revealed the molecular networks and potential targets of cellular senescence in Alzheimer’s disease",
@@ -23551,7 +23562,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2144,
+      "id": 2145,
       "result_kind": "paper",
       "doi": "10.1016/j.cmpbup.2024.100164",
       "title": "Machine Learning Approaches for Predicting Frailty Base on Multimorbidities in US Adults Using NHANES Data (1999-2018)",
@@ -23562,7 +23573,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2145,
+      "id": 2146,
       "result_kind": "paper",
       "doi": "10.1038/s41598-024-65236-5",
       "title": "Molecular subtypes of ischemic heart disease based on circadian rhythm",
@@ -23573,7 +23584,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2146,
+      "id": 2147,
       "result_kind": "paper",
       "doi": "10.1038/s41598-024-80885-2",
       "title": "N7-methyladenosine-induced SLC7A7 serves as a prognostic biomarker in pan-cancer and promotes CRC progression in colorectal cancer",
@@ -23584,7 +23595,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2147,
+      "id": 2148,
       "result_kind": "paper",
       "doi": "10.1007/s13402-023-00912-8",
       "title": "Omics-based molecular classifications empowering in precision oncology",
@@ -23595,7 +23606,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2148,
+      "id": 2149,
       "result_kind": "paper",
       "doi": "10.1016/j.ejso.2024.108527",
       "title": "Optimal Management Options for Esophageal Gastrointestinal Stromal Tumors (E-GIST)",
@@ -23606,7 +23617,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2149,
+      "id": 2150,
       "result_kind": "paper",
       "doi": "10.1021/acs.jproteome.4c00522",
       "title": "Plasma Olink Proteomics Reveals Novel Biomarkers for Prediction and Diagnosis in Dilated Cardiomyopathy with Heart Failure",
@@ -23617,7 +23628,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2150,
+      "id": 2151,
       "result_kind": "paper",
       "doi": "10.1016/j.csbj.2024.04.044",
       "title": "Proteomics appending a complementary dimension to precision oncotherapy",
@@ -23628,7 +23639,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2151,
+      "id": 2152,
       "result_kind": "paper",
       "doi": "10.14283/jpad.2024.161",
       "title": "Quantifying Personalized Shift-Work Molecular Portraits Underlying Alzheimer's Disease through Computational Biology",
@@ -23639,7 +23650,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2152,
+      "id": 2153,
       "result_kind": "paper",
       "doi": "10.1016/j.canlet.2024.217083",
       "title": "The underlying mechanism of chimeric antigen receptor (CAR)-T cell therapy triggering secondary T-cell cancers: Mystery of the Sphinx?",
@@ -23650,7 +23661,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2153,
+      "id": 2154,
       "result_kind": "paper",
       "doi": "10.2147/cia.s462542",
       "title": "TYG Index as a Novel Predictor of Clinical Outcomes in Advanced Chronic Heart Failure with Renal Dysfunction Patients",
@@ -23661,7 +23672,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2154,
+      "id": 2155,
       "result_kind": "paper",
       "doi": "10.1016/j.isci.2023.107587",
       "title": "Atherosclerotic plaque vulnerability quantification system for clinical and biological interpretability",
@@ -23672,7 +23683,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2155,
+      "id": 2156,
       "result_kind": "paper",
       "doi": "10.1016/j.jma.2023.05.007",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
@@ -23683,7 +23694,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2156,
+      "id": 2157,
       "result_kind": "paper",
       "doi": "10.1111/jcmm.17789",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
@@ -23694,7 +23705,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2157,
+      "id": 2158,
       "result_kind": "paper",
       "doi": "10.1016/j.ejphar.2023.175569",
       "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
@@ -23705,7 +23716,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2158,
+      "id": 2159,
       "result_kind": "paper",
       "doi": "10.18063/ijb.740",
       "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
@@ -23716,7 +23727,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2159,
+      "id": 2160,
       "result_kind": "paper",
       "doi": "10.1186/s12967-022-03795-9",
       "title": "Smooth muscle cell fate decisions decipher a high-resolution heterogeneity within atherosclerosis molecular subtypes",
@@ -23727,7 +23738,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2160,
+      "id": 2161,
       "result_kind": "paper",
       "doi": "10.1002/ehf2.14003",
       "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
@@ -23738,7 +23749,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2161,
+      "id": 2162,
       "result_kind": "paper",
       "doi": "10.3389/fonc.2021.659217",
       "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
@@ -23749,7 +23760,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2162,
+      "id": 2163,
       "result_kind": "paper",
       "doi": "10.3980/j.issn.1672-5123.2020.12.13",
       "title": "Culture methods of inducing embryonic stem cells to differentiate into retinal pigment epithelial cells",
@@ -23760,7 +23771,7 @@
       "paper_status_label": "Deep GEO · Complete"
     },
     {
-      "id": 2163,
+      "id": 2164,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23770,7 +23781,7 @@
       "limitation": false
     },
     {
-      "id": 2164,
+      "id": 2165,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23780,7 +23791,7 @@
       "limitation": false
     },
     {
-      "id": 2165,
+      "id": 2166,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23790,7 +23801,7 @@
       "limitation": false
     },
     {
-      "id": 2166,
+      "id": 2167,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23800,7 +23811,7 @@
       "limitation": false
     },
     {
-      "id": 2167,
+      "id": 2168,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23810,7 +23821,7 @@
       "limitation": false
     },
     {
-      "id": 2168,
+      "id": 2169,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23820,7 +23831,7 @@
       "limitation": false
     },
     {
-      "id": 2169,
+      "id": 2170,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23830,7 +23841,7 @@
       "limitation": false
     },
     {
-      "id": 2170,
+      "id": 2171,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23840,7 +23851,7 @@
       "limitation": false
     },
     {
-      "id": 2171,
+      "id": 2172,
       "result_kind": "guide",
       "doi": "",
       "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
@@ -23850,7 +23861,7 @@
       "limitation": false
     },
     {
-      "id": 2172,
+      "id": 2173,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23860,7 +23871,7 @@
       "limitation": false
     },
     {
-      "id": 2173,
+      "id": 2174,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23870,7 +23881,7 @@
       "limitation": false
     },
     {
-      "id": 2174,
+      "id": 2175,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23880,7 +23891,7 @@
       "limitation": false
     },
     {
-      "id": 2175,
+      "id": 2176,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23890,7 +23901,7 @@
       "limitation": false
     },
     {
-      "id": 2176,
+      "id": 2177,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23900,7 +23911,7 @@
       "limitation": false
     },
     {
-      "id": 2177,
+      "id": 2178,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23910,7 +23921,7 @@
       "limitation": false
     },
     {
-      "id": 2178,
+      "id": 2179,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23920,7 +23931,7 @@
       "limitation": false
     },
     {
-      "id": 2179,
+      "id": 2180,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23930,7 +23941,7 @@
       "limitation": false
     },
     {
-      "id": 2180,
+      "id": 2181,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -23940,7 +23951,7 @@
       "limitation": false
     },
     {
-      "id": 2181,
+      "id": 2182,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -23950,7 +23961,7 @@
       "limitation": false
     },
     {
-      "id": 2182,
+      "id": 2183,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -23960,7 +23971,7 @@
       "limitation": false
     },
     {
-      "id": 2183,
+      "id": 2184,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -23970,7 +23981,7 @@
       "limitation": false
     },
     {
-      "id": 2184,
+      "id": 2185,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -23980,7 +23991,7 @@
       "limitation": false
     },
     {
-      "id": 2185,
+      "id": 2186,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -23990,7 +24001,7 @@
       "limitation": false
     },
     {
-      "id": 2186,
+      "id": 2187,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -24000,7 +24011,7 @@
       "limitation": false
     },
     {
-      "id": 2187,
+      "id": 2188,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -24010,7 +24021,7 @@
       "limitation": false
     },
     {
-      "id": 2188,
+      "id": 2189,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24020,7 +24031,7 @@
       "limitation": false
     },
     {
-      "id": 2189,
+      "id": 2190,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24030,7 +24041,7 @@
       "limitation": false
     },
     {
-      "id": 2190,
+      "id": 2191,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24040,7 +24051,7 @@
       "limitation": false
     },
     {
-      "id": 2191,
+      "id": 2192,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24050,7 +24061,7 @@
       "limitation": false
     },
     {
-      "id": 2192,
+      "id": 2193,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24060,7 +24071,7 @@
       "limitation": false
     },
     {
-      "id": 2193,
+      "id": 2194,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24070,7 +24081,7 @@
       "limitation": false
     },
     {
-      "id": 2194,
+      "id": 2195,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24080,7 +24091,7 @@
       "limitation": false
     },
     {
-      "id": 2195,
+      "id": 2196,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24090,7 +24101,7 @@
       "limitation": false
     },
     {
-      "id": 2196,
+      "id": 2197,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24100,7 +24111,7 @@
       "limitation": false
     },
     {
-      "id": 2197,
+      "id": 2198,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24110,7 +24121,7 @@
       "limitation": false
     },
     {
-      "id": 2198,
+      "id": 2199,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24120,7 +24131,7 @@
       "limitation": false
     },
     {
-      "id": 2199,
+      "id": 2200,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24130,7 +24141,7 @@
       "limitation": false
     },
     {
-      "id": 2200,
+      "id": 2201,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24140,7 +24151,7 @@
       "limitation": false
     },
     {
-      "id": 2201,
+      "id": 2202,
       "result_kind": "guide",
       "doi": "",
       "title": "GIST resection evidence by anatomical site",
@@ -24150,7 +24161,7 @@
       "limitation": false
     },
     {
-      "id": 2202,
+      "id": 2203,
       "result_kind": "guide",
       "doi": "",
       "title": "GIST resection evidence by anatomical site",
@@ -24160,7 +24171,7 @@
       "limitation": false
     },
     {
-      "id": 2203,
+      "id": 2204,
       "result_kind": "guide",
       "doi": "",
       "title": "Pulmonary hypertension: four roles for cell-state evidence",
@@ -24170,7 +24181,7 @@
       "limitation": false
     },
     {
-      "id": 2204,
+      "id": 2205,
       "result_kind": "guide",
       "doi": "",
       "title": "Pulmonary hypertension: four roles for cell-state evidence",
@@ -24180,7 +24191,7 @@
       "limitation": false
     },
     {
-      "id": 2205,
+      "id": 2206,
       "result_kind": "guide",
       "doi": "",
       "title": "Cardiovascular prediction: study tasks, cohorts and validation",
@@ -24190,7 +24201,7 @@
       "limitation": false
     },
     {
-      "id": 2206,
+      "id": 2207,
       "result_kind": "guide",
       "doi": "",
       "title": "Atherosclerosis: smooth-muscle state and macrophage clearance mechanisms",
@@ -24200,7 +24211,7 @@
       "limitation": false
     },
     {
-      "id": 2207,
+      "id": 2208,
       "result_kind": "guide",
       "doi": "",
       "title": "Cancer omics: subtype transfer, prognosis and network-state evidence",
@@ -24210,7 +24221,7 @@
       "limitation": false
     },
     {
-      "id": 2208,
+      "id": 2209,
       "result_kind": "guide",
       "doi": "",
       "title": "GIST resection evidence by anatomical site",
@@ -24220,7 +24231,7 @@
       "limitation": false
     },
     {
-      "id": 2209,
+      "id": 2210,
       "result_kind": "guide",
       "doi": "",
       "title": "Pulmonary hypertension: four roles for cell-state evidence",
