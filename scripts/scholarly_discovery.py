@@ -208,7 +208,9 @@ def index_fields(item, record, content, abstract, site_url, identifiers=None):
         'concept_count': sum(len(values) for values in v2['concepts'].values()) if v2 else 0,
         **({'discovery_layer': content['discovery_layer']} if v2 and content.get('discovery_layer') else {}),
         **({'fulltext_pdf': fulltext_pdf}
-           if fulltext_pdf and fulltext_pdf['version'] == 'publisher_accepted_manuscript' else {}),
+           if fulltext_pdf and fulltext_pdf['version'] in {
+               'publisher_accepted_manuscript', 'version_of_record',
+           } else {}),
         **registry_fields,
     }
 

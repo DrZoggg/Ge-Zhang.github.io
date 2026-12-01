@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const {createClient,loadLocal,loadLive,fetchDataset,digest,MAX_BYTES} = require('./author_evidence_client.cjs');
 
 async function run() {
@@ -444,8 +445,36 @@ async function run() {
   const unlicensed=createClient(wrongLicense,loaded.search).fetch(cardiacId);
   assert.deepEqual(unlicensed.primary_sources.reading_routes,cardiac.primary_sources.reading_routes.slice(0,1));
   assert.equal(unlicensed.primary_sources.metadata_issues[0].reason,'invalid_same_work_licensed_accepted_manuscript');
-  assert(!client.fetch('doi-10-1002-ctm2-70900').primary_sources.reading_routes
-    .some(route=>route.kind==='licensed_accepted_manuscript_pdf'));
+  const ctmId = 'doi-10-1002-ctm2-70900';
+  const ctm = client.fetch(ctmId);
+  const ctmRoutes = ctm.primary_sources.reading_routes;
+  const vor = ctmRoutes.find(route => route.kind === 'licensed_version_of_record_pdf');
+  assert.deepEqual(vor, {
+    provider:'Author site',kind:'licensed_version_of_record_pdf',
+    url:'https://drgezhang.com/papers/doi-10-1002-ctm2-70900.pdf',
+    doi:'10.1002/ctm2.70900',version:'version_of_record',
+    license_url:'https://creativecommons.org/licenses/by/4.0/',
+    sha256:'9d689d55465340f13018aea57e1a89002ed11729091a7021e77df050cb4bd998',
+    source_url:'https://drgezhang.com/assets/fulltext/ctm2-70900.pdf',
+    source_fields:['work.fulltext_pdf','work.paper_url','work.doi_url'],availability:'not_checked',
+  });
+  assert(!ctmRoutes.some(route => route.kind === 'licensed_accepted_manuscript_pdf'));
+  assertXmlRoute(ctm);
+  for (const url of [vor.url, vor.source_url]) {
+    const bytes = fs.readFileSync(path.join(__dirname, '..', new URL(url).pathname.slice(1)));
+    assert.equal(bytes.subarray(0, 5).toString('ascii'), '%PDF-');
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), vor.sha256);
+  }
+  for (const invalid of [
+    {version:'unknown'}, {license_url:'https://example.org/license'},
+    {url:accepted.url},
+  ]) {
+    const unsafe = structuredClone(catalog);
+    Object.assign(unsafe.works.find(work => work.id === ctmId).fulltext_pdf, invalid);
+    const primary = createClient(unsafe, loaded.search).fetch(ctmId).primary_sources;
+    assert.deepEqual(primary.reading_routes, ctmRoutes.filter(route => route !== vor));
+    assert(primary.metadata_issues.some(issue => issue.reason === 'invalid_same_work_licensed_pdf'));
+  }
   const genes=client.fetch('doi-10-1016-j-gendis-2026-102480');
   assert.equal(genes.primary_sources.identifiers.openalex_id,'https://openalex.org/W7213554484');
   const geneRoutes=genes.primary_sources.reading_routes;
