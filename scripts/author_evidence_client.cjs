@@ -360,6 +360,8 @@ function primarySources(work) {
   }
   if (Object.hasOwn(work, 'fulltext_pdf')) {
     const pdf = work.fulltext_pdf;
+    const acceptedManuscript = pdf?.version === 'publisher_accepted_manuscript';
+    const versionOfRecord = pdf?.version === 'version_of_record';
     const paper = https(work.paper_url), doiUrl = https(work.doi_url);
     const url = https(pdf?.url), source = https(pdf?.source_url);
     const matchesDoi = typeof work.doi === 'string' && /^10\.\d{4,9}\/\S+$/.test(work.doi)
@@ -371,16 +373,25 @@ function primarySources(work) {
         || url?.href !== `${ORIGIN}/papers/${work.id}.pdf`
         || source?.origin !== ORIGIN || !/^\/assets\/fulltext\/[A-Za-z0-9._-]+\.pdf$/.test(source.pathname)
         || source.search || source.hash
-        || pdf.version !== 'publisher_accepted_manuscript'
+        || !(acceptedManuscript || versionOfRecord)
         || pdf.license_url !== 'https://creativecommons.org/licenses/by/4.0/'
         || typeof pdf.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(pdf.sha256)) {
-      issue('work.fulltext_pdf','invalid_same_work_licensed_accepted_manuscript');
+      issue('work.fulltext_pdf', acceptedManuscript
+        ? 'invalid_same_work_licensed_accepted_manuscript' : 'invalid_same_work_licensed_pdf');
     } else {
-      routes.push({
-        provider:'Author site',kind:'licensed_accepted_manuscript_pdf',url:url.href,
-        doi:work.doi,version:'accepted_manuscript',license_url:pdf.license_url,sha256:pdf.sha256,
+      const route = {
+        provider:'Author site',kind:versionOfRecord ? 'licensed_version_of_record_pdf' : 'licensed_accepted_manuscript_pdf',
+        url:url.href,doi:work.doi,version:versionOfRecord ? pdf.version : 'accepted_manuscript',
+        license_url:pdf.license_url,sha256:pdf.sha256,
+        ...(versionOfRecord ? {source_url:source.href} : {}),
         source_fields:['work.fulltext_pdf','work.paper_url','work.doi_url'],availability:'not_checked',
-      });
+      };
+      // Keep the existing PMC XML API fallback last when the VoR is available.
+      if (versionOfRecord && routes.at(-1)?.kind === 'full_text_xml_api') {
+        routes.splice(-1, 0, route);
+      } else {
+        routes.push(route);
+      }
     }
   }
   const identifiers = {pmid:pmid.value,pmcid:pmcid.value};

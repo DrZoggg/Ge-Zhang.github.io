@@ -926,6 +926,13 @@
           "Introduction or Discussion on how individualised-treatment outcomes can support learning across patients and which comparisons are relevant.",
           "Research-design rationale separating safety monitoring, mechanistic tests and treatment-benefit evaluation in an AI-assisted case-comparison workflow."
         ]
+      },
+      "fulltext_pdf": {
+        "url": "https://drgezhang.com/papers/doi-10-1002-ctm2-70900.pdf",
+        "source_url": "https://drgezhang.com/assets/fulltext/ctm2-70900.pdf",
+        "sha256": "9d689d55465340f13018aea57e1a89002ed11729091a7021e77df050cb4bd998",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "version": "version_of_record"
       }
     },
     {
