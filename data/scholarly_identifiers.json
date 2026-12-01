@@ -758,18 +758,22 @@
       "publisher_url": "https://spj.science.org/doi/abs/10.1126/science.aek9583?af=R",
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/42821669/",
-        "https://spj.science.org/doi/abs/10.1126/science.aek9583?af=R"
+        "https://spj.science.org/doi/abs/10.1126/science.aek9583?af=R",
+        "https://api.openalex.org/works/https://doi.org/10.1126%2Fscience.aek9583"
       ],
-      "verified_at": "2026-10-12"
+      "verified_at": "2026-12-01",
+      "openalex_id": "https://openalex.org/W7215087718"
     },
     "10.1016/j.medd.2026.100004": {
       "publisher_url": "https://www.sciencedirect.com/science/article/pii/S3117928226000044",
       "verified_sources": [
         "https://api.crossref.org/works/10.1016/j.medd.2026.100004",
         "https://www.keaipublishing.com/en/journals/medicine-discovery/most-downloaded-articles/",
-        "https://www.keaipublishing.com/en/journals/medicine-discovery/recent-articles/"
+        "https://www.keaipublishing.com/en/journals/medicine-discovery/recent-articles/",
+        "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.medd.2026.100004"
       ],
-      "verified_at": "2026-10-12"
+      "verified_at": "2026-12-01",
+      "openalex_id": "https://openalex.org/W7214008260"
     },
     "10.1111/jdi.70462": {
       "pmid": "42852842",
@@ -777,9 +781,11 @@
       "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1111/jdi.70462",
       "verified_sources": [
         "https://api.crossref.org/works/10.1111/jdi.70462",
-        "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13651581/fullTextXML"
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13651581/fullTextXML",
+        "https://api.openalex.org/works/https://doi.org/10.1111%2Fjdi.70462"
       ],
-      "verified_at": "2026-11-05"
+      "verified_at": "2026-12-01",
+      "openalex_id": "https://openalex.org/W7221118418"
     },
     "10.1097/re9.0000000000000037": {
       "publisher_url": "https://www.ovid.com/jnls/cares/fulltext/10.1097/re9.0000000000000037~multimodal-artificial-intelligence-for-microbiome-informed",
@@ -796,9 +802,11 @@
       "pmcid": "PMC13770209",
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/43034282/",
-        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13770209&retmode=xml"
+        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13770209&retmode=xml",
+        "https://api.openalex.org/works/https://doi.org/10.1002%2Fctm2.70900"
       ],
-      "verified_at": "2026-11-18"
+      "verified_at": "2026-12-01",
+      "openalex_id": "https://openalex.org/W7233559361"
     },
     "10.1016/j.gendis.2026.102480": {
       "openalex_id": "https://openalex.org/W7213554484",
@@ -812,9 +820,18 @@
       "publisher_url": "https://journals.sagepub.com/doi/10.1177/00368504261499186",
       "verified_sources": [
         "https://journals.sagepub.com/doi/10.1177/00368504261499186",
-        "https://pubmed.ncbi.nlm.nih.gov/42893432/"
+        "https://pubmed.ncbi.nlm.nih.gov/42893432/",
+        "https://api.openalex.org/works/https://doi.org/10.1177%2F00368504261499186"
       ],
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-01",
+      "openalex_id": "https://openalex.org/W7222897652"
+    },
+    "10.1016/j.colsurfb.2026.116261": {
+      "verified_sources": [
+        "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.colsurfb.2026.116261"
+      ],
+      "verified_at": "2026-12-01",
+      "openalex_id": "https://openalex.org/W7221946203"
     }
   }
 }
