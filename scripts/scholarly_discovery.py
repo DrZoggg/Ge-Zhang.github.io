@@ -183,6 +183,7 @@ def index_fields(item, record, content, abstract, site_url, identifiers=None):
     identifiers = identifiers or {}
     registry_fields = {}
     fulltext_pdf = (record or {}).get('fulltext_pdf')
+    publisher_pdf_url = (record or {}).get('publisher_pdf_url')
     if context := identifiers.get('trial_registry_context'):
         reported = (v2 or {}).get('provenance', {}).get('trial_registration', '')
         registry_id = context['registry_id']
@@ -211,6 +212,7 @@ def index_fields(item, record, content, abstract, site_url, identifiers=None):
            if fulltext_pdf and fulltext_pdf['version'] in {
                'publisher_accepted_manuscript', 'version_of_record',
            } else {}),
+        **({'publisher_pdf_url': publisher_pdf_url} if publisher_pdf_url else {}),
         **registry_fields,
     }
 

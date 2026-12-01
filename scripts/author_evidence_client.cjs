@@ -276,6 +276,34 @@ function primarySources(work) {
     routes.push({provider:resolver ? 'DOI' : 'Publisher',kind:resolver ? 'doi_resolver' : 'publisher_source',
       url:publisher.url,source_fields:[publisher.field],availability:'not_checked'});
   }
+  if (Object.hasOwn(work, 'publisher_pdf_url')) {
+    const url = https(work.publisher_pdf_url), source = work.provenance;
+    const key = ['publisher_pdf_url', 'formal_pdf_url']
+      .find(field => source?.[field] === work.publisher_pdf_url);
+    const doi = typeof work.doi === 'string' && /^10\.\d{4,9}\/\S+$/.test(work.doi)
+      ? 'https://doi.org/' + work.doi.toLowerCase() : null;
+    const licenseUrl = https(source?.license_url);
+    if (work.evidence_status !== 'reviewed_v2'
+        || !['Article', 'Letter', 'Correspondence'].includes(work.type)
+        || !url || url.hostname === new URL(ORIGIN).hostname || url.port || url.search || url.hash
+        || !key || !doi || https(work.doi_url)?.href.toLowerCase() !== doi
+        || https(source.doi_url)?.href.toLowerCase() !== doi
+        || typeof source.version_of_record !== 'string' || !source.version_of_record.trim()
+        || typeof source.license !== 'string' || !source.license.trim()
+        || (present(source.license_url) && !licenseUrl)) {
+      issue('work.publisher_pdf_url', 'invalid_same_work_publisher_pdf_route');
+    } else if (!routes.some(route => route.url === url.href)) {
+      routes.push({
+        provider:'Publisher',kind:'publisher_version_of_record_pdf',url:url.href,
+        doi:work.doi,version:'version_of_record',version_context:source.version_of_record,license:source.license,
+        ...(licenseUrl ? {license_url:licenseUrl.href} : {}),
+        source_fields:['work.publisher_pdf_url','work.provenance.' + key,'work.provenance.doi_url',
+          'work.provenance.version_of_record','work.provenance.license',
+          ...(licenseUrl ? ['work.provenance.license_url'] : [])],
+        availability:'not_checked',
+      });
+    }
+  }
   for (const row of provenance) {
     if (!row.value || typeof row.value !== 'object') continue;
     const reviewedPreproof = row.path === 'work.provenance' && work.evidence_status === 'reviewed_v2'
