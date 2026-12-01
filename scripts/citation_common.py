@@ -19,7 +19,7 @@ ENHANCEMENT_FIELDS = {
     "publication_date", "journal_abbrev", "issn", "eissn", "volume", "issue",
     "first_page", "last_page", "article_number", "publisher", "pmid", "pmcid",
     "verified_sources", "online_publication_date", "ris_authors", "ris_article_locator",
-    "fulltext_pdf", "publisher_pdf_url", "official_abstract", "highwire_article_locator",
+    "fulltext_pdf", "fulltext_html", "publisher_pdf_url", "official_abstract", "highwire_article_locator",
 }
 PLACEHOLDERS = {"unknown", "n/a", "pending", "0", "null", "none", "-", "not available"}
 EXPORT_SUFFIXES = (".bib", ".ris", ".csl.json")
@@ -84,6 +84,35 @@ def validate_fulltext_pdf(value, publication, verified_sources):
             raise ValueError("Hosted fulltext PDF differs from its reviewed source bytes.")
 
 
+def validate_fulltext_html(value, publication, pdf):
+    """Bind a text rendition to the work's already-reviewed accepted PDF."""
+    required = {"url", "doi", "version", "license_url", "source_pdf_url", "source_pdf_sha256", "sha256"}
+    doi = norm_doi(publication["doi"])
+    if (not isinstance(value, dict) or set(value) != required
+            or any(not isinstance(text, str) for text in value.values())
+            or not isinstance(pdf, dict) or not REVIEWED_ACCEPTED_PDFS.get(doi)
+            or pdf.get("sha256") != REVIEWED_ACCEPTED_PDFS[doi]
+            or not isinstance(pdf.get("source_url"), str)
+            or value["doi"] != doi
+            or value["version"] != "publisher_accepted_manuscript"
+            or value["version"] != pdf.get("version")
+            or value["license_url"] != pdf.get("license_url")
+            or value["source_pdf_url"] != pdf.get("url")
+            or value["source_pdf_sha256"] != pdf["sha256"]
+            or not re.fullmatch(r"[0-9a-f]{64}", value["sha256"])):
+        raise ValueError("Hosted manuscript text requires the same reviewed DOI, PDF, version, and licence.")
+    site = load_site_config()["site_url"].rstrip("/")
+    source = urlparse(pdf["source_url"])
+    if not re.fullmatch(r"/assets/fulltext/[A-Za-z0-9._-]+\.pdf", source.path):
+        raise ValueError("Hosted manuscript text requires a registered fulltext source path.")
+    path = source.path.removesuffix(".pdf") + "-aam.html"
+    if value["url"] != site + path:
+        raise ValueError("Hosted manuscript text must use its source's static rendition URL.")
+    asset = ROOT / path.lstrip("/")
+    if hashlib.sha256(asset.read_bytes()).hexdigest() != value["sha256"]:
+        raise ValueError("Hosted manuscript text differs from its reviewed HTML bytes.")
+
+
 def load_citation_metadata(publications, path=CITATION_METADATA_PATH):
     """Validate optional, DOI-keyed bibliographic enhancements against public master."""
     path = Path(path)
@@ -123,6 +152,8 @@ def load_citation_metadata(publications, path=CITATION_METADATA_PATH):
                     raise ValueError(f"Citation metadata {doi} verified_sources must use HTTPS.")
             elif key == "fulltext_pdf":
                 validate_fulltext_pdf(value, publication, fields.get("verified_sources", []))
+            elif key == "fulltext_html":
+                validate_fulltext_html(value, publication, fields.get("fulltext_pdf"))
             elif key == "publisher_pdf_url":
                 publisher_pdf = urlparse(_verified_text(value, f"{doi} publisher PDF URL"))
                 site_host = urlparse(load_site_config()["site_url"]).hostname

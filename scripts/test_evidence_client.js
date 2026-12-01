@@ -437,6 +437,29 @@ async function run() {
     sha256:'9cf98783d861852e896eb58b1d2e1a6d55761248b2161ddd5ee58c753eea7511',
     source_fields:['work.fulltext_pdf','work.paper_url','work.doi_url'],availability:'not_checked',
   });
+  const rendition = works.get(cardiacId).fulltext_html;
+  assert.equal(cardiac.primary_sources.reading_routes.length,3);
+  assert.deepEqual(cardiac.primary_sources.reading_routes[2],{
+    provider:'Author site',kind:'licensed_accepted_manuscript_html',
+    url:'https://drgezhang.com/assets/fulltext/re9-0000000000000037-aam.html',
+    doi:cardiac.publication.doi,version:accepted.version,license_url:accepted.license_url,
+    sha256:rendition.sha256,source_pdf_url:accepted.url,source_pdf_sha256:accepted.sha256,
+    source_fields:['work.fulltext_html','work.fulltext_pdf','work.paper_url','work.doi_url'],availability:'not_checked',
+  });
+  const renditionPath = new URL(rendition.url).pathname.slice(1);
+  const renditionBytes = fs.readFileSync(path.join(__dirname, '..', renditionPath));
+  assert.equal(crypto.createHash('sha256').update(renditionBytes).digest('hex'),rendition.sha256);
+  for (const change of [
+    {doi:'10.1002/ctm2.70900'}, {version:'version_of_record'}, {license_url:'https://example.org/'},
+    {source_pdf_url:rendition.url}, {source_pdf_sha256:'0'.repeat(64)},
+    {sha256:'invalid'}, {url:rendition.url + '#page-1'},
+  ]) {
+    const invalid = structuredClone(catalog);
+    Object.assign(invalid.works.find(work => work.id === cardiacId).fulltext_html, change);
+    const primary = createClient(invalid, loaded.search).fetch(cardiacId).primary_sources;
+    assert.deepEqual(primary.reading_routes,cardiac.primary_sources.reading_routes.slice(0,2));
+    assert(primary.metadata_issues.some(issue => issue.reason === 'invalid_bound_manuscript_text_route'));
+  }
   const wrongManuscript=routeFixture({fulltext_pdf:accepted});
   assert.deepEqual(wrongManuscript.primary_sources.reading_routes,[]);
   assert.equal(wrongManuscript.primary_sources.metadata_issues[0].reason,'invalid_same_work_licensed_accepted_manuscript');

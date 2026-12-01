@@ -515,6 +515,15 @@
         "sha256": "9cf98783d861852e896eb58b1d2e1a6d55761248b2161ddd5ee58c753eea7511",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "version": "publisher_accepted_manuscript"
+      },
+      "fulltext_html": {
+        "url": "https://drgezhang.com/assets/fulltext/re9-0000000000000037-aam.html",
+        "doi": "10.1097/re9.0000000000000037",
+        "version": "publisher_accepted_manuscript",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_pdf_url": "https://drgezhang.com/papers/doi-10-1097-re9-0000000000000037.pdf",
+        "source_pdf_sha256": "9cf98783d861852e896eb58b1d2e1a6d55761248b2161ddd5ee58c753eea7511",
+        "sha256": "6944f787d5cb7e9ac48b85088b8d509b0c46c23cdcd1069fafc013f958d51035"
       }
     },
     {

@@ -2,10 +2,12 @@
 
 import copy
 import hashlib
+import html
 import json
 import re
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from citation_common import (
     CITATIONS_DIR,
@@ -18,6 +20,7 @@ from citation_common import (
     render_csl_json,
     render_bibtex,
     render_ris,
+    validate_fulltext_html,
 )
 from site_common import PAPERS_DIR, load_site_config
 from sync_common import is_withdrawn, load_master, norm_doi, publication_authors
@@ -613,6 +616,30 @@ def test_verified_source_handoffs(public, enhancements, config):
     cr_page = (PAPERS_DIR / f"{cr['id']}.html").read_text(encoding="utf-8")
     assert meta_contents(cr_page, "citation_pdf_url") == [cr["fulltext_pdf"]["url"]]
     assert f'href="{cr["fulltext_pdf"]["url"]}">Full text PDF · Accepted manuscript</a>' in cr_page
+    rendition = cr["fulltext_html"]
+    assert {doi for doi, value in enhancements.items() if "fulltext_html" in value} == {cr_doi}
+    assert f'href="{rendition["url"]}">Read manuscript text</a>' in cr_page
+    root = PAPERS_DIR.parent
+    markup = (root / urlsplit(rendition["url"]).path.lstrip("/")).read_text(encoding="utf-8")
+    assert f'<link rel="canonical" href="{cr["canonical_url"]}">' in markup
+    assert f'<h1>{html.escape(cr["title"])}</h1>' in markup
+    assert f'<p class="byline">{html.escape(", ".join(cr["authors"]))}</p>' in markup
+    assert len(cr["authors"]) == 20
+    assert rendition["source_pdf_sha256"] in markup and rendition["license_url"] in markup
+    assert re.findall(r'<section id="page-(\d+)">', markup) == [str(n) for n in range(1, 71)]
+    page_links = re.findall(re.escape(rendition["source_pdf_url"]) + r'#page=(\d+)"', markup)
+    assert page_links == [str(n) for n in range(1, 71)]
+    assert markup.count('href="https://links.lww.com/CARES/A30"') == 2
+    assert rendition["url"] not in (root / "sitemap.xml").read_text(encoding="utf-8")
+    for change in ({"doi": ctm_doi}, {"version": "version_of_record"}, {"license_url": "https://example.org/"},
+                   {"source_pdf_url": rendition["url"]}, {"source_pdf_sha256": "0" * 64},
+                   {"sha256": "0" * 64}, {"url": rendition["url"] + "#page-1"}):
+        try:
+            validate_fulltext_html({**rendition, **change}, by_doi[cr_doi], cr["fulltext_pdf"])
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Invalid manuscript rendition accepted: {change}")
     cr_markdown = (PAPERS_DIR / f"{cr['id']}.md").read_text(encoding="utf-8")
     assert f'[Full text PDF · Accepted manuscript]({cr["fulltext_pdf"]["url"]})' in cr_markdown
     assert json.loads(render_csl_json(cr))["abstract"] == text
