@@ -138,7 +138,7 @@ PRIORITY_FIELDS = {
     "10.1016/j.jma.2023.05.007": {
         "publication_date": "2024-12", "online_publication_date": "2023-06-27",
         "volume": "12", "issue": "12", "first_page": "4988", "last_page": "5004",
-        "publisher_pdf_url": "https://www.sciopen.com/local/article_pdf/10.1016/j.jma.2023.05.007.pdf",
+        "publisher_pdf_url": "https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf",
     },
     "10.18063/ijb.740": {
         "publisher_pdf_url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
