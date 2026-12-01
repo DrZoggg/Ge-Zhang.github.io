@@ -2006,6 +2006,10 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
             links.append(
                 f'<a class="btn" href="{html.escape(pdf["url"], quote=True)}">Full text PDF · Accepted manuscript</a>'
             )
+        if manuscript := citation_data.get("fulltext_html"):
+            links.append(
+                f'<a class="btn" href="{html.escape(manuscript["url"], quote=True)}">Read manuscript text</a>'
+            )
     escaped_slug = html.escape(slug, quote=True)
     links.extend([
         f'<a class="btn" href="../research/questions.html#{escaped_slug}">Research index</a>',

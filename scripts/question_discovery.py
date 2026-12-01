@@ -90,6 +90,8 @@ def build_discovery(items, contents, fields, root=ROOT):
             work['trial_registry_context'] = copy.deepcopy(context)
         if fulltext_pdf := fields[slug].get('fulltext_pdf'):
             work['fulltext_pdf'] = copy.deepcopy(fulltext_pdf)
+        if fulltext_html := fields[slug].get('fulltext_html'):
+            work['fulltext_html'] = copy.deepcopy(fulltext_html)
         if publisher_pdf_url := fields[slug].get('publisher_pdf_url'):
             work['publisher_pdf_url'] = publisher_pdf_url
         if item.get('paper_geo_status') == 'v2':

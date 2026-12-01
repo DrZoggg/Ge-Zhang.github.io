@@ -422,6 +422,26 @@ function primarySources(work) {
       }
     }
   }
+  if (Object.hasOwn(work, 'fulltext_html')) {
+    const text = work.fulltext_html;
+    const pdf = routes.find(route => route.kind === 'licensed_accepted_manuscript_pdf');
+    const source = pdf && https(work.fulltext_pdf.source_url);
+    const url = https(text?.url);
+    const expectedUrl = source && source.href.replace(/\.pdf$/, '-aam.html');
+    if (!text || typeof text !== 'object' || Array.isArray(text)
+        || Object.keys(text).sort().join(',') !== 'doi,license_url,sha256,source_pdf_sha256,source_pdf_url,url,version'
+        || !pdf || text.doi !== pdf.doi || text.version !== work.fulltext_pdf.version
+        || text.source_pdf_url !== pdf.url || text.source_pdf_sha256 !== pdf.sha256
+        || text.license_url !== pdf.license_url || url?.href !== expectedUrl
+        || typeof text.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(text.sha256)) {
+      issue('work.fulltext_html','invalid_bound_manuscript_text_route');
+    } else {
+      routes.push({provider:'Author site',kind:'licensed_accepted_manuscript_html',
+        url:url.href,doi:text.doi,version:text.version,license_url:text.license_url,
+        sha256:text.sha256,source_pdf_url:text.source_pdf_url,source_pdf_sha256:text.source_pdf_sha256,
+        source_fields:['work.fulltext_html','work.fulltext_pdf','work.paper_url','work.doi_url'],availability:'not_checked'});
+    }
+  }
   const identifiers = {pmid:pmid.value,pmcid:pmcid.value};
   const openAlexId = work.openalex_id;
   if (openAlexId !== null && openAlexId !== undefined) {
