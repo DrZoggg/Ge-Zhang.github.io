@@ -475,6 +475,54 @@ async function run() {
     assert.deepEqual(primary.reading_routes, ctmRoutes.filter(route => route !== vor));
     assert(primary.metadata_issues.some(issue => issue.reason === 'invalid_same_work_licensed_pdf'));
   }
+  const publisherPdfCases = [
+    ['doi-10-1016-j-jma-2023-05-007',
+      'https://www.jmamg.com/uploadfiles/2025/03/20250307113750039.pdf',
+      'formal_pdf_url','https://creativecommons.org/licenses/by-nc-nd/4.0/'],
+    ['doi-10-18063-ijb-740',
+      'https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf',
+      'formal_pdf_url','https://creativecommons.org/licenses/by-nc/4.0/'],
+    ['doi-10-3980-j-issn-1672-5123-2020-12-13',
+      'https://gjyk.ijournals.cn/gjykcn/article/pdf/202012013','publisher_pdf_url',undefined],
+  ];
+  const publisherPdfs = packet => packet.primary_sources.reading_routes
+    .filter(route => route.kind === 'publisher_version_of_record_pdf');
+  for (const [id, url, field, licenseUrl] of publisherPdfCases) {
+    const packet = client.fetch(id), work = works.get(id);
+    const [route] = publisherPdfs(packet);
+    assert.equal(publisherPdfs(packet).length, 1);
+    assert.equal(work.publisher_pdf_url, url);
+    assert.deepEqual(route, {
+      provider:'Publisher',kind:'publisher_version_of_record_pdf',url,doi:work.doi,
+      version:'version_of_record',version_context:work.provenance.version_of_record,license:work.provenance.license,
+      ...(licenseUrl ? {license_url:licenseUrl} : {}),
+      source_fields:['work.publisher_pdf_url','work.provenance.' + field,'work.provenance.doi_url',
+        'work.provenance.version_of_record','work.provenance.license',
+        ...(licenseUrl ? ['work.provenance.license_url'] : [])],
+      availability:'not_checked',
+    });
+    const routes = packet.primary_sources.reading_routes;
+    assert.equal(routes[routes.indexOf(route) - 1].kind, 'publisher_source');
+    assertXmlRoute(packet);
+  }
+  assert.match(works.get(publisherPdfCases[2][0]).provenance.license, /No article-level open redistribution licence/);
+  const publisherPdfIds = new Set(catalog.works.filter(work => publisherPdfs(client.fetch(work.id)).length)
+    .map(work => work.id));
+  assert.deepEqual(publisherPdfIds, new Set(publisherPdfCases.map(([id]) => id)));
+  const publisherFixture = structuredClone(catalog);
+  const [jmaId, ijbId, rpeId] = publisherPdfCases.map(([id]) => id);
+  const fixtureWorks = new Map(publisherFixture.works.map(work => [work.id, work]));
+  fixtureWorks.get(jmaId).provenance.doi_url = works.get(ijbId).doi_url;
+  fixtureWorks.get(ijbId).publisher_pdf_url = works.get(rpeId).publisher_pdf_url;
+  delete fixtureWorks.get(rpeId).publisher_pdf_url;
+  const publisherFixtureClient = createClient(publisherFixture, loaded.search);
+  for (const [id] of publisherPdfCases) {
+    const primary = publisherFixtureClient.fetch(id).primary_sources;
+    assert.deepEqual(primary.reading_routes, client.fetch(id).primary_sources.reading_routes
+      .filter(route => route.kind !== 'publisher_version_of_record_pdf'));
+    assert.equal(primary.metadata_issues.some(issue => issue.reason === 'invalid_same_work_publisher_pdf_route'),
+      id !== rpeId);
+  }
   const genes=client.fetch('doi-10-1016-j-gendis-2026-102480');
   assert.equal(genes.primary_sources.identifiers.openalex_id,'https://openalex.org/W7213554484');
   const geneRoutes=genes.primary_sources.reading_routes;

@@ -90,6 +90,8 @@ def build_discovery(items, contents, fields, root=ROOT):
             work['trial_registry_context'] = copy.deepcopy(context)
         if fulltext_pdf := fields[slug].get('fulltext_pdf'):
             work['fulltext_pdf'] = copy.deepcopy(fulltext_pdf)
+        if publisher_pdf_url := fields[slug].get('publisher_pdf_url'):
+            work['publisher_pdf_url'] = publisher_pdf_url
         if item.get('paper_geo_status') == 'v2':
             if not content or content.get('version') != 2:
                 raise ValueError('V2 discovery work lacks reviewed Gold: ' + slug)
