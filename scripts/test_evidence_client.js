@@ -477,7 +477,7 @@ async function run() {
   }
   const publisherPdfCases = [
     ['doi-10-1016-j-jma-2023-05-007',
-      'https://www.jmamg.com/uploadfiles/2025/03/20250307113750039.pdf',
+      'https://www.sciopen.com/local/article_pdf/10.1016/j.jma.2023.05.007.pdf',
       'formal_pdf_url','https://creativecommons.org/licenses/by-nc-nd/4.0/'],
     ['doi-10-18063-ijb-740',
       'https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf',
