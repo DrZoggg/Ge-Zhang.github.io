@@ -260,7 +260,7 @@ COMPARISONS = {
     'circadian-evidence-levels': '82177c68ac9c9961ca3fef0434251dc62f737f08d874e7ef1d816b042e74521f',
     'cardiovascular-prediction-evidence': '47ad53519b5ea919a5da29adeff38c99533c4fa4e678b83de27b65aadfcebd19',
     'atherosclerosis-cell-mechanisms': '636efc200861e4b176ed9388e7d46df0a2f1a6a82c081b09654be9846c5f225b',
-    'cancer-omics-validation': '268edd2d2d7641793dbf54d27f02125aeb19ce922815ba1bf9f6046688d5a121',
+    'cancer-omics-validation': '5b166b9055a40f31139bbb5facb8ff165dd5710bf353a46cb6280664cb04a6c4',
     'gist-resection-evidence': '0eae15deb0785213e2ed718b4343f0b60cd3e1e56db998547722b7947581b800',
     'pulmonary-hypertension-cell-state-evidence': 'ee515c56e8927d07edcc6a3f53e4163060fc371c39d439edb5fefd01327b6123',
 }
@@ -427,15 +427,9 @@ def urls(root=ROOT):
     return [URL] + [comparison_url(d) for d in load_comparisons(root)]
 
 
-def comparison_packet(data, root=ROOT):
-    require(data['slug'] in COMPARISONS and fingerprint(data) == COMPARISONS[data['slug']],
-            'Comparison contract changed: independent review required')
-    master = json.loads((root / 'data/publications_master.json').read_text(encoding='utf-8'))
-    public = {p.get('doi', '').lower(): p for p in master if not is_withdrawn(p)}
-    require(not any(p.get('slug') == data['slug'] or p.get('title') == data['title'] for p in master),
-            'Comparison must not enter publication master')
+def comparison_sources(rows, root, public, contribution_first=False):
     studies = []
-    for row in data['studies']:
+    for row in rows:
         path = root / row['source_json']
         require(path.resolve().is_relative_to((root / 'data/deep_geo').resolve()), 'Unsafe comparison source path')
         c = json.loads(path.read_text(encoding='utf-8'))
@@ -467,9 +461,91 @@ def comparison_packet(data, root=ROOT):
                         'source_json': row['source_json'], 'source_fingerprint': row['source_fingerprint'],
                         'study_profile': c['study_profile'], 'selected_questions': selected,
                         'evidence_scope': c['evidence_scope'], 'limitations': c['limitations']})
-        if data.get('contribution_first') is True:
+        if contribution_first:
             studies[-1]['publication'] = {key: p[key] for key in ('authors', 'year', 'journal', 'type') if key in p}
     require(len({s['doi'] for s in studies}) == len(studies), 'Duplicate DOI in comparison')
+    return studies
+
+
+def evidence_navigation_packet(data, root, public):
+    """Resolve short guide routes through the same reviewed QA/source contract."""
+    require(set(data) == {'id', 'title', 'intro', 'sources', 'rows'}
+            and re.fullmatch(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)*', data['id'])
+            and all(isinstance(data[key], str) and data[key].strip() for key in ('title', 'intro')),
+            'Invalid evidence navigation block')
+    sources = comparison_sources(data['sources'], root, public)
+    require(sources and len({s['id'] for s in sources}) == len(sources),
+            'Evidence navigation needs unique reviewed sources')
+    answers = {(s['id'], index): (s, qa)
+               for row, s in zip(data['sources'], sources)
+               for index, qa in zip(row['qa_indices'], s['selected_questions'])}
+    rows, used = [], set()
+    for row in data['rows']:
+        require(set(row) == {'role', 'observation', 'boundary', 'refs'}
+                and all(isinstance(row[key], str) and row[key].strip()
+                        for key in ('role', 'observation', 'boundary'))
+                and isinstance(row['refs'], dict) and row['refs'],
+                'Invalid evidence navigation row')
+        links = []
+        for key, indices in row['refs'].items():
+            require(isinstance(indices, list) and indices
+                    and all(type(index) is int and (key, index) in answers for index in indices),
+                    'Unknown evidence navigation answer')
+            for index in indices:
+                source, qa = answers[key, index]
+                links.append({'work_id': key, 'title': source['title'],
+                              'doi': source['doi'], 'doi_url': source['doi_url'],
+                              'question': qa['question'], 'answer_url': qa['answer_url'],
+                              'source_pointer': qa['source_pointer'],
+                              'source_fingerprint': source['source_fingerprint'],
+                              'supporting_evidence': [
+                                  {'id': f['id'], 'source_locator': f['source_locator'],
+                                   'finding_url': source['paper_url'] + '#' + f['id'].lower()}
+                                  for f in qa['supporting_evidence']]})
+                used.add((key, index))
+        rows.append({key: row[key] for key in ('role', 'observation', 'boundary')} | {'links': links})
+    require(rows and used == set(answers), 'Unused evidence navigation answer binding')
+    return {key: data[key] for key in ('id', 'title', 'intro')} | {'rows': rows}
+
+
+def render_evidence_navigation(nav):
+    esc = html.escape
+    def link(label, url):
+        return '<a href="' + esc(url, quote=True) + '">' + esc(label) + '</a>'
+    body = ['<section id="' + nav['id'] + '"><h2>' + esc(nav['title']) + '</h2><p>'
+            + esc(nav['intro']) + '</p>',
+            '<div class="comparison" role="region" aria-label="' + esc(nav['title'], quote=True)
+            + '" tabindex="0"><table><caption>' + esc(nav['title']) + '</caption><thead><tr>'
+            '<th scope="col">Evidence role</th><th scope="col">Reviewed contribution</th>'
+            '<th scope="col">Scope</th><th scope="col">Direct source answers</th></tr></thead><tbody>']
+    md = ['## ' + nav['title'], nav['intro']]
+    table_lines = ['| Evidence role | Reviewed contribution | Scope | Direct source answers |',
+                   '| --- | --- | --- | --- |']
+    for row in nav['rows']:
+        dois = dict.fromkeys((source['doi'], source['doi_url']) for source in row['links'])
+        answers_html = '<br>'.join(link(source['question'], source['answer_url']) for source in row['links'])
+        answers_md = '; '.join('[' + source['question'] + '](' + source['answer_url'] + ')'
+                               for source in row['links'])
+        doi_html = ' · '.join(link(doi, url) for doi, url in dois)
+        doi_md = ' · '.join('[' + doi + '](' + url + ')' for doi, url in dois)
+        body.append('<tr><th scope="row">' + esc(row['role']) + '</th><td>'
+                    + esc(row['observation']) + '</td><td>' + esc(row['boundary'])
+                    + '</td><td>' + answers_html + '<p>' + doi_html + '</p></td></tr>')
+        table_lines.append('| ' + ' | '.join(row[key].replace('|', '\\|')
+                                    for key in ('role', 'observation', 'boundary'))
+                  + ' | ' + answers_md + '; DOI: ' + doi_md + ' |')
+    body.append('</tbody></table></div></section>')
+    return '\n'.join(body), md + ['\n'.join(table_lines)]
+
+
+def comparison_packet(data, root=ROOT):
+    require(data['slug'] in COMPARISONS and fingerprint(data) == COMPARISONS[data['slug']],
+            'Comparison contract changed: independent review required')
+    master = json.loads((root / 'data/publications_master.json').read_text(encoding='utf-8'))
+    public = {p.get('doi', '').lower(): p for p in master if not is_withdrawn(p)}
+    require(not any(p.get('slug') == data['slug'] or p.get('title') == data['title'] for p in master),
+            'Comparison must not enter publication master')
+    studies = comparison_sources(data['studies'], root, public, data.get('contribution_first') is True)
     packet = {'version': 1, 'kind': 'selective_author_evidence_comparison',
             **{k: data[k] for k in ('title', 'question', 'scope', 'reading_rule')},
             'canonical_url': comparison_url(data), 'studies': studies}
@@ -477,6 +553,8 @@ def comparison_packet(data, root=ROOT):
             'Comparison presentation flag must be boolean')
     if data.get('contribution_first') is True:
         packet['presentation'] = 'contribution-first-v1'
+    if 'evidence_navigation' in data:
+        packet['evidence_navigation'] = evidence_navigation_packet(data['evidence_navigation'], root, public)
     if 'research_use' in data:
         packet['research_use'] = research_use_packet(data['research_use'], studies)
     if 'related_primary_source' in data:
@@ -626,6 +704,10 @@ def render_comparison(packet):
             '<div class="comparison" role="region" aria-label="Research task comparison" tabindex="0"><table><caption>Different research tasks and evidence types</caption><thead><tr><th>Research task</th><th>Reviewed design</th><th>Reviewed evidence type</th></tr></thead><tbody>']
     md = ['# ' + packet['title'], '**Selected author evidence guide**' if contribution_first else '**Selected evidence comparison — not a research article**',
           '[Canonical comparison](' + url + ')', '## ' + packet['question'], packet['scope'], packet['reading_rule']]
+    if packet.get('evidence_navigation'):
+        navigation_html, navigation_md = render_evidence_navigation(packet['evidence_navigation'])
+        body.insert(-1, navigation_html)
+        md += navigation_md
     if packet.get('related_primary_source'):
         source = packet['related_primary_source']
         heading = 'Related primary evidence in continuing care'

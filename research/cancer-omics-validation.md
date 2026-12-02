@@ -10,6 +10,16 @@ A source-linked worked comparison and reusable reporting worksheet for choosing 
 
 Start with the intended output, cohort and observation unit. Then identify the model/template/network object, its implementation and updating, independent evaluation data, endpoint/time and response measurements. Keep the separate analyses of one publication in separate worksheet rows and cite the original DOI for study findings.
 
+## LUAD biomarkers: what each evidence layer supports
+
+Read prognostic, tissue-expression and cell-perturbation findings as separate evidence roles.
+
+| Evidence role | Reviewed contribution | Scope | Direct source answers |
+| --- | --- | --- | --- |
+| Patient prognosis | LPAS relates a nine-gene expression score to overall survival in TCGA and five additional GEO LUAD series. | This is retrospective survival-model evaluation, not prospective clinical benefit. | [What is the nine-gene LPAS model?](https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#qa-2); [Was LPAS externally evaluated?](https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#qa-3); DOI: [10.1111/jcmm.18408](https://doi.org/10.1111/jcmm.18408) |
+| Tissue-expression comparison | TGFBR2 staining was lower in the reported five LUAD and three control specimens IHC comparison; the source has a conflicting Results heading. | This is tissue-expression evidence, not prognostic or clinical diagnostic validation. Sample independence beyond the reviewed source is not inferred. | [Does the tissue figure show higher or lower TGFBR2 in LUAD?](https://drgezhang.com/papers/doi-10-3389-fonc-2024-1425895.html#qa-2); DOI: [10.3389/fonc.2024.1425895](https://doi.org/10.3389/fonc.2024.1425895) |
+| Cell perturbation | TGFBR2 knockdown increased A549 CCK8/migration and reduced apoptosis readouts; PSMB1 knockdown reduced A549/H1299 growth and motility readouts. | These are cell-model findings, not patient-level causation or therapeutic validation. | [What did the A549 perturbation experiment show?](https://drgezhang.com/papers/doi-10-3389-fonc-2024-1425895.html#qa-3); [What did the PSMB1 experiments establish?](https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#qa-6); DOI: [10.3389/fonc.2024.1425895](https://doi.org/10.3389/fonc.2024.1425895) · [10.1111/jcmm.18408](https://doi.org/10.1111/jcmm.18408) |
+
 ## Which analysis and evidence should be carried into a new external cancer cohort?
 
 为新的外部癌症队列选择分析时，应迁移什么对象，怎样报告其验证证据？

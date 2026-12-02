@@ -832,6 +832,119 @@
     }
   ],
   "presentation": "contribution-first-v1",
+  "evidence_navigation": {
+    "id": "luad-biomarker-evidence",
+    "title": "LUAD biomarkers: what each evidence layer supports",
+    "intro": "Read prognostic, tissue-expression and cell-perturbation findings as separate evidence roles.",
+    "rows": [
+      {
+        "role": "Patient prognosis",
+        "observation": "LPAS relates a nine-gene expression score to overall survival in TCGA and five additional GEO LUAD series.",
+        "boundary": "This is retrospective survival-model evaluation, not prospective clinical benefit.",
+        "links": [
+          {
+            "work_id": "doi-10-1111-jcmm-18408",
+            "title": "Deciphering lung adenocarcinoma evolution: Integrative single-cell genomics identifies the prognostic lung progression associated signature",
+            "doi": "10.1111/jcmm.18408",
+            "doi_url": "https://doi.org/10.1111/jcmm.18408",
+            "question": "What is the nine-gene LPAS model?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#qa-2",
+            "source_pointer": "data/deep_geo/doi-10-1111-jcmm-18408.json#/qa/1",
+            "source_fingerprint": "aefdf7b42f26e75bbe979387926f49e16fa284d523119fd2edd0098937ed8507",
+            "supporting_evidence": [
+              {
+                "id": "KF3",
+                "source_locator": "PMC11149493: Methods §2.8 (jcmm18408-sec-0010); Results §§3.3–3.4 (jcmm18408-sec-0026, jcmm18408-sec-0027); Figures 4B–G and 5A–F.",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#kf3"
+              }
+            ]
+          },
+          {
+            "work_id": "doi-10-1111-jcmm-18408",
+            "title": "Deciphering lung adenocarcinoma evolution: Integrative single-cell genomics identifies the prognostic lung progression associated signature",
+            "doi": "10.1111/jcmm.18408",
+            "doi_url": "https://doi.org/10.1111/jcmm.18408",
+            "question": "Was LPAS externally evaluated?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#qa-3",
+            "source_pointer": "data/deep_geo/doi-10-1111-jcmm-18408.json#/qa/2",
+            "source_fingerprint": "aefdf7b42f26e75bbe979387926f49e16fa284d523119fd2edd0098937ed8507",
+            "supporting_evidence": [
+              {
+                "id": "KF3",
+                "source_locator": "PMC11149493: Methods §2.8 (jcmm18408-sec-0010); Results §§3.3–3.4 (jcmm18408-sec-0026, jcmm18408-sec-0027); Figures 4B–G and 5A–F.",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#kf3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "Tissue-expression comparison",
+        "observation": "TGFBR2 staining was lower in the reported five LUAD and three control specimens IHC comparison; the source has a conflicting Results heading.",
+        "boundary": "This is tissue-expression evidence, not prognostic or clinical diagnostic validation. Sample independence beyond the reviewed source is not inferred.",
+        "links": [
+          {
+            "work_id": "doi-10-3389-fonc-2024-1425895",
+            "title": "Identification of potential biomarkers for lung adenocarcinoma: a study based on bioinformatics analysis combined with validation experiments",
+            "doi": "10.3389/fonc.2024.1425895",
+            "doi_url": "https://doi.org/10.3389/fonc.2024.1425895",
+            "question": "Does the tissue figure show higher or lower TGFBR2 in LUAD?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-3389-fonc-2024-1425895.html#qa-2",
+            "source_pointer": "data/deep_geo/doi-10-3389-fonc-2024-1425895.json#/qa/1",
+            "source_fingerprint": "2351f22ff8de18b81e11d93a1238d6331c29c8ff5771fa239f631bcb52e5ef19",
+            "supporting_evidence": [
+              {
+                "id": "KF2",
+                "source_locator": "Methods 2.9; Results 3.7 paragraph and conflicting heading; Figure 8A-B and caption; formal PDF p. 13.",
+                "finding_url": "https://drgezhang.com/papers/doi-10-3389-fonc-2024-1425895.html#kf2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "Cell perturbation",
+        "observation": "TGFBR2 knockdown increased A549 CCK8/migration and reduced apoptosis readouts; PSMB1 knockdown reduced A549/H1299 growth and motility readouts.",
+        "boundary": "These are cell-model findings, not patient-level causation or therapeutic validation.",
+        "links": [
+          {
+            "work_id": "doi-10-3389-fonc-2024-1425895",
+            "title": "Identification of potential biomarkers for lung adenocarcinoma: a study based on bioinformatics analysis combined with validation experiments",
+            "doi": "10.3389/fonc.2024.1425895",
+            "doi_url": "https://doi.org/10.3389/fonc.2024.1425895",
+            "question": "What did the A549 perturbation experiment show?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-3389-fonc-2024-1425895.html#qa-3",
+            "source_pointer": "data/deep_geo/doi-10-3389-fonc-2024-1425895.json#/qa/2",
+            "source_fingerprint": "2351f22ff8de18b81e11d93a1238d6331c29c8ff5771fa239f631bcb52e5ef19",
+            "supporting_evidence": [
+              {
+                "id": "KF3",
+                "source_locator": "Methods 2.10.1-2.10.5; Results 3.8.1-3.8.4; Figure 9A-G and caption; formal PDF p. 13.",
+                "finding_url": "https://drgezhang.com/papers/doi-10-3389-fonc-2024-1425895.html#kf3"
+              }
+            ]
+          },
+          {
+            "work_id": "doi-10-1111-jcmm-18408",
+            "title": "Deciphering lung adenocarcinoma evolution: Integrative single-cell genomics identifies the prognostic lung progression associated signature",
+            "doi": "10.1111/jcmm.18408",
+            "doi_url": "https://doi.org/10.1111/jcmm.18408",
+            "question": "What did the PSMB1 experiments establish?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#qa-6",
+            "source_pointer": "data/deep_geo/doi-10-1111-jcmm-18408.json#/qa/5",
+            "source_fingerprint": "aefdf7b42f26e75bbe979387926f49e16fa284d523119fd2edd0098937ed8507",
+            "supporting_evidence": [
+              {
+                "id": "KF5",
+                "source_locator": "PMC11149493: Methods §§2.15–2.19 (jcmm18408-sec-0017 through jcmm18408-sec-0021); Results §3.10 (jcmm18408-sec-0033); Figure 11A–D.",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#kf5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "research_use": {
     "kind": "source_linked_methodological_synthesis",
     "id": "cancer-validation-task-selection",

@@ -71,6 +71,64 @@ class GuideTests(unittest.TestCase):
         self.rejected(lambda d: d.update(doi='10.1111/jcmm.17789'))
 
 
+class EvidenceNavigationTests(unittest.TestCase):
+    """Broken navigation bindings must fail before a guide can be published."""
+    def setUp(self):
+        data = next(d for d in g.load_comparisons() if d['slug'] == 'cancer-omics-validation')
+        self.navigation = copy.deepcopy(data['evidence_navigation'])
+        master = json.loads((g.ROOT/'data/publications_master.json').read_text(encoding='utf-8'))
+        self.public = {p.get('doi', '').lower(): p for p in master if not g.is_withdrawn(p)}
+
+    def test_rendered_navigation_is_one_contiguous_markdown_table(self):
+        data = next(d for d in g.load_comparisons() if d['slug'] == 'cancer-omics-validation')
+        packet = g.comparison_packet(data)
+        _, markdown, _ = g.render_comparison(packet)
+        lines = markdown.splitlines()
+        header = '| Evidence role | Reviewed contribution | Scope | Direct source answers |'
+        start = lines.index(header)
+        table = lines[start:start + 5]
+        self.assertEqual(len(table), 5)
+        self.assertEqual(table[1], '| --- | --- | --- | --- |')
+        self.assertEqual([line.split('|')[1].strip() for line in table[2:]],
+                         ['Patient prognosis', 'Tissue-expression comparison', 'Cell perturbation'])
+        for line, row in zip(table[2:], packet['evidence_navigation']['rows']):
+            for source in row['links']:
+                self.assertIn('](' + source['answer_url'] + ')', line)
+        self.assertEqual(lines[start + 5], '')
+
+    def test_unreviewed_source_and_wrong_identity_are_rejected(self):
+        for field, value in [('source_fingerprint', '0'*64), ('source_doi', '10.9999/missing')]:
+            data = copy.deepcopy(self.navigation)
+            data['sources'][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                g.evidence_navigation_packet(data, g.ROOT, self.public)
+
+    def test_unknown_answer_and_free_url_are_rejected(self):
+        data = copy.deepcopy(self.navigation)
+        key = next(iter(data['rows'][0]['refs']))
+        data['rows'][0]['refs'][key] = [999]
+        with self.assertRaisesRegex(ValueError, 'Unknown evidence navigation answer'):
+            g.evidence_navigation_packet(data, g.ROOT, self.public)
+        data = copy.deepcopy(self.navigation)
+        data['rows'][0]['answer_url'] = 'https://example.test/unreviewed'
+        with self.assertRaisesRegex(ValueError, 'Invalid evidence navigation row'):
+            g.evidence_navigation_packet(data, g.ROOT, self.public)
+
+    def test_existing_canonical_answer_anchor_is_required(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            for source in self.navigation['sources']:
+                for relative in (source['source_json'], 'papers/'+source['id']+'.html'):
+                    target = root/relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes((g.ROOT/relative).read_bytes())
+            source = self.navigation['sources'][0]
+            page = root/'papers'/(source['id']+'.html')
+            page.write_bytes(page.read_bytes().replace(b'id="qa-2"', b'id="removed-test-anchor"'))
+            with self.assertRaisesRegex(ValueError, 'Missing comparison answer anchor'):
+                g.evidence_navigation_packet(self.navigation, root, self.public)
+
+
 class TaskWorkspaceTests(unittest.TestCase):
     """Behavior checks use synthetic reviewed rows, never a new science fixture."""
     def setUp(self):

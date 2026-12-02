@@ -5,6 +5,72 @@
   "question": "How should a new cancer cohort be used for molecular subtyping, prognostic scoring, network-state analysis or immunotherapy-response assessment?",
   "scope": "A source-linked worked comparison and reusable reporting worksheet for choosing analyses in a new cancer cohort. Six examples separate molecular subtyping, survival prognosis, stage-associated network states and treatment-response evidence, using reviewed study facts and identified methodological guidance.",
   "reading_rule": "Start with the intended output, cohort and observation unit. Then identify the model/template/network object, its implementation and updating, independent evaluation data, endpoint/time and response measurements. Keep the separate analyses of one publication in separate worksheet rows and cite the original DOI for study findings.",
+  "evidence_navigation": {
+    "id": "luad-biomarker-evidence",
+    "title": "LUAD biomarkers: what each evidence layer supports",
+    "intro": "Read prognostic, tissue-expression and cell-perturbation findings as separate evidence roles.",
+    "sources": [
+      {
+        "id": "doi-10-1111-jcmm-18408",
+        "task": "LUAD evidence route",
+        "source_doi": "10.1111/jcmm.18408",
+        "source_json": "data/deep_geo/doi-10-1111-jcmm-18408.json",
+        "source_fingerprint": "aefdf7b42f26e75bbe979387926f49e16fa284d523119fd2edd0098937ed8507",
+        "qa_indices": [
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "id": "doi-10-3389-fonc-2024-1425895",
+        "task": "LUAD evidence route",
+        "source_doi": "10.3389/fonc.2024.1425895",
+        "source_json": "data/deep_geo/doi-10-3389-fonc-2024-1425895.json",
+        "source_fingerprint": "2351f22ff8de18b81e11d93a1238d6331c29c8ff5771fa239f631bcb52e5ef19",
+        "qa_indices": [
+          2,
+          3
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "role": "Patient prognosis",
+        "observation": "LPAS relates a nine-gene expression score to overall survival in TCGA and five additional GEO LUAD series.",
+        "boundary": "This is retrospective survival-model evaluation, not prospective clinical benefit.",
+        "refs": {
+          "doi-10-1111-jcmm-18408": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "role": "Tissue-expression comparison",
+        "observation": "TGFBR2 staining was lower in the reported five LUAD and three control specimens IHC comparison; the source has a conflicting Results heading.",
+        "boundary": "This is tissue-expression evidence, not prognostic or clinical diagnostic validation. Sample independence beyond the reviewed source is not inferred.",
+        "refs": {
+          "doi-10-3389-fonc-2024-1425895": [
+            2
+          ]
+        }
+      },
+      {
+        "role": "Cell perturbation",
+        "observation": "TGFBR2 knockdown increased A549 CCK8/migration and reduced apoptosis readouts; PSMB1 knockdown reduced A549/H1299 growth and motility readouts.",
+        "boundary": "These are cell-model findings, not patient-level causation or therapeutic validation.",
+        "refs": {
+          "doi-10-3389-fonc-2024-1425895": [
+            3
+          ],
+          "doi-10-1111-jcmm-18408": [
+            6
+          ]
+        }
+      }
+    ]
+  },
   "contribution_first": true,
   "studies": [
     {
