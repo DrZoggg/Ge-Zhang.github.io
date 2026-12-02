@@ -1850,5 +1850,13 @@
         }
       ]
     }
+  ],
+  "additional_front_qa_refs": [
+    {
+      "work_id": "doi-10-1056-nejmc2518964",
+      "qa_id": "doi-10-1056-nejmc2518964--qa-3",
+      "label_source": "research_question",
+      "question_zh": "阿司匹林停用时机能否帮助解读NEO-MINDSET的早期缺血风险，未来降阶治疗研究应关注什么？"
+    }
   ]
 }

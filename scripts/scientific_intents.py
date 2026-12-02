@@ -118,6 +118,57 @@ def _note_previews(work, headings):
     return previews
 
 
+def _additional_front_qa_refs(refs, discovery, root):
+    """Resolve curated front links from existing Gold, without adding an intent or answer."""
+    if not isinstance(refs, list):
+        raise ValueError('Additional front Q&A references must be an array')
+    works, questions = _lookup(discovery)
+    resolved, seen = [], set()
+    for ref in refs:
+        _keys(ref, ('work_id', 'qa_id', 'label_source', 'question_zh'), 'additional front Q&A reference')
+        _identifier(ref['work_id'], 'additional front work')
+        _text(ref['qa_id'], 'additional front answer')
+        work = works.get(ref['work_id'])
+        question = questions.get(ref['qa_id'])
+        if (not work or work.get('evidence_status') != 'reviewed_v2' or not question
+                or question['work_id'] != work['id'] or question['id'] in seen):
+            raise ValueError('Additional front Q&A must reference one existing reviewed work and answer')
+        if ref['label_source'] != 'research_question':
+            raise ValueError('Additional front label must use the existing Gold research question')
+        _text(ref['question_zh'], 'additional front navigation translation')
+        source = 'data/deep_geo/' + work['id'] + '.json'
+        if work.get('gold_source') != source:
+            raise ValueError('Additional front Q&A Gold source must belong to its work')
+        gold = json.loads((Path(root) / source).read_text(encoding='utf-8'))
+        if _text(gold.get('doi'), 'Gold DOI').casefold() != work['doi'].casefold():
+            raise ValueError('Additional front Q&A Gold DOI must match its work')
+        qa_index = question['qa_index'] - 1
+        qa_source = source + '#/qa/' + str(qa_index)
+        if (qa_index < 0 or qa_index >= len(gold['qa'])
+                or question['id'] != work['id'] + '--qa-' + str(question['qa_index'])
+                or question['answer_url'] != work['paper_url'] + '#qa-' + str(question['qa_index'])
+                or question['question_source'] != qa_source + '/question'
+                or question['answer_source'] != qa_source + '/answer'
+                or question['question'] != gold['qa'][qa_index]['question']
+                or question['answer'] != gold['qa'][qa_index]['answer']):
+            raise ValueError('Additional front Q&A must match its original Gold source')
+        seen.add(question['id'])
+        resolved.append({
+            'id': question['id'], 'work_id': work['id'], 'qa_id': question['id'],
+            'question': _text(gold['research_question'], 'Gold research question'),
+            'question_zh': ref['question_zh'], 'label_source': source + '#/research_question',
+            'qa_question_source': question['question_source'],
+            'answer_source': question['answer_source'], 'answer_sha256': question['answer_sha256'],
+            'evidence_refs': list(question['evidence_refs']),
+            'context': {key: copy.deepcopy(work.get(key)) for key in
+                        ('title', 'type', 'doi', 'pmid', 'authors', 'scientific_role')},
+            'work_refs': [{'work_id': work['id'], 'question_ids': [question['id']],
+                           'paper_url': work['paper_url'], 'answer_url': question['answer_url'],
+                           'doi': work['doi'], 'doi_url': work['doi_url']}],
+        })
+    return resolved
+
+
 def build_intent_layer(discovery, root=ROOT):
     """Validate an optional navigation controller and resolve its reference IDs.
 
@@ -128,7 +179,10 @@ def build_intent_layer(discovery, root=ROOT):
     if not path.exists():
         return {}
     config = json.loads(path.read_text(encoding='utf-8'))
-    _keys(config, ('version', 'sources', 'intents'), 'controller')
+    controller_keys = ('version', 'sources', 'intents')
+    if isinstance(config, dict) and 'additional_front_qa_refs' in config:
+        controller_keys += ('additional_front_qa_refs',)
+    _keys(config, controller_keys, 'controller')
     if type(config['version']) is not int or config['version'] != 1:
         raise ValueError('Unsupported intent navigation version')
     if (not isinstance(config['sources'], list) or not config['sources']
@@ -277,7 +331,11 @@ def build_intent_layer(discovery, root=ROOT):
                         'source_ids': list(refs), 'focused_queries': focused})
         if 'source_context_kind' in intent:
             intents[-1]['source_context_kind'] = intent['source_context_kind']
-    return {'intent_layer_version': 1, 'intent_sources': list(sources.values()), 'intents': intents}
+    payload = {'intent_layer_version': 1, 'intent_sources': list(sources.values()), 'intents': intents}
+    if 'additional_front_qa_refs' in config:
+        payload['additional_front_qa_refs'] = _additional_front_qa_refs(
+            config['additional_front_qa_refs'], discovery, root)
+    return payload
 
 
 def topic_path(intent_id):
