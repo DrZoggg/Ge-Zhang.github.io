@@ -46,16 +46,40 @@ class QuestionTests(unittest.TestCase):
         self.assertIn('available evidence, source locators and study scope',block)
         entries=re.findall(r'<li data-early-focused-query="([^"]+)">(.*?)</li>',block,re.S)
         queries=[q for intent in payload['intents'] for q in intent['focused_queries']]
+        queries += payload.get('additional_front_qa_refs', [])
         self.assertEqual([qid for qid,_ in entries],[q['id'] for q in queries])
         self.assertEqual(len({qid for qid,_ in entries}),len(entries))
         for (_,entry),query in zip(entries,queries):
             self.assertIn(html.escape(query['question']),entry)
             self.assertIn(html.escape(query['question_zh']),entry)
             self.assertEqual([a['href'] for a in Document(entry).links],
-                             [ref['paper_url'] for ref in query['work_refs']])
+                             [ref.get('answer_url', ref['paper_url']) for ref in query['work_refs']])
+            if 'context' in query:
+                for key in ('title', 'type', 'pmid'):
+                    self.assertIn(html.escape(query['context'][key]), entry)
         self.assertLess(page.index('id="focused-evidence-guides"'),page.index('id="reviewed-focused-questions"'))
         self.assertLess(page.index('id="reviewed-focused-questions"'),page.index('id="all-paper-records"'))
         self.assertLess(page.index('id="all-paper-records"'),page.index('id="research-intents"'))
+    def test_additional_front_ref_rejects_foreign_answers_or_freeform_labels(self):
+        from scientific_intents import _additional_front_qa_refs
+        payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        controller=json.loads((ROOT/'data/scientific_discovery_intents.json').read_text(encoding='utf-8'))
+        ref=controller['additional_front_qa_refs'][0]
+        row=_additional_front_qa_refs([ref],payload,ROOT)[0]
+        gold=json.loads((ROOT/'data/deep_geo'/f'{ref["work_id"]}.json').read_text(encoding='utf-8'))
+        self.assertEqual(row['question'],gold['research_question'])
+        self.assertEqual(row['evidence_refs'],gold['qa'][2]['evidence_refs'])
+        for replacement in ({'qa_id':'missing-answer'},
+                            {'work_id':'doi-10-1016-j-jtemb-2024-127543'},
+                            {'label_source':'arbitrary_english'}):
+            with self.subTest(replacement=replacement),self.assertRaises(ValueError):
+                _additional_front_qa_refs([{**ref,**replacement}],payload,ROOT)
+        with self.assertRaises(ValueError):
+            _additional_front_qa_refs([ref,ref],payload,ROOT)
+        foreign=copy.deepcopy(payload)
+        next(q for q in foreign['all_questions'] if q['id']==ref['qa_id'])['answer_url'] += '-other'
+        with self.assertRaises(ValueError):
+            _additional_front_qa_refs([ref],foreign,ROOT)
     def test_each_card_leads_with_a_complete_work_finding_and_readable_full_scope(self):
         payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
         page=(ROOT/'research/questions.html').read_text(encoding='utf-8')

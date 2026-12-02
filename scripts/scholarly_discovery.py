@@ -382,6 +382,15 @@ def question_directories(config, discovery):
                 )
             focused.append('<li data-early-focused-query="' + escape(query['id'], quote=True)
                            + '">' + label + '</li>')
+    for query in discovery.get('additional_front_qa_refs', []):
+        context = query['context']
+        label = escape(context['title']) + ' · ' + escape(context['type'])
+        if context.get('pmid'):
+            label += ' · PMID ' + escape(context['pmid'])
+        label += ' · <a href="' + escape(query['work_refs'][0]['answer_url'], quote=True) + '">'
+        label += escape(query['question']) + '</a> <span lang="zh">' + escape(query['question_zh']) + '</span>'
+        focused.append('<li data-early-focused-query="' + escape(query['id'], quote=True)
+                       + '">' + label + '</li>')
     if focused:
         sections += ('<section id="reviewed-focused-questions" aria-labelledby="reviewed-focused-questions-title">'
                      '<h2 id="reviewed-focused-questions-title">Focused question-to-paper index</h2>'
