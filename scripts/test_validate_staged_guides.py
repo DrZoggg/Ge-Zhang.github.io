@@ -16,7 +16,7 @@ class WorkspaceStagedGuideTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.source = temporary/'source'; self.stage = temporary/'site'
         for root in (self.source,self.stage):
-            (root/'research').mkdir(parents=True)
+            (root/'research'/'topics').mkdir(parents=True)
         self.guide_urls = ['https://drgezhang.com/research/legacy-fixture.html',
                            'https://drgezhang.com/research/comparison-fixture.html']
 
@@ -51,6 +51,7 @@ class WorkspaceStagedGuideTests(unittest.TestCase):
     def validate(self):
         with patch.object(gate,'guide_urls',return_value=self.guide_urls), \
              patch.object(gate,'COMPARISONS',{'comparison-fixture':'fixture-contract'}), \
+             patch.object(gate,'TOPIC_METADATA',{}), \
              patch.object(gate,'load_comparisons',return_value=self.comparisons) as load:
             result=gate.validate_staged(self.stage,self.source)
             load.assert_called_once_with(self.source)
