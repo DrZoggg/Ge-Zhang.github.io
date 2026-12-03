@@ -289,6 +289,32 @@ const porter=stemmer;
 const STOP=new Set('a an and are as at be been being by can could did do does for from had has have how i in into is it its me of on or our please show tell than that the their them there these they this those to us using use used was were what when where whether which who why will with within would study studies research evidence paper papers analysis find about after before only actually called happened report reported reports results result'.split(' '));
 const GENERIC=new Set('disease model patient clinical cell human molecular risk outcome data biomarker study group gene experiment'.split(' '));
 const ALIASES={hf:['heart','failure'],dcm:['dilated','cardiomyopathy'],aaa:['abdominal','aortic','aneurysm'],vsmc:['vascular','smooth','muscle'],ev:['extracellular','vesicle'],mirna:['microrna'],ici:['immune','checkpoint','inhibitor'],crc:['colorectal','cancer'],hcc:['hepatocellular','carcinoma']};
+// A separate topic check screens only relaxed whole-work results. Retrieval
+// instructions, task roles, polarity and dates cannot substitute for a subject.
+const TOPIC_TASK_WORDS=new Set('search searches searching find finding retrieve retrieval look looking article articles paper papers publication publications literature study studies research evidence related relevant recent recently latest current currently status help summarize summarise summary overview list show tell give provide identify interested interest information advance advances approach approaches option options treatment treatments therapeutic therapy therapies intervention interventions strategy strategies method methods use uses using used anti not no does establish limitation limitations'.split(' '));
+const TOPIC_GENERIC_WORDS=new Set('disease diseases model models patient patients clinical cell cells human molecular risk outcome outcomes data biomarker biomarkers study group groups gene genes experiment experiments'.split(' '));
+function specificIdentifier(term){
+ const countLabel=/^(?:days?|weeks?|months?|years?|hours?|minutes?|seconds?|stages?|phases?|grades?|types?|groups?|figures?|tables?|samples?|subjects?|patients?|participants?|arms?|visits?|doses?|times?|points?)\d+$/;
+ return /^[a-z0-9]+$/.test(term)&&/\d/.test(term)&&(term.match(/[a-z]/g)||[]).length>=2&&!countLabel.test(term);
+}
+function specificIdentifiers(value){
+ const joined=normalize(value).replace(/([a-z])-(?=\d)|(\d)-(?=[a-z])/g,'$1$2');
+ return new Set(tokens(joined).filter(specificIdentifier));
+}
+function assessTopic(groups,paper,query){
+ // A leading quantity question is an instruction, while e.g. "large cell"
+ // or "low grade" elsewhere may be a necessary scientific condition.
+ const quantity=normalize(query).match(/^how\s+(large|much|many|small|high|low|long|often)\b/)?.[1];
+ const topic=groups.filter(g=>g.raw!==quantity&&!TOPIC_TASK_WORDS.has(g.raw)&&!TOPIC_GENERIC_WORDS.has(g.raw)&&!/^(?:19|20)\d{2}$/.test(g.raw));
+ const matches=g=>[...g.terms].some(t=>paper.tokens.has(t))||(specificIdentifier(g.raw)&&paper.identifiers.has(g.raw));
+ const matched=topic.filter(matches);
+ const required=[...specificIdentifiers(query)];
+ const missingIdentifiers=required.filter(term=>!paper.tokens.has(term)&&!paper.identifiers.has(term));
+ return {passes:!missingIdentifiers.length&&(!topic.length||matched.length/topic.length>=.55),
+  topic_terms:topic.map(g=>g.raw),matched_topic_terms:matched.map(g=>g.raw),
+  unmatched_topic_terms:topic.filter(g=>!matches(g)).map(g=>g.raw),
+  missing_specific_identifiers:missingIdentifiers};
+}
 function stem(t){
  t=normalize(t);if(STOP.has(t))return null;
  const irregular={mice:'mouse',men:'man',women:'woman',children:'child'};
@@ -318,8 +344,9 @@ function createEngine(MiniSearch,data,options={}){
  index.addAll(records);
  const papers=new Map();const frequency=new Map();const topicTokens=new Set();
  records.filter(d=>d.doi&&d.result_kind==='paper').forEach(d=>{
-  let p=papers.get(d.doi);if(!p){p={docs:[],tokens:new Set(),fieldTokens:new Map()};papers.set(d.doi,p);}
+  let p=papers.get(d.doi);if(!p){p={docs:[],tokens:new Set(),identifiers:new Set(),fieldTokens:new Map()};papers.set(d.doi,p);}
   p.docs.push(d);const ts=tokens(d.text).map(process).filter(Boolean);ts.forEach(t=>p.tokens.add(t));
+  specificIdentifiers(d.text).forEach(t=>p.identifiers.add(t));
   const ct=p.fieldTokens.get(d.category)||new Set();ts.forEach(t=>ct.add(t));p.fieldTokens.set(d.category,ct);
   if(d.category==='Title'||d.category==='Concepts')ts.forEach(t=>topicTokens.add(t));
  });
@@ -331,6 +358,19 @@ function createEngine(MiniSearch,data,options={}){
   const original=normalize(query);
   const adapted=queryAdapter?queryAdapter(String(query).normalize('NFKC')):null;
   const complete=response=>{
+   // Both existing fallback paths use this final screen. Keep their scores,
+   // ordering and top-k; rejected candidates are not replaced with lower ranks.
+   if(response.broaderRelated?.length){
+    const effective=typeof adapted==='string'?adapted:adapted?.query||original;
+    const assessed=response.broaderRelated.map(hit=>({hit,assessment:assessTopic(groups(effective),papers.get(hit.doi),effective)}));
+    const rejected=assessed.filter(row=>!row.assessment.passes);
+    if(rejected.length){
+     response=envelope(response.bestMatches||[],assessed.filter(row=>row.assessment.passes).map(row=>row.hit));
+     response.topicAssessment={basis:'Supplemental whole-work lexical topic coverage; not semantic or evidence-strength validation.',
+      rejected_candidates:rejected.map(row=>({doi:row.hit.doi,...row.assessment}))};
+     if(!response.length)response.retrievalDecision='needs_query_clarification';
+    }
+   }
    if(adapted){response.queryAdaptation=adapted;for(const hit of response)hit.queryAdaptation=adapted;}
    for(const hit of response){
     const context=(data.work_contexts||{})[doiOf(hit.doi||'')];
@@ -420,6 +460,10 @@ function createEngine(MiniSearch,data,options={}){
       const groups = [['Best matches', response.bestMatches], ['Broader related evidence', response.broaderRelated]];
       const total = response.bestMatches.length + response.broaderRelated.length;
       status.textContent = total ? `${total} results — text relevance, not evidence strength.` : 'No matching results. No answer is generated. The complete list remains below.';
+      if (!total && response.topicAssessment) {
+        const missed = [...new Set(response.topicAssessment.rejected_candidates.flatMap(row => row.missing_specific_identifiers.length ? row.missing_specific_identifiers : row.unmatched_topic_terms))];
+        status.textContent = 'No suitable local result for the required topic terms' + (missed.length ? ': ' + missed.join(', ') : '') + '. Try a full name or synonym, or browse the complete works below. This is a local index match, not a conclusion about the scientific literature.';
+      }
       groups.forEach(([label, papers]) => { if (!papers.length) return; results.append(node('h2', label)); papers.forEach(hit => {
         const card = node('article', ''); card.className = 'evidence-search-result';
         const heading = node('h3', ''); const link = node('a', hit.title); link.href = hit.url; heading.append(link); card.append(heading);
