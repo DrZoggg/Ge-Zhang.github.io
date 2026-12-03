@@ -88,6 +88,16 @@ def references(refs, sources, markdown=False):
 def supporting_locator(text, doi, markdown=False, file_fallback=False):
     """Link reviewed supplement locators without changing their source wording."""
     rendered = text if markdown else html.escape(text)
+    if ((doi or '').lower() == '10.1186/s10020-024-00963-z'
+            and 'Additional file 13, Table S7' in text):
+        table_url = 'https://doi.org/10.6084/m9.figshare.27312363.v1'
+        file_url = ('https://static-content.springer.com/esm/'
+                    'art%3A10.1186%2Fs10020-024-00963-z/MediaObjects/'
+                    '10020_2024_963_MOESM13_ESM.xlsx')
+        if markdown:
+            return rendered + ' ([Original Table S7 workbook (publisher)](' + file_url + '); [Supplement DOI](' + table_url + '))'
+        return (rendered + ' (<a href="' + file_url + '">Original Table S7 workbook (publisher)</a>; '
+                '<a href="' + table_url + '">Supplement DOI</a>)')
     if (doi or '').lower() == '10.1038/s41467-024-50415-9':
         url = 'https://www.ebi.ac.uk/biostudies/files/S-EPMC11310499/41467_2024_50415_MOESM1_ESM.pdf#page=63'
         title = 'Supplementary Figures 5–6 (BioStudies), pp. 63–64'
