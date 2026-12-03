@@ -496,6 +496,7 @@ function createEngine(MiniSearch,data,options={}){
           source.append(paper, ' · ', matched); card.append(source);
           if (context.findings && context.findings.length) {
             const findings = node('details', '');
+            findings.open = hit.matchGroup === 'broader';
             findings.append(node('summary', `Explore ${context.findings.length} reviewed findings and source locators`));
             const list = node('ul', '');
             context.findings.forEach(finding => {
