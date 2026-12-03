@@ -3,7 +3,7 @@ import copy
 import html
 import json
 import unittest
-from build_publications import render_paper_html
+from build_publications import render_paper_html, render_paper_markdown
 from citation_common import citation_record, highwire_first_page, load_citation_metadata, validate_fulltext_pdf
 from sync_common import ROOT, load_master, is_withdrawn, publication_authors
 from site_common import load_site_config
@@ -94,6 +94,32 @@ class ScholarMetadataTests(unittest.TestCase):
             self.assertEqual(meta_contents(page, "citation_firstpage"), expected_first)
             self.assertEqual(meta_contents(page, "citation_lastpage"), ["19"])
             self.assertEqual(meta_contents(page, "citation_article_number"), ["15916"])
+
+    def test_hosted_published_pdf_is_visible_without_an_existing_pmc_route(self):
+        items = json.loads((ROOT/'publications.json').read_text(encoding='utf-8'))
+        item = next(p for p in items if p.get('doi') == '10.15212/bioi-2026-0017')
+        record = citation_record(item, load_citation_metadata(items), load_site_config()['site_url'])
+        url = record['fulltext_pdf']['url']
+        page = (ROOT/'papers'/(item['slug']+'.html')).read_text(encoding='utf-8')
+        markdown = (ROOT/'papers'/(item['slug']+'.md')).read_text(encoding='utf-8')
+        self.assertEqual(meta_contents(page, 'citation_pdf_url'), [url])
+        self.assertIn('href="'+url+'">Full text PDF · Version of record</a>', page)
+        self.assertIn('[Full text PDF · Version of record]('+url+')', markdown.split('## Full Authors')[0])
+        self.assertNotIn('Full text PDF · Accepted manuscript', page)
+        self.assertEqual(meta_contents(page, 'citation_doi'), [item['doi']])
+        self.assertEqual(meta_contents(page, 'citation_author'), item['authors'])
+        for location in ('citation', 'identifiers'):
+            changed = copy.deepcopy(record)
+            identifiers = {}
+            if location == 'citation': changed['pmcid'] = 'PMC13770209'
+            else: identifiers['pmcid'] = 'PMC13770209'
+            with self.subTest(pmc_source=location):
+                html_page = render_paper_html(item, config=load_site_config(), citation_data=changed,
+                                              identifiers=identifiers)
+                md = render_paper_markdown(item, config=load_site_config(), citation_data=changed,
+                                           identifiers=identifiers)
+                self.assertNotIn('Full text PDF · Version of record', html_page)
+                self.assertNotIn('Full text PDF · Version of record', md)
 
     def test_hosted_pdf_requires_reviewed_bytes_and_identity_path(self):
         items=json.loads((ROOT/'publications.json').read_text(encoding='utf-8'))

@@ -1940,6 +1940,18 @@ AUTHOR_COPY_LABEL = "Author-shared full text (ResearchGate)"
 PUBLISHER_PDF_LABEL = "Publisher PDF · Version of record"
 
 
+def reviewed_fulltext_pdf_label(citation_data, identifiers=None):
+    pdf = (citation_data or {}).get("fulltext_pdf")
+    if not pdf:
+        return ""
+    if pdf["version"] == "publisher_accepted_manuscript":
+        return "Full text PDF · Accepted manuscript"
+    if (pdf["version"] == "version_of_record"
+            and not ((citation_data or {}).get("pmcid") or (identifiers or {}).get("pmcid"))):
+        return "Full text PDF · Version of record"
+    return ""
+
+
 def reviewed_author_copy(content):
     # Other author-shared records may expose only an abstract or a request form.
     if not content or norm_doi(content.get("doi")) != "10.1200/po.24.00089":
@@ -2002,9 +2014,9 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
     if citation_data:
         links.append('<a class="btn" href="#cite-this-paper">Cite</a>')
         pdf = citation_data.get("fulltext_pdf")
-        if pdf and pdf["version"] == "publisher_accepted_manuscript":
+        if pdf_label := reviewed_fulltext_pdf_label(citation_data, identifiers):
             links.append(
-                f'<a class="btn" href="{html.escape(pdf["url"], quote=True)}">Full text PDF · Accepted manuscript</a>'
+                f'<a class="btn" href="{html.escape(pdf["url"], quote=True)}">{pdf_label}</a>'
             )
         if manuscript := citation_data.get("fulltext_html"):
             links.append(
@@ -2194,7 +2206,8 @@ def unmapped_author_record_provenance(config):
 
 
 def render_paper_markdown(publication, *, config, deep_content=None, public_by_doi=None,
-                          official_abstract=None, limited_note=None, citation_data=None, trial_registry_context=None):
+                          official_abstract=None, limited_note=None, citation_data=None,
+                          trial_registry_context=None, identifiers=None):
     site_root = config["site_url"]
     title = publication.get("title") or "Untitled work"
     journal = publication.get("journal") or "Unknown source"
@@ -2235,6 +2248,9 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
         lines.extend([f"[{PUBLISHER_PDF_LABEL}]({publisher_pdf})", ""])
+    pdf_label = reviewed_fulltext_pdf_label(citation_data, identifiers)
+    if pdf_label and citation_data["fulltext_pdf"]["version"] == "version_of_record":
+        lines.extend([f"[{pdf_label}]({citation_data['fulltext_pdf']['url']})", ""])
     author_copy = reviewed_author_copy(deep_content)
     if author_copy:
         lines.extend([f"[{AUTHOR_COPY_LABEL}]({author_copy})", ""])
@@ -2697,6 +2713,7 @@ def build_site():
                 limited_note=limited_notes.get(norm_doi(item.get('doi'))),
                 citation_data=citation_by_slug[item["slug"]],
                 trial_registry_context=trial_registry_context,
+                identifiers=scholarly_ids.get(norm_doi(item.get('doi'))),
             ),
         )
     CITATIONS_DIR.mkdir(parents=True, exist_ok=True)

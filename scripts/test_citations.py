@@ -338,8 +338,10 @@ def run_tests():
     test_scholarly_identifiers_in_exports(public, enhancements, config)
     official_abstracts = load_official_abstracts(public)
     test_existing_abstract_source_exports(public, enhancements, config, official_abstracts)
-    # These two source handoffs have their own abstract/PDF contract below.
-    assert set(enhancements) == set(PRIORITY_FIELDS) | {"10.1097/re9.0000000000000037", "10.1002/ctm2.70900"}
+    # These source handoffs have their own abstract/PDF contracts below.
+    assert set(enhancements) == set(PRIORITY_FIELDS) | {
+        "10.1097/re9.0000000000000037", "10.1002/ctm2.70900", "10.15212/bioi-2026-0017",
+    }
     by_doi = {norm_doi(item.get("doi")): item for item in public if item.get("doi")}
     for doi, expected in PRIORITY_FIELDS.items():
         enrichment = enhancements[doi]
@@ -666,7 +668,14 @@ def test_verified_source_handoffs(public, enhancements, config):
     assert not any(line.startswith(("AB  - ", "N2  - ")) for line in ris.splitlines())
     assert "abstract" not in ctm_csl
     assert meta_contents(ctm_page, "citation_abstract") == []
-    for record in (cr, ctm):
+    bioi = citation_record(by_doi["10.15212/bioi-2026-0017"], enhancements, config["site_url"])
+    pdf = bioi["fulltext_pdf"]
+    assert pdf["sha256"] == "b2de3198d0e9437abaf8dc28ae2cbe2cae32c2453687509fa87e03097bb2ecef"
+    assert pdf["version"] == "version_of_record"
+    assert pdf["license_url"] == "https://creativecommons.org/licenses/by/4.0/"
+    assert [line for line in render_ris(bioi).splitlines() if line.startswith("L1  - ")] == ["L1  - " + pdf["url"]]
+    assert "DO  - 10.15212/bioi-2026-0017" in render_ris(bioi)
+    for record in (cr, ctm, bioi):
         expected_names = record.get("ris_authors") or [{"literal": name} for name in record["authors"]]
         expected_ris = ([f"{name['family']}, {name['given']}" for name in expected_names]
                         if record.get("ris_authors") else record["authors"])

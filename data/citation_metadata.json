@@ -1088,6 +1088,22 @@
         "https://www.nature.com/articles/s41598-024-80885-2",
         "https://pubmed.ncbi.nlm.nih.gov/39730571/"
       ]
+    },
+    "10.15212/bioi-2026-0017": {
+      "fulltext_pdf": {
+        "url": "https://drgezhang.com/papers/doi-10-15212-bioi-2026-0017.pdf",
+        "source_url": "https://drgezhang.com/assets/fulltext/bioi-2026-0017.pdf",
+        "sha256": "b2de3198d0e9437abaf8dc28ae2cbe2cae32c2453687509fa87e03097bb2ecef",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "version": "version_of_record"
+      },
+      "verified_sources": [
+        "https://doi.org/10.15212/bioi-2026-0017",
+        "https://journal.hep.com.cn/bioi/EN/10.15212/bioi-2026-0017",
+        "https://journal.hep.com.cn/bioi/EN/PDF/10.15212/bioi-2026-0017",
+        "https://drgezhang.com/assets/fulltext/bioi-2026-0017.pdf",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
     }
   }
 }
