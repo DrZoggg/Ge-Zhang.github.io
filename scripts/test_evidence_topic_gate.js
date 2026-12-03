@@ -30,6 +30,16 @@ for (const symbol of ['ZXCV17','ZXCV-17']) assert(known(`Search articles related
 const generic = createEngine(MiniSearch,{documents:[doc(0,'Treatment'),doc(1,'Therapy options','Research question')]});
 assert(generic('treatment therapy options').length>0,'Broad methods/therapy topic is not mechanically emptied');
 
+const forms = createEngine(MiniSearch,{documents:[
+  doc(0,'Channel surface'),
+  doc(1,'Surface channels are measured in culture.','Evidence summary'),
+]});
+const repeated = forms('surface surfaces channel channels zebra otter marmot');
+assert.equal(repeated.length,0);
+assert.deepEqual(repeated.topicAssessment.rejected_candidates[0].matched_topic_terms,['surface','channel']);
+const background = forms('surfaces channel surface channels zebra');
+assert(background.broaderRelated.some(hit=>hit.doi==='10.1000/fixture'));
+
 const corpus = JSON.parse(fs.readFileSync(path.join(root,'assets/evidence-search.json'),'utf8'));
 const search = createEngine(MiniSearch,corpus);
 const denial = search('How large is the clinical treatment benefit of Kenpaullone in patients with atherosclerosis?');

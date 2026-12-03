@@ -305,7 +305,15 @@ function assessTopic(groups,paper,query){
  // A leading quantity question is an instruction, while e.g. "large cell"
  // or "low grade" elsewhere may be a necessary scientific condition.
  const quantity=normalize(query).match(/^how\s+(large|much|many|small|high|low|long|often)\b/)?.[1];
- const topic=groups.filter(g=>g.raw!==quantity&&!TOPIC_TASK_WORDS.has(g.raw)&&!TOPIC_GENERIC_WORDS.has(g.raw)&&!/^(?:19|20)\d{2}$/.test(g.raw));
+ const topicWords=groups.filter(g=>g.raw!==quantity&&!TOPIC_TASK_WORDS.has(g.raw)&&!TOPIC_GENERIC_WORDS.has(g.raw)&&!/^(?:19|20)\d{2}$/.test(g.raw));
+ const byWord=new Map(topicWords.map(g=>[g.raw,g]));
+ // Count an observed word and its -s form once when the index matches them
+ // identically. Preserve distinct derivations and explicit acronym expansions.
+ const topic=topicWords.filter(g=>{
+  if(!g.raw.endsWith('s'))return true;
+  const base=byWord.get(g.raw.slice(0,-1));
+  return !base||base.key!==g.key||ALIASES[base.raw]||ALIASES[g.raw];
+ });
  const matches=g=>[...g.terms].some(t=>paper.tokens.has(t))||(specificIdentifier(g.raw)&&paper.identifiers.has(g.raw));
  const matched=topic.filter(matches);
  const required=[...specificIdentifiers(query)];
