@@ -66,6 +66,18 @@ async function main() {
   const guides = guideCards.filter(c => c.textContent.includes('Guide — selected evidence comparison; not a research article.'));
   assert(guides.length);
   assert(guides.every(c => badges(c).length === 0));
+  const magnesium = (await ui.query('magnesium stent endothelialization'))
+    .find(c => c.textContent.includes('10.1016/j.jma.2023.05.007'));
+  assert(magnesium, 'The existing magnesium result is retained');
+  const findings = descendants(magnesium).find(n => n.tagName === 'DETAILS');
+  assert.equal(findings.open, true, 'Broader matches expose the reviewed source choices without expansion');
+  assert(descendants(findings).some(n => n.href?.endsWith('#kf3')),
+    'The endothelial evidence locator is directly available');
+  assert.match(magnesium.textContent, /Small rat aortic wire histology/,
+    'The original matched section is preserved');
+  const exactPaper = (await ui.query('10.1016/j.jma.2023.05.007'))[0];
+  assert.equal(descendants(exactPaper).find(n => n.tagName === 'DETAILS').open, false,
+    'Exact paper queries retain their existing disclosure state');
   assert.equal((await ui.query('')).length, 0);
   assert.match(ui.status.textContent, /complete publication list/);
 
