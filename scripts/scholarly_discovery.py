@@ -367,6 +367,10 @@ def question_directories(config, discovery):
                 + guides + '</ul></section>')
     if not discovery['works']:
         return sections
+    # Reuse reviewed answers and locators for directory questions that need a source preview.
+    preview_ids = set(config.get('question_index_source_previews', []))
+    answers = {answer['id']: answer for answer in discovery['all_questions']}
+    works = {work['id']: work for work in discovery['works']}
     focused = []
     for intent in discovery.get('intents', []):
         for query in intent['focused_queries']:
@@ -380,6 +384,18 @@ def question_directories(config, discovery):
                     '<a href="' + escape(ref['paper_url'], quote=True) + '">'
                     + escape(ref['doi'] or 'Paper evidence') + '</a>' for ref in refs
                 )
+            if query['id'] in preview_ids:
+                if len(refs) != 1 or not refs[0]['preview_question_id']:
+                    raise ValueError('An index source preview requires one reviewed paper answer')
+                ref = refs[0]
+                answer = answers[ref['preview_question_id']]
+                findings = {f['id']: f for f in works[ref['work_id']]['key_findings']}
+                label += '<p>' + escape(answer['answer']) + '</p>'
+                for fid in answer['evidence_refs']:
+                    finding = findings[fid]
+                    label += ('<a href="' + escape(finding['evidence_url'], quote=True) + '">'
+                              + escape(finding['source_locator']) + '</a> ')
+                label += '<a href="' + escape(ref['doi_url'], quote=True) + '">DOI ' + escape(ref['doi']) + '</a>'
             focused.append('<li data-early-focused-query="' + escape(query['id'], quote=True)
                            + '">' + label + '</li>')
     for query in discovery.get('additional_front_qa_refs', []):

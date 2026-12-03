@@ -59,11 +59,25 @@ class QuestionTests(unittest.TestCase):
         queries += payload.get('additional_front_qa_refs', [])
         self.assertEqual([qid for qid,_ in entries],[q['id'] for q in queries])
         self.assertEqual(len({qid for qid,_ in entries}),len(entries))
+        config = json.loads((ROOT/'data/site_config.json').read_text(encoding='utf-8'))
+        preview_ids = set(config.get('question_index_source_previews', []))
+        self.assertTrue(preview_ids.issubset({q['id'] for q in queries}))
+        answers = {q['id']: q for q in payload['all_questions']}
+        findings_by_work = {w['id']: {f['id']: f for f in w['key_findings']} for w in payload['works']}
         for (_,entry),query in zip(entries,queries):
             self.assertIn(html.escape(query['question']),entry)
             self.assertIn(html.escape(query['question_zh']),entry)
-            self.assertEqual([a['href'] for a in Document(entry).links],
-                             [ref.get('answer_url', ref['paper_url']) for ref in query['work_refs']])
+            expected_links = [ref.get('answer_url', ref['paper_url']) for ref in query['work_refs']]
+            if query['id'] in preview_ids:
+                ref, = query['work_refs']
+                answer = answers[ref['preview_question_id']]
+                self.assertIn('<p>' + html.escape(answer['answer']) + '</p>', entry)
+                for fid in answer['evidence_refs']:
+                    finding = findings_by_work[ref['work_id']][fid]
+                    self.assertIn(html.escape(finding['source_locator']), entry)
+                    expected_links.append(finding['evidence_url'])
+                expected_links.append(ref['doi_url'])
+            self.assertEqual([a['href'] for a in Document(entry).links], expected_links)
             if 'context' in query:
                 for key in ('title', 'type', 'pmid'):
                     self.assertIn(html.escape(query['context'][key]), entry)
