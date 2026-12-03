@@ -162,8 +162,14 @@ class ThemeShellTests(unittest.TestCase):
         import html
         for theme in profile['homepage_research']['themes']:
             if theme['enabled']:
-                self.assertEqual(rendered.count('<h3>' + html.escape(theme['title']) + '</h3>'), 1)
+                title = html.escape(theme['title'])
+                if theme.get('destination'):
+                    title = ('<a class="theme-guide-link" href="'
+                             + html.escape(theme['destination'], quote=True) + '">' + title + '</a>')
+                    self.assertTrue((ROOT / theme['destination']).is_file())
+                self.assertEqual(rendered.count('<h3>' + title + '</h3>'), 1)
                 self.assertEqual(rendered.count('<p>' + html.escape(theme['description']) + '</p>'), 1)
+        self.assertIn('href="research/questions.html#research-topic-navigation"', rendered)
 
 
 if __name__ == '__main__':

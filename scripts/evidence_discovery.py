@@ -85,6 +85,7 @@ def search_corpus(root, items, contents):
     """Each document is a visible field/section, preserving negative-field context."""
     documents = []
     discovery_documents = []
+    work_contexts = {}
     for p in items:
         url = p['paper_url']
         status_label = publication_card_status(p)
@@ -112,6 +113,24 @@ def search_corpus(root, items, contents):
         c = contents.get(p.get('doi', '').lower())
         if not c or c.get('version') != 2:
             continue
+        # Display context is separate from indexed passages: it must not alter
+        # recall, passage selection, scores or the order of existing records.
+        contribution = c['what_this_adds']
+        if isinstance(contribution, str):
+            contribution = [contribution]
+        context = {
+            'research_question': c['research_question'],
+            'study_design': c['study_profile']['study_design'],
+            'contribution': contribution,
+            'paper_url': url,
+            'evidence_url': url + '#ev-summary',
+            'findings': [{'claim': finding['claim'], 'url': url + '#' + finding['id'].lower()}
+                         for finding in c['key_findings']],
+        }
+        for text in [context['research_question'], context['study_design'], *contribution]:
+            if ' '.join(text.split()) not in ' '.join(visible.split()):
+                raise ValueError(f'Search context not visibly present: {p["slug"]}: {text}')
+        work_contexts[p['doi'].lower()] = context
         if c.get('discovery_layer'):
             from paper_discovery import search_text
             # One coherent, qualified document; no independent evidence ranking.
@@ -139,4 +158,4 @@ def search_corpus(root, items, contents):
         documents.append(document)
     from research_guides import comparison_search_documents
     documents.extend(comparison_search_documents(root, len(documents)))
-    return {'version': 1, 'description': 'Visible public text for local text-relevance search; no generated answers or evidence-strength ranking.', 'documents': documents}
+    return {'version': 1, 'description': 'Visible public text for local text-relevance search; no generated answers or evidence-strength ranking.', 'documents': documents, 'work_contexts': work_contexts}

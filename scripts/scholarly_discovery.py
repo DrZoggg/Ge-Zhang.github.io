@@ -415,8 +415,9 @@ def question_directories(config, discovery):
 def render_questions(rows, config, discovery=None):
     escape = html.escape
     discovery = discovery or {'works': [], 'all_questions': []}
-    from scientific_intents import render_intent_layer
-    intent_layer = render_intent_layer(discovery)
+    from scientific_intents import render_intent_layer, render_intent_navigation
+    intent_layer = render_intent_layer(discovery, include_navigation=False)
+    intent_navigation = render_intent_navigation(discovery)
     directories = question_directories(config, discovery)
     works = {work['id']: work for work in discovery['works']}
     by_work = {}
@@ -546,18 +547,20 @@ def render_questions(rows, config, discovery=None):
 <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/question-discovery.css">
 <script src="../assets/evidence-search.js" defer></script></head><body class="scientific-discovery">
 <header><nav><a class="brand" href="../index.html">{escape(config['researcher_name'])}</a><div class="navlinks"><a href="../publications.html">All publications</a></div></nav></header>
-<main class="wrap"><section><div class="eyebrow">Research discovery</div><h1>Scientific questions</h1>
+<main class="wrap"><section class="discovery-intro"><div class="eyebrow">Research discovery</div><h1>Scientific questions</h1>
 <p class="lead">Explore research questions, reviewed findings and original-paper sources from this research program.</p>
-<p>Start with a broad research direction, follow a focused question, and locate the corresponding study, reviewed answer and formal citation.</p>
-<p>{counts}</p>
-<p class="discovery-shortcuts"><a href="#research-intents">Explore research themes</a> · <a href="#discovery-search-title">Search reviewed questions and papers</a> · <a href="questions.json">Machine-readable question index</a> · <a href="../publications.html">Browse all publications</a></p></section>
-{directories}{intent_layer}
+</section>
 <section class="discovery-search" aria-labelledby="discovery-search-title"><h2 id="discovery-search-title">Find a question, concept or original work</h2>
 <label for="pubSearch">Search existing paper evidence, questions, concepts, title or DOI</label>
 <input id="pubSearch" type="search" autocomplete="off" placeholder="Question, research concept or DOI" aria-describedby="evidenceSearchStatus">
 <p id="evidenceSearchStatus" role="status" aria-live="polite">Search runs locally using the existing evidence index. No answer is generated and query text is not sent to a server.</p>
 <noscript><p>Interactive search needs JavaScript. Every indexed question and work link remains in the HTML below.</p></noscript>
+{intent_navigation}
+<p class="discovery-shortcuts"><a href="#reviewed-focused-questions">Focused questions</a> · <a href="#all-paper-records">All works</a> · <a href="questions.json">Machine-readable question index</a> · <a href="../publications.html">Browse all publications</a></p>
 <div id="evidenceResults"></div></section>
+<p>Start with a broad research direction, follow a focused question, and locate the corresponding study, reviewed answer and formal citation.</p>
+<p>{counts}</p>
+{directories}{intent_layer}
 <div class="question-index">{''.join(cards)}</div>{extra}</main>
 <footer><div class="wrap">{escape(config['researcher_name'])} · Academic evidence hub</div></footer></body></html>
 '''
@@ -603,7 +606,7 @@ def validate_generated(items, config, root=ROOT):
     page = (root / QUESTION_PATH).read_text(encoding='utf-8')
     from scientific_intents import TOPIC_METADATA, topic_path, validate_intent_html
     from search_metadata import load as load_search_metadata, project
-    intent_counts = validate_intent_html(page, discovery, root)
+    intent_counts = validate_intent_html(page, discovery, root, separate_navigation=True)
     if page.count(question_directories(config, discovery)) != 1:
         raise ValueError('Question-index work and guide directories differ from their source records')
     search_overrides = load_search_metadata(root)

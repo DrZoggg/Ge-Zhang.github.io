@@ -140,7 +140,7 @@ def rendered_research(repo):
     )
     heading = html.unescape(re.search(r"<h2>(.*?)</h2>", section).group(1))
     cards = [
-        {"title": html.unescape(title), "description": html.unescape(description)}
+        {"title": html.unescape(re.sub(r"<[^>]+>", "", title)), "description": html.unescape(description)}
         for title, description in re.findall(
             r'<div class="card"><h3>(.*?)</h3><p>(.*?)</p></div>',
             section,

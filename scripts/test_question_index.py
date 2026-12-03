@@ -38,6 +38,16 @@ def validate_questions():
     return len(rows)
 class QuestionTests(unittest.TestCase):
     def test_source_bound_routes(self):validate_questions()
+    def test_task_controls_precede_the_static_directory_and_retain_all_themes(self):
+        payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        page=(ROOT/'research/questions.html').read_text(encoding='utf-8')
+        chooser=re.search(r'<details class="intent-picker" id="research-topic-navigation">(.*?)</details>',page,re.S)[1]
+        links=[link['href'] for link in Document(chooser).links if link.get('href','').startswith('#intent-')]
+        self.assertEqual(links,['#intent-'+intent['id'] for intent in payload['intents']])
+        self.assertLess(page.index('id="pubSearch"'),page.index('id="research-topic-navigation"'))
+        self.assertLess(page.index('id="research-topic-navigation"'),page.index('id="focused-evidence-guides"'))
+        self.assertEqual(page.count('id="pubSearch"'),1)
+        self.assertIn('query text is not sent to a server',page)
     def test_early_focused_index_preserves_reviewed_labels_and_every_paper_relationship(self):
         payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
         page=(ROOT/'research/questions.html').read_text(encoding='utf-8')

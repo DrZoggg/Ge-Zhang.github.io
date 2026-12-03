@@ -48,6 +48,8 @@ body.home #research .card::before{
  color:var(--editorial-muted);font-size:var(--editorial-step-small);line-height:1.5;margin-bottom:var(--editorial-space-s);
 }
 body.home #research h3{font-size:var(--editorial-step-title);line-height:1.45;max-width:none;margin:0}
+body.home #research h3 .theme-guide-link{color:inherit}
+body.home #research .research-directory{margin-top:var(--editorial-space-s);font-size:var(--editorial-step-small)}
 body.home #research p{
  font-size:var(--editorial-step-body);line-height:1.7;margin:var(--editorial-space-s) 0 0;color:var(--editorial-muted);max-width:60ch;
 }
