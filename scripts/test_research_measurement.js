@@ -10,8 +10,9 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const tracker = read('assets/research-handoff.js');
 const map = '/assets/research/gse59867-sample-followup-map.html';
 const targets = [...read('sitemap.xml').matchAll(/<loc>https:\/\/drgezhang\.com(\/research\/[^<]+)<\/loc>/g)]
-  .map(match => match[1]).filter(route => route !== '/research/questions.html').concat(map);
+  .map(match => match[1]).concat(map);
 const expectedTargets = [
+  '/research/questions.html',
   '/research/dcm-hf-circulating-biomarkers.html',
   '/research/circadian-evidence-levels.html',
   '/research/cardiovascular-prediction-evidence.html',
@@ -104,6 +105,7 @@ for (const route of targets) {
   // Outbound targets belong to GA4's native click, so the custom delegate
   // never sends a second event for a DOI, publisher, or supplement.
   for (const href of [
+    'https://drgezhang.com' + route + '#intent-vascular-biomaterials-engineering',
     'https://doi.org/10.1021/acs.jproteome.4c00522',
     'https://doi.org/10.1021/acs.jproteome.4c00522.s005',
     'https://pubs.acs.org/doi/10.1021/acs.jproteome.4c00522',

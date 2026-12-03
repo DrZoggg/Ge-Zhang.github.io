@@ -103,7 +103,7 @@ def validate_schema_publication_date(schema, publication, citation_data, label):
 
 def validate_ga4_rendering(html_files, research_html_files, topic_html=()):
     require(GA4_MEASUREMENT_ID == "G-65LDZXWWQK", "GA4 measurement ID changed.")
-    research_paths = set(research_html_files) | set(topic_html)
+    research_paths = set(research_html_files) | set(topic_html) | {ROOT / QUESTION_PATH}
     for path in [*html_files, *research_html_files, *topic_html]:
         page = path.read_text(encoding="utf-8")
         research = path in research_paths
