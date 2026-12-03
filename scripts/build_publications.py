@@ -173,11 +173,12 @@ def write_text_if_changed(path, content):
     return changed
 
 
-def with_ga4_tag(page):
+def with_ga4_tag(page, *, research=False):
     favicon = '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">'
     if favicon not in page:
         page = page.replace('</head>', favicon + '</head>', 1)
-    return with_theme_shell(insert_ga4_tag(page))
+    measured = with_research_measurement(page) if research else insert_ga4_tag(page)
+    return with_theme_shell(measured)
 
 
 def write_public_html_if_changed(path, content, search_fields=None):
@@ -2784,7 +2785,7 @@ def build_site():
     question_url = absolute(config['site_url'], scholarly_discovery.QUESTION_PATH)
     html_changed[question_url] = write_public_html_if_changed(
         ROOT / scholarly_discovery.QUESTION_PATH,
-        with_ga4_tag(scholarly_discovery.render_questions(question_rows, config, question_discovery)),
+        with_ga4_tag(scholarly_discovery.render_questions(question_rows, config, question_discovery), research=True),
         search_overrides.get(scholarly_discovery.QUESTION_PATH),
     )
     from scientific_intents import TOPIC_METADATA, topic_path
