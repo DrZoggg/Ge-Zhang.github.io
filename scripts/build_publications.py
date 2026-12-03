@@ -230,7 +230,8 @@ def render_homepage_research(profile):
     section = profile["homepage_research"]
     cards = "".join(
         "\n<div class=\"card\"><h3>"
-        + html.escape(theme["title"])
+        + ('<a class="theme-guide-link" href="' + html.escape(theme["destination"], quote=True) + '">'
+           + html.escape(theme["title"]) + '</a>' if theme.get("destination") else html.escape(theme["title"]))
         + "</h3><p>"
         + html.escape(theme["description"])
         + "</p></div>"
@@ -244,7 +245,8 @@ def render_homepage_research(profile):
         + html.escape(section["heading"])
         + '</h2><div class="grid themes">'
         + cards
-        + "</div></section>"
+        + '</div><div class="research-directory"><a href="research/questions.html#research-topic-navigation">'
+        + 'Explore all research themes, questions and works</a></div></section>'
     )
 
 

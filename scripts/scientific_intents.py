@@ -342,7 +342,35 @@ def topic_path(intent_id):
     return TOPIC_PATHS.get(intent_id, f'research/topics/{intent_id}.html')
 
 
-def render_intent_layer(discovery, *, topic_id=None):
+def render_intent_navigation(discovery):
+    """Keep the complete theme chooser usable before the long evidence directory."""
+    escape = html.escape
+    navigation = []
+    for intent in discovery.get('intents', []):
+        anchor = 'intent-' + intent['id']
+        topic_link = '<a href="#' + escape(anchor, quote=True) + '">' + escape(intent['question']) + '</a>'
+        for query in intent['focused_queries']:
+            if query['id'] == 'gist-site-management-3' and query.get('context_answer'):
+                guide_url = escape(query['context_answer']['guide_url'], quote=True)
+                topic_link += ' · <a href="' + guide_url + '">GIST resection evidence guide</a>'
+            if (intent['id'] == 'musculoskeletal-fusion'
+                    and query['id'] == 'symptom-representation-and-evaluation'
+                    and query.get('related_sources')):
+                paper_url = escape(query['work_refs'][0]['paper_url'], quote=True)
+                peer_url = escape(query['related_sources'][0]['url'], quote=True)
+                topic_link = ('<a href="#' + escape(anchor, quote=True) + '">Lab tests and symptom text</a>'
+                              + ' · <a href="' + paper_url + '">MDR study</a>'
+                              + ' · <a href="' + peer_url + '">Shimada et al.</a>')
+        navigation.append('<li>' + topic_link + '</li>')
+    if not navigation:
+        return ''
+    return ('<details class="intent-picker" id="research-topic-navigation">'
+            + '<summary>Choose a research theme · all ' + str(len(navigation)) + ' topics</summary>'
+            + '<nav class="intent-navigation" aria-label="Research questions"><ol>'
+            + ''.join(navigation) + '</ol></nav></details>')
+
+
+def render_intent_layer(discovery, *, topic_id=None, include_navigation=True):
     """Render public navigation and verbatim answers in ordinary static HTML."""
     intents = discovery.get('intents', [])
     flat = topic_id is not None
@@ -362,25 +390,8 @@ def render_intent_layer(discovery, *, topic_id=None):
     works, questions = _lookup(discovery)
     sources = {source['id']: source for source in discovery['intent_sources']}
     sections = []
-    navigation = []
     for intent in intents:
         anchor = 'intent-' + intent['id']
-        topic_link = '<a href="#' + escape(anchor, quote=True) + '">' + escape(intent['question']) + '</a>'
-        for query in intent['focused_queries']:
-            if query['id'] == 'gist-site-management-3' and query.get('context_answer'):
-                # The normal guide exit is beyond the stock reader's Questions-page limit.
-                guide_url = escape(query['context_answer']['guide_url'], quote=True)
-                topic_link += ' · <a href="' + guide_url + '">GIST resection evidence guide</a>'
-            if (intent['id'] == 'musculoskeletal-fusion'
-                    and query['id'] == 'symptom-representation-and-evaluation'
-                    and query.get('related_sources')):
-                # Keep both direct sources within the stock reader's Questions-page limit.
-                paper_url = escape(query['work_refs'][0]['paper_url'], quote=True)
-                peer_url = escape(query['related_sources'][0]['url'], quote=True)
-                topic_link = ('<a href="#' + escape(anchor, quote=True) + '">Lab tests and symptom text</a>'
-                              + ' · <a href="' + paper_url + '">MDR study</a>'
-                              + ' · <a href="' + peer_url + '">Shimada et al.</a>')
-        navigation.append('<li>' + topic_link + '</li>')
         queries = []
         for query in intent['focused_queries']:
             evidence = []
@@ -498,7 +509,7 @@ def render_intent_layer(discovery, *, topic_id=None):
             + '<h2 id="intent-layer-title">Start with a research question</h2>'
             + '<p>Explore broad research directions, focused questions and source-linked evidence from this research program. '
             + 'Related publications retain their original study identities and DOIs.</p>'
-            + '<nav class="intent-navigation" aria-label="Research questions"><ol>' + ''.join(navigation) + '</ol></nav>'
+            + (render_intent_navigation(discovery) if include_navigation else '')
             + ''.join(sections) + '</section>')
 
 
@@ -516,13 +527,16 @@ class _LayerParser(HTMLParser):
                 self.markers[key] = self.markers.get(key, 0) + 1
 
 
-def validate_intent_html(page, discovery, root=None):
+def validate_intent_html(page, discovery, root=None, *, separate_navigation=False):
     """Normal Pages validation includes this source-bound additive contract."""
-    expected = render_intent_layer(discovery)
+    expected = render_intent_layer(discovery, include_navigation=not separate_navigation)
     if expected and page.count(expected) != 1:
         raise ValueError('Scientific intent HTML differs from its source-bound navigation')
     if not expected and 'data-intent-layer=' in page:
         raise ValueError('Unexpected scientific intent HTML')
+    navigation = render_intent_navigation(discovery)
+    if navigation and page.count(navigation) != 1:
+        raise ValueError('Scientific intent theme chooser differs from reviewed navigation')
     parsed = _LayerParser()
     parsed.feed(page)
     if len(parsed.ids) != len(set(parsed.ids)):

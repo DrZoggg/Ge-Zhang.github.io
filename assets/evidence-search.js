@@ -332,6 +332,10 @@ function createEngine(MiniSearch,data,options={}){
   const adapted=queryAdapter?queryAdapter(String(query).normalize('NFKC')):null;
   const complete=response=>{
    if(adapted){response.queryAdaptation=adapted;for(const hit of response)hit.queryAdaptation=adapted;}
+   for(const hit of response){
+    const context=(data.work_contexts||{})[doiOf(hit.doi||'')];
+    if(hit.result_kind==='paper'&&context)hit.studyContext=context;
+   }
    return response;
   };
   if(!original)return complete(envelope([],[]));
@@ -425,6 +429,30 @@ function createEngine(MiniSearch,data,options={}){
           record.append(' ', badge);
         }
         card.append(record);
+        if (hit.studyContext) {
+          const context = hit.studyContext;
+          const details = node('dl', ''); details.className = 'evidence-search-study-context';
+          [['Research question', context.research_question], ['Study design', context.study_design]]
+            .forEach(([label, text]) => { details.append(node('dt', label), node('dd', text)); });
+          details.append(node('dt', 'Contribution from this paper'));
+          const contribution = node('dd', ''); const statements = node('ul', '');
+          context.contribution.forEach(text => statements.append(node('li', text)));
+          contribution.append(statements); details.append(contribution); card.append(details);
+          const source = node('p', '');
+          const paper = node('a', 'Paper context and original-source locators'); paper.href = context.evidence_url;
+          const matched = node('a', 'Open matched evidence'); matched.href = hit.url;
+          source.append(paper, ' · ', matched); card.append(source);
+          if (context.findings && context.findings.length) {
+            const findings = node('details', '');
+            findings.append(node('summary', `Explore ${context.findings.length} reviewed findings and source locators`));
+            const list = node('ul', '');
+            context.findings.forEach(finding => {
+              const item = node('li', ''); const link = node('a', finding.claim);
+              link.href = finding.url; item.append(link); list.append(item);
+            });
+            findings.append(list); card.append(findings);
+          }
+        }
         card.append(node('p', (hit.limitation ? 'LIMITATION / DOES NOT ESTABLISH — not an affirmative conclusion. ' : '') + 'Matched section: ' + hit.category));
         // Preserve full matched field; do not turn a truncated denial into a positive snippet.
         const excerpt = node('p', hit.text); excerpt.className = 'evidence-search-excerpt'; card.append(excerpt);

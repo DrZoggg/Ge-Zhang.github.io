@@ -19,21 +19,25 @@
       {
         "enabled": true,
         "title": "AI for Science & Multimodal Clinical Intelligence",
+        "destination": "research/cardiovascular-prediction-evidence.html",
         "description": "Explainable AI, multimodal clinical modeling, survival and longitudinal analysis, and decision-support frameworks for risk stratification and translational discovery across major chronic diseases."
       },
       {
         "enabled": true,
         "title": "Multi-omics & Translational Discovery",
+        "destination": "research/cancer-omics-validation.html",
         "description": "Integration of transcriptomic, proteomic, metabolomic, and single-cell data to resolve disease heterogeneity, prioritize mechanistic drivers, and advance biomarker translation."
       },
       {
         "enabled": true,
         "title": "Atherosclerosis & Vascular Systems Biology",
+        "destination": "research/atherosclerosis-cell-mechanisms.html",
         "description": "Plaque vulnerability, vascular microenvironment, vascular smooth muscle cell plasticity, single-cell states, and cross-scale mechanisms of vascular remodeling."
       },
       {
         "enabled": true,
         "title": "Circadian Disruption & Disease Biology",
+        "destination": "research/circadian-evidence-levels.html",
         "description": "Systems-level investigation of circadian disruption, chronobiology, and vascular inflammation, linking temporal dysregulation to molecular states, disease progression, and clinical phenotypes."
       }
     ]

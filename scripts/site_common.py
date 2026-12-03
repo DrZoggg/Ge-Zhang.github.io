@@ -79,6 +79,14 @@ def validate_homepage_research(profile):
                 raise ValueError(
                     f"Homepage research theme {position} {key} must be trimmed."
                 )
+        destination = theme.get("destination")
+        if destination is not None:
+            if (not isinstance(destination, str)
+                    or not re.fullmatch(r"research/[a-z0-9]+(?:-[a-z0-9]+)*\.html", destination)
+                    or not (ROOT / "data/research_guides" / (Path(destination).stem + ".json")).is_file()):
+                raise ValueError(
+                    f"Homepage research theme {position} destination must identify an existing evidence guide."
+                )
         if not theme["enabled"]:
             continue
         enabled_count += 1
