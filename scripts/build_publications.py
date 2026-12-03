@@ -1957,10 +1957,16 @@ def reviewed_fulltext_pdf_label(citation_data, identifiers=None):
 
 def reviewed_author_copy(content):
     # Other author-shared records may expose only an abstract or a request form.
-    if not content or norm_doi(content.get("doi")) != "10.1200/po.24.00089":
+    reviewed = {
+        "10.1200/po.24.00089": "385105654",
+        "10.1111/odi.70054": "394518646",
+    }
+    publication_id = reviewed.get(norm_doi((content or {}).get("doi")))
+    if not publication_id:
         return ""
     url = content.get("provenance", {}).get("researchgate_author_shared_copy_url", "")
-    if re.fullmatch(r"https://www\.researchgate\.net/publication/385105654(?:_[\w-]+)?/?", url):
+    pattern = r"https://www\.researchgate\.net/publication/" + publication_id + r"(?:_[\w-]+)?/?"
+    if re.fullmatch(pattern, url):
         return url
     return ""
 
