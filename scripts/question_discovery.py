@@ -16,7 +16,8 @@ from sync_common import ROOT
 REPOSITORY_SOURCE = 'https://github.com/DrZoggg/Ge-Zhang.github.io/blob/main/'
 IDENTITY_FIELDS = (
     'doi_url', 'publisher_url', 'pmid', 'pmcid', 'openalex_id',
-    'semantic_scholar_id', 'citation_bibtex_url', 'citation_ris_url',
+    'semantic_scholar_id', 'fulltext_pdf', 'fulltext_html', 'fulltext_text',
+    'publisher_pdf_url', 'citation_bibtex_url', 'citation_ris_url',
     'citation_csl_json_url',
 )
 

@@ -2031,6 +2031,10 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
             links.append(
                 f'<a class="btn" href="{html.escape(manuscript["url"], quote=True)}">Read manuscript text</a>'
             )
+        if publisher_text := citation_data.get("fulltext_text"):
+            links.append(
+                f'<a class="btn" type="text/plain" href="{html.escape(publisher_text["url"], quote=True)}">Read publisher text</a>'
+            )
     escaped_slug = html.escape(slug, quote=True)
     links.extend([
         f'<a class="btn" href="../research/questions.html#{escaped_slug}">Research index</a>',
@@ -2257,6 +2261,9 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
         lines.extend([f"[{PUBLISHER_PDF_LABEL}]({publisher_pdf})", ""])
+    if publisher_text := (citation_data or {}).get("fulltext_text"):
+        lines.extend([f"[Read publisher text]({publisher_text['url']})",
+                      f"Archived publisher HTML text ({publisher_text['captured_at'][:10]}); {publisher_text['scope']}", ""])
     pdf_label = reviewed_fulltext_pdf_label(citation_data, identifiers)
     if pdf_label and citation_data["fulltext_pdf"]["version"] == "version_of_record":
         lines.extend([f"[{pdf_label}]({citation_data['fulltext_pdf']['url']})", ""])

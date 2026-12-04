@@ -347,7 +347,7 @@ def run_tests():
         enrichment = enhancements[doi]
         assert {key: value for key, value in enrichment.items()
                 if key not in {"verified_sources", "ris_authors", "ris_article_locator",
-                               "official_abstract", "highwire_article_locator"}} == expected
+                           "official_abstract", "highwire_article_locator", "fulltext_text"}} == expected
         assert enrichment["verified_sources"]
         publication = by_doi[doi]
         priority = citation_record(publication, enhancements, config["site_url"], official_abstracts.get(doi))
