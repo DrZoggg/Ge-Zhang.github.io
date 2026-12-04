@@ -943,8 +943,17 @@
         "https://www.jmamg.com/uploadfiles/2025/03/20250307113750039.pdf",
         "https://www.sciopen.com/local/article_pdf/10.1016/j.jma.2023.05.007.pdf",
         "https://www.sciopen.com/article/pdf/10.1016/j.jma.2023.05.007.pdf",
-        "https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf"
-      ]
+        "https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf",
+        "https://doi.org/10.1016/j.jma.2023.05.007",
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      ],
+      "fulltext_pdf": {
+        "url": "https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf",
+        "source_url": "https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf",
+        "sha256": "f541b21e480317ac3076eacbb9edac6bfe57ef74d50578d393bffd278131c5cd",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "version": "version_of_record"
+      }
     },
     "10.18063/ijb.740": {
       "publisher_pdf_url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
