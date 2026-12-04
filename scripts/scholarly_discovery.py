@@ -208,6 +208,8 @@ def index_fields(item, record, content, abstract, site_url, identifiers=None):
         'openalex_id': identifiers.get('openalex_id'),
         'semantic_scholar_id': identifiers.get('semantic_scholar_id'),
         'official_abstract_available': bool(abstract),
+        **{key: record[key] for key in ('publication_date', 'online_publication_date')
+           if record and record.get(key)},
         'evidence_csv_url': f'{site_url}/assets/evidence/{item["slug"]}.csv' if v2 else None,
         'question_count': len(v2['qa']) if v2 else 0,
         'concept_count': sum(len(values) for values in v2['concepts'].values()) if v2 else 0,
