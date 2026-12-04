@@ -3,8 +3,9 @@ import copy
 import html
 import json
 import unittest
+from unittest.mock import patch
 from build_publications import render_paper_html, render_paper_markdown
-from citation_common import citation_record, highwire_first_page, load_citation_metadata, validate_fulltext_pdf
+from citation_common import citation_record, highwire_first_page, load_citation_metadata, render_ris, validate_fulltext_pdf
 from sync_common import ROOT, load_master, is_withdrawn, publication_authors
 from site_common import load_site_config
 from validate_site import meta_contents, json_ld_objects
@@ -46,6 +47,50 @@ def validate_metadata(page, item, record):
 
 
 class ScholarMetadataTests(unittest.TestCase):
+    def external_pdf_fixture(self):
+        publication = {"doi": "10.5555/verified-source", "slug": "verified-source", "type": "Article"}
+        pdf = {"url": "https://files.publisher.example/article.pdf",
+               "source_url": "https://publisher.example/article", "sha256": "a" * 64,
+               "license_url": "https://creativecommons.org/licenses/by/4.0/", "version": "version_of_record"}
+        sources = ["https://doi.org/" + publication["doi"], pdf["url"], pdf["source_url"], pdf["license_url"]]
+        return publication, pdf, sources
+
+    def test_curated_external_pdf_does_not_require_a_hosted_mirror(self):
+        publication, pdf, sources = self.external_pdf_fixture()
+        with patch("pathlib.Path.read_bytes", side_effect=AssertionError("External PDF build must not read a mirror")):
+            validate_fulltext_pdf(pdf, publication, sources, publisher_pdf_url=pdf["url"])
+        # The contract is not tied to one work, host, hash or fixed source licence.
+        pdf["license_url"] = "https://creativecommons.org/licenses/by-nc/4.0/"
+        sources.append(pdf["license_url"])
+        validate_fulltext_pdf(pdf, publication, sources, publisher_pdf_url=pdf["url"])
+
+    def test_external_pdf_must_match_its_curated_url_provenance_and_types(self):
+        publication, pdf, sources = self.external_pdf_fixture()
+        for key, value in [("url", "https://elsewhere.example/other.pdf"),
+                           ("url", "http://files.publisher.example/article.pdf"),
+                           ("source_url", "https://reader:secret@publisher.example/article"),
+                           ("source_url", "https://publisher.example/unverified"),
+                           ("version", "unknown"), ("sha256", "not-a-hash"),
+                           ("license_url", "https://elsewhere.example/licence")]:
+            changed = {**pdf, key: value}
+            with self.subTest(field=key, value=value), self.assertRaises(ValueError):
+                validate_fulltext_pdf(changed, publication, sources, publisher_pdf_url=pdf["url"])
+        with self.assertRaises(ValueError):
+            validate_fulltext_pdf(pdf, publication, sources)
+        for absent in sources:
+            with self.subTest(missing_reference=absent), self.assertRaises(ValueError):
+                validate_fulltext_pdf(pdf, publication, [source for source in sources if source != absent],
+                                      publisher_pdf_url=pdf["url"])
+
+    def test_external_typed_pdf_preserves_the_existing_secondary_pmc_route(self):
+        publication, pdf, sources = self.external_pdf_fixture()
+        record = {**publication, "title": "A verified example", "journal": "Example Journal", "year": 2026,
+                  "authors": ["Alice Example"], "doi_url": "https://doi.org/" + publication["doi"],
+                  "pmcid": "PMC12345", "publisher_pdf_url": pdf["url"], "fulltext_pdf": pdf}
+        ris = render_ris(record)
+        self.assertIn("L1  - " + pdf["url"] + "\n", ris)
+        self.assertIn("L2  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12345/\n", ris)
+
     def test_verified_article_locators_are_emitted_only_for_the_reviewed_cohort(self):
         items = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
         metadata = load_citation_metadata(items)

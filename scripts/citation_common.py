@@ -28,6 +28,10 @@ JOURNAL_PUBLICATION_TYPES = {"Article", "Letter", "Correspondence"}
 REVIEWED_ACCEPTED_PDFS = {
     "10.1097/re9.0000000000000037": "9cf98783d861852e896eb58b1d2e1a6d55761248b2161ddd5ee58c753eea7511",
 }
+KNOWN_CC_LICENSE_URLS = {
+    f"https://creativecommons.org/licenses/{kind}/4.0/"
+    for kind in ("by", "by-sa", "by-nd", "by-nc", "by-nc-sa", "by-nc-nd")
+}
 
 
 def _unique_pairs(pairs):
@@ -51,15 +55,32 @@ def _valid_doi(doi):
     return bool(re.fullmatch(r"10\.\d{4,9}/\S+", doi)) and doi == norm_doi(doi)
 
 
-def validate_fulltext_pdf(value, publication, verified_sources):
-    """Associate reviewed CC BY source bytes and their actual publication version."""
+def validate_fulltext_pdf(value, publication, verified_sources, *, publisher_pdf_url=None):
+    """Validate curated PDF provenance; external bytes are reviewed outside the build."""
     required = {"url", "source_url", "sha256", "license_url", "version"}
     if (not isinstance(value, dict) or set(value) != required
             or any(not isinstance(text, str) for text in value.values())):
-        raise ValueError("Hosted fulltext PDF requires explicit provenance.")
+        raise ValueError("Fulltext PDF requires explicit provenance.")
     site = load_site_config()["site_url"].rstrip("/")
-    slug = validate_slug(publication["slug"])
+    target = urlparse(value["url"])
     source = urlparse(value["source_url"])
+    if target.hostname != urlparse(site).hostname:
+        if (publication.get("type") not in JOURNAL_PUBLICATION_TYPES
+                or value["url"] != publisher_pdf_url
+                or any(url.scheme != "https" or not url.hostname or url.username or url.password
+                       for url in (target, source))
+                or source.hostname == urlparse(site).hostname
+                or any(character.isspace() or not character.isprintable()
+                       for field in ("url", "source_url") for character in value[field])
+                or value["version"] not in {"version_of_record", "publisher_accepted_manuscript"}
+                or value["license_url"] not in KNOWN_CC_LICENSE_URLS
+                or not re.fullmatch(r"[0-9a-f]{64}", value["sha256"])):
+            raise ValueError("External fulltext PDF must match its verified publisher URL, version, licence and hash.")
+        if not {value["url"], value["source_url"], value["license_url"],
+                f"https://doi.org/{publication['doi']}"}.issubset(verified_sources):
+            raise ValueError("External fulltext PDF requires DOI, PDF, source and licence references.")
+        return
+    slug = validate_slug(publication["slug"])
     accepted_hash = REVIEWED_ACCEPTED_PDFS.get(norm_doi(publication["doi"]))
     expected_version = "publisher_accepted_manuscript" if accepted_hash else "version_of_record"
     if (value["url"] != f"{site}/papers/{slug}.pdf"
@@ -196,7 +217,8 @@ def load_citation_metadata(publications, path=CITATION_METADATA_PATH):
                        for url in sources):
                     raise ValueError(f"Citation metadata {doi} verified_sources must use HTTPS.")
             elif key == "fulltext_pdf":
-                validate_fulltext_pdf(value, publication, fields.get("verified_sources", []))
+                validate_fulltext_pdf(value, publication, fields.get("verified_sources", []),
+                                     publisher_pdf_url=fields.get("publisher_pdf_url"))
             elif key == "fulltext_html":
                 validate_fulltext_html(value, publication, fields.get("fulltext_pdf"))
             elif key == "fulltext_text":
@@ -497,8 +519,9 @@ def render_ris(record):
     else:
         if record.get("publisher_pdf_url"):
             lines.append(f"L1  - {record['publisher_pdf_url']}")
-        if record.get("pmcid"):
-            lines.append(f"L2  - https://pmc.ncbi.nlm.nih.gov/articles/{record['pmcid']}/")
+    pdf = record.get("fulltext_pdf")
+    if record.get("pmcid") and (not pdf or pdf["url"] == record.get("publisher_pdf_url")):
+        lines.append(f"L2  - https://pmc.ncbi.nlm.nih.gov/articles/{record['pmcid']}/")
     if record.get("fulltext_text"):
         lines.append(f"L2  - {record['fulltext_text']['url']}")
         lines.append("N1  - Archived publisher article text; see source header for version and capture scope.")
