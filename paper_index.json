@@ -469,6 +469,17 @@
           "Discussion: why confidence alone may not establish sufficient evidence for a clinical prediction.",
           "Research agenda: intended-use-specific testing of missing inputs, temporal staleness and deferral pathways."
         ]
+      },
+      "fulltext_text": {
+        "url": "https://drgezhang.com/assets/fulltext/medd-100004-publisher-text-20261026.txt",
+        "doi": "10.1016/j.medd.2026.100004",
+        "version": "publisher_html_text_extract",
+        "content_type": "text/plain",
+        "source_url": "https://www.sciencedirect.com/science/article/pii/S3117928226000044",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "df920374d7dc4636fa138020ab7ccb14658af8e61abafc1c3fd0c242aceb2771",
+        "captured_at": "2026-10-26T08:48:14Z",
+        "scope": "Article wording, table cells, captions and references; figure artwork and complete affiliation overlays were not captured."
       }
     },
     {

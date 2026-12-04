@@ -4,7 +4,7 @@ import html
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -19,7 +19,7 @@ ENHANCEMENT_FIELDS = {
     "publication_date", "journal_abbrev", "issn", "eissn", "volume", "issue",
     "first_page", "last_page", "article_number", "publisher", "pmid", "pmcid",
     "verified_sources", "online_publication_date", "ris_authors", "ris_article_locator",
-    "fulltext_pdf", "fulltext_html", "publisher_pdf_url", "official_abstract", "highwire_article_locator",
+    "fulltext_pdf", "fulltext_html", "fulltext_text", "publisher_pdf_url", "official_abstract", "highwire_article_locator",
 }
 PLACEHOLDERS = {"unknown", "n/a", "pending", "0", "null", "none", "-", "not available"}
 EXPORT_SUFFIXES = (".bib", ".ris", ".csl.json")
@@ -113,6 +113,51 @@ def validate_fulltext_html(value, publication, pdf):
         raise ValueError("Hosted manuscript text differs from its reviewed HTML bytes.")
 
 
+def validate_fulltext_text(value, publication, verified_sources):
+    """Expose an existing licensed publisher-text extract without relabeling it HTML."""
+    required = {"url", "doi", "version", "content_type", "source_url",
+                "license_url", "sha256", "captured_at", "scope"}
+    if (not isinstance(value, dict) or set(value) != required
+            or any(not isinstance(text, str) or not text.strip() for text in value.values())):
+        raise ValueError("Publisher text requires explicit identity, format and provenance.")
+    site = load_site_config()["site_url"].rstrip("/")
+    url = urlparse(value["url"])
+    source = urlparse(value["source_url"])
+    doi = norm_doi(publication["doi"])
+    if (publication.get("type") not in JOURNAL_PUBLICATION_TYPES
+            or value["doi"] != doi or value["version"] != "publisher_html_text_extract"
+            or value["content_type"] != "text/plain"
+            or value["license_url"] != "https://creativecommons.org/licenses/by/4.0/"
+            or not value["url"].startswith(site + "/assets/fulltext/")
+            or not re.fullmatch(r"/assets/fulltext/[A-Za-z0-9._-]+\.txt", url.path)
+            or url.query or url.fragment or url.username or url.password
+            or source.scheme != "https" or not source.hostname
+            or source.username or source.password
+            or not re.fullmatch(r"[0-9a-f]{64}", value["sha256"])):
+        raise ValueError("Publisher text must retain its verified DOI, text format, licence and source.")
+    if not {value["url"], value["source_url"], value["license_url"],
+            f"https://doi.org/{doi}"}.issubset(verified_sources):
+        raise ValueError("Publisher text requires DOI, source, text and licence references.")
+    try:
+        captured = datetime.strptime(value["captured_at"], "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError as exc:
+        raise ValueError("Publisher text capture time must be a UTC timestamp.") from exc
+    asset = (ROOT / url.path.lstrip("/")).resolve()
+    if not asset.is_relative_to((ROOT / "assets" / "fulltext").resolve()):
+        raise ValueError("Publisher text asset must remain in the public fulltext directory.")
+    raw = asset.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != value["sha256"]:
+        raise ValueError("Publisher text differs from the reviewed bytes.")
+    text = raw.decode("utf-8")
+    if (not text.startswith("ARCHIVED PUBLISHER ARTICLE TEXT\n")
+            or f"Formal DOI: https://doi.org/{doi}\n" not in text
+            or f"Publisher source: {value['source_url']}\n" not in text
+            or f"License: CC BY 4.0 — {value['license_url']}\n" not in text
+            or captured.strftime("%d %B %Y, %H:%M:%S UTC.") not in text
+            or "--- BEGIN ARCHIVED ARTICLE TEXT ---" not in text):
+        raise ValueError("Publisher text header does not confirm the same source, licence and capture.")
+
+
 def load_citation_metadata(publications, path=CITATION_METADATA_PATH):
     """Validate optional, DOI-keyed bibliographic enhancements against public master."""
     path = Path(path)
@@ -154,6 +199,8 @@ def load_citation_metadata(publications, path=CITATION_METADATA_PATH):
                 validate_fulltext_pdf(value, publication, fields.get("verified_sources", []))
             elif key == "fulltext_html":
                 validate_fulltext_html(value, publication, fields.get("fulltext_pdf"))
+            elif key == "fulltext_text":
+                validate_fulltext_text(value, publication, fields.get("verified_sources", []))
             elif key == "publisher_pdf_url":
                 publisher_pdf = urlparse(_verified_text(value, f"{doi} publisher PDF URL"))
                 site_host = urlparse(load_site_config()["site_url"]).hostname
@@ -452,6 +499,9 @@ def render_ris(record):
             lines.append(f"L1  - {record['publisher_pdf_url']}")
         if record.get("pmcid"):
             lines.append(f"L2  - https://pmc.ncbi.nlm.nih.gov/articles/{record['pmcid']}/")
+    if record.get("fulltext_text"):
+        lines.append(f"L2  - {record['fulltext_text']['url']}")
+        lines.append("N1  - Archived publisher article text; see source header for version and capture scope.")
     lines.extend([
         f"DO  - {record['doi']}",
         f"UR  - {record['doi_url']}",

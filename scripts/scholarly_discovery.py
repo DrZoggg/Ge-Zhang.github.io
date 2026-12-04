@@ -173,6 +173,8 @@ def citation_head(record):
     links = [f'<link rel="cite-as" href="{html.escape(record["doi_url"], quote=True)}">']
     for mime, suffix in MIME_SUFFIXES.items():
         links.append(f'<link rel="alternate" type="{mime}" href="../citations/{record["id"]}{suffix}">')
+    if text := record.get('fulltext_text'):
+        links.append(f'<link rel="alternate" type="text/plain" href="{html.escape(text["url"], quote=True)}">')
     return '\n'.join(links)
 
 
@@ -184,6 +186,7 @@ def index_fields(item, record, content, abstract, site_url, identifiers=None):
     registry_fields = {}
     fulltext_pdf = (record or {}).get('fulltext_pdf')
     fulltext_html = (record or {}).get('fulltext_html')
+    fulltext_text = (record or {}).get('fulltext_text')
     publisher_pdf_url = (record or {}).get('publisher_pdf_url')
     if context := identifiers.get('trial_registry_context'):
         reported = (v2 or {}).get('provenance', {}).get('trial_registration', '')
@@ -214,6 +217,7 @@ def index_fields(item, record, content, abstract, site_url, identifiers=None):
                'publisher_accepted_manuscript', 'version_of_record',
            } else {}),
         **({'fulltext_html': fulltext_html} if fulltext_html else {}),
+        **({'fulltext_text': fulltext_text} if fulltext_text else {}),
         **({'publisher_pdf_url': publisher_pdf_url} if publisher_pdf_url else {}),
         **registry_fields,
     }
