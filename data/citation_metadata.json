@@ -950,8 +950,17 @@
       "publisher_pdf_url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
       "verified_sources": [
         "https://accscience.com/journal/IJB/9/4/10.18063/ijb.740",
-        "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf"
-      ]
+        "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
+        "https://doi.org/10.18063/ijb.740",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "fulltext_pdf": {
+        "url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
+        "source_url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
+        "sha256": "b06250e4389b8fa3a7697a95c96b65c9dd6c42df53bb792b14896beb155883d3",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "version": "version_of_record"
+      }
     },
     "10.1111/odi.70054": {
       "publication_date": "2026-01",
