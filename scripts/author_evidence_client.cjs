@@ -15,7 +15,7 @@ const {createEngine} = require('../assets/evidence-search.js');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://drgezhang.com';
 const PATHS = {questions:'research/questions.json', search:'assets/evidence-search.json'};
-const MAX_BYTES = 2 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const TIMEOUT_MS = 15000;
 const RETRY_DELAY_MS = 250;
 const MAX_RETRY_BODY_BYTES = 8192;
@@ -62,7 +62,7 @@ function loadLocal(root = ROOT) {
   const data = {}, datasets = {};
   for (const [key, relative] of Object.entries(PATHS)) {
     const bytes = fs.readFileSync(path.join(root, relative));
-    if (bytes.length > MAX_BYTES) throw Error('Local dataset exceeds 2 MiB: ' + relative);
+    if (bytes.length > MAX_BYTES) throw Error('Local dataset exceeds 4 MiB: ' + relative);
     const text = new TextDecoder('utf-8', {fatal:true}).decode(bytes);
     data[key] = parseDataset(text, relative);
     datasets[key] = {source:relative, sha256_lf:digest(text), mode:'local_snapshot'};
@@ -169,7 +169,7 @@ async function fetchDataset(relative, fetchImpl = globalThis.fetch) {
   if (response.url !== url || new URL(response.url).origin !== ORIGIN) throw Error('Unexpected public export URL');
   if (!/^application\/json(?:;|$)/i.test(response.headers.get('content-type') || '')) throw Error('Public export is not JSON');
   const declared = Number(response.headers.get('content-length'));
-  if (Number.isFinite(declared) && declared > MAX_BYTES) throw Error('Public export exceeds 2 MiB');
+  if (Number.isFinite(declared) && declared > MAX_BYTES) throw Error('Public export exceeds 4 MiB');
   if (!response.body) throw Error('Public export has no body');
   const reader = response.body.getReader();
   const chunks = [];
@@ -179,7 +179,7 @@ async function fetchDataset(relative, fetchImpl = globalThis.fetch) {
       const {done, value} = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > MAX_BYTES) { await reader.cancel(); throw Error('Public export exceeds 2 MiB'); }
+      if (size > MAX_BYTES) { await reader.cancel(); throw Error('Public export exceeds 4 MiB'); }
       chunks.push(value);
     }
   } finally { reader.releaseLock(); }
@@ -592,12 +592,16 @@ function createClient(questions, searchCorpus, retrieval = {}) {
     const format = hit => {
       const work = workByUrl.get(hit.url.split('#')[0]);
       const qa = qaByUrl.get(hit.url);
-      return {id:qa ? qa.id : work ? work.id : null, record_kind:qa ? 'reviewed_question' : work ? 'work' : 'guide',
+      return {id:qa ? qa.id : work ? work.id : null,
+        record_kind:qa ? 'reviewed_question' : work ? 'work' : hit.result_kind,
         title:hit.title, doi:hit.doi || null, publication_type:work ? work.type : null,
         evidence_status:work ? work.evidence_status : null, evidence_unit:work ? evidenceUnit(work) : null,
         url:hit.url, matched_section:hit.category, matched_text:hit.text,
         limitation:Boolean(hit.limitation), match_group:hit.matchGroup,
         fetch_context_available:Boolean(work),
+        ...(hit.result_kind === 'resource' ? {resource_type:hit.resource_type,
+          parent_url:hit.parent_url, source_doi:hit.source_doi || null} : {}),
+        ...(hit.resultContext?.length ? {result_context:clone(hit.resultContext)} : {}),
         ...(hit.queryCoverage ? {query_coverage:{...clone(hit.queryCoverage),
           interpretation:'Partial lexical matching only. Unmatched terms may include a different entity or intervention; verify them before using this record. Matched terms do not validate the query premise. This is not entity recognition, semantic coverage or proof that absent terms are scientifically false.'}} : {})};
     };
@@ -608,7 +612,7 @@ function createClient(questions, searchCorpus, retrieval = {}) {
       broader_related:result.broaderRelated.slice(0,limit).map(format),
       total_best_matches:result.bestMatches.length, total_broader_related:result.broaderRelated.length,
       content_version:retrieval,
-      context_requirement:'Use fetch with a returned stable ID to retain the full paper identity, scope, limitations and encoded locators. A guide with null ID is navigation, not another research study.'});
+      context_requirement:'Use fetch with a returned stable ID to retain the full paper identity, scope, limitations and encoded locators. Guides and resources with null IDs provide navigation to source-linked materials; formal citations use the original papers.'});
   }
   return {search:searchRecords, fetch:fetchRecord};
 }

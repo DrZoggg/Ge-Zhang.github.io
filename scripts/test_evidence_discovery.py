@@ -64,10 +64,22 @@ def check():
             assert 'paper_status_label' not in d
     from research_guides import urls as guide_urls
     assert {d['url'].split('#')[0] for d in guides} == set(guide_urls()) and all(d['doi']=='' for d in guides)
+    assert {d['url'] for d in guides if d['category']=='Title'} == set(guide_urls())
+    resources = [d for d in data['documents'] if d['result_kind']=='resource']
+    assert resources and all(d['doi']=='' and d['parent_url'] for d in resources)
+    evidence_urls = {d['url'] for d in resources if d.get('source_doi')}
+    assert len(evidence_urls) == len(content)
+    from urllib.parse import urljoin
+    assert evidence_urls == {urljoin(p['paper_url'], '/assets/evidence/'+p['slug']+'.csv')
+                             for p in public if p.get('paper_geo_status')=='v2'}
     for d in data['documents']:
         u = urlsplit(d['url'])
         page = (ROOT / u.path.lstrip('/')).read_text(encoding='utf-8')
         assert not u.fragment or f'id="{u.fragment}"' in page
+        if d.get('parent_url'):
+            parent = urlsplit(d['parent_url'])
+            context = (ROOT / parent.path.lstrip('/')).read_text(encoding='utf-8')
+            assert not parent.fragment or f'id="{parent.fragment}"' in context
     withdrawn = [p for p in load_master() if is_withdrawn(p)]
     assert not any(d['doi'] == p.get('doi') for d in data['documents'] for p in withdrawn)
     page = (ROOT / 'publications.html').read_text(encoding='utf-8')

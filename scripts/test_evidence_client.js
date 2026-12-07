@@ -146,6 +146,16 @@ async function run() {
   const found=client.search(exact.question);
   assert(found.best_matches.some(hit=>hit.id===exact.id));
   assert.equal(found.query_transmitted_to_source,false);assert.equal(found.natural_discovery_proven,false);
+  const worksheet=client.search('compare heart failure model validation cohorts worksheet');
+  const resource=worksheet.broader_related.find(hit=>hit.url.endsWith('cardiovascular-prediction-evidence.worksheet.csv'));
+  assert.equal(resource.record_kind,'resource');
+  assert.equal(resource.doi,null);
+  assert.equal(resource.fetch_context_available,false);
+  assert(resource.parent_url.endsWith('#model-evaluation-task-workspace'));
+  assert(resource.result_context.length);
+  const tables=client.search('vascular bioprinting bioinks evidence table csv');
+  assert(tables.broader_related.some(hit=>hit.record_kind==='resource'
+    && hit.source_doi==='10.18063/ijb.740' && hit.parent_url.endsWith('doi-10-18063-ijb-740.html')));
   const paraphrase=client.search('What happened after knocking down SYNE1 in CRC cells?');
   assert(paraphrase.broader_related.some(hit=>hit.id==='doi-10-1038-s41698-026-01699-1--qa-6'));
   const partial=client.search('KIF13B KCTD10 KLF4 vascular smooth muscle coveragefixtureunseen');
@@ -224,6 +234,9 @@ async function run() {
   function routeFixture(overrides) {
     const fixture=structuredClone(catalog),work=fixture.works.find(w=>w.id==='aihflevel');
     delete work.openalex_id;
+    // These route cases intentionally replace provenance. Clear the optional
+    // provenance-bound routes as well, so each case isolates its stated field.
+    delete work.publisher_pdf_url; delete work.fulltext_pdf; delete work.fulltext_html;
     Object.assign(work,{pmid:null,pmcid:null,publisher_url:null,provenance:null},overrides);
     const packet=createClient(fixture,loaded.search).fetch('aihflevel--qa-3');sourceRouteCases++;
     assert.equal(packet.publication.doi,hf.publication.doi);
@@ -467,7 +480,7 @@ async function run() {
   wrongLicense.works.find(work=>work.id===cardiacId).fulltext_pdf.license_url='https://example.org/license';
   const unlicensed=createClient(wrongLicense,loaded.search).fetch(cardiacId);
   assert.deepEqual(unlicensed.primary_sources.reading_routes,cardiac.primary_sources.reading_routes.slice(0,1));
-  assert.equal(unlicensed.primary_sources.metadata_issues[0].reason,'invalid_same_work_licensed_accepted_manuscript');
+  assert(unlicensed.primary_sources.metadata_issues.some(issue=>issue.reason==='invalid_same_work_licensed_accepted_manuscript'));
   const ctmId = 'doi-10-1002-ctm2-70900';
   const ctm = client.fetch(ctmId);
   const ctmRoutes = ctm.primary_sources.reading_routes;

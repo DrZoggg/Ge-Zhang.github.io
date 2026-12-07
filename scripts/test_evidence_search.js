@@ -59,4 +59,32 @@ assert(!drugPremise.some(hit => hit.doi === '10.1002/mdr2.70052'));
 // Natural wording must retain the original reviewed-answer route.
 assert(search('What happened after knocking down SYNE1 in CRC cells?')
   .some(hit => hit.url === 'https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#qa-6'));
+
+// A missing DOI must not remove an existing guide or research resource from
+// ordinary lexical retrieval. Object identity follows each stable destination.
+const pah = 'https://drgezhang.com/research/pulmonary-hypertension-cell-state-evidence.html';
+assert(search('pulmonary hypertension endothelial cell state').some(hit => hit.url.split('#')[0] === pah));
+assert.equal(search('Pulmonary hypertension: four roles for cell-state evidence')[0].url, pah);
+const worksheet = 'https://drgezhang.com/research/cardiovascular-prediction-evidence.worksheet.csv';
+assert(search('compare heart failure model validation cohorts worksheet')
+  .some(hit => hit.result_kind === 'resource' && hit.url === worksheet));
+for (const guide of corpus.documents.filter(d => d.result_kind === 'guide' && d.category === 'Title')) {
+  assert(search(guide.text).some(hit => hit.url.split('#')[0] === guide.url), guide.url);
+}
+for (const paper of publications) {
+  assert(search(paper.title).some(hit => hit.result_kind === 'paper'
+    && hit.url.split('#')[0] === paper.paper_url), paper.paper_url);
+}
+assert(search('cancer omics validation cohort worksheet')
+  .some(hit => hit.url.endsWith('/cancer-omics-validation.worksheet.csv')));
+assert(search('vascular bioprinting bioinks evidence table csv')
+  .some(hit => hit.result_kind === 'resource' && hit.source_doi === '10.18063/ijb.740'));
+assert.equal(search('quantum entanglement satellite encryption').length, 0);
+const independentObjects = createEngine(MiniSearch, {documents:[
+  {...fixture(1, '10.1000/shared', 'Shared comparison title'), result_kind:'paper'},
+  {...fixture(2, '', 'Shared comparison title'), result_kind:'guide', url:'https://example.test/guide'},
+  {...fixture(3, '', 'Shared comparison title'), result_kind:'resource', url:'https://example.test/table.csv'},
+]});
+assert.equal(independentObjects('Shared comparison title').length, 3);
+assert(corpus.documents.filter(d => d.result_kind === 'resource').every(d => !d.doi && d.parent_url));
 console.log(`SEARCH PASS: official MiniSearch, DOI, Unicode, limitations, direct reviewed answer anchors; ${publications.length} public records`);

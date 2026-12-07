@@ -2825,7 +2825,7 @@ def build_site():
         ROOT / "assets/evidence-search.json",
         json.dumps(search_corpus(ROOT, public_items, {
             norm_doi(content["doi"]): content for content in deep_contents.values() if content
-        }), ensure_ascii=False, indent=2) + "\n",
+        }), ensure_ascii=False, separators=(',', ':')) + "\n",
     )
     html_changed[publications_url] = write_public_html_if_changed(
         ROOT / "publications.html", render_publications_page(
