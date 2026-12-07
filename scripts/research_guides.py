@@ -817,8 +817,10 @@ def comparison_search_documents(root, start):
     """Append guide navigation without renumbering existing paper/QA records."""
     docs = []
     research_uses = []
+    packets = []
     for data in load_comparisons(root):
         packet = comparison_packet(data, root)
+        packets.append(packet)
         if packet.get('research_use'):
             research_uses.append((packet, packet['research_use']))
         for s in packet['studies']:
@@ -834,6 +836,30 @@ def comparison_search_documents(root, start):
                      'title':packet['title'], 'category':'Research-use answer',
                      'text':use['question']+'\n'+use['answer'],
                      'url':packet['canonical_url']+'#'+use['id'], 'limitation':False})
+    # Append object identities after the established passage IDs. A guide title
+    # and purpose must be searchable even when no selected Q&A repeats them.
+    for packet in packets:
+        url = packet['canonical_url']
+        for category, key in [('Title', 'title'), ('Research question', 'question'),
+                              ('Guide scope', 'scope'), ('Reading rule', 'reading_rule')]:
+            docs.append({'id':start+len(docs), 'result_kind':'guide', 'doi':'',
+                         'title':packet['title'], 'category':category, 'text':packet[key],
+                         'url':url, 'limitation':False})
+        use = packet.get('research_use', {})
+        workspace = use.get('task_workspace')
+        if not workspace:
+            continue
+        parent = url + '#' + use['id'] + '-task-workspace'
+        for suffix, label in [('worksheet.csv', 'Completed worksheet (CSV)'),
+                              ('blank.csv', 'Blank worksheet (CSV)')]:
+            target = url[:-5] + '.' + suffix
+            for category, value in [('Title', workspace['title'] + ' — ' + label),
+                                     ('Resource purpose', workspace['intro']),
+                                     ('Resource contents', '\n'.join(c['label'] for c in workspace['columns']))]:
+                docs.append({'id':start+len(docs), 'result_kind':'resource', 'doi':'',
+                             'title':workspace['title'] + ' — ' + label,
+                             'category':category, 'text':value, 'url':target,
+                             'parent_url':parent, 'resource_type':label, 'limitation':False})
     return docs
 
 

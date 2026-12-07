@@ -63,9 +63,20 @@ async function main() {
   assert.equal(observed.size, publications.length);
   assert.equal(ui.fetches(), 1, 'Corpus and actual engine are reused across input events');
   const guideCards = await ui.query('DCM-HF circulating biomarkers');
-  const guides = guideCards.filter(c => c.textContent.includes('Guide — selected evidence comparison; not a research article.'));
+  const guides = guideCards.filter(c => c.textContent.includes('Research guide — source-linked evidence comparison'));
   assert(guides.length);
   assert(guides.every(c => badges(c).length === 0));
+  const worksheets = await ui.query('compare heart failure model validation cohorts worksheet');
+  const completed = worksheets.find(c => c.textContent.includes('Completed worksheet (CSV) — research resource'));
+  assert(completed, 'Existing worksheets participate in ordinary natural-language retrieval');
+  assert(descendants(completed).some(n => n.href?.endsWith('cardiovascular-prediction-evidence.worksheet.csv')));
+  assert(descendants(completed).some(n => n.href?.endsWith('#model-evaluation-task-workspace')));
+  assert.equal(badges(completed).length, 0, 'A worksheet is distinct from a formal paper');
+  const tables = await ui.query('vascular bioprinting bioinks evidence table csv');
+  const table = tables.find(c => c.textContent.includes('Study-level evidence table (CSV) — research resource'));
+  assert(table);
+  assert.match(table.textContent, /Study-level author-maintained evidence summary/);
+  assert(descendants(table).some(n => n.href === 'https://doi.org/10.18063/ijb.740'));
   const magnesium = (await ui.query('magnesium stent endothelialization'))
     .find(c => c.textContent.includes('10.1016/j.jma.2023.05.007'));
   assert(magnesium, 'The existing magnesium result is retained');

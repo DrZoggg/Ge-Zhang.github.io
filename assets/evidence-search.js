@@ -3,24 +3,28 @@
   'use strict';
   const normalize = (value) => String(value).normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase();
   const doiOf = (value) => normalize(value).replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/u, '');
+  const objectKey = document => document.result_kind === 'paper' && document.doi
+    ? 'paper:' + doiOf(document.doi)
+    : document.result_kind + ':' + document.url.split('#')[0];
   const fallbackAliases = {hf:['hf','heart','failure'], dcm:['dcm','dilated','cardiomyopathy'], aaa:['aaa','abdominal','aortic','aneurysm'], vsmc:['vsmc','vascular','smooth','muscle'], ev:['ev','extracellular','vesicle','vesicles'], mirna:['mirna','microrna','micro','rna'], ici:['ici','immune','checkpoint','inhibitor'], crc:['crc','colorectal','cancer'], hcc:['hcc','hepatocellular','carcinoma']};
   const fallbackStop = new Set(['a','an','and','are','as','at','be','by','can','do','does','for','from','how','in','is','of','on','or','the','their','these','this','to','what','which','with','within','that','those','were','was','using','use','used','study','studies','evidence','analysis','associated','association','research','based']);
   const fallbackGeneric = new Set(['disease','model','models','patient','patients','clinical','biomarker','biomarkers','inflammation','inflammatory','cell','cells','human','molecular','risk','outcomes','prediction','prognosis','mechanism','mechanisms','data']);
   const fallbackGroups = (query) => String(query).toLowerCase().replace(/[\-/–—_]+/gu,' ').match(/[a-z0-9]+/gu)?.filter(t => !fallbackStop.has(t)).map(t => ({raw:t, terms:new Set(fallbackAliases[t] || [t])})) || [];
   const fallbackWeights = {Title:8, 'Research question':6, 'Research & review context':5, Concepts:4, 'Key finding':3.2, 'Evidence summary':3, 'Citation use case':2.5, 'Evidence scope — supports':1, Limitations:0.4, 'Limitations — does not establish':0.4};
   function createBaselineEngine(MiniSearch, data) {
-    const index = new MiniSearch({fields: ['text'], storeFields: ['title', 'doi', 'url', 'category', 'text', 'limitation', 'result_kind', 'paper_status_label'],
+    const index = new MiniSearch({fields: ['text'], storeFields: ['title', 'doi', 'url', 'category', 'text', 'limitation', 'result_kind', 'paper_status_label', 'resource_type', 'parent_url', 'source_doi'],
       processTerm: normalize, searchOptions: {fuzzy: false, prefix: false, combineWith: 'AND'}});
     index.addAll(data.documents);
     const exactQuestions = new Map(data.documents
       .filter(d => d.result_kind === 'paper' && d.category === 'Q&A')
       .map(d => [normalize(d.text.split('\n')[0]), d]));
     const papers = new Map();
-    data.documents.filter(d => d.result_kind === 'paper' && d.doi).forEach(d => {
-      const paper = papers.get(d.doi) || {doi:d.doi, title:d.title, url:d.url, fields:{}, sections:[]};
+    data.documents.forEach(d => {
+      const key = objectKey(d);
+      const paper = papers.get(key) || {doi:d.doi, title:d.title, url:d.url, fields:{}, sections:[]};
       paper.fields[d.category] = (paper.fields[d.category] || '') + ' ' + d.text;
       paper.sections.push(d);
-      papers.set(d.doi, paper);
+      papers.set(key, paper);
     });
     // Corpus-specific words must not disappear when a whole-paper fallback
     // relaxes coverage. Count works, not repeated sections or representations.
@@ -31,7 +35,7 @@
       normalize((paper.fields.Title || '') + ' ' + (paper.fields.Concepts || ''))
         .split(/[^a-z0-9]+/u).forEach(token => topicalTokens.add(token));
     });
-    const dedupe = hits => { const seen = new Set(); return hits.filter(h => { const key = h.doi || h.title; if (seen.has(key)) return false; seen.add(key); return true; }); };
+    const dedupe = hits => { const seen = new Set(); return hits.filter(h => { const key = objectKey(h); if (seen.has(key)) return false; seen.add(key); return true; }); };
     const fallback = query => {
       const groups = fallbackGroups(query), rows = [];
       const anchors = groups.map(group => group.raw).filter(token =>
@@ -348,11 +352,12 @@ function createEngine(MiniSearch,data,options={}){
  const groups=query=>[...new Set(tokens(query))].filter(raw=>process(raw)).map(raw=>({raw,key:process(raw),terms:new Set((ALIASES[raw]||[raw]).map(process).filter(Boolean))}));
  const genericTerms=new Set([...GENERIC].map(process));
  const records=data.documents.map(d=>({...d,question:d.category==='Q&A'?d.text.split('\n')[0]:'',answer:d.category==='Q&A'?d.text.split('\n').slice(1).join('\n'):'',body:d.category==='Q&A'?'':d.text}));
- const index=new MiniSearch({fields:['question','answer','title','body'],storeFields:['title','doi','url','category','text','limitation','result_kind','paper_status_label'],tokenize:tokens,processTerm:process,searchOptions:{combineWith:'OR',fuzzy:false,prefix:false,boost:{question:3,answer:1.4,title:.45,body:1}}});
+ const index=new MiniSearch({fields:['question','answer','title','body'],storeFields:['title','doi','url','category','text','limitation','result_kind','paper_status_label','resource_type','parent_url','source_doi'],tokenize:tokens,processTerm:process,searchOptions:{combineWith:'OR',fuzzy:false,prefix:false,boost:{question:3,answer:1.4,title:.45,body:1}}});
  index.addAll(records);
  const papers=new Map();const frequency=new Map();const topicTokens=new Set();
- records.filter(d=>d.doi&&d.result_kind==='paper').forEach(d=>{
-  let p=papers.get(d.doi);if(!p){p={docs:[],tokens:new Set(),identifiers:new Set(),fieldTokens:new Map()};papers.set(d.doi,p);}
+ records.forEach(d=>{
+  const key=objectKey(d);
+  let p=papers.get(key);if(!p){p={docs:[],tokens:new Set(),identifiers:new Set(),fieldTokens:new Map()};papers.set(key,p);}
   p.docs.push(d);const ts=tokens(d.text).map(process).filter(Boolean);ts.forEach(t=>p.tokens.add(t));
   specificIdentifiers(d.text).forEach(t=>p.identifiers.add(t));
   const ct=p.fieldTokens.get(d.category)||new Set();ts.forEach(t=>ct.add(t));p.fieldTokens.set(d.category,ct);
@@ -370,7 +375,7 @@ function createEngine(MiniSearch,data,options={}){
    // ordering and top-k; rejected candidates are not replaced with lower ranks.
    if(response.broaderRelated?.length){
     const effective=typeof adapted==='string'?adapted:adapted?.query||original;
-    const assessed=response.broaderRelated.map(hit=>({hit,assessment:assessTopic(groups(effective),papers.get(hit.doi),effective)}));
+    const assessed=response.broaderRelated.map(hit=>({hit,assessment:assessTopic(groups(effective),papers.get(objectKey(hit)),effective)}));
     const rejected=assessed.filter(row=>!row.assessment.passes);
     if(rejected.length){
      response=envelope(response.bestMatches||[],assessed.filter(row=>row.assessment.passes).map(row=>row.hit));
@@ -383,6 +388,12 @@ function createEngine(MiniSearch,data,options={}){
    for(const hit of response){
     const context=(data.work_contexts||{})[doiOf(hit.doi||'')];
     if(hit.result_kind==='paper'&&context)hit.studyContext=context;
+    if(hit.result_kind!=='paper'){
+     const docs=papers.get(objectKey(hit))?.docs||[];
+     const purpose=docs.find(d=>['Guide scope','Scope','Resource purpose'].includes(d.category));
+     const design=docs.find(d=>d.category==='Study design');
+     hit.resultContext=[purpose?.text,design?.text].filter(Boolean);
+    }
    }
    return response;
   };
@@ -401,12 +412,12 @@ function createEngine(MiniSearch,data,options={}){
   const queryTerms=[...new Set(gs.flatMap(g=>[...g.terms]))].join(' ');
   const hits=index.search(queryTerms);
   const ranked=[];
-  for(const [doi,p] of papers){
+  for(const [key,p] of papers){
    if(anchors.some(a=>!p.tokens.has(a)))continue;
    const matching=gs.filter(g=>[...g.terms].some(t=>p.tokens.has(t)));
    const info=gs.filter(g=>!genericTerms.has(g.key));const matchedInfo=info.filter(g=>[...g.terms].some(t=>p.tokens.has(t)));
    if(matchedInfo.length<2||matchedInfo.length/Math.max(1,info.length)<.55)continue;
-   const passageHits=hits.filter(h=>h.doi===doi);
+   const passageHits=hits.filter(h=>objectKey(h)===key);
    if(!passageHits.length)continue;
    const topicalStrength=matching.reduce((sum,g)=>sum+Math.log(1+papers.size/(frequency.get(g.key)||papers.size)),0);
    // Work selection is based on original body/identity, not adding facts.
@@ -422,7 +433,7 @@ function createEngine(MiniSearch,data,options={}){
     if(qaInfo.length>=2&&questionInfo.length>=1&&bestQa.score>=chosen.score*.55)chosen=bestQa;
    }
    const evaluated=[...new Set(gs.map(g=>g.raw))];
-   ranked.push({...chosen,doi,score,matchGroup:'broader',queryCoverage:{basis:'Whole-work indexed lexical view; stop words, disclosed acronym aliases and optional word-form normalization. Not semantic entailment or evidence strength.',evaluated_query_terms:evaluated,matched_query_terms:matching.map(g=>g.raw),unmatched_query_terms:evaluated.filter(t=>!matching.some(g=>g.raw===t))},retrievalMethod:mode, ...(adapted?{queryAdaptation:adapted}: {})});
+   ranked.push({...chosen,score,matchGroup:'broader',queryCoverage:{basis:'Whole-work indexed lexical view; stop words, disclosed acronym aliases and optional word-form normalization. Not semantic entailment or evidence strength.',evaluated_query_terms:evaluated,matched_query_terms:matching.map(g=>g.raw),unmatched_query_terms:evaluated.filter(t=>!matching.some(g=>g.raw===t))},retrievalMethod:mode, ...(adapted?{queryAdaptation:adapted}: {})});
   }
   ranked.sort((a,b)=>b.score-a.score);
   return complete(envelope([],ranked.slice(0,3)));
@@ -475,12 +486,23 @@ function createEngine(MiniSearch,data,options={}){
       groups.forEach(([label, papers]) => { if (!papers.length) return; results.append(node('h2', label)); papers.forEach(hit => {
         const card = node('article', ''); card.className = 'evidence-search-result';
         const heading = node('h3', ''); const link = node('a', hit.title); link.href = hit.url; heading.append(link); card.append(heading);
-        const record = node('p', hit.result_kind === 'guide' ? 'Guide — selected evidence comparison; not a research article.' : 'Research record');
+        const label = hit.result_kind === 'guide' ? 'Research guide — source-linked evidence comparison'
+          : hit.result_kind === 'resource' ? hit.resource_type + ' — research resource' : 'Research record';
+        const record = node('p', label);
         if (hit.result_kind === 'paper' && hit.paper_status_label) {
           const badge = node('span', hit.paper_status_label); badge.className = 'badge pub-status';
           record.append(' ', badge);
         }
         card.append(record);
+        (hit.resultContext || []).forEach(text => card.append(node('p', text)));
+        if (hit.parent_url) {
+          const context = node('p', ''); const link = node('a', 'Open evidence context and sources');
+          link.href = hit.parent_url; context.append(link); card.append(context);
+        }
+        if (hit.source_doi) {
+          const source = node('p', 'Formal paper citation '); const link = node('a', hit.source_doi);
+          link.href = 'https://doi.org/' + hit.source_doi; source.append(link); card.append(source);
+        }
         if (hit.studyContext) {
           const context = hit.studyContext;
           const details = node('dl', ''); details.className = 'evidence-search-study-context';

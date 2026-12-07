@@ -3,6 +3,7 @@ import html
 import json
 import re
 from html.parser import HTMLParser
+from urllib.parse import urljoin
 
 UI_START = '<!-- EVIDENCE_UI_START -->'
 UI_END = '<!-- EVIDENCE_UI_END -->'
@@ -83,6 +84,7 @@ def navigation_html(root, items):
 
 def search_corpus(root, items, contents):
     """Each document is a visible field/section, preserving negative-field context."""
+    from evidence_reuse import EXPORT_NOTICE
     documents = []
     discovery_documents = []
     work_contexts = {}
@@ -158,4 +160,27 @@ def search_corpus(root, items, contents):
         documents.append(document)
     from research_guides import comparison_search_documents
     documents.extend(comparison_search_documents(root, len(documents)))
+    # Existing CSV exports are first-class resources with their own stable URL.
+    # Keep their source DOI separate from the identity of the author-maintained
+    # summary. Reuse the same reviewed content that generates each CSV.
+    for p in items:
+        c = contents.get(p.get('doi', '').lower())
+        if not c or c.get('version') != 2:
+            continue
+        relative = 'assets/evidence/' + p['slug'] + '.csv'
+        if not (root / relative).is_file():
+            raise ValueError('Evidence resource is missing: ' + relative)
+        fields = [('Title', p['title'] + ' — Study-level evidence table (CSV)'),
+                  ('Study design', c['study_profile']['study_design'])]
+        fields.append(('Resource purpose', EXPORT_NOTICE))
+        fields += [('Key finding', f['claim'] + '\n' + f['context'] + '\n' + f['source_locator'])
+                   for f in c['key_findings']]
+        for category, value in fields:
+            documents.append({'id':len(documents), 'result_kind':'resource', 'doi':'',
+                              'title':p['title'] + ' — Study-level evidence table (CSV)',
+                              'category':category, 'text':value,
+                              'url':urljoin(p['paper_url'], '/' + relative),
+                              'resource_type':'Study-level evidence table (CSV)',
+                              'parent_url':p['paper_url'], 'source_doi':c['doi'],
+                              'limitation':False})
     return {'version': 1, 'description': 'Visible public text for local text-relevance search; no generated answers or evidence-strength ranking.', 'documents': documents, 'work_contexts': work_contexts}
