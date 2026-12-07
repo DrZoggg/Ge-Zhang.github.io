@@ -212,6 +212,24 @@ class ScholarMetadataTests(unittest.TestCase):
         self.assertEqual([line for line in ris.splitlines() if line.startswith("L1  - ")], [f"L1  - {pdf}"])
         self.assertIn(f"UR  - https://doi.org/{item['doi']}", ris.splitlines())
 
+    def test_article_in_press_is_available_to_readers_with_its_reviewed_version(self):
+        items = load_master()
+        item = next(p for p in items if p.get("doi") == "10.1038/s41698-026-01699-1")
+        record = load_citation_metadata(items)[item["doi"]]
+        pdf = record["fulltext_pdf"]
+        self.assertEqual(pdf["version"], "article_in_press")
+        self.assertEqual(pdf["url"], record["publisher_pdf_url"])
+        page = (ROOT / "papers" / f"{item['slug']}.html").read_text(encoding="utf-8")
+        markdown = (ROOT / "papers" / f"{item['slug']}.md").read_text(encoding="utf-8")
+        ris = (ROOT / "citations" / f"{item['slug']}.ris").read_text(encoding="utf-8")
+        index = json.loads((ROOT / "paper_index.json").read_text(encoding="utf-8"))["papers"]
+        delivered = next(p for p in index if p["doi"] == item["doi"])
+        self.assertEqual(delivered["fulltext_pdf"], pdf)
+        self.assertIn(f'href="{pdf["url"]}">Publisher PDF · Article in Press</a>', page)
+        self.assertIn(f"[Publisher PDF · Article in Press]({pdf['url']})", markdown)
+        self.assertEqual(meta_contents(page, "citation_pdf_url"), [])
+        self.assertNotIn("L1  - ", ris)
+
     def test_reviewed_accepted_pdf_cannot_be_labelled_version_of_record(self):
         items=json.loads((ROOT/'publications.json').read_text(encoding='utf-8'))
         item=next(p for p in items if p.get('doi')=='10.1097/re9.0000000000000037')
