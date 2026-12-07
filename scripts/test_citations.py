@@ -245,6 +245,7 @@ PRIORITY_FIELDS = {
     },
     "10.1021/acs.jproteome.4c00522": {
         "publication_date": "2024-08-12", "volume": "23", "issue": "9",
+        "include_pdf_in_citation_metadata": False,
         "first_page": "4139", "last_page": "4150", "issn": "1535-3893",
         "eissn": "1535-3907", "pmid": "39129220",
         "pmcid": "PMC11385702", "publisher": "American Chemical Society",
