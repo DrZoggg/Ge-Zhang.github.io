@@ -1038,7 +1038,11 @@
                 "nlrp3-ici--qa-4",
                 "nlrp3-ici--qa-5"
               ],
-              "preview_question_id": "nlrp3-ici--qa-2"
+              "preview_question_id": "nlrp3-ici--qa-2",
+              "comparison_resource": {
+                "key": "model_timing_comparison",
+                "title": "ICI cardiotoxicity experiments by treatment timing and cardiac and tumor outcomes"
+              }
             }
           ]
         },

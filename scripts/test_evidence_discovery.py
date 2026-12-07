@@ -81,11 +81,18 @@ def check():
                 for source in row['links']} <= indexed
     resources = [d for d in data['documents'] if d['result_kind']=='resource']
     assert resources and all(d['doi']=='' and d['parent_url'] for d in resources)
-    evidence_urls = {d['url'] for d in resources if d.get('source_doi')}
+    evidence_urls = {d['url'] for d in resources if d['resource_type'] == 'Study-level evidence table (CSV)'}
     assert len(evidence_urls) == len(content)
     from urllib.parse import urljoin
     assert evidence_urls == {urljoin(p['paper_url'], '/assets/evidence/'+p['slug']+'.csv')
                              for p in public if p.get('paper_geo_status')=='v2'}
+    comparison_urls = {d['url'] for d in resources if d['resource_type'].startswith('Study comparison (')}
+    assert comparison_urls == {
+        'https://drgezhang.com/assets/research/nlrp3-ici-model-timing.md',
+        'https://drgezhang.com/assets/research/nlrp3-ici-model-timing.csv',
+    }
+    assert all(d['source_doi'] == '10.1136/jitc-2024-010127'
+               for d in resources if d['url'] in comparison_urls)
     for d in data['documents']:
         u = urlsplit(d['url'])
         page = (ROOT / u.path.lstrip('/')).read_text(encoding='utf-8')

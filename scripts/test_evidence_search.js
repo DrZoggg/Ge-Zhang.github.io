@@ -79,6 +79,9 @@ assert(search('cancer omics validation cohort worksheet')
   .some(hit => hit.url.endsWith('/cancer-omics-validation.worksheet.csv')));
 assert(search('vascular bioprinting bioinks evidence table csv')
   .some(hit => hit.result_kind === 'resource' && hit.source_doi === '10.18063/ijb.740'));
+const timingTable = 'https://drgezhang.com/assets/research/nlrp3-ici-model-timing.csv';
+assert(search('ICI cardiotoxicity model timing cardiac tumor endpoints')
+  .some(hit => hit.url === timingTable && hit.source_doi === '10.1136/jitc-2024-010127'));
 assert.equal(search('quantum entanglement satellite encryption').length, 0);
 const independentObjects = createEngine(MiniSearch, {documents:[
   {...fixture(1, '10.1000/shared', 'Shared comparison title'), result_kind:'paper'},
