@@ -95,6 +95,7 @@ SOURCES = {
     "10.1111/jcmm.70725": ("pmc.ncbi.nlm.nih.gov", "/articles/PMC12328994/"),
     "10.1093/eurheartj/ehaf523": ("academic.oup.com", "/eurheartj/article/46/45/4969/8212255"),
     "10.1016/j.ejphar.2023.175569": ("pubmed.ncbi.nlm.nih.gov", "/36740037/"),
+    "10.1016/j.cmpbup.2024.100164": ("www.sciencedirect.com", "/science/article/pii/S2666990024000314"),
 }
 EXCLUDED = {
     "10.1200/po.24.00089",
