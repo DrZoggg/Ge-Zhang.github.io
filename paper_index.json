@@ -1135,6 +1135,13 @@
           "Reviews separating genetic-instrument and observed serum associations in ALS biomarker research.",
           "Methodological examples of external classifier performance drop and primary-supplement significance verification."
         ]
+      },
+      "fulltext_pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12834111.1/PMC12834111.1.pdf",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12834111.1/PMC12834111.1.xml",
+        "sha256": "b139c6e005dba24968eb6dc6d3451997d3a7830bf022ecb1ee5a9dc4db816201",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "version": "version_of_record"
       }
     },
     {

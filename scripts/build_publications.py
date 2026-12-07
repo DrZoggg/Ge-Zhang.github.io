@@ -15,6 +15,7 @@ from citation_common import (
     citation_plain_text,
     citation_record,
     highwire_first_page,
+    is_pmc_archive_pdf,
     citation_skip_reason,
     load_citation_metadata,
     render_bibtex,
@@ -1959,8 +1960,11 @@ def reviewed_fulltext_pdf_label(citation_data, identifiers=None):
         return ""
     if pdf["version"] == "publisher_accepted_manuscript":
         return "Full text PDF · Accepted manuscript"
+    pmcid = citation_data.get("pmcid") or (identifiers or {}).get("pmcid")
+    if is_pmc_archive_pdf(pdf["url"], pmcid):
+        return "PMC archive PDF · Version of record"
     if (pdf["version"] == "version_of_record"
-            and not ((citation_data or {}).get("pmcid") or (identifiers or {}).get("pmcid"))):
+            and not pmcid):
         return "Full text PDF · Version of record"
     return ""
 

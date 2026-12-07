@@ -230,6 +230,27 @@ class ScholarMetadataTests(unittest.TestCase):
         self.assertEqual(meta_contents(page, "citation_pdf_url"), [])
         self.assertNotIn("L1  - ", ris)
 
+    def test_pmc_archive_pdf_keeps_the_verified_article_and_accession(self):
+        items = load_master()
+        item = next(p for p in items if p.get("doi") == "10.1016/j.isci.2025.114320")
+        data = load_citation_metadata(items)[item["doi"]]
+        pdf = data["fulltext_pdf"]
+        pmcid = data["pmcid"]
+        sources = data["verified_sources"]
+        validate_fulltext_pdf(pdf, item, sources, pmcid=pmcid)
+        with self.assertRaises(ValueError):
+            validate_fulltext_pdf(pdf, item, sources, pmcid="PMC9999999")
+        wrong_xml = {**pdf, "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12834111.2/PMC12834111.2.xml"}
+        with self.assertRaises(ValueError):
+            validate_fulltext_pdf(wrong_xml, item, [*sources, wrong_xml["source_url"]], pmcid=pmcid)
+        page = (ROOT / "papers" / f"{item['slug']}.html").read_text(encoding="utf-8")
+        markdown = (ROOT / "papers" / f"{item['slug']}.md").read_text(encoding="utf-8")
+        index = json.loads((ROOT / "paper_index.json").read_text(encoding="utf-8"))["papers"]
+        self.assertEqual(next(p for p in index if p["doi"] == item["doi"])["fulltext_pdf"], pdf)
+        self.assertIn(f'href="{pdf["url"]}">PMC archive PDF · Version of record</a>', page)
+        self.assertIn(f"[PMC archive PDF · Version of record]({pdf['url']})", markdown)
+        self.assertEqual(meta_contents(page, "citation_pdf_url"), [])
+
     def test_reviewed_accepted_pdf_cannot_be_labelled_version_of_record(self):
         items=json.loads((ROOT/'publications.json').read_text(encoding='utf-8'))
         item=next(p for p in items if p.get('doi')=='10.1097/re9.0000000000000037')

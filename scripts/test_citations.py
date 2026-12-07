@@ -16,6 +16,7 @@ from citation_common import (
     citation_record,
     citation_skip_reason,
     highwire_first_page,
+    is_pmc_archive_pdf,
     load_citation_metadata,
     render_csl_json,
     render_bibtex,
@@ -343,7 +344,7 @@ def run_tests():
     # These source handoffs have their own abstract/PDF contracts below.
     assert set(enhancements) == set(PRIORITY_FIELDS) | {
         "10.1097/re9.0000000000000037", "10.1002/ctm2.70900", "10.15212/bioi-2026-0017",
-        "10.71321/fy14v342",
+        "10.71321/fy14v342", "10.1016/j.isci.2025.114320",
     }
     by_doi = {norm_doi(item.get("doi")): item for item in public if item.get("doi")}
     for doi, expected in PRIORITY_FIELDS.items():
@@ -594,7 +595,8 @@ def test_scholarly_identifiers_in_exports(public, enhancements, config):
         assert f"DO  - {doi}" in ris and f"UR  - {record['doi_url']}" in ris
         assert csl["author"] == json.loads(render_csl_json(export))["author"]
         expected = []
-        if pmcid and not record.get("fulltext_pdf"):
+        pdf = record.get("fulltext_pdf")
+        if pmcid and (not pdf or is_pmc_archive_pdf(pdf["url"], pmcid)):
             expected.append(f"L2  - https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/")
         assert [line for line in ris if line.startswith("L2  - ")] == expected
         if record.get("fulltext_pdf") and record.get("include_pdf_in_citation_metadata", True):

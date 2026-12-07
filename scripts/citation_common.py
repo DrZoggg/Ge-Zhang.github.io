@@ -63,7 +63,16 @@ def _valid_doi(doi):
     return bool(re.fullmatch(r"10\.\d{4,9}/\S+", doi)) and doi == norm_doi(doi)
 
 
-def validate_fulltext_pdf(value, publication, verified_sources, *, publisher_pdf_url=None):
+def is_pmc_archive_pdf(url, pmcid):
+    if not pmcid or not re.fullmatch(r"PMC[0-9]+", pmcid):
+        return False
+    parsed = urlparse(url)
+    return (parsed.scheme == "https" and parsed.netloc == "pmc-oa-opendata.s3.amazonaws.com"
+            and not (parsed.query or parsed.fragment or parsed.params)
+            and re.fullmatch(rf"/({pmcid}\.[1-9][0-9]*)/\1\.pdf", parsed.path) is not None)
+
+
+def validate_fulltext_pdf(value, publication, verified_sources, *, publisher_pdf_url=None, pmcid=None):
     """Validate curated PDF provenance; external bytes are reviewed outside the build."""
     required = {"url", "source_url", "sha256", "license_url", "version"}
     if (not isinstance(value, dict) or set(value) != required
@@ -73,8 +82,12 @@ def validate_fulltext_pdf(value, publication, verified_sources, *, publisher_pdf
     target = urlparse(value["url"])
     source = urlparse(value["source_url"])
     if target.hostname != urlparse(site).hostname:
+        pmc_archive = is_pmc_archive_pdf(value["url"], pmcid)
+        archive_jats = value["url"].removesuffix(".pdf") + ".xml"
         if (publication.get("type") not in JOURNAL_PUBLICATION_TYPES
-                or value["url"] != publisher_pdf_url
+                or (value["url"] != publisher_pdf_url and not pmc_archive)
+                or (pmc_archive and (value["source_url"] != archive_jats
+                                     or value["version"] != "version_of_record"))
                 or any(url.scheme != "https" or not url.hostname or url.username or url.password
                        for url in (target, source))
                 or source.hostname == urlparse(site).hostname
@@ -83,7 +96,7 @@ def validate_fulltext_pdf(value, publication, verified_sources, *, publisher_pdf
                 or value["version"] not in {"version_of_record", "publisher_accepted_manuscript", "article_in_press"}
                 or value["license_url"] not in KNOWN_CC_LICENSE_URLS
                 or not re.fullmatch(r"[0-9a-f]{64}", value["sha256"])):
-            raise ValueError("External fulltext PDF must match its verified publisher URL, version, licence and hash.")
+            raise ValueError("External fulltext PDF must match its verified publisher or PMC archive source, version, licence and hash.")
         if not {value["url"], value["source_url"], value["license_url"],
                 f"https://doi.org/{publication['doi']}"}.issubset(verified_sources):
             raise ValueError("External fulltext PDF requires DOI, PDF, source and licence references.")
@@ -230,7 +243,7 @@ def load_citation_metadata(publications, path=CITATION_METADATA_PATH):
                     raise ValueError(f"Citation metadata {doi} verified_sources must use HTTPS.")
             elif key == "fulltext_pdf":
                 validate_fulltext_pdf(value, publication, fields.get("verified_sources", []),
-                                     publisher_pdf_url=fields.get("publisher_pdf_url"))
+                                     publisher_pdf_url=fields.get("publisher_pdf_url"), pmcid=fields.get("pmcid"))
             elif key == "include_pdf_in_citation_metadata":
                 if type(value) is not bool or not fields.get("fulltext_pdf"):
                     raise ValueError(f"Citation metadata {doi} PDF inclusion requires a reviewed fulltext PDF and a boolean.")
@@ -535,7 +548,8 @@ def render_ris(record):
                 lines.append("N1  - Full text PDF: publisher accepted manuscript (Publish Ahead of Print).")
         elif record.get("publisher_pdf_url"):
             lines.append(f"L1  - {record['publisher_pdf_url']}")
-    if record.get("pmcid") and (not pdf or pdf["url"] == record.get("publisher_pdf_url")):
+    if record.get("pmcid") and (not pdf or pdf["url"] == record.get("publisher_pdf_url")
+                                or is_pmc_archive_pdf(pdf["url"], record["pmcid"])):
         lines.append(f"L2  - https://pmc.ncbi.nlm.nih.gov/articles/{record['pmcid']}/")
     if record.get("fulltext_text"):
         lines.append(f"L2  - {record['fulltext_text']['url']}")
