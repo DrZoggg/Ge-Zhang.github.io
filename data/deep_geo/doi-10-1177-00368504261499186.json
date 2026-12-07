@@ -107,7 +107,7 @@
           "value": "The weighted mean age was 50.63 years (SE 0.20). Women numbered 5,608 and represented 52.32% after survey weighting."
         }
       ],
-      "source_locator": "Methods 2.1, Study Design and Population. Figure 1 caption. Results 3.1 and Table 1."
+      "source_locator": "Methods 2.1. Figure 1, PDF p. 3. Results 3.1 and Table 1, pp. 5–7."
     },
     {
       "id": "KF2",
@@ -163,7 +163,7 @@
           "value": "Table 1 presents weighted means with standard errors for continuous variables, unweighted counts with weighted percentages for categorical variables, and sample medians, interquartile ranges and ranges for EASIX."
         }
       ],
-      "source_locator": "Methods 2.4–2.5. Table 1 and Table 2 footnotes."
+      "source_locator": "Methods 2.4–2.5. Table 1 and Table 2 footnotes, PDF p. 7."
     },
     {
       "id": "KF4",
@@ -195,7 +195,7 @@
           "value": "In crude, Model 1 and Model 2 analyses, the continuous HRs were 1.59, 1.43 and 1.41 for all-cause mortality and 1.57, 1.34 and 1.30 for cardiovascular mortality. Quartile trend P values were below 0.001 for both outcomes across all three models."
         }
       ],
-      "source_locator": "Results 3.2 and Table 2, Model 2 columns."
+      "source_locator": "Results 3.2 and Table 2, Model 2 columns, PDF p. 7."
     },
     {
       "id": "KF5",
@@ -223,7 +223,7 @@
           "value": "The AUC comparisons were descriptive. The main text does not report exact AUC values."
         }
       ],
-      "source_locator": "Methods 2.5 (splines and AUC). Results 3.2–3.3. Figures 2–3 captions."
+      "source_locator": "Methods 2.5, PDF pp. 4–5. Results 3.2–3.3 and Figures 2–3, pp. 8–9."
     },
     {
       "id": "KF6",
@@ -251,7 +251,7 @@
           "value": "In ages 30–79, all-cause interaction P was 0.047 and cardiovascular interaction P was 0.068. The authors describe the age-restricted all-cause finding as exploratory."
         }
       ],
-      "source_locator": "Methods 2.5 (subgroup design). Results 3.1 and 3.4. Figure 4 caption. Discussion (CKM-stage estimates and 17 early-stage cardiovascular deaths)."
+      "source_locator": "Methods 2.5 and Results 3.1, PDF p. 5. Results 3.4, p. 8, and Figure 4, p. 10. Discussion of CKM-stage estimates and 17 early-stage cardiovascular deaths."
     },
     {
       "id": "KF7",
@@ -403,7 +403,7 @@
     "EASIX is a single baseline measurement combining LDH, creatinine and platelets. Residual confounding, including physical activity, and shared creatinine in EASIX and renal staging limit a specific endothelial interpretation.",
     "The primary analysis excluded 1,037 otherwise eligible participants for missing covariates. Misclassification is possible for survey-derived CKM stages, self-reported clinical disease and cause-of-death coding.",
     "Participants aged 80 or older were assigned age 79 for PREVENT. The age-restricted sensitivity analysis does not verify those older individual stage assignments.",
-    "Exact AUC points and subgroup values reported only in figures were unavailable for this summary. Supplemental Tables S1–S7 and Figure S1 were also unavailable. This limits verification of supplemental covariate distributions, full sensitivity tables and the competing-risk curve. The primary article reports the estimates cited above."
+    "Figure 3 presents descriptive AUC curves without exact point labels. Supplemental Tables S1–S7 and Figure S1 were unavailable for this summary, limiting verification of supplemental covariate distributions, full sensitivity tables and the competing-risk curve."
   ],
   "related_papers": [
     {
@@ -419,10 +419,11 @@
     "supporting_information_url": "https://journals.sagepub.com/doi/suppl/10.1177/00368504261499186/suppl_file/sj-pdf-1-sci-10.1177_00368504261499186.pdf",
     "version_of_record": "Science Progress. 2026, 109(4), article 00368504261499186.",
     "license": "The article is distributed under CC BY-NC 4.0.",
-    "evidence_basis": "Published article text, Tables 1–2 and the four main-figure captions.",
+    "evidence_basis": "Publisher version of record, 15 pages. The evidence review covers the main article, Tables 1–2 and Figures 1–4. The PDF is reproduced unchanged under the licence printed on page 1.",
+    "official_pdf_url": "https://drgezhang.com/papers/doi-10-1177-00368504261499186.pdf",
     "source_note_identity": "Article byline: Asiya Abudesimu, Zhonghua Sun, Ge Zhang, Xiangyu Sun, Xinliang Peng, Dilixiati Siti and Xiang Ma.",
     "source_note_tables": "Table 1 reports sample counts and survey-weighted percentages. Table 2 reports survey-weighted hazard ratios.",
-    "source_note_figures": "Figure captions and corresponding main-text descriptions support the reported study flow, spline shape, discrimination comparison and subgroup methods. Exact graphical AUC points and additional plot-only values were unavailable.",
+    "source_note_figures": "In the published PDF, Figure 1 (p. 3) shows cohort selection, Figures 2–3 (pp. 8–9) show adjusted spline associations and descriptive discrimination, and Figure 4 (p. 10) shows subgroup estimates. Table 2 appears on p. 7.",
     "supporting_material_scope": "The publisher lists supplemental Tables S1–S7 and Figure S1. These assets were unavailable for this summary. The article’s main Results supplies its reported sensitivity estimates and direction of the competing-risk comparison.",
     "source_note_scale_and_models": "Continuous HRs are per one raw EASIX unit. Model 1 uses age below 60 or at least 60 years. Table 2 lists the additional Model 2 covariates.",
     "source_note_stage_interpretation": "Full-cohort CKM-stage interaction P values were 0.062 for all-cause and 0.057 for cardiovascular mortality. The exploratory age-restricted result is reported separately.",
@@ -485,7 +486,7 @@
         "finding": "The analytic cohort links baseline CKM measurements with long-term mortality in adults without reported clinical CVD. 10,885 adults aged at least 30 years at CKM stages 0–3. The study excluded stage 4. Of 11,922 otherwise eligible participants, 1,037 (8.70%) were excluded for missing primary covariates. Counts of missing values for individual variables overlap. Follow-up from the baseline mobile examination to death or 31 December 2019. Median follow-up was 97 months. 1,122 all-cause deaths, including 295 cardiovascular deaths. The weighted mean age was 50.63 years (SE 0.20). Women numbered 5,608 and represented 52.32% after survey weighting.",
         "evidence_level": "Observational cohort design and linked outcomes",
         "scope": "Ten NHANES cycles, complete-case selection and public-use mortality linkage.",
-        "source_locator": "Methods 2.1, Study Design and Population. Figure 1 caption. Results 3.1 and Table 1.",
+        "source_locator": "Methods 2.1. Figure 1, PDF p. 3. Results 3.1 and Table 1, pp. 5–7.",
         "evidence_refs": [
           "KF1"
         ]
@@ -509,7 +510,7 @@
         "finding": "The primary estimates use fasting-subsample survey design and stated adjustment sets. Combined fasting-subsample weights, SDMVSTRA sampling strata and SDMVPSU primary sampling units. Survey-weighted Cox models used svycoxph with design-based linearization variance. The quartile trend test assigned each quartile its median EASIX. Age group (under 60 or at least 60 years), sex, race and ethnicity, marital status, education and family poverty-income ratio. Model 1 plus current smoking, body mass index, systolic blood pressure, fasting plasma glucose and antihypertensive, glucose-lowering and statin use. Table 1 presents weighted means with standard errors for continuous variables, unweighted counts with weighted percentages for categorical variables, and sample medians, interquartile ranges and ranges for EASIX.",
         "evidence_level": "Complex-survey association methods",
         "scope": "Complex-survey estimation of mortality associations.",
-        "source_locator": "Methods 2.4–2.5. Table 1 and Table 2 footnotes.",
+        "source_locator": "Methods 2.4–2.5. Table 1 and Table 2 footnotes, PDF p. 7.",
         "evidence_refs": [
           "KF3"
         ]
@@ -521,7 +522,7 @@
         "finding": "Higher EASIX is associated with mortality in the primary adjusted Cox summaries. HR 1.41 (95% CI 1.24–1.61), P < 0.001. HR 1.30 (95% CI 1.13–1.49), P < 0.001. HR 1.55 (95% CI 1.22–1.96), P < 0.001. Q3 HR 2.08 (95% CI 1.29–3.37), P = 0.003. Q4 HR 2.51 (95% CI 1.54–4.07), P < 0.001. The all-cause Q2 and Q3 confidence intervals included 1. The cardiovascular Q2 HR was 1.58 (95% CI 0.93–2.68), P = 0.093. In crude, Model 1 and Model 2 analyses, the continuous HRs were 1.59, 1.43 and 1.41 for all-cause mortality and 1.57, 1.34 and 1.30 for cardiovascular mortality. Quartile trend P values were below 0.001 for both outcomes across all three models.",
         "evidence_level": "Adjusted observational mortality associations",
         "scope": "Survey-weighted Cox Model 2 estimates for the two mortality outcomes.",
-        "source_locator": "Results 3.2 and Table 2, Model 2 columns.",
+        "source_locator": "Results 3.2 and Table 2, Model 2 columns, PDF p. 7.",
         "evidence_refs": [
           "KF4"
         ]
@@ -533,7 +534,7 @@
         "finding": "The cardiovascular mortality association rose more steeply at lower EASIX values. The 10th, 50th and 90th percentile knots were 0.26, 0.46 and 0.83. EASIX 0.46 was the reference at HR 1.0. P for nonlinearity = 0.466. P for nonlinearity = 0.008. The main text describes a steeper increase at lower EASIX and a more gradual increase later, with wider confidence intervals at high values. The study compared time-dependent AUCs for EASIX, LDH, creatinine and platelets at 12–240 months. EASIX generally had numerically higher AUCs earlier in follow-up. Creatinine had higher AUCs at the longest times. The AUC comparisons were descriptive. The main text does not report exact AUC values.",
         "evidence_level": "Main-text spline/discrimination descriptions",
         "scope": "Spline estimates and descriptive comparisons of the three laboratory components.",
-        "source_locator": "Methods 2.5 (splines and AUC). Results 3.2–3.3. Figures 2–3 captions.",
+        "source_locator": "Methods 2.5, PDF pp. 4–5. Results 3.2–3.3 and Figures 2–3, pp. 8–9.",
         "evidence_refs": [
           "KF5"
         ]
@@ -545,7 +546,7 @@
         "finding": "Mortality estimates varied numerically across CKM stages. Full-cohort interaction P values were 0.062 and 0.057. Stages 0–1 included 2,898 participants, stage 2 included 6,751 and stage 3 included 1,236. These are unweighted counts. For stages 0–1, 2 and 3, respectively, HRs were 2.14 (95% CI 1.45–3.16), 1.28 (1.06–1.56) and 1.41 (1.27–1.57). Interaction P = 0.062. For stages 0–1, 2 and 3, respectively, HRs were 2.63 (95% CI 1.34–5.16), 1.27 (1.03–1.57) and 1.01 (0.78–1.31). Interaction P = 0.057. The combined stages 0–1 group had 17 cardiovascular deaths. The stage 3 cardiovascular estimate was close to the null. In ages 30–79, all-cause interaction P was 0.047 and cardiovascular interaction P was 0.068. The authors describe the age-restricted all-cause finding as exploratory.",
         "evidence_level": "Subgroup associations and interaction tests",
         "scope": "Model 2 stratum estimates per one EASIX unit, with stages 0 and 1 combined.",
-        "source_locator": "Methods 2.5 (subgroup design). Results 3.1 and 3.4. Figure 4 caption. Discussion (CKM-stage estimates and 17 early-stage cardiovascular deaths).",
+        "source_locator": "Methods 2.5 and Results 3.1, PDF p. 5. Results 3.4, p. 8, and Figure 4, p. 10. Discussion of CKM-stage estimates and 17 early-stage cardiovascular deaths.",
         "evidence_refs": [
           "KF6"
         ]

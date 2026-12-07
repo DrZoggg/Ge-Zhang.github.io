@@ -177,6 +177,20 @@ class ScholarMetadataTests(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(ValueError):
                 validate_fulltext_pdf(pdf,item,record['verified_sources'])
 
+    def test_hosted_easix_pdf_retains_the_exact_noncommercial_licence(self):
+        items = load_master()
+        item = next(p for p in items if p.get("doi") == "10.1177/00368504261499186")
+        record = load_citation_metadata(items)[item["doi"]]
+        pdf = record["fulltext_pdf"]
+        page = (ROOT / "papers" / f"{item['slug']}.html").read_text(encoding="utf-8")
+        self.assertEqual(meta_contents(page, "citation_pdf_url"), [pdf["url"]])
+        self.assertEqual(pdf["license_url"], "https://creativecommons.org/licenses/by-nc/4.0/")
+        self.assertEqual(pdf["version"], "version_of_record")
+        for change in ({"license_url": "https://creativecommons.org/licenses/by/4.0/"},
+                       {"sha256": "0" * 64}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_fulltext_pdf({**pdf, **change}, item, record["verified_sources"])
+
     def test_external_publisher_pdf_is_linked_without_hosted_highwire_metadata(self):
         items = load_master()
         item = next(p for p in items if p.get("doi") == "10.3980/j.issn.1672-5123.2020.12.13")

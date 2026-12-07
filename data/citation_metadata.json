@@ -640,7 +640,18 @@
       "ris_article_locator": "00368504261499186",
       "publisher": "SAGE Publications",
       "pmid": "42893432",
+      "fulltext_pdf": {
+        "url": "https://drgezhang.com/papers/doi-10-1177-00368504261499186.pdf",
+        "source_url": "https://drgezhang.com/assets/fulltext/sci-00368504261499186.pdf",
+        "sha256": "74d17c787719e687bfca89e8926a4780057b163291b71740c418e7f18df4d9b6",
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "version": "version_of_record"
+      },
       "verified_sources": [
+        "https://doi.org/10.1177/00368504261499186",
+        "https://drgezhang.com/assets/fulltext/sci-00368504261499186.pdf",
+        "https://creativecommons.org/licenses/by-nc/4.0/",
+        "https://www.researchgate.net/publication/416242591_Endothelial_dysfunction_and_long-term_survival_in_cardiovascular-kidney-metabolic_syndrome_stages_0-3_An_EASIX-based_national_cohort_study",
         "https://pubmed.ncbi.nlm.nih.gov/42893432/",
         "https://api.crossref.org/works/10.1177/00368504261499186",
         "https://orcid.org/0000-0002-3116-3246"

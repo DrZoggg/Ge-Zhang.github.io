@@ -29,6 +29,13 @@ JOURNAL_PUBLICATION_TYPES = {"Article", "Letter", "Correspondence"}
 REVIEWED_ACCEPTED_PDFS = {
     "10.1097/re9.0000000000000037": "9cf98783d861852e896eb58b1d2e1a6d55761248b2161ddd5ee58c753eea7511",
 }
+# Specific reviewed source whose publisher licence permits noncommercial sharing.
+REVIEWED_HOSTED_NONCOMMERCIAL_PDFS = {
+    "10.1177/00368504261499186": (
+        "74d17c787719e687bfca89e8926a4780057b163291b71740c418e7f18df4d9b6",
+        "https://creativecommons.org/licenses/by-nc/4.0/",
+    ),
+}
 KNOWN_CC_LICENSE_URLS = {
     f"https://creativecommons.org/licenses/{kind}/4.0/"
     for kind in ("by", "by-sa", "by-nd", "by-nc", "by-nc-sa", "by-nc-nd")
@@ -82,12 +89,16 @@ def validate_fulltext_pdf(value, publication, verified_sources, *, publisher_pdf
             raise ValueError("External fulltext PDF requires DOI, PDF, source and licence references.")
         return
     slug = validate_slug(publication["slug"])
-    accepted_hash = REVIEWED_ACCEPTED_PDFS.get(norm_doi(publication["doi"]))
+    doi = norm_doi(publication["doi"])
+    accepted_hash = REVIEWED_ACCEPTED_PDFS.get(doi)
     expected_version = "publisher_accepted_manuscript" if accepted_hash else "version_of_record"
+    expected_hash, expected_license = REVIEWED_HOSTED_NONCOMMERCIAL_PDFS.get(
+        doi, (accepted_hash, "https://creativecommons.org/licenses/by/4.0/")
+    )
     if (value["url"] != f"{site}/papers/{slug}.pdf"
             or value["version"] != expected_version
-            or (accepted_hash and value["sha256"] != accepted_hash)
-            or value["license_url"] != "https://creativecommons.org/licenses/by/4.0/"
+            or (expected_hash and value["sha256"] != expected_hash)
+            or value["license_url"] != expected_license
             or not value["source_url"].startswith(site + "/assets/fulltext/")
             or source.query or source.fragment or source.username or source.password
             or not source.path.endswith(".pdf")
