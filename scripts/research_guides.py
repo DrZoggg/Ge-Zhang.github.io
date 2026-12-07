@@ -863,6 +863,46 @@ def comparison_search_documents(root, start):
     return docs
 
 
+def cited_source_search_documents(root, start):
+    """Index visible citation titles/questions with their existing formal DOIs."""
+    from evidence_discovery import visible_text
+    original = load(root)
+    sources = resolve(original, root)
+    rows = [(sources[row['id']]['title'], sources[row['id']]['doi'], row['id'], 'Cited source title')
+            for row in original['studies']]
+    entries = [(URL, original['title'], rows)]
+    for data in load_comparisons(root):
+        packet = comparison_packet(data, root)
+        rows = [(study['title'], study['doi'], study['id'], 'Cited source title') for study in packet['studies']]
+        use = packet.get('research_use')
+        if use:
+            rows += [(source['title'], source['doi'], use['id'], 'Cited source title') for source in use['sources']]
+        navigation = packet.get('evidence_navigation')
+        if navigation:
+            rows += [(source['question'], source['doi'], navigation['id'], 'Cited source question')
+                     for row in navigation['rows'] for source in row['links']]
+        related = packet.get('related_primary_source')
+        if related:
+            rows.append((related['title'], related['doi'], 'related-primary-source', 'Cited source title'))
+        entries.append((packet['canonical_url'], packet['title'], rows))
+    docs = []
+    for url, title, rows in entries:
+        page = (root / urlsplit(url).path.lstrip('/')).read_text(encoding='utf-8')
+        visible = visible_text(page)
+        seen = set()
+        for source_text, doi, anchor, category in rows:
+            if doi.casefold() in seen:
+                continue
+            seen.add(doi.casefold())
+            require(source_text in visible and ('https://doi.org/'+doi).casefold() in page.casefold(),
+                    'Guide source identity is not visible: '+url+' / '+doi)
+            require('id="' + anchor + '"' in page, 'Guide source context anchor missing')
+            docs.append({'id':start+len(docs), 'result_kind':'guide', 'doi':'',
+                         'title':title, 'category':category, 'text':source_text+'\n'+doi,
+                         'url':url+'#'+anchor, 'source_doi':doi, 'limitation':False})
+    return docs
+
+
 if __name__ == "__main__":
     build()
     build_comparisons()

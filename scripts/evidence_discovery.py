@@ -183,4 +183,9 @@ def search_corpus(root, items, contents):
                               'resource_type':'Study-level evidence table (CSV)',
                               'parent_url':p['paper_url'], 'source_doi':c['doi'],
                               'limitation':False})
+    # New contextual routes append after every previously published record.
+    from research_guides import cited_source_search_documents
+    from scientific_intents import topic_search_documents
+    documents.extend(cited_source_search_documents(root, len(documents)))
+    documents.extend(topic_search_documents(root, len(documents)))
     return {'version': 1, 'description': 'Visible public text for local text-relevance search; no generated answers or evidence-strength ranking.', 'documents': documents, 'work_contexts': work_contexts}

@@ -87,4 +87,16 @@ const independentObjects = createEngine(MiniSearch, {documents:[
 ]});
 assert.equal(independentObjects('Shared comparison title').length, 3);
 assert(corpus.documents.filter(d => d.result_kind === 'resource').every(d => !d.doi && d.parent_url));
+
+// Known diagnostic regressions after the independent PR336 assessment. These
+// reused questions measure the repair and are not a new held-out score.
+assert(search('Which GIST resection approaches depend on esophageal versus gastric junction location?')
+  .some(hit => hit.url.split('#')[0] === 'https://drgezhang.com/research/gist-resection-evidence.html'));
+for (const title of ['Tumour immunity, cancer treatment and cardiac injury',
+  'Vascular biomaterials engineering', 'Microbiome and imaging for cardiovascular risk']) {
+  assert(search(title).some(hit => hit.result_kind === 'guide' && hit.url.includes('/research/topics/')), title);
+}
+const source = corpus.documents.find(d => d.category === 'Cited source title'
+  && d.url.includes('/gist-resection-evidence.html') && d.source_doi === '10.1038/s41598-025-98859-3');
+assert(source && source.doi === '' && source.text.includes('10.1038/s41598-025-98859-3'));
 console.log(`SEARCH PASS: official MiniSearch, DOI, Unicode, limitations, direct reviewed answer anchors; ${publications.length} public records`);
