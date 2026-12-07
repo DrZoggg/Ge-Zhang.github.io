@@ -12,6 +12,8 @@ DOI: 10.1021/acs.jproteome.4c00522
 Canonical page: https://drgezhang.com/papers/olink-dcm.html
 Markdown record: https://drgezhang.com/papers/olink-dcm.md
 
+[PMC archive PDF · Version of record](https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.pdf)
+
 ## Full Authors
 
 1. Shuai Xu

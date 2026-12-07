@@ -202,11 +202,22 @@
       "pmid": "39129220",
       "pmcid": "PMC11385702",
       "publisher": "American Chemical Society",
+      "fulltext_pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.pdf",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.xml",
+        "sha256": "72502f3e3a7c36287fdf979c24c26d8055633fed1fdca5941a7c87def2a2f8a0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "version": "version_of_record"
+      },
+      "include_pdf_in_citation_metadata": false,
       "verified_sources": [
         "https://doi.org/10.1021/acs.jproteome.4c00522",
         "https://pubs.acs.org/doi/10.1021/acs.jproteome.4c00522",
         "https://pubmed.ncbi.nlm.nih.gov/39129220/",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11385702/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11385702/",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.pdf",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.xml",
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/"
       ]
     },
     "10.1093/eurheartj/ehaf523": {

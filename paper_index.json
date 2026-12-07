@@ -3100,6 +3100,13 @@
           "Background: circulating molecular biomarkers in dilated cardiomyopathy with heart failure.",
           "Methods: targeted protein panels and orthogonal assay evaluation, with plasma and cardiac-tissue evidence kept separate."
         ]
+      },
+      "fulltext_pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.pdf",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.xml",
+        "sha256": "72502f3e3a7c36287fdf979c24c26d8055633fed1fdca5941a7c87def2a2f8a0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "version": "version_of_record"
       }
     },
     {
