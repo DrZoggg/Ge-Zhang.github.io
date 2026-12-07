@@ -387,6 +387,13 @@
           "Methods: distinguish raw counts, weighted estimates, exposure scale and adjustment models in NHANES survival analysis.",
           "Discussion: routine-lab risk markers in CKM stages 0-3 and the evidence needed beyond an adjusted mortality association."
         ]
+      },
+      "fulltext_pdf": {
+        "url": "https://drgezhang.com/papers/doi-10-1177-00368504261499186.pdf",
+        "source_url": "https://drgezhang.com/assets/fulltext/sci-00368504261499186.pdf",
+        "sha256": "74d17c787719e687bfca89e8926a4780057b163291b71740c418e7f18df4d9b6",
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "version": "version_of_record"
       }
     },
     {
