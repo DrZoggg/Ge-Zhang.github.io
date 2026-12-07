@@ -1947,6 +1947,10 @@ def reviewed_fulltext_pdf_label(citation_data, identifiers=None):
     pdf = (citation_data or {}).get("fulltext_pdf")
     if not pdf:
         return ""
+    # The publisher PDF link already exposes this reading-only rendition.
+    if (not citation_data.get("include_pdf_in_citation_metadata", True)
+            and pdf["url"] == citation_data.get("publisher_pdf_url")):
+        return ""
     if pdf["version"] == "publisher_accepted_manuscript":
         return "Full text PDF · Accepted manuscript"
     if (pdf["version"] == "version_of_record"
@@ -2071,7 +2075,8 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
             )
     if doi:
         citation.append(f'<meta name="citation_doi" content="{html.escape(doi, quote=True)}">')
-    if citation_data and citation_data.get("fulltext_pdf"):
+    if (citation_data and citation_data.get("fulltext_pdf")
+            and citation_data.get("include_pdf_in_citation_metadata", True)):
         citation.append(
             f'<meta name="citation_pdf_url" content="{html.escape(citation_data["fulltext_pdf"]["url"], quote=True)}">'
         )
@@ -2125,7 +2130,7 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
     schema = paper_schema(publication, canonical, config, citation_data=citation_data)
     if identifiers:
         schema['sameAs'] = list(dict.fromkeys([doi_url(doi)] + [url for _, url in scholarly_discovery.identity_links(identifiers)]))
-    if publisher_pdf:
+    if publisher_pdf and citation_data.get("include_pdf_in_citation_metadata", True):
         schema["encoding"] = {
             "@type": "MediaObject",
             "encodingFormat": "application/pdf",

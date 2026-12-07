@@ -20,6 +20,7 @@ ENHANCEMENT_FIELDS = {
     "first_page", "last_page", "article_number", "publisher", "pmid", "pmcid",
     "verified_sources", "online_publication_date", "ris_authors", "ris_article_locator",
     "fulltext_pdf", "fulltext_html", "fulltext_text", "publisher_pdf_url", "official_abstract", "highwire_article_locator",
+    "include_pdf_in_citation_metadata",
 }
 PLACEHOLDERS = {"unknown", "n/a", "pending", "0", "null", "none", "-", "not available"}
 EXPORT_SUFFIXES = (".bib", ".ris", ".csl.json")
@@ -219,6 +220,9 @@ def load_citation_metadata(publications, path=CITATION_METADATA_PATH):
             elif key == "fulltext_pdf":
                 validate_fulltext_pdf(value, publication, fields.get("verified_sources", []),
                                      publisher_pdf_url=fields.get("publisher_pdf_url"))
+            elif key == "include_pdf_in_citation_metadata":
+                if type(value) is not bool or not fields.get("fulltext_pdf"):
+                    raise ValueError(f"Citation metadata {doi} PDF inclusion requires a reviewed fulltext PDF and a boolean.")
             elif key == "fulltext_html":
                 validate_fulltext_html(value, publication, fields.get("fulltext_pdf"))
             elif key == "fulltext_text":
@@ -512,14 +516,14 @@ def render_ris(record):
     if abstract:
         # Keep section labels/words while folding line breaks into one RIS field.
         lines.append("AB  - " + abstract.replace("\r\n", "\n").replace("\r", "\n").replace("\n", " "))
-    if record.get("fulltext_pdf"):
-        lines.append(f"L1  - {record['fulltext_pdf']['url']}")
-        if record["fulltext_pdf"]["version"] == "publisher_accepted_manuscript":
-            lines.append("N1  - Full text PDF: publisher accepted manuscript (Publish Ahead of Print).")
-    else:
-        if record.get("publisher_pdf_url"):
-            lines.append(f"L1  - {record['publisher_pdf_url']}")
     pdf = record.get("fulltext_pdf")
+    if record.get("include_pdf_in_citation_metadata", True):
+        if pdf:
+            lines.append(f"L1  - {pdf['url']}")
+            if pdf["version"] == "publisher_accepted_manuscript":
+                lines.append("N1  - Full text PDF: publisher accepted manuscript (Publish Ahead of Print).")
+        elif record.get("publisher_pdf_url"):
+            lines.append(f"L1  - {record['publisher_pdf_url']}")
     if record.get("pmcid") and (not pdf or pdf["url"] == record.get("publisher_pdf_url")):
         lines.append(f"L2  - https://pmc.ncbi.nlm.nih.gov/articles/{record['pmcid']}/")
     if record.get("fulltext_text"):

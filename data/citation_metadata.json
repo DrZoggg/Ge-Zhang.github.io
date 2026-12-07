@@ -1121,6 +1121,24 @@
         "https://pubmed.ncbi.nlm.nih.gov/39730571/"
       ]
     },
+    "10.71321/fy14v342": {
+      "publisher_pdf_url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download",
+      "fulltext_pdf": {
+        "url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download",
+        "source_url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/view/fy14v342",
+        "sha256": "80b8e8c5e22ac793661e01123bdddcf42ae02f9503bb55acaaa26369b021c776",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "version": "version_of_record"
+      },
+      "include_pdf_in_citation_metadata": false,
+      "verified_sources": [
+        "https://doi.org/10.71321/fy14v342",
+        "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/view/fy14v342",
+        "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download",
+        "https://api.crossref.org/works/10.71321/fy14v342",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    },
     "10.15212/bioi-2026-0017": {
       "fulltext_pdf": {
         "url": "https://drgezhang.com/papers/doi-10-15212-bioi-2026-0017.pdf",

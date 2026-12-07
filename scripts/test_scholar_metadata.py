@@ -20,7 +20,7 @@ def validate_metadata(page, item, record):
                           ('citation_doi',[item['doi']] if item.get('doi') else [])]:
         require(meta_contents(page,key)==expected, key+' mismatch')
     require('<h1 ' in page and html.escape(item['title']) in page,'visible title')
-    pdf = record.get('fulltext_pdf') if record else None
+    pdf = record.get('fulltext_pdf') if record and record.get('include_pdf_in_citation_metadata', True) else None
     require(meta_contents(page,'citation_pdf_url') == ([pdf['url']] if pdf else []),
             'unverified or mismatched hosted PDF')
     if record:
@@ -206,6 +206,27 @@ class ScholarMetadataTests(unittest.TestCase):
         pdf['version']='version_of_record'
         with self.assertRaises(ValueError):
             validate_fulltext_pdf(pdf,item,record['verified_sources'])
+
+    def test_lifeconflux_exposes_reading_pdf_without_automatic_citation_attachment(self):
+        items = load_master()
+        doi = "10.71321/fy14v342"
+        item = next(paper for paper in items if paper.get("doi") == doi)
+        slug = item["slug"]
+        metadata = load_citation_metadata(items)[doi]
+        pdf = metadata["fulltext_pdf"]
+        self.assertFalse(metadata["include_pdf_in_citation_metadata"])
+        index = json.loads((ROOT / "paper_index.json").read_text(encoding="utf-8"))
+        entry = next(paper for paper in index["papers"] if paper["doi"] == doi)
+        self.assertEqual(entry["fulltext_pdf"], pdf)
+        page = (ROOT / "papers" / f"{slug}.html").read_text(encoding="utf-8")
+        self.assertEqual(meta_contents(page, "citation_pdf_url"), [])
+        actions = page.split("Publisher PDF · Version of record</a>", 1)[0]
+        self.assertTrue(actions.endswith(f'type="application/pdf" href="{pdf["url"]}">'))
+        article = next(obj for obj in json_ld_objects(page) if obj.get("@type") == "ScholarlyArticle")
+        self.assertNotIn("encoding", article)
+        ris = (ROOT / "citations" / f"{slug}.ris").read_text(encoding="utf-8")
+        self.assertFalse(any(line.startswith("L1  - ") for line in ris.splitlines()))
+        self.assertIn(f"DO  - {doi}", ris.splitlines())
 
     def test_all_public(self):
         items=json.loads((ROOT/'publications.json').read_text(encoding='utf-8'))
