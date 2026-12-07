@@ -169,6 +169,27 @@ def _additional_front_qa_refs(refs, discovery, root):
     return resolved
 
 
+def _research_resource(work, ref, root):
+    """Resolve an existing comparison pair from the same work's provenance."""
+    _keys(ref, ('key', 'title'), 'research resource')
+    key = _text(ref['key'], 'research resource provenance key')
+    if not re.fullmatch(r'[a-z]+(?:_[a-z]+)*', key):
+        raise ValueError('Unsafe research resource provenance key')
+    provenance = work.get('provenance') or {}
+    resource = {'title': _text(ref['title'], 'research resource title'),
+                'scope': _text(provenance.get(key + '_scope'), key + ' scope'),
+                'source_doi': work['doi']}
+    for name, suffix, ext in [('reading_url', '_url', '.md'), ('table_url', '_csv_url', '.csv')]:
+        url = _https(provenance.get(key + suffix), key + suffix)
+        path = urlsplit(url).path
+        if (url != 'https://drgezhang.com' + path
+                or not re.fullmatch(r'/assets/research/[a-z0-9-]+' + re.escape(ext), path)
+                or not (Path(root) / path.lstrip('/')).is_file()):
+            raise ValueError('Research resource must be an existing public comparison file')
+        resource[name] = url
+    return resource
+
+
 def build_intent_layer(discovery, root=ROOT):
     """Validate an optional navigation controller and resolve its reference IDs.
 
@@ -248,6 +269,8 @@ def build_intent_layer(discovery, root=ROOT):
                     ref_keys += ('preview_finding_ids',)
                 if isinstance(ref, dict) and 'preview_note_headings' in ref:
                     ref_keys += ('preview_note_headings',)
+                if isinstance(ref, dict) and 'comparison_resource' in ref:
+                    ref_keys += ('comparison_resource',)
                 _keys(ref, ref_keys, 'work reference')
                 wid = ref['work_id']
                 if not isinstance(wid, str) or wid not in works or wid in seen_works:
@@ -304,6 +327,8 @@ def build_intent_layer(discovery, root=ROOT):
                     links[-1]['finding_previews'] = previews
                 if 'preview_note_headings' in ref:
                     links[-1]['author_note_previews'] = _note_previews(work, ref['preview_note_headings'])
+                if 'comparison_resource' in ref:
+                    links[-1]['comparison_resource'] = _research_resource(work, ref['comparison_resource'], root)
             resolved = {**{key: query[key] for key in ('id', 'question', 'question_zh')}, 'work_refs': links}
             if 'source_ids' in query:
                 source_refs = _unique(query['source_ids'], qid + '/focused source IDs')
@@ -370,6 +395,28 @@ def topic_search_documents(root, start):
             docs.append({'id':start+len(docs), 'result_kind':'guide', 'doi':'',
                          'title':title, 'category':category, 'text':text,
                          'url':url+('#'+anchor if anchor else ''), 'limitation':False})
+    # Append resources after existing topic questions to preserve their record IDs.
+    seen = set()
+    for topic_id, intent in intents.items():
+        for query in intent['focused_queries']:
+            for ref in query['work_refs']:
+                resource = ref.get('comparison_resource')
+                if not resource:
+                    continue
+                route = topic_path(topic_id) if topic_id in TOPIC_METADATA else 'research/questions.html'
+                parent = 'https://drgezhang.com/' + route + '#intent-' + topic_id + '--' + query['id']
+                for target, label in [(resource['reading_url'], 'Study comparison (Markdown)'),
+                                      (resource['table_url'], 'Study comparison (CSV)')]:
+                    if target in seen:
+                        continue
+                    seen.add(target)
+                    title = resource['title'] + ' — ' + label
+                    for category, text in [('Title', title), ('Resource purpose', resource['scope']),
+                                           ('Research question', query['question'] + '\n' + query['question_zh'])]:
+                        docs.append({'id':start+len(docs), 'result_kind':'resource', 'doi':'',
+                                     'title':title, 'category':category, 'text':text, 'url':target,
+                                     'parent_url':parent, 'resource_type':label,
+                                     'source_doi':resource['source_doi'], 'limitation':False})
     return docs
 
 
@@ -472,6 +519,12 @@ def render_intent_layer(discovery, *, topic_id=None, include_navigation=True):
                                               + escape(note['source_url'], quote=True) + '">Original source</a> · '
                                               + escape(note['source_locator']) + '</p><p>Reviewed ' + escape(note['reviewed_on'])
                                               + '</p></details></li>' for note in ref['author_note_previews']) + '</ul>')
+                resource_links = ''
+                if ref.get('comparison_resource'):
+                    resource = ref['comparison_resource']
+                    resource_links = ('<p class="links"><a href="' + escape(resource['reading_url'], quote=True)
+                                      + '">' + escape(resource['title']) + '</a> · <a href="'
+                                      + escape(resource['table_url'], quote=True) + '">Comparison table (CSV)</a></p>')
                 links = ('<a data-intent-paper href="' + escape(ref['paper_url'], quote=True)
                          + '">Paper evidence</a>')
                 if ref['doi_url']:
@@ -501,7 +554,8 @@ def render_intent_layer(discovery, *, topic_id=None, include_navigation=True):
                                  + escape(work.get('scope') or '') + '</p>')
                 evidence.append(block('class="intent-evidence" ' + work_marker, heading
                                 + '<p class="meta">' + escape(identity) + '</p>' + available
-                                + principal + answer + note_context + detail + question_links + '<p class="links">' + links + '</p>'))
+                                + principal + answer + note_context + resource_links + detail + question_links
+                                + '<p class="links">' + links + '</p>'))
             related_sources = ''
             if query.get('related_sources'):
                 related_sources = block('class="intent-reviews"', '<p><strong>Related methods evidence</strong></p>'
