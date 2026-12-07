@@ -341,13 +341,15 @@ def run_tests():
     # These source handoffs have their own abstract/PDF contracts below.
     assert set(enhancements) == set(PRIORITY_FIELDS) | {
         "10.1097/re9.0000000000000037", "10.1002/ctm2.70900", "10.15212/bioi-2026-0017",
+        "10.71321/fy14v342",
     }
     by_doi = {norm_doi(item.get("doi")): item for item in public if item.get("doi")}
     for doi, expected in PRIORITY_FIELDS.items():
         enrichment = enhancements[doi]
         assert {key: value for key, value in enrichment.items()
                 if key not in {"verified_sources", "ris_authors", "ris_article_locator",
-                           "official_abstract", "highwire_article_locator", "fulltext_text"}} == expected
+                           "official_abstract", "highwire_article_locator",
+                           "fulltext_pdf", "fulltext_text"}} == expected
         assert enrichment["verified_sources"]
         publication = by_doi[doi]
         priority = citation_record(publication, enhancements, config["site_url"], official_abstracts.get(doi))
@@ -593,7 +595,7 @@ def test_scholarly_identifiers_in_exports(public, enhancements, config):
         if pmcid and not record.get("fulltext_pdf"):
             expected.append(f"L2  - https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/")
         assert [line for line in ris if line.startswith("L2  - ")] == expected
-        if record.get("fulltext_pdf"):
+        if record.get("fulltext_pdf") and record.get("include_pdf_in_citation_metadata", True):
             assert f"L1  - {record['fulltext_pdf']['url']}" in ris
 
 

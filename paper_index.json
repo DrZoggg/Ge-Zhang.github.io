@@ -1608,7 +1608,15 @@
           "Reviews of circadian-related cancer expression heterogeneity and retrospective molecular-subtype associations.",
           "Methods discussions separating template transfer, outcome association, immune/drug prediction and within-cohort model comparison from clinical validation."
         ]
-      }
+      },
+      "fulltext_pdf": {
+        "url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download",
+        "source_url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/view/fy14v342",
+        "sha256": "80b8e8c5e22ac793661e01123bdddcf42ae02f9503bb55acaaa26369b021c776",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "version": "version_of_record"
+      },
+      "publisher_pdf_url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download"
     },
     {
       "title": "Modeling Diabetic Cardiomyopathy Using Human Cardiac Organoids: Effects of High Glucose and Lipid Conditions",
