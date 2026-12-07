@@ -216,7 +216,7 @@ def index_fields(item, record, content, abstract, site_url, identifiers=None):
         **({'discovery_layer': content['discovery_layer']} if v2 and content.get('discovery_layer') else {}),
         **({'fulltext_pdf': fulltext_pdf}
            if fulltext_pdf and fulltext_pdf['version'] in {
-               'publisher_accepted_manuscript', 'version_of_record',
+               'publisher_accepted_manuscript', 'version_of_record', 'article_in_press',
            } else {}),
         **({'fulltext_html': fulltext_html} if fulltext_html else {}),
         **({'fulltext_text': fulltext_text} if fulltext_text else {}),

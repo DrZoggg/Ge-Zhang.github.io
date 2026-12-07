@@ -80,7 +80,7 @@ def validate_fulltext_pdf(value, publication, verified_sources, *, publisher_pdf
                 or source.hostname == urlparse(site).hostname
                 or any(character.isspace() or not character.isprintable()
                        for field in ("url", "source_url") for character in value[field])
-                or value["version"] not in {"version_of_record", "publisher_accepted_manuscript"}
+                or value["version"] not in {"version_of_record", "publisher_accepted_manuscript", "article_in_press"}
                 or value["license_url"] not in KNOWN_CC_LICENSE_URLS
                 or not re.fullmatch(r"[0-9a-f]{64}", value["sha256"])):
             raise ValueError("External fulltext PDF must match its verified publisher URL, version, licence and hash.")

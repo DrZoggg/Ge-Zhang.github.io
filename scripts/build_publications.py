@@ -1943,6 +1943,12 @@ AUTHOR_COPY_LABEL = "Author-shared full text (ResearchGate)"
 PUBLISHER_PDF_LABEL = "Publisher PDF · Version of record"
 
 
+def publisher_pdf_label(citation_data):
+    if (citation_data.get("fulltext_pdf") or {}).get("version") == "article_in_press":
+        return "Publisher PDF · Article in Press"
+    return PUBLISHER_PDF_LABEL
+
+
 def reviewed_fulltext_pdf_label(citation_data, identifiers=None):
     pdf = (citation_data or {}).get("fulltext_pdf")
     if not pdf:
@@ -2016,7 +2022,7 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
         links.append(
-            f'<a class="btn" type="application/pdf" href="{html.escape(publisher_pdf, quote=True)}">{PUBLISHER_PDF_LABEL}</a>'
+            f'<a class="btn" type="application/pdf" href="{html.escape(publisher_pdf, quote=True)}">{publisher_pdf_label(citation_data)}</a>'
         )
     author_copy = reviewed_author_copy(deep_content)
     if author_copy:
@@ -2265,7 +2271,7 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
     ]
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
-        lines.extend([f"[{PUBLISHER_PDF_LABEL}]({publisher_pdf})", ""])
+        lines.extend([f"[{publisher_pdf_label(citation_data)}]({publisher_pdf})", ""])
     if publisher_text := (citation_data or {}).get("fulltext_text"):
         lines.extend([f"[Read publisher text]({publisher_text['url']})",
                       f"Archived publisher HTML text ({publisher_text['captured_at'][:10]}); {publisher_text['scope']}", ""])

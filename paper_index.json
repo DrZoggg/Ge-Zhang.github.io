@@ -747,7 +747,15 @@
           "Background: links between circadian dysregulation and colorectal-cancer heterogeneity.",
           "Methods: systems-level expression scoring and experimental follow-up, distinguished from clinical chronotherapy."
         ]
-      }
+      },
+      "fulltext_pdf": {
+        "url": "https://www.nature.com/articles/s41698-026-01699-1_reference.pdf",
+        "source_url": "https://www.nature.com/articles/s41698-026-01699-1",
+        "sha256": "1665ab394d0518e47684d78504b77127ef986a4626be7f02fc746d8256b55b63",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "version": "article_in_press"
+      },
+      "publisher_pdf_url": "https://www.nature.com/articles/s41698-026-01699-1_reference.pdf"
     },
     {
       "title": "The cholesterol, high-density lipoprotein, and glucose index and its derivatives related to obesity and inflammation as novel metabolic markers for predicting new-onset cardiovascular-liver-metabolic multimorbidity: A prospective cohort study",

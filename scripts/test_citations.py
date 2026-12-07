@@ -224,6 +224,8 @@ PRIORITY_FIELDS = {
     },
     "10.1038/s41698-026-01699-1": {
         "publication_date": "2026-09-16", "eissn": "2397-768X",
+        "publisher_pdf_url": "https://www.nature.com/articles/s41698-026-01699-1_reference.pdf",
+        "include_pdf_in_citation_metadata": False,
     },
     "10.1016/j.isci.2023.107587": {
         "publication_date": "2023-08-09", "volume": "26", "issue": "9",
