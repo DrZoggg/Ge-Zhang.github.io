@@ -342,6 +342,37 @@ def topic_path(intent_id):
     return TOPIC_PATHS.get(intent_id, f'research/topics/{intent_id}.html')
 
 
+def topic_search_documents(root, start):
+    """Reuse reviewed topic questions and their existing static destinations."""
+    from evidence_discovery import visible_text
+    path = Path(root) / 'research/questions.json'
+    if not path.exists():
+        return []
+    discovery = json.loads(path.read_text(encoding='utf-8'))
+    intents = {intent['id']: intent for intent in discovery.get('intents', [])}
+    docs = []
+    for topic_id, (title, _) in TOPIC_METADATA.items():
+        intent = intents[topic_id]
+        route = topic_path(topic_id)
+        page = (Path(root) / route).read_text(encoding='utf-8')
+        visible = visible_text(page)
+        url = 'https://drgezhang.com/' + route
+        fields = [('Title', title, ''),
+                  ('Research question', intent['question']+'\n'+intent['question_zh'], 'intent-'+topic_id)]
+        for row in intent['focused_queries']:
+            fields.append(('Research question', row['question']+'\n'+row['question_zh'],
+                           'intent-'+topic_id+'--'+row['id']))
+        for category, text, anchor in fields:
+            if any(value not in visible for value in text.split('\n')):
+                raise ValueError('Topic search text is not visibly present: ' + topic_id)
+            if anchor and 'id="'+anchor+'"' not in page:
+                raise ValueError('Topic search anchor missing: ' + anchor)
+            docs.append({'id':start+len(docs), 'result_kind':'guide', 'doi':'',
+                         'title':title, 'category':category, 'text':text,
+                         'url':url+('#'+anchor if anchor else ''), 'limitation':False})
+    return docs
+
+
 def render_intent_navigation(discovery):
     """Keep the complete theme chooser usable before the long evidence directory."""
     escape = html.escape

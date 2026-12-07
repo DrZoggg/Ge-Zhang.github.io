@@ -22,7 +22,9 @@ def check_inline_locator_visibility():
         publication = {'slug': 'fixture', 'paper_url': 'https://example.org/fixture.html',
                        'title': 'Methods; Table S5', 'doi': '', 'authors': [], 'journal': '',
                        'type': 'Article', 'paper_geo_status': 'none', 'deep_geo': False}
-        with patch('research_guides.search_documents', return_value=[]), patch('research_guides.comparison_search_documents', return_value=[]):
+        with patch('research_guides.search_documents', return_value=[]), \
+                patch('research_guides.comparison_search_documents', return_value=[]), \
+                patch('research_guides.cited_source_search_documents', return_value=[]):
             corpus = search_corpus(root, [publication], {})
             assert corpus['documents'][0]['text'] == publication['title']
             for hidden in ('Script-only claim', 'Style-only claim'):
@@ -63,8 +65,20 @@ def check():
         else:
             assert 'paper_status_label' not in d
     from research_guides import urls as guide_urls
-    assert {d['url'].split('#')[0] for d in guides} == set(guide_urls()) and all(d['doi']=='' for d in guides)
-    assert {d['url'] for d in guides if d['category']=='Title'} == set(guide_urls())
+    from scientific_intents import TOPIC_METADATA, topic_path
+    expected_guides = set(guide_urls()) | {'https://drgezhang.com/'+topic_path(topic) for topic in TOPIC_METADATA}
+    assert {d['url'].split('#')[0] for d in guides} == expected_guides and all(d['doi']=='' for d in guides)
+    assert {d['url'] for d in guides if d['category']=='Title'} == expected_guides
+    cited = [d for d in guides if d['category'] in ('Cited source title', 'Cited source question')]
+    assert {d['url'].split('#')[0] for d in cited} == set(guide_urls())
+    assert all(d['source_doi'] in d['text'] for d in cited)
+    from research_guides import comparison_packet, load_comparisons
+    for guide in load_comparisons(ROOT):
+        packet = comparison_packet(guide, ROOT)
+        indexed = {d['source_doi'] for d in cited if d['url'].split('#')[0]==packet['canonical_url']}
+        assert {source['doi'] for source in packet.get('research_use', {}).get('sources', [])} <= indexed
+        assert {source['doi'] for row in packet.get('evidence_navigation', {}).get('rows', [])
+                for source in row['links']} <= indexed
     resources = [d for d in data['documents'] if d['result_kind']=='resource']
     assert resources and all(d['doi']=='' and d['parent_url'] for d in resources)
     evidence_urls = {d['url'] for d in resources if d.get('source_doi')}
