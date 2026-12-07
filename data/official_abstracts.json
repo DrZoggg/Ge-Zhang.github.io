@@ -715,6 +715,34 @@
         "type": "unstructured",
         "text": "Ischaemic cardiomyopathy (IC) predominantly arises from prolonged deprivation of oxygen in the coronary arteries, resulting in compromised cardiac contractility or relaxation. This study investigates the role of disulfidptosis‐associated genes (DiGs) in IC. Through the analysis of datasets GSE5406 and GSE57338, we explored the association between DiGs and immune characteristics to identify crucial genes contributing to IC development. The support vector machine model emerged as the most effective, identifying key genes such as MYH9, NUBPL, MYL6, MYH10 and NCKAP1. Validation with independent datasets GSE57345, GSE48166 and single‐cell GSE145154 further supported these findings, demonstrating high predictive accuracy. Experimental validation in an IC mouse model, using Western blot, immunohistochemistry and RT‐qPCR, confirmed the altered expression of these core genes in myocardial ischaemic regions. This research not only elucidates the significance of DiGs in IC but also underscores the diagnostic potential of identified core genes."
       }
+    },
+    "10.1016/j.cmpbup.2024.100164": {
+      "source_type": "version_of_record",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S2666990024000314",
+      "license": "CC-BY-NC-ND-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "verbatim": true,
+      "abstract": {
+        "type": "structured",
+        "sections": [
+          {
+            "label": "Background",
+            "text": "The global increase in an aging population has led to more common age-related health challenges, particularly multimorbidity and frailty, but there is a significant gap."
+          },
+          {
+            "label": "Methods",
+            "text": "This cross-sectional study utilized data from the National Health and Nutrition Examination Survey (1999–2018). The association between age and frailty was assessed using a restricted cubic spline (RCS) model, while weighted adjusted multivariable logistic regression evaluated the effect of diseases to frailty. And in machine learning process, feature selection for the frailty prediction model involved three algorithms. The model's performance was optimized using nested cross-validation and tested with various algorithms including decision tree, Logistic Regression, k-Nearest Neighbor, Random Forest, Recursive Partitioning and Regression Trees, and eXtreme Gradient Boosting (XGBoost). We used areas under the receiver operating characteristic curve (AUC) and area under the precision-recall curve (AU-PRC) to evaluate six algorithms, select the optimal model, and test the discrimination and consistency of the optimal model."
+          },
+          {
+            "label": "Results",
+            "text": "The study included 46,187 participants, with 6,009 cases of frailty. RCS analysis showed a non-linear association between age and frailty, with a turning point at 49 years. Key impacting variables identified are Anemia, Arthritis, Diabetes Mellitus, Coronary Heart Disease, and Hypertension. In the machine learning process, we selected the optimal data set by feature selection, including 13 variables. Through nested cross-validation, a total of 31,900 models were built using 6 algorithms. And the XGBoost model showed the highest performance (AUC = 0.8828 and AU-PRC = 0.624), and clear proficiency in both discrimination and calibration."
+          },
+          {
+            "label": "Conclusions",
+            "text": "We found 49 years maintain the balance of physiological reserve and external aggression. In addition, chronic diseases are trigger factor of frailty, while acute diseases are contributing factor that exacerbates the body's rapid decline. Last, the XGBoost frailty prediction model, with its simplicity, high performance and high clinical value holds potential for clinical application."
+          }
+        ]
+      }
     }
   }
 }
