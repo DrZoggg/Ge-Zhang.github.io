@@ -558,7 +558,7 @@ def render_intent_layer(discovery, *, topic_id=None, include_navigation=True):
                                 + '<p class="links">' + links + '</p>'))
             related_sources = ''
             if query.get('related_sources'):
-                related_sources = block('class="intent-reviews"', '<p><strong>Related methods evidence</strong></p>'
+                related_sources = block('class="intent-reviews"', '<p><strong>Related research sources</strong></p>'
                                    + '<ul class="intent-locators">' + ''.join('<li data-intent-related-source="'
                                    + escape(source['id'], quote=True) + '"><a href="'
                                    + escape(source['url'], quote=True) + '">' + escape(source['title'])

@@ -2,6 +2,14 @@
   "version": 1,
   "sources": [
     {
+      "id": "cardiometabolic-bun-mets-context-2026",
+      "title": "Development and validation of a machine learning-based model for identifying metabolic syndrome in middle-aged and older adults",
+      "doi": "10.3389/fpubh.2026.1909373",
+      "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1909373/full#sec34",
+      "year": 2026,
+      "locator": "Introduction, paragraph 2 (references 12–14), and Discussion, Clinical interpretation of the predictors (blood urea nitrogen paragraph, reference 14). The citing study uses longitudinal TyG:eGFRcr-cys evidence as context for interpreting blood urea nitrogen in a cross-sectional classifier of prevalent metabolic syndrome. BIO Integration Table 2 and Figure 5 report cardiovascular outcome associations and independent association replication. The cited cohort did not evaluate blood urea nitrogen for metabolic-syndrome prediction or incremental prediction performance."
+    },
+    {
       "id": "hf-omics-hf-ai-review-2018",
       "title": "Artificial Intelligence in Cardiology",
       "doi": "10.1016/j.jacc.2018.03.521",
@@ -751,6 +759,9 @@
           "id": "cardiovascular-biomarkers-3",
           "question": "What evidence links insulin-resistance markers and renal function with cardiovascular outcomes?",
           "question_zh": "胰岛素抵抗指标与肾功能和心血管结局之间有哪些研究证据？",
+          "source_ids": [
+            "cardiometabolic-bun-mets-context-2026"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-2147-cia-s462542",
