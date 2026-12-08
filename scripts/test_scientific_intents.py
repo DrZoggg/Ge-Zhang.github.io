@@ -135,7 +135,7 @@ class ScientificIntentTests(unittest.TestCase):
         discovery = {**self.discovery, **layer}
         document = render_intent_layer(discovery)
         target = document.split('data-intent-focused="specific-population">', 1)[1].split('</section>', 1)[0]
-        self.assertIn('Related methods evidence', target)
+        self.assertIn('Related research sources', target)
         for source in (primary, second):
             self.assertIn('href="' + html.escape(source['url'], quote=True) + '">', target)
             self.assertIn(html.escape(source['title']), target)
