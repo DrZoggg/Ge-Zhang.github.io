@@ -242,6 +242,22 @@
       "locator": "Primary in vitro study cited as reference 175 in the linked review. See Results and Discussion and Figures 3–4 for coaxially printed hollow tubes and fluorescent-bead perfusion of the constructs."
     },
     {
+      "id": "vascular-biomaterials-hou-endothelial-assays",
+      "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
+      "doi": "10.1016/j.jma.2023.05.007",
+      "url": "https://www.jmamg.com/uploadfiles/2025/03/20250307113750039.pdf#page=12",
+      "year": 2024,
+      "locator": "Journal version of record. Results §3.7 and Figure 8, printed pp. 4997–5000 (PDF pp. 10–13), report cultured endothelial-cell growth, CD31, nitric oxide release and scratch migration on the tested surfaces. The endothelial measurements came from cell assays."
+    },
+    {
+      "id": "vascular-biomaterials-xu-vascular-stents-review-2026",
+      "title": "Advances in Functional Vascular Stents for Cardiovascular Therapy with Drug Delivery and Computational Design",
+      "doi": "10.3390/pharmaceutics18070880",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13414956/#sec3dot3-pharmaceutics-18-00880",
+      "year": 2026,
+      "locator": "Section 3.3, Nanoparticle Carriers, cites the linked magnesium-alloy study as reference 126 in a discussion of bioactive stent coatings. Use the original study for the assay measurements."
+    },
+    {
       "id": "cart-secondary-malignancy-clonal-study-2024",
       "title": "Risk of Second Tumors and T-Cell Lymphoma after CAR T-Cell Therapy",
       "doi": "10.1056/nejmoa2401361",
@@ -1255,6 +1271,10 @@
           "id": "vascular-biomaterials-engineering-3",
           "question": "Which cultured endothelial-cell readouts were reported for exosome-modified magnesium alloy surfaces?",
           "question_zh": "外泌体修饰镁合金表面研究报告了哪些培养内皮细胞读出？",
+          "source_ids": [
+            "vascular-biomaterials-hou-endothelial-assays",
+            "vascular-biomaterials-xu-vascular-stents-review-2026"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-1016-j-jma-2023-05-007",
