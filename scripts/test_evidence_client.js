@@ -154,8 +154,20 @@ async function run() {
   assert(resource.parent_url.endsWith('#model-evaluation-task-workspace'));
   assert(resource.result_context.length);
   const tables=client.search('vascular bioprinting bioinks evidence table csv');
-  assert(tables.broader_related.some(hit=>hit.record_kind==='resource'
-    && hit.source_doi==='10.18063/ijb.740' && hit.parent_url.endsWith('doi-10-18063-ijb-740.html')));
+  const ijbTable=tables.broader_related.find(hit=>hit.record_kind==='resource'
+    && hit.source_doi==='10.18063/ijb.740' && hit.parent_url.endsWith('doi-10-18063-ijb-740.html'));
+  assert(ijbTable);
+  assert.deepEqual(client.fetch(ijbTable.url),client.fetch('doi-10-18063-ijb-740'));
+  const jdiTable=loaded.search.documents.find(doc=>doc.source_doi==='10.1111/jdi.70462'
+    && doc.url.endsWith('/assets/evidence/doi-10-1111-jdi-70462.csv'));
+  assert.deepEqual(client.fetch(jdiTable.url),client.fetch('doi-10-1111-jdi-70462'));
+  assert.throws(()=>client.fetch(resource.url),/Unknown stable/);
+  assert.throws(()=>client.fetch(ijbTable.url.replace('drgezhang.com','example.org')),/Unknown stable/);
+  const conflictingTables=structuredClone(loaded.search);
+  conflictingTables.documents.find(doc=>doc.url===ijbTable.url).source_doi=jdiTable.source_doi;
+  const conflictingClient=createClient(catalog,conflictingTables);
+  assert.throws(()=>conflictingClient.fetch(ijbTable.url),/Unknown stable/);
+  assert.equal(conflictingClient.fetch('doi-10-18063-ijb-740').publication.doi,'10.18063/ijb.740');
   const paraphrase=client.search('What happened after knocking down SYNE1 in CRC cells?');
   assert(paraphrase.broader_related.some(hit=>hit.id==='doi-10-1038-s41698-026-01699-1--qa-6'));
   const partial=client.search('KIF13B KCTD10 KLF4 vascular smooth muscle coveragefixtureunseen');

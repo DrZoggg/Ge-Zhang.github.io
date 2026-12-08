@@ -14,6 +14,7 @@ const {createEngine} = require('../assets/evidence-search.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://drgezhang.com';
+const EVIDENCE_CSV_ROOT = ORIGIN + '/assets/evidence/';
 const PATHS = {questions:'research/questions.json', search:'assets/evidence-search.json'};
 const MAX_BYTES = 4 * 1024 * 1024;
 const TIMEOUT_MS = 15000;
@@ -462,6 +463,7 @@ function createClient(questions, searchCorpus, retrieval = {}) {
     throw Error('Unsupported public discovery contract');
   }
   const works = new Map(), qas = new Map(), workByUrl = new Map(), qaByUrl = new Map();
+  const workByEvidenceCsv = new Map();
   for (const work of questions.works) {
     if (!work.id || works.has(work.id) || typeof work.title !== 'string' || !Array.isArray(work.limitations)
         || !Array.isArray(work.key_findings)) throw Error('Invalid or duplicate work identity');
@@ -500,6 +502,15 @@ function createClient(questions, searchCorpus, retrieval = {}) {
   // Refuse a mixed snapshot rather than joining a stale search hit to an answer.
   const seenQaDocuments = new Set();
   for (const document of searchCorpus.documents) {
+    if (document.result_kind === 'resource' && typeof document.url === 'string'
+        && document.url.startsWith(EVIDENCE_CSV_ROOT)
+        && /^[a-z0-9-]+\.csv$/.test(document.url.slice(EVIDENCE_CSV_ROOT.length))) {
+      const parent = workByUrl.get(document.parent_url);
+      const work = parent?.doi && parent.doi === document.source_doi ? parent : null;
+      // Several passages can share a table URL. Resolve it only if they agree on the formal work.
+      if (!workByEvidenceCsv.has(document.url)) workByEvidenceCsv.set(document.url, work);
+      else if (workByEvidenceCsv.get(document.url) !== work) workByEvidenceCsv.set(document.url, null);
+    }
     if (document.result_kind !== 'paper' || document.category !== 'Q&A') continue;
     const qa = qaByUrl.get(document.url);
     const work = qa && works.get(qa.work_id);
@@ -542,12 +553,12 @@ function createClient(questions, searchCorpus, retrieval = {}) {
   }
   function fetchRecord(id) {
     const qa = qas.get(id) || null;
-    const work = qa ? works.get(qa.work_id) : works.get(id);
+    const work = qa ? works.get(qa.work_id) : works.get(id) || workByEvidenceCsv.get(id);
     if (!work) throw Error('Unknown stable evidence ID: ' + id);
     const supporting = qa ? qa.evidence_refs.map(id => work.key_findings.find(ref => ref.id === id)) : [];
     const primary = primarySources(work);
     return clone({
-      id, work_id:work.id, source_kind:SOURCE_KIND,
+      id:qa ? qa.id : work.id, work_id:work.id, source_kind:SOURCE_KIND,
       source_description:'Author-maintained explanation of an existing work; cite the original work using its stated publication type and available identifiers.',
       evidence_unit:evidenceUnit(work),
       publication:{title:work.title, doi:work.doi || null, type:work.type, year:work.year, journal:work.journal,
@@ -612,7 +623,7 @@ function createClient(questions, searchCorpus, retrieval = {}) {
       broader_related:result.broaderRelated.slice(0,limit).map(format),
       total_best_matches:result.bestMatches.length, total_broader_related:result.broaderRelated.length,
       content_version:retrieval,
-      context_requirement:'Use fetch with a returned stable ID to retain the full paper identity, scope, limitations and encoded locators. Guides and resources with null IDs provide navigation to source-linked materials; formal citations use the original papers.'});
+      context_requirement:'Use fetch with a returned stable ID or a study-level evidence CSV URL to retrieve the formal paper, scope and source locators. Cite the original paper.'});
   }
   return {search:searchRecords, fetch:fetchRecord};
 }
@@ -623,12 +634,12 @@ async function main(argv = process.argv.slice(2)) {
   if (!args.length || args[0] === '--help' || args[0] === '-h') {
     console.log('Read-only author evidence client (explicit opt-in; not natural AI adoption)\n'
       + '  node scripts/author_evidence_client.cjs search "question, concept or DOI" [--live]\n'
-      + '  node scripts/author_evidence_client.cjs fetch <stable-question-or-work-id> [--live]\n'
+      + '  node scripts/author_evidence_client.cjs fetch <stable-id-or-evidence-csv-url> [--live]\n'
       + 'Default: current repository JSON snapshot. --live: two fixed public HTTPS JSON exports, no query upload.');
     return;
   }
   if (!['search','fetch'].includes(args[0]) || args.length !== 2 || args.some(arg => arg.startsWith('--'))) {
-    throw Error('Expected search <query> or fetch <stable-id>, with optional --live');
+    throw Error('Expected search <query> or fetch <stable-id-or-evidence-csv-url>, with optional --live');
   }
   const loaded = live ? await loadLive() : loadLocal();
   const client = createClient(loaded.questions, loaded.search, loaded.retrieval);

@@ -62,6 +62,19 @@ other consumers. The local snapshot mode remains available without a network.
    Retain relevant works for background, methods or discussion even when they
    address only part of the brief, keeping their study type and scope visible.
 
+If a search result leads directly to a study-level evidence CSV, pass its URL
+to `fetch` to get the paper's citation, source locators and original reading routes.
+For example, the IJB evidence table resolves to the existing work packet.
+
+```sh
+node scripts/author_evidence_client.cjs fetch "https://drgezhang.com/assets/evidence/doi-10-18063-ijb-740.csv" --live
+```
+
+The client resolves the URL from its existing search corpus and checks the
+linked paper's DOI. When reading the table itself, use a CSV reader or
+Firecrawl's original-file mode (`formats: ["file"]`). The table's
+`source_locator` points to evidence to check in the original paper.
+
 Limited-evidence works can also provide an optional `author_evidence_note` in
 the export and fetched packet. Its `sections` retain the existing author note's
 headings, text, HTTPS source URLs and locators, alongside the original
