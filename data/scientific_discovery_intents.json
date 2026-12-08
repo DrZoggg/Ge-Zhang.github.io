@@ -226,6 +226,22 @@
       "locator": "OfficialJATS body:Introduction/sec1;PDAcoatings/sec3.4.5;organiclayer/functionalbiomolecules/sec3.5.4;coatingcomparison/sec4,p0460/p0470;Conclusions/sec5. The review distinguishes cell/coupon studies from testing complete stents."
     },
     {
+      "id": "vascular-biomaterials-xu-template-2018",
+      "title": "A Novel Strategy for Creating Tissue-Engineered Biomimetic Blood Vessels Using 3D Bioprinting Technology",
+      "doi": "10.3390/ma11091581",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6163305/",
+      "year": 2018,
+      "locator": "Primary in vitro study cited as reference 66 in the linked review. Results §3.3 and Figures 6–7 show how a removable Pluronic F127 template created branched channels that were subsequently seeded with endothelial cells."
+    },
+    {
+      "id": "vascular-biomaterials-jia-coaxial-2016",
+      "title": "Direct 3D bioprinting of perfusable vascular constructs using a blend bioink",
+      "doi": "10.1016/j.biomaterials.2016.07.038",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5300870/",
+      "year": 2016,
+      "locator": "Primary in vitro study cited as reference 175 in the linked review. See Results and Discussion and Figures 3–4 for coaxially printed hollow tubes and fluorescent-bead perfusion of the constructs."
+    },
+    {
       "id": "cart-secondary-malignancy-clonal-study-2024",
       "title": "Risk of Second Tumors and T-Cell Lymphoma after CAR T-Cell Therapy",
       "doi": "10.1056/nejmoa2401361",
@@ -1207,6 +1223,10 @@
           "id": "vascular-biomaterials-engineering-1",
           "question": "What roles do supportive and sacrificial materials play when fabricating vascular constructs?",
           "question_zh": "制造血管构建体时，支撑材料与牺牲材料分别发挥什么作用？",
+          "source_ids": [
+            "vascular-biomaterials-xu-template-2018",
+            "vascular-biomaterials-jia-coaxial-2016"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-18063-ijb-740",
