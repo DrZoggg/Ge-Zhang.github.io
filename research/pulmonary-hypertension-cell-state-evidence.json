@@ -233,8 +233,15 @@
         "id": "doi-10-1186-s10020-024-00963-z",
         "title": "Assessing personalized molecular portraits underlying endothelial-to-mesenchymal transition within pulmonary arterial hypertension",
         "doi": "10.1186/s10020-024-00963-z",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11513636/",
-        "locator": "Results: cell landscape (Figure 2A), trajectories (Figure 4), bulk expression (Figure 5), pattern genes (Figure 6), and PETS (Figure 7); classifier methods."
+        "url": "https://link.springer.com/article/10.1186/s10020-024-00963-z#Sec13",
+        "locator": "Methods: scRNA-seq data collection (Sec3) and PETS model development (Sec13). Results: cell landscape (Figure 2A), trajectories (Figure 4), bulk expression (Figure 5), pattern genes (Figure 6) and PETS (Figure 7 and Supplementary Table S7). Discussion describes the retrospective design."
+      },
+      {
+        "id": "errington-cipher-2025",
+        "title": "Diagnostic MicroRNA Signatures to Support Classification of Pulmonary Hypertension",
+        "doi": "10.1161/circgen.124.004862",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173163/#T3",
+        "locator": "Abstract and Table 2: cohort composition. Methods: Study Cohort Details and External Independent Validation. Results: independent CIPHER cohort validation and Table 3. This serum miRNA signature is a separate model from PETS."
       },
       {
         "id": "awad-2024",
@@ -306,7 +313,7 @@
           "design": "Single-cell and bulk transcriptomic analyses",
           "population": "Lung single-cell dataset: three PAH and six control samples. Separate bulk analyses informed the classifier.",
           "endpoint": "Inferred endothelial states and a candidate molecular classifier.",
-          "validation": "PETS was evaluated in an internal split used for algorithm comparison.",
+          "validation": "GSE117261 was split 7:3. The authors repeated tenfold cross-validation 10 times in the discovery partition and compared the algorithms in the testing partition of the same dataset.",
           "metrics": "The score uses RARRES2 and TC2N expression. The reviewed answer below gives its reported coefficients.",
           "doi": "10.1186/s10020-024-00963-z",
           "source_ids": [
@@ -332,6 +339,14 @@
         "text": "Use human transcriptomic states to nominate disease-associated programs and candidate signatures.",
         "source_ids": [
           "doi-10-1186-s10020-024-00963-z"
+        ]
+      },
+      {
+        "use": "External validation of a blood-based signature",
+        "text": "For PETS, first define a blood assay for the candidate markers and freeze its score and threshold before testing an independently recruited cohort with symptomatic controls. Errington et al. provide a separate design example: they carried UK-derived thresholds into the prospective CIPHER serum cohort of 349 patients with pulmonary hypertension and 93 disease controls. For PAH versus disease controls, balanced accuracy was 0.74 with serum miRNA, NT-proBNP, age and sex versus 0.64 with miRNA alone. The result applies to that serum model.",
+        "source_ids": [
+          "doi-10-1186-s10020-024-00963-z",
+          "errington-cipher-2025"
         ]
       },
       {
