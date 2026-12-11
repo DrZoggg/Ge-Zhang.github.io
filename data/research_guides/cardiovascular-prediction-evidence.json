@@ -107,6 +107,20 @@
         "doi": "10.1161/JAHA.118.009594",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6474968/",
         "locator": "Methods: Study Population (jah33502-sec-0011), Outcomes (sec-0015), Risk Models (sec-0016), Statistical Analysis (sec-0017); Results (sec-0018), complete-case comparison paragraph; Table 6 and Figures 4–5. Original derivation coefficients; enrollment at first post-hospital HFpEF clinic visit; 407 MAGGIC patients and 350 complete for both scores; 1- and 3-year survival assessed. Overall deaths and observed follow-up: Results sec-0018 paragraph1; enrollment/follow-up definition: Methods sec-0011/0015."
+      },
+      {
+        "id": "easix-ckm",
+        "title": "Endothelial dysfunction and long-term survival in cardiovascular-kidney-metabolic syndrome stages 0-3: An EASIX-based national cohort study",
+        "doi": "10.1177/00368504261499186",
+        "url": "https://drgezhang.com/papers/doi-10-1177-00368504261499186.html",
+        "locator": "Abudesimu et al., Science Progress. Results 3.2, Table 2, p. 7: Model 2, EASIX (continuous), all-cause and cardiovascular mortality rows."
+      },
+      {
+        "id": "han-easix-ckm",
+        "title": "Endothelial Activation Stress Index and risk of all-cause and cardiovascular mortality in early-stage cardio-renal-metabolic syndrome: A nationwide retrospective cohort study",
+        "doi": "10.1097/md.0000000000049239",
+        "url": "https://europepmc.org/articles/PMC13268516",
+        "locator": "Han et al., Medicine. Structured abstract: NHANES 2005–2010 and 2015–2018 cycles, rank-statistic threshold selection and adjusted comparisons for baseline EASIX ≥0.64."
       }
     ],
     "checklist": [
@@ -240,6 +254,15 @@
           "aihflevel",
           "doi-10-2147-cia-s462542",
           "doi-10-1016-j-medd-2026-100004"
+        ]
+      },
+      {
+        "use": "Compare observational CKM mortality studies",
+        "text": "Abudesimu et al. linked NHANES 1999–2018 data for 10,885 adults at cardiovascular–kidney–metabolic stages 0–3 to mortality. In the adjusted survey-weighted analysis, each one-unit increase in baseline EASIX was associated with all-cause mortality (HR 1.41, 95% CI 1.24–1.61) and cardiovascular mortality (HR 1.30, 95% CI 1.13–1.49). Han et al. used NHANES 2005–2010 and 2015–2018 and reported a threshold-based contrast. The survey cycles overlap and the exposure contrasts differ. Use the papers to discuss how cohort selection and exposure scale affect interpretation of marker associations. Assess the performance of a complete risk model in independent data as a separate research task.",
+        "source_ids": [
+          "easix-ckm",
+          "han-easix-ckm",
+          "external-validation-2024"
         ]
       }
     ],
