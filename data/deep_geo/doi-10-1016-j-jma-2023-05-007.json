@@ -81,9 +81,13 @@
         {
           "label": "Result direction",
           "value": "Article reports improved resistance with modified coating"
+        },
+        {
+          "label": "Fitted corrosion-current density in Table 1",
+          "value": "Bench electrochemical fitted values were 1.202 μA/cm² for bare alloy, 0.098 for MgF2, 0.093 for MgF2–PDA, and 0.688 for MgF2–PDA/exosome. The exosome-coated-to-bare ratio calculated from the table is 57.2%; the adjacent article text instead reports 42.2% of bare alloy. The table gives no uncertainty estimates."
         }
       ],
-      "source_locator": "Publisher VOR PDF: Methods §2.4 Corrosion resistance, Results §3.3 Corrosion resistance; Figures 3–5; PDF pp.3–9 (printed 4990–4996)."
+      "source_locator": "Publisher VOR PDF: Methods §2.4 and Results §3.3, Table 1 and adjacent text, PDF p.8 (printed p.4995). Figures 3–5 cover other corrosion readouts."
     },
     {
       "id": "KF3",
@@ -364,10 +368,10 @@
         "id": "evidence-b2-doi-10-1016-j-jma-2023-05-007-2",
         "component": "KF2: The modified surface showed different corrosion characteristics from bare magnesium alloy in laboratory immersion/electrochemical tests.",
         "context": "Corrosion outcomes reflect specified HBSS and bench-test conditions, not confirmed long-term human implant degradation or clinical durability.",
-        "finding": "The modified surface showed different corrosion characteristics from bare magnesium alloy in laboratory immersion/electrochemical tests. Test domain: Electrochemical behavior, pH, hydrogen evolution and weight loss; Material comparison: Bare Mg alloy, MgF2, MgF2–PDA and MgF2–PDA/exosome; Result direction: Article reports improved resistance with modified coating",
+        "finding": "Table 1 reports fitted bench corrosion-current densities of 0.688 μA/cm² for MgF2–PDA/exosome and 1.202 μA/cm² for bare alloy. The ratio from these values is 57.2%, while the adjacent text reports 42.2% of bare alloy. This result quantifies a material comparison in an electrochemical test.",
         "evidence_level": "Corrosion outcomes reflect specified HBSS and bench-test conditions, not confirmed long-term human implant degradation or clinical durability.",
         "scope": "Corrosion outcomes reflect specified HBSS and bench-test conditions, not confirmed long-term human implant degradation or clinical durability.",
-        "source_locator": "Publisher VOR PDF: Methods §2.4 Corrosion resistance, Results §3.3 Corrosion resistance; Figures 3–5; PDF pp.3–9 (printed 4990–4996).",
+        "source_locator": "Publisher VOR PDF: Methods §2.4 and Results §3.3, Table 1 and adjacent text, PDF p.8 (printed p.4995). Figures 3–5 cover other corrosion readouts.",
         "evidence_refs": [
           "KF2"
         ]

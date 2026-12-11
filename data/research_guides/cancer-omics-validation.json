@@ -222,6 +222,13 @@
         "doi": "10.1002/cam4.71453",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41407261/",
         "locator": "Official abstract: retrospective robot-assisted versus laparoscopic rectal-cancer surgery and multivariable Cox overall/disease-free survival associations. This comparison uses the abstract, not the unread original full text."
+      },
+      {
+        "id": "xu-hcc-circadian-survival-2025",
+        "title": "Integrated machine learning constructed a circadian-rhythm-related model to assess clinical outcomes and therapeutic advantages in hepatocellular carcinoma",
+        "doi": "10.21037/tcr-24-1155",
+        "url": "https://tcr.amegroups.org/article/view/97918/html",
+        "locator": "Methods: construction and validation of the circadian rhythm-related signature; Results and Figures 7–8 for the nine-gene score and TCGA/ICGC evaluation, and Supplementary Figure S7A–B for GSE14520."
       }
     ],
     "checklist": [
@@ -382,6 +389,14 @@
       "doi-10-1111-jcmm-18408"
     ],
     "research_uses": [
+      {
+        "use": "Distinguish HCC subtype transfer from survival-score evaluation",
+        "text": "Li et al. used 369 TCGA-LIHC cases to define three HCCcrds expression subtypes and examine retrospective outcomes. Their Figure 5 separates external subtype assignment from survival comparisons. Xu et al. trained a separate nine-gene survival score in 363 TCGA-LIHC cases and evaluated it in ICGC and GSE14520. Both studies used TCGA-LIHC and GSE14520, so count the analyses separately and record the shared data sources before making any claim about patient-independent replication. Cite each paper for its own output. Prospective clinical utility and time-of-day treatment effects require separate evidence.",
+        "source_ids": [
+          "doi-10-1016-j-joim-2025-06-003",
+          "xu-hcc-circadian-survival-2025"
+        ]
+      },
       {
         "use": "Plan a new external-cohort analysis",
         "text": "Select the intended output and fill one blank row for each cohort/model/endpoint. Identify the original artifact and distinguish unchanged application, adaptation/refit, new clustering/network construction and observed-response assessment before running the analysis.",

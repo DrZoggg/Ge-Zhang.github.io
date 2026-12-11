@@ -88,6 +88,14 @@ def references(refs, sources, markdown=False):
 def supporting_locator(text, doi, markdown=False, file_fallback=False):
     """Link reviewed original-source locators without changing their wording."""
     rendered = text if markdown else html.escape(text)
+    if (doi or '').lower() == '10.1016/j.jma.2023.05.007' and text.startswith(
+        'Publisher VOR PDF: Methods §2.4 and Results §3.3, Table 1 and adjacent text, PDF p.8'
+    ):
+        url = ('https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/'
+               '2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf#page=8')
+        label = 'Original Table 1 and adjacent text'
+        link = f'[{label}]({url})' if markdown else f'<a href="{url}">{label}</a>'
+        return rendered + ' (' + link + ')'
     if (doi or '').lower() == '10.1111/jcmm.70258' and text in (
         'Methods 2.1 and 2.7; Fig. 1A; Results 3.7',
         'Results 3.2; Table 1; Fig. 2B-C',
@@ -287,7 +295,7 @@ COMPARISONS = {
     'circadian-evidence-levels': '82177c68ac9c9961ca3fef0434251dc62f737f08d874e7ef1d816b042e74521f',
     'cardiovascular-prediction-evidence': 'db5fe9eda4ddf15062b6faa8688f6c9527766e93dfc3b6c6e008a99e3d0de515',
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
-    'cancer-omics-validation': '5b166b9055a40f31139bbb5facb8ff165dd5710bf353a46cb6280664cb04a6c4',
+    'cancer-omics-validation': '8709e72e5cd75e6ca4119f50cb9920d66b9be60d74ca62f665dbabe7d3889bec',
     'gist-resection-evidence': '0eae15deb0785213e2ed718b4343f0b60cd3e1e56db998547722b7947581b800',
     'pulmonary-hypertension-cell-state-evidence': 'e2830d91ee008c7aa56a3af83a2219272b243697b33719aeac38eb8a1f7bed48',
 }

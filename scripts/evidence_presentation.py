@@ -17,6 +17,10 @@ PAPER_GUIDE_LINKS = {
         'anchor': 'cancer-validation-task-selection',
         'label': 'Compare clinical prognosis, local recurrence and surgical associations',
     },
+    ('10.1016/j.joim.2025.06.003', 'cancer-omics-validation'): {
+        'anchor': 'cancer-validation-task-selection',
+        'label': 'Compare HCC subtype transfer and survival-score evaluation',
+    },
     ('10.1038/s41467-024-50415-9', 'cardiovascular-prediction-evidence'): {
         'anchor': 'model-evaluation',
         'label': 'Author-maintained comparison guide: heart-failure model validation',
