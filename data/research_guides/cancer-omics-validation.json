@@ -150,8 +150,8 @@
         "id": "doi-10-3389-fonc-2025-1538574",
         "title": "Resolving tumor microenvironment heterogeneity to forecast immunotherapy response in triple-negative breast cancer through multi-scale analysis",
         "doi": "10.3389/fonc.2025.1538574",
-        "url": "https://doi.org/10.3389/fonc.2025.1538574",
-        "locator": "PMC12401915 Methods s2_10, Results s3_9, Figure 8D-K and Discussion s4."
+        "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2025.1538574/full#f4",
+        "locator": "Single-cell RNA sequencing data analysis, Results and Figures 4A–D and 5C for the BRCA1 subgroup comparisons. PMC12401915 Methods s2_10, Results s3_9, Figure 8D–K and Discussion s4 for the separate response-model analyses."
       },
       {
         "id": "doi-10-1002-mdr2-70004",
@@ -229,6 +229,13 @@
         "doi": "10.21037/tcr-24-1155",
         "url": "https://tcr.amegroups.org/article/view/97918/html",
         "locator": "Methods: construction and validation of the circadian rhythm-related signature; Results and Figures 7–8 for the nine-gene score and TCGA/ICGC evaluation, and Supplementary Figure S7A–B for GSE14520."
+      },
+      {
+        "id": "sun-tnbc-brca1-b-cells-2026",
+        "title": "Single-cell RNA sequencing reveals immune microenvironment heterogeneity in BRCA1-mutated and sporadic triple-negative breast cancer",
+        "doi": "10.1016/j.tranon.2026.102805",
+        "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC13194165/ascii",
+        "locator": "PMC13194165 full text (NIH BioC XML). Methods: Single-cell sequencing data sources; Results: B and plasma cell heterogeneity underlies differential immune landscapes in TN and TN-BRCA1 tumors, Figure 3A–H. GSE161529 is the reused single-cell series."
       }
     ],
     "checklist": [
@@ -395,6 +402,14 @@
         "source_ids": [
           "doi-10-1016-j-joim-2025-06-003",
           "xu-hcc-circadian-survival-2025"
+        ]
+      },
+      {
+        "use": "Compare TNBC immune-cell analyses using the same public series",
+        "text": "Shihao Sun et al. compared B-cell and fibroblast states by BRCA1 status. Qi Sun et al. reported a higher proportion of selected naive and memory B-cell subtypes in the BRCA1-mutated group and a higher plasma-cell proportion in the sporadic group. Both comparisons used GSE161529 and reported four BRCA1-mutated and four comparator TNBC samples. Cite each analysis for its own cell-state results and record the shared series when assessing independent replication. Treatment-response claims require their own outcome-linked evidence.",
+        "source_ids": [
+          "doi-10-3389-fonc-2025-1538574",
+          "sun-tnbc-brca1-b-cells-2026"
         ]
       },
       {
