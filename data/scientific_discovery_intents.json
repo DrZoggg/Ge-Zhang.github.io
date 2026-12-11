@@ -362,6 +362,22 @@
       "locator": "Materials and Methods: Data sources (s2_1), Inclusion criteria for literature (s2_2), Exclusion criteria for literature (s2_3), Statistical methods (s2_4); Figure 1 caption; Results: National annual publication trends (s3_1), first paragraph"
     },
     {
+      "id": "oncology-bibliometric-search-field-2025",
+      "title": "Oncology Research original: title-only search strategy",
+      "doi": "10.32604/or.2025.059290",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12144630/#s2_2",
+      "year": 2025,
+      "locator": "Materials and Methods, Inclusion criteria for literature. The title field limits the map to records with matching terms in their titles; extending the search to abstracts or indexing terms would require a separate search."
+    },
+    {
+      "id": "oncology-bibliometric-corpus-counts-2025",
+      "title": "Oncology Research original: counts by area of cancer care",
+      "doi": "10.32604/or.2025.059290",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12144630/#s3_1",
+      "year": 2025,
+      "locator": "Results, National annual publication trends, opening paragraph. Of the 17,293 records in this study's corpus, the reported categories include 10,298 treatment and 166 rehabilitation publications."
+    },
+    {
       "id": "le8-depressive-symptoms-original-2024",
       "title": "Associations Between Cardiovascular Health (Life's Essential 8) and Mental Disorders",
       "doi": "10.1002/clc.70019",
@@ -1567,6 +1583,10 @@
           "id": "oncology-literature-mapping-1",
           "question": "What corpus definition and cancer-management topic distribution were reported in an oncology-wide bibliometric analysis?",
           "question_zh": "一项覆盖癌症管理领域的文献计量研究报告了怎样的文献集定义及主题分布？",
+          "source_ids": [
+            "oncology-bibliometric-search-field-2025",
+            "oncology-bibliometric-corpus-counts-2025"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-32604-or-2025-059290",

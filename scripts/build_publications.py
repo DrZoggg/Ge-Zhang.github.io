@@ -1941,6 +1941,7 @@ def render_official_abstract_markdown(record, doi):
 
 
 AUTHOR_COPY_LABEL = "Author-shared full text (ResearchGate)"
+PMC_FULL_TEXT_LABEL = "Read full text at PubMed Central"
 PUBLISHER_PDF_LABEL = "Publisher PDF · Version of record"
 CARDIFF_PREPROOF_LABEL = "Full text PDF · Journal Pre-proof (Cardiff)"
 
@@ -1973,15 +1974,29 @@ def reviewed_fulltext_pdf_label(citation_data, identifiers=None):
 def reviewed_author_copy(content):
     # Other author-shared records may expose only an abstract or a request form.
     reviewed = {
-        "10.1200/po.24.00089": "385105654",
-        "10.1111/odi.70054": "394518646",
+        "10.1200/po.24.00089": ("385105654", "researchgate_author_shared_copy_url"),
+        "10.1111/odi.70054": ("394518646", "researchgate_author_shared_copy_url"),
+        "10.1016/j.ejphar.2023.175569": ("368265058", "author_deposited_url"),
     }
-    publication_id = reviewed.get(norm_doi((content or {}).get("doi")))
-    if not publication_id:
+    source = reviewed.get(norm_doi((content or {}).get("doi")))
+    if not source:
         return ""
-    url = content.get("provenance", {}).get("researchgate_author_shared_copy_url", "")
+    publication_id, provenance_field = source
+    url = content.get("provenance", {}).get(provenance_field, "")
     pattern = r"https://www\.researchgate\.net/publication/" + publication_id + r"(?:_[\w-]+)?/?"
     if re.fullmatch(pattern, url):
+        return url
+    return ""
+
+
+def reviewed_early_pmc(publication, content, identifiers):
+    """Promote the verified oncology paper whose original was buried in provenance."""
+    doi = "10.32604/or.2025.059290"
+    pmcid = "PMC12144630"
+    url = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+    if (norm_doi(publication.get("doi")) == doi and norm_doi((content or {}).get("doi")) == doi
+            and (identifiers or {}).get("pmcid") == pmcid
+            and (content or {}).get("provenance", {}).get("pmc_url") == url):
         return url
     return ""
 
@@ -2037,6 +2052,8 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
         )
     for label, url in reviewed_cardiff_preproof(deep_content):
         links.append(f'<a class="btn" href="{html.escape(url, quote=True)}">{html.escape(label)}</a>')
+    if original := reviewed_early_pmc(publication, deep_content, identifiers):
+        links.append(f'<a class="btn" href="{html.escape(original, quote=True)}">{PMC_FULL_TEXT_LABEL}</a>')
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
         links.append(
@@ -2289,6 +2306,8 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
     ]
     for label, url in reviewed_cardiff_preproof(deep_content):
         lines.extend([f"[{label}]({url})", ""])
+    if original := reviewed_early_pmc(publication, deep_content, identifiers):
+        lines.extend([f"[{PMC_FULL_TEXT_LABEL}]({original})", ""])
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
         lines.extend([f"[{publisher_pdf_label(citation_data)}]({publisher_pdf})", ""])
