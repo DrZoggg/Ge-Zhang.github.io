@@ -21,6 +21,10 @@ PAPER_GUIDE_LINKS = {
         'anchor': 'model-evaluation',
         'label': 'Author-maintained comparison guide: heart-failure model validation',
     },
+    ('10.1177/00368504261499186', 'cardiovascular-prediction-evidence'): {
+        'anchor': 'model-evaluation-source-easix-ckm',
+        'label': 'Compare EASIX and mortality analyses across overlapping NHANES cycles',
+    },
     ('10.1038/s41598-024-65236-5', 'circadian-evidence-levels'): {
         'anchor': 'scope',
         'label': 'Author-maintained comparison of circadian expression scores, cell perturbation and clinical timing',
