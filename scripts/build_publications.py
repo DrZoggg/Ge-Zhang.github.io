@@ -1942,6 +1942,7 @@ def render_official_abstract_markdown(record, doi):
 
 AUTHOR_COPY_LABEL = "Author-shared full text (ResearchGate)"
 PUBLISHER_PDF_LABEL = "Publisher PDF · Version of record"
+CARDIFF_PREPROOF_LABEL = "Full text PDF · Journal Pre-proof (Cardiff)"
 
 
 def publisher_pdf_label(citation_data):
@@ -1985,6 +1986,17 @@ def reviewed_author_copy(content):
     return ""
 
 
+def reviewed_cardiff_preproof(content):
+    if not content or norm_doi(content.get("doi")) != "10.1016/j.gendis.2026.102480":
+        return ()
+    provenance = content.get("provenance", {})
+    record = "https://orca.cardiff.ac.uk/id/eprint/189812/"
+    pdf = record + "1/1-s2.0-S2352304226004526-main.pdf"
+    if provenance.get("article_url") == record and provenance.get("original_preproof_url") == pdf:
+        return ((CARDIFF_PREPROOF_LABEL, pdf), ("Cardiff repository record", record))
+    return ()
+
+
 def render_paper_html(publication, *, config, deep_content=None, public_by_doi=None,
                       citation_data=None, official_abstract=None, presentation=None, identifiers=None,
                       reviewed_backlinks=None, limited_note=None, trial_registry_context=None,
@@ -2023,6 +2035,8 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
         links.append(
             f'<a class="btn primary" href="{html.escape(str(publication["url"]), quote=True)}">Source</a>'
         )
+    for label, url in reviewed_cardiff_preproof(deep_content):
+        links.append(f'<a class="btn" href="{html.escape(url, quote=True)}">{html.escape(label)}</a>')
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
         links.append(
@@ -2273,6 +2287,8 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
         f"Markdown record: {md_url}",
         "",
     ]
+    for label, url in reviewed_cardiff_preproof(deep_content):
+        lines.extend([f"[{label}]({url})", ""])
     publisher_pdf = (citation_data or {}).get("publisher_pdf_url")
     if publisher_pdf:
         lines.extend([f"[{publisher_pdf_label(citation_data)}]({publisher_pdf})", ""])
