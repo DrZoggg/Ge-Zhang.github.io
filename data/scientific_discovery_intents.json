@@ -194,6 +194,22 @@
       "locator": "Official indexed Abstract: Diagnostic and prognostic assessments are separated; multimodal validation is proposed. No claim that the project paper is cited. Abstract-level demand context; no bibliography relation asserted."
     },
     {
+      "id": "als-classifier-cohort-comparison-2026",
+      "title": "Unveiling an ALS Blood Transcriptomic Signature: A Machine Learning Classifier Distinct from Neurodegenerative Controls",
+      "doi": "10.1007/s12021-026-09780-7",
+      "url": "https://link.springer.com/article/10.1007/s12021-026-09780-7",
+      "year": 2026,
+      "locator": "Methods, Tables 1–2, and Results, Performance of the Original Model on the Independent External Cohort (Figure 6). The LASSO model had AUC 0.86 in the original cohort and 0.74 in the validation cohort. This study and the iScience classifier used the same public GEO series for development and external evaluation, GSE112676 and GSE112680."
+    },
+    {
+      "id": "als-whole-blood-original-cohorts-2018",
+      "title": "Whole blood transcriptome analysis in amyotrophic lateral sclerosis: A biomarker study",
+      "doi": "10.1371/journal.pone.0198874",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0198874",
+      "year": 2018,
+      "locator": "Methods, Gene expression profiling, and Data Availability. The original GSE112681 deposit contains GSE112676 (GPL6947, HumanHT-12 v3) and GSE112680 (GPL10558, HumanHT-12 v4). The accession record identifies the validation platform as v4; Gascón et al. Table 2 lists v3."
+    },
+    {
       "id": "ocular-trabecular-ecm-review-2022",
       "title": "Pathogenesis of glaucoma: Extracellular matrix dysfunction in the trabecular meshwork-A review",
       "doi": "10.1111/ceo.14027",
@@ -1120,6 +1136,10 @@
           "id": "als-molecular-biomarkers-1",
           "question": "How well have blood-expression classifiers distinguished ALS in an independent dataset?",
           "question_zh": "血液基因表达分类模型在独立数据集中区分肌萎缩侧索硬化的表现如何？",
+          "source_ids": [
+            "als-classifier-cohort-comparison-2026",
+            "als-whole-blood-original-cohorts-2018"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-1016-j-isci-2025-114320",
