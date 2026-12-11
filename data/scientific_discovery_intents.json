@@ -258,6 +258,14 @@
       "locator": "Primary in vitro study cited as reference 175 in the linked review. See Results and Discussion and Figures 3–4 for coaxially printed hollow tubes and fluorescent-bead perfusion of the constructs."
     },
     {
+      "id": "vascular-biomaterials-pegnb-suspension-2025",
+      "title": "Clickable PEG-norbornene microgels support suspension bioprinting and microvascular assembly",
+      "doi": "10.1016/j.actbio.2025.06.006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277018/#F4",
+      "year": 2025,
+      "locator": "Original in vitro study, Results §3.2 and Figure 4A–F. The PEG-norbornene bead bath supported deposition of both gelatin and Pluronic F-127. Crosslinking retained the bead bath as a scaffold, while gelatin removal left a patterned channel that was perfused with dyed glycerol."
+    },
+    {
       "id": "vascular-biomaterials-hou-endothelial-assays",
       "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
       "doi": "10.1016/j.jma.2023.05.007",
@@ -1306,6 +1314,9 @@
           "id": "vascular-biomaterials-engineering-2",
           "question": "Which printing families and embedded-support strategy are compared for vascular construct fabrication?",
           "question_zh": "血管构建体制造中比较了哪些打印技术类别及嵌入式支撑策略？",
+          "source_ids": [
+            "vascular-biomaterials-pegnb-suspension-2025"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-18063-ijb-740",
