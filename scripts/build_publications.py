@@ -1376,7 +1376,7 @@ def render_deep_v2_html(content, related_papers, *, early_summary=False, pmc_url
         + "</p>"
         + render_v2_evidence_html(finding)
         + '<p class="paper-geo-v2__source"><strong>Source locator:</strong> '
-        + research_guides.supporting_locator(finding["source_locator"], content["doi"])
+        + research_guides.supporting_locator(finding["source_locator"], content["doi"], file_fallback=True)
         + "</p></article>"
         for finding in content["key_findings"]
     )
@@ -1726,7 +1726,7 @@ def render_deep_v2_markdown(content, related_papers, *, pmc_url="", trial_regist
                     for item in finding["evidence"]
                 ],
                 "",
-                "Source locator: " + research_guides.supporting_locator(finding['source_locator'], content['doi'], markdown=True),
+                "Source locator: " + research_guides.supporting_locator(finding['source_locator'], content['doi'], markdown=True, file_fallback=True),
                 "",
             ]
         )

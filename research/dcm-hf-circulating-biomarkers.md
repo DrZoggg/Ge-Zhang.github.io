@@ -78,7 +78,7 @@ This guide does not rank assays by reported discrimination. Specimens, analysis 
 
 ## Which plasma proteins received ELISA follow-up in the selected DCM-HF study?
 
-SPP1, IGFBP7, F11R, CHI3L1 and PLAUR received ELISA follow-up in an independent plasma comparison of 30 DCM-HF participants and 35 controls.
+SPP1, IGFBP7, F11R, CHI3L1 and PLAUR were higher by ELISA in an independent plasma comparison of 30 DCM-HF participants and 35 controls. Figure 4A and Table S5 locate the SPP1 protein result. Cite this result for the direction of the plasma-protein difference in these groups. Tissue SPP1 RNA expression and changes across disease stages require their own comparisons.
 
 [10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522): [KF2](https://drgezhang.com/papers/olink-dcm.html#kf2), [KF3](https://drgezhang.com/papers/olink-dcm.html#kf3)
 
