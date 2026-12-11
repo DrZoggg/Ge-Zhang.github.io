@@ -12,6 +12,8 @@ DOI: 10.1016/j.ejphar.2023.175569
 Canonical page: https://drgezhang.com/papers/idebenone-ferroptosis.html
 Markdown record: https://drgezhang.com/papers/idebenone-ferroptosis.md
 
+[Author-shared full text (ResearchGate)](https://www.researchgate.net/publication/368265058_Idebenone_attenuates_ferroptosis_by_inhibiting_excessive_autophagy_via_the_ROS-AMPK-mTOR_pathway_to_preserve_cardiac_function_after_myocardial_infarction)
+
 ## Full Authors
 
 1. Demin Li
