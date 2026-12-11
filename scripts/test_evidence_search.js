@@ -64,7 +64,7 @@ assert(search('What happened after knocking down SYNE1 in CRC cells?')
 // ordinary lexical retrieval. Object identity follows each stable destination.
 const pah = 'https://drgezhang.com/research/pulmonary-hypertension-cell-state-evidence.html';
 assert(search('pulmonary hypertension endothelial cell state').some(hit => hit.url.split('#')[0] === pah));
-assert.equal(search('Pulmonary hypertension: four roles for cell-state evidence')[0].url, pah);
+assert.equal(search('Pulmonary arterial hypertension: cell states and lineage')[0].url, pah);
 const worksheet = 'https://drgezhang.com/research/cardiovascular-prediction-evidence.worksheet.csv';
 assert(search('compare heart failure model validation cohorts worksheet')
   .some(hit => hit.result_kind === 'resource' && hit.url === worksheet));
