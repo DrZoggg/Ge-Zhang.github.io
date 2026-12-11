@@ -1,5 +1,8 @@
 {
   "version": 1,
-  "question_index_source_previews": ["vascular-biomaterials-engineering-3"],
+  "question_index_source_previews": [
+    "vascular-biomaterials-engineering-3",
+    "oncology-literature-mapping-1"
+  ],
   "site_url": "https://drgezhang.com"
 }
