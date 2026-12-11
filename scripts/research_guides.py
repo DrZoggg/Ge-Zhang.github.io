@@ -88,6 +88,11 @@ def references(refs, sources, markdown=False):
 def supporting_locator(text, doi, markdown=False, file_fallback=False):
     """Link reviewed original-source locators without changing their wording."""
     rendered = text if markdown else html.escape(text)
+    if (doi or '').lower() == '10.18063/ijb.740' and 'Pluronic F-127 (sec3-6;' in text:
+        url = 'https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf#page=12'
+        label = 'Original Section 3.2.1: Pluronic F-127'
+        link = f'[{label}]({url})' if markdown else f'<a href="{url}">{label}</a>'
+        return rendered + ' (' + link + ')'
     if (doi or '').lower() == '10.1016/j.jma.2023.05.007' and text.startswith(
         'Publisher VOR PDF: Methods §2.4 and Results §3.3, Table 1 and adjacent text, PDF p.8'
     ):
