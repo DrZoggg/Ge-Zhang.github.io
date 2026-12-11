@@ -530,6 +530,14 @@
       "locator": "Methods 2.1 and 2.7; Fig. 1A; Results 3.7; Methods 2.9; Results 3.7; Fig. 5"
     },
     {
+      "id": "dcm-plasma-exosomal-circrna-followup-2024",
+      "title": "Original external circRNA expression comparison",
+      "doi": "10.1111/jcmm.70258",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-sec-0024",
+      "year": 2024,
+      "locator": "Results 3.7 and Figure 5. The external qRT-PCR comparison covers nine reported candidates in 6 DCM cases and 4 healthy controls."
+    },
+    {
       "id": "dcm-plasma-exosomal-mirna-original-2023",
       "title": "Differential expression profiles of plasma exosomal microRNAs in dilated cardiomyopathy with chronic heart failure",
       "doi": "10.1111/jcmm.17789",
@@ -1953,6 +1961,9 @@
           "id": "dcm-vesicle-rna-1",
           "question": "Which discovery and external assay groups were used for plasma exosomal circRNA profiling in DCM-HF?",
           "question_zh": "DCM合并心衰的血浆外泌体circRNA表达谱研究采用了哪些发现组和外部检测组？",
+          "source_ids": [
+            "dcm-plasma-exosomal-circrna-followup-2024"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-1111-jcmm-70258",

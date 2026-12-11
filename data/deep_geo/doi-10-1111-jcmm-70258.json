@@ -124,6 +124,10 @@
           "value": "27 / 22"
         },
         {
+          "label": "Example from the discovery table",
+          "value": "hsa_circ_0074698: log₂ fold change +1.81, reported P=0.02. This circRNA was outside the candidate list reported for the external qRT-PCR comparison in Results 3.7."
+        },
+        {
           "label": "Final reported screen",
           "value": "Absolute log2 fold change >0.5 and P<0.05"
         }
@@ -400,7 +404,7 @@
           "KF3"
         ],
         "source_locator": "Results 3.2; Table 1; Fig. 2B-C",
-        "finding": "The final reported circRNA screen identified 49 differential features. Detected circRNAs: 865; Final differential set: 49; Upregulated / downregulated: 27 / 22; Final reported screen: Absolute log2 fold change >0.5 and P<0.05"
+        "finding": "The final reported circRNA screen identified 49 differential features, including higher hsa_circ_0074698 (log₂ fold change +1.81, reported P=0.02, Table 1). The external qRT-PCR comparison in Results 3.7 evaluated a separate candidate list. Detected circRNAs: 865; Final differential set: 49; Upregulated / downregulated: 27 / 22; Final reported screen: Absolute log2 fold change >0.5 and P<0.05"
       },
       {
         "id": "evidence-dcm-circrna-pathways",
