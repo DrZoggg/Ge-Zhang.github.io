@@ -21,7 +21,7 @@ import search_metadata
 SLUG = 'dcm-hf-circulating-biomarkers'
 URL = 'https://drgezhang.com/research/' + SLUG + '.html'
 DATA = 'data/research_guides/' + SLUG + '.json'
-CONTRACT_SHA256 = '11d120d3c3a1b9916dfc0cfa299e973f23dbcdb3766bc49fae927f014702fb19'
+CONTRACT_SHA256 = '7cc2c31ef8cc2bcabc270954f3fc1d03e083caa774cc7c78d57abec9250d46dd'
 GUIDE_READING_STYLE = '<style>body{font:17px/1.65 system-ui,sans-serif;color:#172b3a;background:#fafcfd;margin:0}main{max-width:1120px;margin:auto;padding:24px;overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{margin-top:2rem}a{color:#075d93}aside{padding:4px 20px;border-left:4px solid #52738b;background:#eef3f6}.eyebrow{color:#486275}.comparison{max-width:100%;overflow-x:auto;margin:2rem 0}table{border-collapse:collapse;min-width:900px;width:100%;font-size:15px}caption{text-align:left;font-weight:bold;padding:12px}th,td{border:1px solid #bdcdd8;padding:14px;vertical-align:top;text-align:left}thead{background:#e7eff5}th[scope=row]{min-width:170px}td{min-width:150px}article{margin:2rem 0}li{margin:.4rem 0}@media(max-width:480px){main{padding:16px}}</style>'
 FIELDS = [('discovery', 'Material / discovery'), ('follow_up', 'Follow-up'),
           ('candidates', 'Candidates'), ('additional', 'Additional evaluation'),
@@ -86,8 +86,25 @@ def references(refs, sources, markdown=False):
 
 
 def supporting_locator(text, doi, markdown=False, file_fallback=False):
-    """Link reviewed supplement locators without changing their source wording."""
+    """Link reviewed original-source locators without changing their wording."""
     rendered = text if markdown else html.escape(text)
+    if (doi or '').lower() == '10.1111/jcmm.70258' and text in (
+        'Methods 2.1 and 2.7; Fig. 1A; Results 3.7',
+        'Results 3.2; Table 1; Fig. 2B-C',
+        'Methods 2.9; Results 3.7; Fig. 5',
+    ):
+        pmc = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#'
+        links = []
+        for locator, label, anchor in (
+            ('Table 1', 'Original Table 1', 'jcmm70258-tbl-0001'),
+            ('Results 3.7', 'Original Results 3.7', 'jcmm70258-sec-0024'),
+            ('Methods 2.9', 'Original Methods 2.9', 'jcmm70258-sec-0011'),
+            ('2.7', 'Original Methods 2.7', 'jcmm70258-sec-0009'),
+            ('Fig. 5', 'Original Figure 5', 'jcmm70258-fig-0005'),
+        ):
+            if locator in text:
+                links.append(f'[{label}]({pmc}{anchor})' if markdown else f'<a href="{pmc}{anchor}">{label}</a>')
+        return rendered + (' (' + ' · '.join(links) + ')' if links else '')
     if ((doi or '').lower() == '10.1186/s10020-024-00963-z'
             and 'Additional file 13, Table S7' in text):
         table_url = 'https://doi.org/10.6084/m9.figshare.27312363.v1'

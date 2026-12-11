@@ -100,6 +100,12 @@ Choose the original paper matching the analyte, specimen, assay and claim. Use t
 
 [10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522): [KF2](https://drgezhang.com/papers/olink-dcm.html#kf2), [KF3](https://drgezhang.com/papers/olink-dcm.html#kf3); [10.1111/jcmm.17789](https://doi.org/10.1111/jcmm.17789): [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-17789.html#kf3), [KF5](https://drgezhang.com/papers/doi-10-1111-jcmm-17789.html#kf5); [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf3), [KF6](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf6)
 
+## Which circRNA results came from discovery and which from external expression follow-up?
+
+The plasma extracellular-vesicle discovery screen compared 3 DCM participants with 5 controls. Table 1 reports higher hsa_circ_0074698 expression (log₂ fold change +1.81, reported P=0.02). This candidate appears in the discovery table. Results 3.7 and Figure 5 describe qRT-PCR expression follow-up for nine other candidates in 6 DCM participants and 4 controls. Use the original discovery table for the hsa_circ_0074698 association and Figure 5 for the expression follow-up; neither is an estimate of clinical test accuracy.
+
+[10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF1](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf1), [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf3), [KF6](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf6)
+
 ## Read and reuse the evidence
 
 ### Plasma Olink Proteomics Reveals Novel Biomarkers for Prediction and Diagnosis in Dilated Cardiomyopathy with Heart Failure
@@ -166,10 +172,10 @@ Choose the original paper matching the analyte, specimen, assay and claim. Use t
 
 **Source locators**
 
-- [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF1](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf1) — Methods 2.1 and 2.7; Fig. 1A; Results 3.7
+- [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF1](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf1) — Methods 2.1 and 2.7; Fig. 1A; Results 3.7 ([Original Results 3.7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-sec-0024) · [Original Methods 2.7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-sec-0009))
 
-- [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf3) — Results 3.2; Table 1; Fig. 2B-C
+- [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf3) — Results 3.2; Table 1; Fig. 2B-C ([Original Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-tbl-0001))
 
-- [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF6](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf6) — Methods 2.9; Results 3.7; Fig. 5
+- [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF6](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf6) — Methods 2.9; Results 3.7; Fig. 5 ([Original Results 3.7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-sec-0024) · [Original Methods 2.9](https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-sec-0011) · [Original Figure 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-fig-0005))
 
 For empirical claims, cite the original article that supports the claim. This guide organizes selected sources and does not replace their versions of record.

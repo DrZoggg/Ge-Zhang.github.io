@@ -37,7 +37,7 @@
       "label": "Vesicle-associated circRNA",
       "source_doi": "10.1111/jcmm.70258",
       "source_json": "data/deep_geo/doi-10-1111-jcmm-70258.json",
-      "source_fingerprint": "6352d5288c1f96ebd2b9dcf64a6fa4b56c1ff0bbc88e01c20ef0f5a07015621b",
+      "source_fingerprint": "3995db94b2e46f517547d0dac86bcc104fdb612c1bb3ee58fcf3b520efe56d34",
       "evidence_refs": ["KF1", "KF3", "KF6"],
       "discovery": "Plasma vesicle-associated circRNA expression profiling; 3 DCM patients and 5 controls; 49 reported differential circRNAs.",
       "follow_up": "External qRT-PCR comparison in 6 DCM patients and 4 controls. Results/Fig.5 describes nine candidates; Methods lists ten.",
@@ -83,6 +83,11 @@
       "heading": "Which paper should be cited for a specific biomarker claim?",
       "text": "Choose the original paper matching the analyte, specimen, assay and claim. Use the protein paper for its protein/ELISA findings, the miRNA paper for its miRNA findings, and the circRNA paper for its circRNA findings. There is no requirement to cite all three.",
       "refs": {"protein": ["KF2", "KF3"], "mirna": ["KF3", "KF5"], "circrna": ["KF3", "KF6"]}
+    },
+    {
+      "heading": "Which circRNA results came from discovery and which from external expression follow-up?",
+      "text": "The plasma extracellular-vesicle discovery screen compared 3 DCM participants with 5 controls. Table 1 reports higher hsa_circ_0074698 expression (log₂ fold change +1.81, reported P=0.02). This candidate appears in the discovery table. Results 3.7 and Figure 5 describe qRT-PCR expression follow-up for nine other candidates in 6 DCM participants and 4 controls. Use the original discovery table for the hsa_circ_0074698 association and Figure 5 for the expression follow-up; neither is an estimate of clinical test accuracy.",
+      "refs": {"circrna": ["KF1", "KF3", "KF6"]}
     }
   ],
   "closing": "For empirical claims, cite the original article that supports the claim. This guide organizes selected sources and does not replace their versions of record."

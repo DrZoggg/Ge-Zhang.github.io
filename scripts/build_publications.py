@@ -1990,11 +1990,16 @@ def reviewed_author_copy(content):
 
 
 def reviewed_early_pmc(publication, content, identifiers):
-    """Promote the verified oncology paper whose original was buried in provenance."""
-    doi = "10.32604/or.2025.059290"
-    pmcid = "PMC12144630"
+    """Promote reviewed originals whose reading paths need an earlier link."""
+    doi = norm_doi(publication.get("doi"))
+    pmcid = {
+        "10.32604/or.2025.059290": "PMC12144630",
+        "10.1111/jcmm.70258": "PMC11668728",
+    }.get(doi)
+    if not pmcid:
+        return ""
     url = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
-    if (norm_doi(publication.get("doi")) == doi and norm_doi((content or {}).get("doi")) == doi
+    if (norm_doi((content or {}).get("doi")) == doi
             and (identifiers or {}).get("pmcid") == pmcid
             and (content or {}).get("provenance", {}).get("pmc_url") == url):
         return url
