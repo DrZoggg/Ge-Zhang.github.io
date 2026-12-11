@@ -143,7 +143,7 @@ Context: Independent plasma ELISA cohort using a second assay
 | direction | all five higher in DCM-HF |
 | reported group-comparison significance | P<0.001 |
 
-Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6; Fig. 4A-E; [Table S5](https://doi.org/10.1021/acs.jproteome.4c00522.s005)
+Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6; Fig. 4A-E; [Table S5](https://doi.org/10.1021/acs.jproteome.4c00522.s005) ([Original supplement (BioStudies)](https://www.ebi.ac.uk/biostudies/files/S-EPMC11385702/pr4c00522_si_005.xlsx))
 
 <a id="kf4"></a>
 ### KF4: The corresponding five-gene expression panel showed diagnostic discrimination across three external human cardiac transcriptomic datasets.
