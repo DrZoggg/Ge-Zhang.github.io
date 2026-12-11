@@ -394,6 +394,14 @@
       "locator": "Methods: development and external validation cohorts; Results: Prognostic model; Figures 2 and 4. An independent infrarenal EVAR trial cohort was used to assess discrimination and calibration for a model developed in high-risk patients."
     },
     {
+      "id": "evar-mortality-external-validation-li-2025",
+      "title": "A validated predictive model for mid- and long-term mortality risk assessment after elective endovascular repair in abdominal aortic aneurysm patients",
+      "doi": "10.1080/07853890.2025.2519685",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931360/",
+      "year": 2025,
+      "locator": "Materials and methods: Derived cohort and Validation cohort; Results: Validation cohort, Table 3 and Figure 3. Li et al. developed a separate model from meta-analytic risk factors and evaluated it in an independent cohort of 537 EVAR patients at 1, 3 and 5 years. Compare this design with the within-cohort split in Yu et al."
+    },
+    {
       "id": "microbiome-cv-multimodal-review-2026",
       "title": "Multimodal Artificial Intelligence for Microbiome-Informed Precision Cardiovascular Medicine",
       "doi": "10.1097/re9.0000000000000037",
@@ -1662,6 +1670,9 @@
           "id": "evar-mortality-prediction-1",
           "question": "What cohort, outcome and validation design did a mortality nomogram study use after elective EVAR?",
           "question_zh": "择期EVAR术后的死亡风险列线图研究纳入了哪些患者、采用了什么结局指标，又如何验证模型？",
+          "source_ids": [
+            "evar-mortality-external-validation-li-2025"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-2147-cia-s493841",
