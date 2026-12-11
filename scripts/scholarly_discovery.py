@@ -402,6 +402,12 @@ def question_directories(config, discovery):
                     label += ('<a href="' + escape(finding['evidence_url'], quote=True) + '">'
                               + escape(finding['source_locator']) + '</a> ')
                 label += '<a href="' + escape(ref['doi_url'], quote=True) + '">DOI ' + escape(ref['doi']) + '</a>'
+            if query.get('context_answer'):
+                label += (' · <a href="' + escape(query['context_answer']['guide_url'], quote=True)
+                          + '">Evidence guide</a>')
+            for source in query.get('related_sources', []):
+                label += (' · <a href="' + escape(source['url'], quote=True) + '">'
+                          + escape(source['title']) + '</a>')
             focused.append('<li data-early-focused-query="' + escape(query['id'], quote=True)
                            + '">' + label + '</li>')
     for query in discovery.get('additional_front_qa_refs', []):

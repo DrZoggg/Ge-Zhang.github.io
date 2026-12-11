@@ -77,6 +77,9 @@ class QuestionTests(unittest.TestCase):
                     self.assertIn(html.escape(finding['source_locator']), entry)
                     expected_links.append(finding['evidence_url'])
                 expected_links.append(ref['doi_url'])
+            if query.get('context_answer'):
+                expected_links.append(query['context_answer']['guide_url'])
+            expected_links.extend(source['url'] for source in query.get('related_sources', []))
             self.assertEqual([a['href'] for a in Document(entry).links], expected_links)
             if 'context' in query:
                 for key in ('title', 'type', 'pmid'):
