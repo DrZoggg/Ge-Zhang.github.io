@@ -269,10 +269,10 @@ def search_documents(root, start):
 COMPARISONS = {
     'circadian-evidence-levels': '82177c68ac9c9961ca3fef0434251dc62f737f08d874e7ef1d816b042e74521f',
     'cardiovascular-prediction-evidence': '47ad53519b5ea919a5da29adeff38c99533c4fa4e678b83de27b65aadfcebd19',
-    'atherosclerosis-cell-mechanisms': '1731bc46786a2e1a392bb71527b89ef90031b5f2283ae4508aaecfa091f16ff6',
+    'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
     'cancer-omics-validation': '5b166b9055a40f31139bbb5facb8ff165dd5710bf353a46cb6280664cb04a6c4',
     'gist-resection-evidence': '0eae15deb0785213e2ed718b4343f0b60cd3e1e56db998547722b7947581b800',
-    'pulmonary-hypertension-cell-state-evidence': '9089b1ce77ba986b55deb033150170c13875f2fa27465dacd25b4475cf5e75c0',
+    'pulmonary-hypertension-cell-state-evidence': 'e2830d91ee008c7aa56a3af83a2219272b243697b33719aeac38eb8a1f7bed48',
 }
 
 

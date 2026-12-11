@@ -442,6 +442,22 @@
       "locator": "Study Design and Methods (Table 1), Differential expression and GSEA (Fig. 3c), and Discussion (limitations). In banked lung specimens from four systemic sclerosis-associated PAH cases, four idiopathic PAH cases and four donor controls, vascular endothelial cells showed enrichment of epithelial-to-mesenchymal transition gene sets in systemic sclerosis-associated PAH versus idiopathic PAH. The Discussion describes end-stage sampling and possible treatment effects."
     },
     {
+      "id": "tan-prdm16-plaque-2025",
+      "title": "PRDM16 regulates smooth muscle cell identity and atherosclerotic plaque composition",
+      "doi": "10.1038/s44161-025-00737-8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611775/",
+      "year": 2025,
+      "locator": "Original Results Figures 3C–D and 4C–D: smooth-muscle Prdm16 loss increased the collagen-stained fraction of mouse aortic-arch lesion area. Figure 5G and Extended Data Figure 7C: a separate lineage-labeled cohort linked Prdm16 loss with a higher proportion of synthetic modulated smooth-muscle cells. The linked JCI study’s Figure 2J–K measures collagen after a different perturbation in aortic-root plaques."
+    },
+    {
+      "id": "jcdd-vsmc-review-2026",
+      "title": "Cell-Surface Signatures and Targets of Modulated Vascular Smooth Muscle Cells in Atherosclerosis: From State Identification to Precision Intervention",
+      "doi": "10.3390/jcdd13090472",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13607131/",
+      "year": 2026,
+      "locator": "Review sections 4.1 and 4.4, second paragraph in each. Reference 89 points to the JCI original study in the discussion of matrix- and cap-supporting smooth-muscle states."
+    },
+    {
       "id": "single-patient-public-record-letter-2026",
       "title": "Recording results from single-patient trials",
       "doi": "10.1126/science.aek9583",
@@ -608,6 +624,10 @@
               ],
               "preview_question_id": "apvs--qa-7"
             }
+          ],
+          "source_ids": [
+            "tan-prdm16-plaque-2025",
+            "jcdd-vsmc-review-2026"
           ]
         },
         {
@@ -935,8 +955,8 @@
         },
         {
           "id": "multiomics-subtypes-3",
-          "question": "What do lung single-cell and bulk-expression studies reveal about EndMT-related endothelial states and candidate molecular classifiers in PAH?",
-          "question_zh": "肺组织单细胞与整体转录组研究如何刻画肺动脉高压中 EndMT 相关内皮细胞状态及候选分子分类器？",
+          "question": "What can PAH lung transcriptomics establish about endothelial cell states, lineage and candidate classifiers?",
+          "question_zh": "肺组织转录组能为肺动脉高压中的内皮细胞状态、谱系和候选分类器提供哪些证据？",
           "work_refs": [
             {
               "work_id": "doi-10-1186-s10020-024-00963-z",
@@ -955,9 +975,10 @@
               ]
             }
           ],
-          "source_ids": [
-            "tuhy-pah-lung-single-cell-2025"
-          ]
+          "guide_ref": {
+            "slug": "pulmonary-hypertension-cell-state-evidence",
+            "section_id": "pah-cell-state-evidence"
+          }
         },
         {
           "id": "multiomics-subtypes-4",

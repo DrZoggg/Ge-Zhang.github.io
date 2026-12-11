@@ -24,6 +24,8 @@ Start with the cell function and experimental perturbation needed for the argume
 
 - **VSMC protein mechanism and rescue:** Measure KCTD10 and KLF4 abundance, KLF4 turnover/ubiquitination and matrix/inflammatory outputs together. Use KLF4 knockdown and KCTD10 restoration to test functional ordering; the upstream control of KCTD10 by KIF13B remains open. [1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12987658/)
 
+- **Compare regulators using the same plaque readout:** Miao et al. observed less collagen in mouse aortic-root plaques after smooth-muscle Kif13b loss (Figure 2J–K). Tan et al. observed a greater Sirius-red-positive fraction of aortic-arch lesion area after smooth-muscle Prdm16 loss (Figures 3C–D and 4C–D). A separate lineage-labeled cohort in Tan Figure 5 showed a higher proportion of synthetic modulated smooth-muscle cells. Compare each histologic endpoint in its own model and anatomical site. The KCTD10 restoration experiment addresses a specific mechanism in cultured human aortic smooth-muscle cells (Miao Figure 8D–G). [8](https://www.jci.org/articles/view/194175/figure/2) [10](https://pmc.ncbi.nlm.nih.gov/articles/PMC12611775/) [9](https://www.jci.org/articles/view/194175/figure/8)
+
 - **Macrophage clearance and receptor maintenance:** Read apoptotic-cell uptake together with MERTK protein, Mertk transcript and protein-turnover evidence. MERTK restoration in deficient BMDMs links receptor abundance to the clearance phenotype; myeloid/marrow models connect this pathway to plaque composition. [2](https://pubmed.ncbi.nlm.nih.gov/40709729/)
 
 - **Recognition versus cleavage versus protein maintenance:** Recognition: CD47 antibody blockade tests an anti-phagocytic checkpoint. Cleavage: cleavage-resistant myeloid MerTK links lesional receptor/soluble Mer with clearance, necrotic core and cap thickness. Protein maintenance: the KIF13B study links intracellular MERTK regulation with BMDM loss and restoration. These are complementary comparators, not a treatment ranking. [5](https://pubmed.ncbi.nlm.nih.gov/27437576/) [6](https://pubmed.ncbi.nlm.nih.gov/28067670/) [2](https://pubmed.ncbi.nlm.nih.gov/40709729/)
@@ -77,6 +79,8 @@ Choose the study by the cell function and perturbation that support the intended
 - [Vascular smooth muscle cell-derived KIF13B inhibits proinflammatory responses to protect against atherosclerosis](https://www.jci.org/articles/view/194175/figure/2) · DOI: [10.1172/jci194175](https://doi.org/10.1172/jci194175) — Original Figure 2J–K. Mouse aortic-root staining and quantification of plaque composition after smooth-muscle-specific Kif13b deletion.
 
 - [Vascular smooth muscle cell-derived KIF13B inhibits proinflammatory responses to protect against atherosclerosis](https://www.jci.org/articles/view/194175/figure/8) · DOI: [10.1172/jci194175](https://doi.org/10.1172/jci194175) — Original Figure 8D–G. KCTD10 restoration in primary human aortic smooth-muscle cells, with KLF4 ubiquitination and protein levels, collagen and inflammatory readouts.
+
+- [PRDM16 regulates smooth muscle cell identity and atherosclerotic plaque composition](https://pmc.ncbi.nlm.nih.gov/articles/PMC12611775/) · DOI: [10.1038/s44161-025-00737-8](https://doi.org/10.1038/s44161-025-00737-8) — Results Figures 3C–D and 4C–D: plaque collagen after constitutive and inducible smooth-muscle Prdm16 loss. Figure 5A and 5G and Extended Data Figure 7C: a separate lineage-labeled mouse cohort, synthetic state proportions and the lineage reporter.
 
 ## VSMC matrix and inflammatory-state regulation
 
