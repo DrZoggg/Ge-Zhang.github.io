@@ -72,6 +72,21 @@ class CardiovascularGuideTests(unittest.TestCase):
             self.assertIn('https://doi.org/' + doi, page)
             self.assertIn('https://doi.org/' + doi, markdown)
 
+    def test_medd_external_evaluation_requires_both_dimensions(self):
+        work = json.loads((g.ROOT / 'data/deep_geo/doi-10-1016-j-medd-2026-100004.json').read_text(encoding='utf-8'))
+        text = (g.ROOT / 'assets/fulltext/medd-100004-publisher-text-20261026.txt').read_text(encoding='utf-8')
+        paragraph = next(p for p in text.splitlines() if p.startswith('Evaluation should be defined by intended use'))
+        scope = 'geographically and temporally external data'
+        self.assertIn(scope, paragraph)
+        layer = work['citation_layer']
+        answer = work['qa'][2]['answer']
+        self.assertEqual(answer, next(c['supported_scope'] for c in layer['citation_use_cases'] if c['id'] == 'CU3'))
+        finding = next(c for c in work['key_findings'] if c['id'] == 'KF3')
+        matrix = next(c for c in layer['evidence_matrix'] if c['id'] == 'evidence-kf3')
+        for value in (answer, finding['evidence'][0]['value'], matrix['finding']):
+            self.assertIn(scope, value)
+            self.assertIn('each clinically critical modality unavailable in turn', value)
+
     def test_exact_sources_and_clinical_decision_boundaries(self):
         packet = g.comparison_packet(self.data)
         page, markdown, raw = g.render_comparison(packet)
