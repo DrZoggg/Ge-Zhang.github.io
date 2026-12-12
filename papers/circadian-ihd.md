@@ -143,7 +143,7 @@ Source locator: Methods: Data processing; NCBI GEO GSE70049 record
 <a id="kf4"></a>
 ### KF4: Expression-based subtyping of GSE59867 yielded four groups.
 
-Context: Discovery expression-sample assignment.
+Context: The sample counts follow the subtype identification Results. Figure 3E labels Types 1–4 as 85, 90, 139 and 122. The discrepancy is unresolved.
 
 | Evidence | Value |
 | --- | --- |
@@ -153,18 +153,20 @@ Context: Discovery expression-sample assignment.
 | Type4 samples | 132 |
 | Total expression samples | 436 |
 
-Source locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E
+Source locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E ([Original Figure 3, including sample labels in panel E](https://www.nature.com/articles/s41598-024-65236-5/figures/3))
 
 <a id="kf5"></a>
 ### KF5: NTP was used to evaluate subtype assignment in four external expression datasets.
 
-Context: External expression-template evaluation.
+Context: Type2 had the highest CRDscore in all four series (Fig. 4A). The authors reported worse outcomes for Type2 in the survival comparison in discovery series GSE59867 (Fig. 4B).
 
 | Evidence | Value |
 | --- | --- |
 | Datasets | GSE20680; GSE20681; GSE43292; GSE62646 |
+| Specimens in the GEO records | Whole blood in GSE20680 and GSE20681, paired carotid tissue in GSE43292 and peripheral blood mononuclear cells in GSE62646. |
+| Participant overlap | The public records leave overlap between GSE62646 and GSE59867 unresolved (Pan et al., 2026, Methods and Table 1). |
 
-Source locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Fig. 4
+Source locator: Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867). ([Original Figure 4, expression and survival](https://www.nature.com/articles/s41598-024-65236-5/figures/4))
 
 <a id="kf6"></a>
 ### KF6: Type2 showed higher CRDscore and immune-inflammatory expression characteristics.
@@ -223,6 +225,7 @@ Source locator: Results: functional and immune microenvironment analyses; Figs. 
 - The score does not directly measure an individual's circadian phase, amplitude or period. The two data-layer cutoffs are not one clinical threshold.
 - The evidence does not establish that all four reference experiments are verified mouse circadian interventions. No intended replacement accession is inferred.
 - These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses.
+- Pan et al. could not rule out participant overlap between GSE62646 and GSE59867 using public records (2026, Methods and Table 1, DOI 10.3389/fcvm.2026.1904246).
 - External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.
 - Computational estimates and expression associations do not establish causal plaque transitions or benefit from immunotherapy or chronotherapy.
 - Direct measurement of physiological circadian phase, amplitude or period.
@@ -243,13 +246,13 @@ Evidence: [KF1](#kf1), [KF2](#kf2)
 
 ### CU2: What evidence supports expression-defined coronary-disease subtypes?
 
-Expression-based subtyping of GSE59867 yielded four groups. Type1 samples: 124; Type2 samples: 93; Type3 samples: 87; Type4 samples: 132; Total expression samples: 436. These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses. NTP was used to evaluate subtype assignment in four external expression datasets. Datasets: GSE20680; GSE20681; GSE43292; GSE62646. External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.
+GSE59867 includes repeated sampling of 111 patients after ST-elevation myocardial infarction and samples from 46 stable coronary disease controls. The 436 measurements are expression samples. The Results text gives 124, 93, 87 and 132 samples for Types 1–4. Figure 3E labels the groups 85, 90, 139 and 122. Both sets total 436, but the group counts differ. Nearest template prediction reproduced four expression subtypes. Type2 had the highest CRDscore across all four series (Fig. 4A). GEO records identify whole blood (GSE20680 and GSE20681), paired carotid tissue (GSE43292) and peripheral blood mononuclear cells (GSE62646). The authors reported worse Type2 outcomes in the discovery series GSE59867 (Fig. 4B). The study did not report an external test of survival prediction.
 
 Evidence: [KF4](#kf4), [KF5](#kf5)
 
 ### CU3: What counting and dataset-identity cautions apply to CRDscore evidence?
 
-The article reports external reference-data evaluation, but the use of GSE70049 requires qualification. GSE70049 organism: Danio rerio; GSE70049 experiment: setb morphant expression experiment. The evidence does not establish that all four reference experiments are verified mouse circadian interventions. No intended replacement accession is inferred. Expression-based subtyping of GSE59867 yielded four groups. Type1 samples: 124; Type2 samples: 93; Type3 samples: 87; Type4 samples: 132; Total expression samples: 436. These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses.
+The article reports external reference-data evaluation, but the use of GSE70049 requires qualification. GSE70049 organism: Danio rerio; GSE70049 experiment: setb morphant expression experiment. The evidence does not establish that all four reference experiments are verified mouse circadian interventions. No intended replacement accession is inferred. GSE59867 includes repeated sampling of 111 patients after ST-elevation myocardial infarction and samples from 46 stable coronary disease controls. The 436 measurements are expression samples. The Results text gives 124, 93, 87 and 132 samples for Types 1–4. Figure 3E labels the groups 85, 90, 139 and 122. Both sets total 436, but the group counts differ.
 
 Evidence: [KF3](#kf3), [KF4](#kf4)
 
@@ -305,21 +308,21 @@ Evidence: [KF6](#kf6)
 <a id="evidence-ihd-4"></a>
 ### Discovery subtyping
 
-- Context: Discovery expression-sample assignment.
-- Finding: Expression-based subtyping of GSE59867 yielded four groups. Type1 samples: 124; Type2 samples: 93; Type3 samples: 87; Type4 samples: 132; Total expression samples: 436
+- Context: GSE59867 expression samples, including repeat visits after infarction.
+- Finding: Expression-based subtyping of GSE59867 yielded four groups. The Results text gives 124, 93, 87 and 132 samples for Types 1–4. Figure 3E labels the groups 85, 90, 139 and 122. Both sets total 436, but the group counts differ.
 - Evidence Level: Retrospective expression and computational evidence
 - Scope: These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses.
-- Source Locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E
+- Source Locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E ([Original Figure 3, including sample labels in panel E](https://www.nature.com/articles/s41598-024-65236-5/figures/3))
 - Evidence refs: [KF4](#kf4)
 
 <a id="evidence-ihd-5"></a>
 ### External template assignment
 
-- Context: External expression-template evaluation.
-- Finding: NTP was used to evaluate subtype assignment in four external expression datasets. Datasets: GSE20680; GSE20681; GSE43292; GSE62646
+- Context: Type2 had the highest CRDscore in all four series (Fig. 4A). The authors reported worse outcomes for Type2 in the survival comparison in discovery series GSE59867 (Fig. 4B).
+- Finding: NTP was used to evaluate subtype assignment in four external expression datasets. Type2 had the highest CRDscore in all four series (Fig. 4A). The authors reported worse outcomes for Type2 in the survival comparison in discovery series GSE59867 (Fig. 4B).
 - Evidence Level: Retrospective expression and computational evidence
-- Scope: External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.
-- Source Locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Fig. 4
+- Scope: The four series assess expression patterns. Participant overlap between GSE62646 and GSE59867 is uncertain. Figure 4B provides no external test of survival prediction.
+- Source Locator: Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867). ([Original Figure 4, expression and survival](https://www.nature.com/articles/s41598-024-65236-5/figures/4))
 - Evidence refs: [KF5](#kf5)
 
 <a id="evidence-ihd-6"></a>
@@ -354,13 +357,13 @@ Evidence: KF3
 
 ### Does the discovery dataset represent 436 independent patients?
 
-Expression-based subtyping of GSE59867 yielded four groups. Type1 samples: 124; Type2 samples: 93; Type3 samples: 87; Type4 samples: 132; Total expression samples: 436. These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses.
+GSE59867 includes repeated sampling of 111 patients after ST-elevation myocardial infarction and samples from 46 stable coronary disease controls. The 436 measurements are expression samples. The Results text gives 124, 93, 87 and 132 samples for Types 1–4. Figure 3E labels the groups 85, 90, 139 and 122. Both sets total 436, but the group counts differ.
 
 Evidence: KF4
 
 ### What kind of external validation was performed?
 
-NTP was used to evaluate subtype assignment in four external expression datasets. Datasets: GSE20680; GSE20681; GSE43292; GSE62646. External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.
+Nearest template prediction reproduced four expression subtypes. Type2 had the highest CRDscore across all four series (Fig. 4A). GEO records identify whole blood (GSE20680 and GSE20681), paired carotid tissue (GSE43292) and peripheral blood mononuclear cells (GSE62646). The authors reported worse Type2 outcomes in the discovery series GSE59867 (Fig. 4B). The study did not report an external test of survival prediction.
 
 Evidence: KF5
 
@@ -411,6 +414,12 @@ transcriptomic subtyping, repeated measurements
 - Gse59867 Sample Followup Csv Url: https://drgezhang.com/assets/research/gse59867-sample-followup-map.csv
 - Gse59867 Map Scope: Source-linked436-row public metadata map for within-series patient-label grouping and collection-time selection; no expression values, outcome propagation or original-analysis reproduction.
 - Gse59867 Dataset Landing Url: https://drgezhang.com/assets/research/gse59867-sample-followup-map.html
+- Figure Review: Results text and original Figures 3 and 4 checked separately. The subtype counts differ in Figure 3E. The reported survival comparison is attributed to the authors because the event definition and treatment of repeat samples are unclear.
+- Gse20680 Url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20680
+- Gse20681 Url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20681
+- Gse43292 Url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43292
+- Gse62646 Url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62646
+- Participant Overlap Assessment Url: https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2026.1904246/full#T1
 
 ## Evidence-page notice
 

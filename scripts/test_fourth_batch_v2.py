@@ -92,6 +92,14 @@ FROZEN = {
                 {
                     "label": "Datasets",
                     "value": "GSE20680; GSE20681; GSE43292; GSE62646"
+                },
+                {
+                    "label": "Specimens in the GEO records",
+                    "value": "Whole blood in GSE20680 and GSE20681, paired carotid tissue in GSE43292 and peripheral blood mononuclear cells in GSE62646."
+                },
+                {
+                    "label": "Participant overlap",
+                    "value": "The public records leave overlap between GSE62646 and GSE59867 unresolved (Pan et al., 2026, Methods and Table 1)."
                 }
             ],
             [
@@ -118,7 +126,7 @@ FROZEN = {
             "Methods: Calculation of CRDscore based on circadian-related genes",
             "Methods: Data processing; NCBI GEO GSE70049 record",
             "Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E",
-            "Methods: Construction and validation of the CRD-related subtypes of CAD; Fig. 4",
+            "Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867).",
             "Results: functional and immune microenvironment analyses; Figs. 5-6"
         ],
         "scopes": [
@@ -126,7 +134,7 @@ FROZEN = {
             "The score does not directly measure an individual's circadian phase, amplitude or period. The two data-layer cutoffs are not one clinical threshold.",
             "The evidence does not establish that all four reference experiments are verified mouse circadian interventions. No intended replacement accession is inferred.",
             "These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses.",
-            "External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.",
+            "The four series assess expression patterns. Participant overlap between GSE62646 and GSE59867 is uncertain. Figure 4B provides no external test of survival prediction.",
             "Computational estimates and expression associations do not establish causal plaque transitions or benefit from immunotherapy or chronotherapy."
         ],
         "source_version": ""
@@ -209,7 +217,7 @@ FROZEN = {
             "IPS and immune deconvolution are not an observed immunotherapy-response trial.",
             "This evidence synthesis does not claim independent causal intervention or therapeutic validation of these genes."
         ],
-        "source_version": "Bibliographic identity was checked against the final PubMed/publisher record. Detailed evidence locators refer to the author-deposited full text; final typeset figure-level equivalence was not independently re-established."
+        "source_version": "Bibliographic identity was checked against the final PubMed and publisher records. Detailed evidence locators refer to the author-uploaded ahead-of-print copy. Figure-level equivalence with the final typeset version was not independently re-established."
     },
     "doi-10-1002-mdr2-70004": {
         "doi": "10.1002/mdr2.70004",
@@ -435,6 +443,20 @@ class FourthBatchTests(unittest.TestCase):
         mutate(content)
         with self.assertRaises((AssertionError,ValueError,KeyError)):
             validate_content(slug,content)
+
+    def test_circadian_evidence_matches_each_source_panel(self):
+        content = self.contents["circadian-ihd"]
+        discovery, evaluation = content["qa"][3:5]
+        self.assertEqual(discovery["evidence_refs"], ["KF4"])
+        self.assertEqual(evaluation["evidence_refs"], ["KF5"])
+        for phrase in ("124, 93, 87 and 132", "85, 90, 139 and 122", "Figure 3E", "436"):
+            self.assertIn(phrase, discovery["answer"])
+        for phrase in ("Type2", "Fig. 4A", "paired carotid tissue (GSE43292)",
+                       "discovery series GSE59867 (Fig. 4B)",
+                       "did not report an external test of survival prediction"):
+            self.assertIn(phrase, evaluation["answer"])
+        for answer in (discovery, evaluation):
+            self.assertIn(answer["answer"], content["citation_layer"]["citation_use_cases"][1]["supported_scope"])
 
     def test_reject_436_unique_patients(self):
         self.reject("circadian-ihd",lambda c:c["key_findings"][3]["evidence"][4].update(value="436 unique patients"))

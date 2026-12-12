@@ -760,7 +760,11 @@
                 "circadian-ihd--qa-5",
                 "circadian-ihd--qa-6"
               ],
-              "preview_question_id": "circadian-ihd--qa-6"
+              "preview_question_id": "circadian-ihd--qa-5",
+              "preview_finding_ids": [
+                "KF4",
+                "KF6"
+              ]
             }
           ]
         },
