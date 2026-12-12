@@ -142,7 +142,7 @@ class CardiovascularGuideTests(unittest.TestCase):
                          'Supplementary Fig. 3c')
         self.assertNotIn(pdf, g.task_workspace_csv(packet['research_use']['task_workspace']))
 
-    def test_global_intro_is_main_content_and_legacy_scope_semantics_retained(self):
+    def test_all_guide_scopes_survive_main_content_extraction(self):
         class IntroParser(HTMLParser):
             def __init__(self):
                 super().__init__()
@@ -175,7 +175,7 @@ class CardiovascularGuideTests(unittest.TestCase):
         self.assertFalse(set(ancestors) & {'aside', 'nav', 'header', 'footer'})
         self.assertNotEqual(attrs.get('role'), 'complementary')
         self.assertEqual(parser.paragraphs, [packet['scope'], packet['reading_rule']])
-        # Main/secondary content semantics remain explicit for existing guides.
+        # Even the original guides need their scope in the extracted main text.
         legacy = g.load()
         circadian = next(d for d in g.load_comparisons() if d['slug'] == 'circadian-evidence-levels')
         circadian_packet = g.comparison_packet(circadian)
@@ -188,7 +188,11 @@ class CardiovascularGuideTests(unittest.TestCase):
             with self.subTest(expected_paragraphs=expected_paragraphs):
                 old_parser = IntroParser()
                 old_parser.feed(page)
-                self.assertEqual(old_parser.scopes[0][0], 'aside')
+                (tag, ancestors, attrs), = old_parser.scopes
+                self.assertIn(tag, ('div', 'section'))
+                self.assertIn('main', ancestors)
+                self.assertFalse(set(ancestors) & {'aside', 'nav', 'header', 'footer'})
+                self.assertNotEqual(attrs.get('role'), 'complementary')
                 self.assertEqual(old_parser.paragraphs, expected_paragraphs)
 
 

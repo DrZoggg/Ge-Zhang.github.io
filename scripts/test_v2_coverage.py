@@ -18,8 +18,8 @@ LUAD = "10.71321/fy14v342"
 
 
 def with_reviewed_backlinks(before, old_rows, new_rows):
-    validate_backlink_html(before, old_rows)
-    old_block, new_block = backlink_html(old_rows), backlink_html(new_rows)
+    old_block = validate_backlink_html(before, old_rows, historical=True)
+    new_block = backlink_html(new_rows)
     if old_block:
         return before.replace(old_block, new_block, 1)
     footer = '\n<section><div class="links"><a class="btn" href="../publications.html">'

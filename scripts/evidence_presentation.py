@@ -63,11 +63,11 @@ def guide_navigation(doi, markdown=False):
     if not markdown:
         guide = research_guides.load()
         if key in {row['source_doi'].lower() for row in guide['studies']}:
-            legacy = ui('<aside class="evidence-guide-navigation" aria-labelledby="related-evidence-guide">'
+            legacy = ui('<div role="group" class="evidence-guide-navigation" aria-labelledby="related-evidence-guide">'
                         '<h2 id="related-evidence-guide">Related evidence guide</h2><p><a href="'
                         + research_guides.URL + '">' + html.escape(guide['title']) + '</a></p>'
                         '<p>Compare the specimens, molecular layers and evaluation designs of these selected studies. '
-                        'This guide is not a systematic review or a jointly validated diagnostic panel.</p></aside>')
+                        'This guide is not a systematic review or a jointly validated diagnostic panel.</p></div>')
     links = []
     for guide in research_guides.load_comparisons():
         scoped = PAPER_GUIDE_LINKS.get((key, guide['slug']))
@@ -92,8 +92,8 @@ def guide_navigation(doi, markdown=False):
         return legacy
     if markdown:
         return '## Related research resource\n\n' + '\n'.join(links)
-    return legacy + ui('<aside class="evidence-guide-navigation" aria-label="Related research resource">'
-                       '<h2>Related research resource</h2><ul>' + ''.join(links) + '</ul></aside>')
+    return legacy + ui('<div role="group" class="evidence-guide-navigation" aria-label="Related research resource">'
+                       '<h2>Related research resource</h2><ul>' + ''.join(links) + '</ul></div>')
 
 
 def configured_modes():

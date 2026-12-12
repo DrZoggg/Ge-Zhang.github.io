@@ -37,6 +37,40 @@ def check_inline_locator_visibility():
         assert 'UI-only label' not in visible_text(page)
 
 
+def check_article_context(public, content):
+    # Context, study relationships and endpoint caveats need to reach article readers.
+    from html.parser import HTMLParser
+
+    class ContextParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.in_main = False
+            self.skipped = []
+            self.found = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == 'main':
+                self.in_main = True
+            attrs = dict(attrs)
+            if tag in ('aside', 'nav', 'footer', 'header') or attrs.get('role') == 'complementary':
+                self.skipped.append(tag)
+            if (attrs.get('id') in ('paper-discovery', 'trial-registration-context', 'reviewed-backlinks')
+                    or 'evidence-guide-navigation' in attrs.get('class', '').split()):
+                assert self.in_main and not self.skipped, (attrs, self.skipped)
+                self.found.append(attrs.get('id'))
+
+        def handle_endtag(self, tag):
+            if tag == 'main':
+                self.in_main = False
+            if self.skipped and self.skipped[-1] == tag:
+                self.skipped.pop()
+
+    for item in public:
+        parser = ContextParser()
+        parser.feed((ROOT / 'papers' / (item['slug'] + '.html')).read_text(encoding='utf-8'))
+        assert parser.found.count('paper-discovery') == int(item.get('doi') in content), item['slug']
+
+
 def check():
     check_inline_locator_visibility()
     for kind, status, deep, expected in [
@@ -53,6 +87,7 @@ def check():
     # Scientific V2 status is independent of the 29 manually selected Deep GEO
     # members; ordinary V2 pages also contribute their full evidence to search.
     content = {p.get('doi',''): load_deep_content(p, allow_missing=True) for p in public if p.get('paper_geo_status')=='v2'}
+    check_article_context(public, content)
     data = json.loads((ROOT / 'assets/evidence-search.json').read_text(encoding='utf-8'))
     assert data == search_corpus(ROOT, public, content)
     assert {d['doi'] for d in data['documents'] if d['category']=='Research & review context'} == set(content)

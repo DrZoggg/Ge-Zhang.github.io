@@ -106,18 +106,22 @@ def backlink_html(rows):
         '<li><a href="' + escape(r['url'], quote=True) + '">' + escape(r['title'])
         + '</a><p><strong>Relationship stated on that evidence page:</strong> '
         + escape(r['relationship']) + '</p></li>' for r in rows)
-    return ('<aside id="reviewed-backlinks" aria-label="Existing research relationships">'
+    return ('<div role="group" id="reviewed-backlinks" aria-label="Existing research relationships">'
             '<p><strong>Explore an existing research relationship</strong></p>'
             '<p>The following author-maintained evidence pages already list this work in their Related Research section. '
             'This navigation does not establish a formal citation or shared validation.</p><ul>'
-            + links + '</ul></aside>')
+            + links + '</ul></div>')
 
 
-def validate_backlink_html(page, rows):
+def validate_backlink_html(page, rows, *, historical=False):
     expected = backlink_html(rows)
-    actual = re.findall(r'<aside\b[^>]*\bid="reviewed-backlinks"[^>]*>.*?</aside>', page, re.S)
+    tag = 'aside' if historical else 'div'
+    if historical:
+        expected = expected.replace('<div role="group"', '<aside', 1).replace('</div>', '</aside>', 1)
+    actual = re.findall(rf'<{tag}\b[^>]*\bid="reviewed-backlinks"[^>]*>.*?</{tag}>', page, re.S)
     if actual != ([expected] if expected else []) or page.count('id="reviewed-backlinks"') != len(actual):
         raise ValueError('Reviewed relationship navigation differs from approved sources')
+    return expected
 
 
 def identity_links(row):
@@ -154,9 +158,9 @@ def trial_registry_html(context):
     rows = ''.join(f'<li><a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>. '
                    f'{html.escape(text)}</li>' for label, url, text in trial_registry_rows(context))
     data_url = html.escape(context['registry_data_url'], quote=True)
-    return ('<aside id="trial-registration-context" aria-labelledby="trial-registration-context-title">'
+    return ('<div role="group" id="trial-registration-context" aria-labelledby="trial-registration-context-title">'
             '<h3 id="trial-registration-context-title">Trial registration and published endpoints</h3><ul>'
-            + rows + f'</ul><p><a href="{data_url}">ClinicalTrials.gov record data (JSON)</a></p></aside>')
+            + rows + f'</ul><p><a href="{data_url}">ClinicalTrials.gov record data (JSON)</a></p></div>')
 
 
 def trial_registry_markdown(context):
