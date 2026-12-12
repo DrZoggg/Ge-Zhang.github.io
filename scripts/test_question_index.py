@@ -37,6 +37,63 @@ def validate_questions():
         assert row['concepts']==[v for values in content['concepts'].values() for v in values]
     return len(rows)
 class QuestionTests(unittest.TestCase):
+    def test_work_directory_preserves_identity_and_source_scoped_answers(self):
+        data = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        config = json.loads((ROOT/'data/site_config.json').read_text(encoding='utf-8'))
+        previews = config['question_record_answers']
+        page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
+        directory = re.search(r'<section id="all-paper-records"[^>]*>(.*?)</section>', page, re.S)[1]
+        entries = re.findall(r'<li>(.*?)</li>', directory, re.S)
+        self.assertEqual(len(entries), len(data['works']))
+        answers = {q['id']: q for q in data['all_questions']}
+        for work, entry in zip(data['works'], entries):
+            with self.subTest(work=work['id']):
+                self.assertIn(html.escape(work['title']), entry)
+                self.assertIn(html.escape(work['type']), entry)
+                self.assertEqual(' · Q&amp;A)' in entry, work['paper_geo_status'] == 'v2')
+                expected = [work['paper_url']]
+                if work['doi']:
+                    expected.append('https://doi.org/' + work['doi'])
+                    self.assertIn('>DOI ' + html.escape(work['doi']) + '</a>', entry)
+                else:
+                    self.assertNotIn('>DOI ', entry)
+                findings = {f['id']: f for f in work['key_findings']}
+                if work['id'] in previews:
+                    if work.get('pmcid'):
+                        expected.append('https://pmc.ncbi.nlm.nih.gov/articles/' + work['pmcid'] + '/')
+                    if (work.get('fulltext_text') or {}).get('version') == 'publisher_html_text_extract':
+                        expected.append(work['fulltext_text']['url'])
+                for aid in previews.get(work['id'], []):
+                    q = answers[aid]
+                    self.assertEqual(q['work_id'], work['id'])
+                    self.assertIn(html.escape(work['study_profile']['study_design']), entry)
+                    self.assertIn(html.escape(q['question']), entry)
+                    self.assertIn(html.escape(q['answer']), entry)
+                    expected.append(q['answer_url'])
+                    for fid in q['evidence_refs']:
+                        self.assertIn(html.escape(findings[fid]['source_locator']), entry)
+                        expected.append(findings[fid]['evidence_url'])
+                self.assertEqual([a['href'] for a in Document(entry).links], expected)
+
+    def test_record_comparison_rejects_mixed_studies_and_wrong_doi(self):
+        from scholarly_discovery import question_directories
+        data = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        config = json.loads((ROOT/'data/site_config.json').read_text(encoding='utf-8'))
+        medd = next(w for w in data['works'] if w['id'] == 'doi-10-1016-j-medd-2026-100004')
+        original = medd['fulltext_text']['doi']
+        medd['fulltext_text']['doi'] = '10.1038/s41467-024-50415-9'
+        with self.assertRaisesRegex(ValueError, 'Inconsistent archived publication'):
+            question_directories(config, data)
+        medd['fulltext_text']['doi'] = original
+        config['question_record_answers'] = {'olink-dcm': ['aihflevel--qa-3']}
+        with self.assertRaisesRegex(ValueError, 'does not belong'):
+            question_directories(config, data)
+        config['question_record_answers'] = {}
+        work = next(w for w in data['works'] if w['id'] == 'olink-dcm')
+        work['doi_url'] = 'https://doi.org/10.1038/s41467-024-50415-9'
+        with self.assertRaisesRegex(ValueError, 'Inconsistent DOI'):
+            question_directories(config, data)
+
     def test_source_bound_routes(self):validate_questions()
     def test_task_controls_precede_the_static_directory_and_retain_all_themes(self):
         payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
