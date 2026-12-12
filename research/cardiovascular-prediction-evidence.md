@@ -333,7 +333,7 @@ It addresses when multimodal cardiovascular AI has enough current and clinically
 
 ### Which evaluation conditions does it propose?
 
-Five candidate conditions are complete inputs, a critical modality missing, natural co-missingness, temporal staleness and geographically or temporally external data.
+The five candidate conditions are complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data.
 
 [Unchanged reviewed answer](https://drgezhang.com/papers/doi-10-1016-j-medd-2026-100004.html#qa-3)
 

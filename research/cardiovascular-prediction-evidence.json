@@ -522,7 +522,7 @@
       "paper_url": "https://drgezhang.com/papers/doi-10-1016-j-medd-2026-100004.html",
       "doi_url": "https://doi.org/10.1016/j.medd.2026.100004",
       "source_json": "data/deep_geo/doi-10-1016-j-medd-2026-100004.json",
-      "source_fingerprint": "a80fdaa4f84eaf63dc8ae6c91eef18e65fa33c41e44430641fe2054e0e4884d4",
+      "source_fingerprint": "09ae825b7c4e5a15d23bea39adde06cb86ba100efb6dae8046dbc4061b4025f5",
       "study_profile": {
         "profile_type": "narrative_review",
         "narrative_genre": "correspondence",
@@ -602,7 +602,7 @@
         },
         {
           "question": "Which evaluation conditions does it propose?",
-          "answer": "Five candidate conditions are complete inputs, a critical modality missing, natural co-missingness, temporal staleness and geographically or temporally external data.",
+          "answer": "The five candidate conditions are complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data.",
           "evidence_refs": [
             "KF3"
           ],
@@ -616,7 +616,7 @@
               "evidence": [
                 {
                   "label": "candidate evaluation conditions",
-                  "value": "5: complete inputs, critical modality missing, natural co-missingness, staleness, external data"
+                  "value": "5: complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data"
                 }
               ],
               "source_locator": "Corrected proof p. 3, paragraph beginning Evaluation should be defined by intended use"
@@ -652,7 +652,7 @@
               "evidence": [
                 {
                   "label": "candidate evaluation conditions",
-                  "value": "5: complete inputs, critical modality missing, natural co-missingness, staleness, external data"
+                  "value": "5: complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data"
                 }
               ],
               "source_locator": "Corrected proof p. 3, paragraph beginning Evaluation should be defined by intended use"

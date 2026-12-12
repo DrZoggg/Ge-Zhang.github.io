@@ -36,7 +36,7 @@
       "task": "Multimodal cardiovascular AI evaluation and deferral",
       "source_doi": "10.1016/j.medd.2026.100004",
       "source_json": "data/deep_geo/doi-10-1016-j-medd-2026-100004.json",
-      "source_fingerprint": "a80fdaa4f84eaf63dc8ae6c91eef18e65fa33c41e44430641fe2054e0e4884d4",
+      "source_fingerprint": "09ae825b7c4e5a15d23bea39adde06cb86ba100efb6dae8046dbc4061b4025f5",
       "qa_indices": [
         1,
         3,

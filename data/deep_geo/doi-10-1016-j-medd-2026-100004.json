@@ -75,7 +75,7 @@
       "evidence": [
         {
           "label": "candidate evaluation conditions",
-          "value": "5: complete inputs, critical modality missing, natural co-missingness, staleness, external data"
+          "value": "5: complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data"
         }
       ],
       "source_locator": "Corrected proof p. 3, paragraph beginning Evaluation should be defined by intended use"
@@ -114,7 +114,7 @@
     },
     {
       "question": "Which evaluation conditions does it propose?",
-      "answer": "Five candidate conditions are complete inputs, a critical modality missing, natural co-missingness, temporal staleness and geographically or temporally external data.",
+      "answer": "The five candidate conditions are complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data.",
       "evidence_refs": [
         "KF3"
       ]
@@ -217,7 +217,7 @@
       {
         "id": "CU3",
         "query": "Which evaluation conditions does it propose?",
-        "supported_scope": "Five candidate conditions are complete inputs, a critical modality missing, natural co-missingness, temporal staleness and geographically or temporally external data.",
+        "supported_scope": "The five candidate conditions are complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data.",
         "evidence_refs": [
           "KF3"
         ]
@@ -257,7 +257,7 @@
         "id": "evidence-kf3",
         "component": "The authors propose intended-use-specific evaluation conditions for incomplete and temporally heterogeneous information.",
         "context": "Suggested minimum suite requiring future validation and stakeholder consensus.",
-        "finding": "candidate evaluation conditions: 5: complete inputs, critical modality missing, natural co-missingness, staleness, external data",
+        "finding": "candidate evaluation conditions: 5: complete inputs, each clinically critical modality unavailable in turn, naturally occurring patterns of co-missingness, clinically relevant degrees of temporal staleness, and geographically and temporally external data",
         "evidence_level": "Author perspective and methodological proposal",
         "scope": "Literature discussion of missingness, temporal context and prospective evaluation needs.",
         "source_locator": "Corrected proof p. 3, paragraph beginning Evaluation should be defined by intended use",
