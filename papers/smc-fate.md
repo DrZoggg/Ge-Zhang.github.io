@@ -421,6 +421,8 @@ Evidence: KF5
 
 No. The study was retrospective and primarily computational. The authors explicitly called for additional experimental validation and prospective multicenter studies before clinical relevance or treatment-guided utility can be established.
 
+Source locator: Discussion, final paragraph (Par42). See also Par38 on future use in treatment decisions. ([PMC Par42](https://pmc.ncbi.nlm.nih.gov/articles/PMC9724432/#Par42) · [PMC Par38](https://pmc.ncbi.nlm.nih.gov/articles/PMC9724432/#Par38))
+
 ## Concepts & Entities
 
 ### Conditions

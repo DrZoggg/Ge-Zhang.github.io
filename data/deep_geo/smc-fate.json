@@ -335,7 +335,8 @@
     },
     {
       "question": "Has SCFDS been prospectively validated for clinical decision-making or treatment selection?",
-      "answer": "No. The study was retrospective and primarily computational. The authors explicitly called for additional experimental validation and prospective multicenter studies before clinical relevance or treatment-guided utility can be established."
+      "answer": "No. The study was retrospective and primarily computational. The authors explicitly called for additional experimental validation and prospective multicenter studies before clinical relevance or treatment-guided utility can be established.",
+      "source_locator": "Discussion, final paragraph (Par42). See also Par38 on future use in treatment decisions."
     }
   ],
   "concepts": {

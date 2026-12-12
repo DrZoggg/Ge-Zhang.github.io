@@ -85,9 +85,30 @@ def references(refs, sources, markdown=False):
     return '; '.join(groups)
 
 
+# Only reviewed article-specific paragraph IDs are links. Other locator text
+# (including figure and table numbers) remains subject to its own source rules.
+_QA_PARAGRAPHS = {
+    '10.1038/s41467-024-50415-9': ('PMC11310499', ('Par7', 'Par100', 'Par10', 'Par30', 'Par58')),
+    '10.1016/j.isci.2023.107587': ('PMC10470306', ('p0195',)),
+    '10.1186/s12967-022-03795-9': ('PMC9724432', ('Par42', 'Par38')),
+}
+
+
 def supporting_locator(text, doi, markdown=False, file_fallback=False):
     """Link reviewed original-source locators without changing their wording."""
     rendered = text if markdown else html.escape(text)
+    article = _QA_PARAGRAPHS.get((doi or '').lower())
+    if article:
+        pmcid, anchors = article
+        linked = []
+        for anchor in re.findall(r'\b(?:Par|p)\d+\b', text):
+            if anchor in anchors and anchor not in linked:
+                linked.append(anchor)
+        if linked:
+            def paragraph_link(anchor):
+                url = f'https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/#{anchor}'
+                return f'[PMC {anchor}]({url})' if markdown else f'<a href="{url}">PMC {anchor}</a>'
+            return rendered + ' (' + ' · '.join(map(paragraph_link, linked)) + ')'
     if (doi or '').lower() == '10.1038/s41598-024-65236-5':
         figures = {
             'Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E': (3, 'Original Figure 3, including sample labels in panel E'),
@@ -308,7 +329,7 @@ def search_documents(root, start):
 # and its contract above remain unchanged; each new selection is reviewed alone.
 COMPARISONS = {
     'circadian-evidence-levels': 'e5e65deee24ae5d58b2458cba4ace8f3f0f7a7b15c260371f3c1772966f71c8a',
-    'cardiovascular-prediction-evidence': 'db5fe9eda4ddf15062b6faa8688f6c9527766e93dfc3b6c6e008a99e3d0de515',
+    'cardiovascular-prediction-evidence': '1264d21491ff1c61f3c899772f32a170459d89c5f8f6389a7c1c11321c29d118',
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
     'cancer-omics-validation': '62bcd3c5e1f23809c5cdf4afeb39df20a6e22b8a34cb2e4a6c8798eec3e707aa',
     'gist-resection-evidence': '0eae15deb0785213e2ed718b4343f0b60cd3e1e56db998547722b7947581b800',

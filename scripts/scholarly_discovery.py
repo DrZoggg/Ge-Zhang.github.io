@@ -357,12 +357,14 @@ def render_research_topic(topic_id, config, discovery):
 
 def _record_answers(work, answer_ids, answers):
     """Keep the comparison and its scope together without duplicating the evidence data."""
+    from research_guides import supporting_locator
+
     if not answer_ids:
         return ''
     if work['paper_geo_status'] != 'v2' or len(answer_ids) != len(set(answer_ids)):
         raise ValueError('Record previews require distinct reviewed answers')
     findings = {f['id']: f for f in work['key_findings']}
-    sources = [(label, url) for label, url in identity_links(work) if label.startswith('PMC ')]
+    sources = [(work['pmcid'], url) for label, url in identity_links(work) if label.startswith('PMC ')]
     archived = work.get('fulltext_text')
     if archived and archived['version'] == 'publisher_html_text_extract':
         if archived['doi'] != work['doi'] or archived['source_url'] != work['publisher_url']:
@@ -378,6 +380,8 @@ def _record_answers(work, answer_ids, answers):
             raise ValueError('Record answer does not belong to ' + work['id'])
         parts.append('<p><a href="' + html.escape(answer['answer_url'], quote=True) + '">'
                      + html.escape(answer['question']) + '</a> ' + html.escape(answer['answer']))
+        if answer.get('source_locator'):
+            parts.append(' · ' + supporting_locator(answer['source_locator'], work['doi']))
         for fid in answer['evidence_refs']:
             finding = findings[fid]
             parts.append(' · <a href="' + html.escape(finding['evidence_url'], quote=True)
