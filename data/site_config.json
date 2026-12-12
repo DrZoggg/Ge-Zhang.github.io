@@ -6,5 +6,14 @@
     "dcm-vesicle-rna-1",
     "circadian-disease-2"
   ],
+  "question_record_answers": {
+    "aihflevel": ["aihflevel--qa-3", "aihflevel--qa-4", "aihflevel--qa-8"],
+    "olink-dcm": ["olink-dcm--qa-1", "olink-dcm--qa-4", "olink-dcm--qa-5"],
+    "doi-10-1016-j-medd-2026-100004": [
+      "doi-10-1016-j-medd-2026-100004--qa-2",
+      "doi-10-1016-j-medd-2026-100004--qa-3",
+      "doi-10-1016-j-medd-2026-100004--qa-4"
+    ]
+  },
   "site_url": "https://drgezhang.com"
 }

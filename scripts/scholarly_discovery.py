@@ -355,6 +355,37 @@ def render_research_topic(topic_id, config, discovery):
     return with_research_measurement(with_theme_shell(page))
 
 
+def _record_answers(work, answer_ids, answers):
+    """Keep the comparison and its scope together without duplicating the evidence data."""
+    if not answer_ids:
+        return ''
+    if work['paper_geo_status'] != 'v2' or len(answer_ids) != len(set(answer_ids)):
+        raise ValueError('Record previews require distinct reviewed answers')
+    findings = {f['id']: f for f in work['key_findings']}
+    sources = [(label, url) for label, url in identity_links(work) if label.startswith('PMC ')]
+    archived = work.get('fulltext_text')
+    if archived and archived['version'] == 'publisher_html_text_extract':
+        if archived['doi'] != work['doi'] or archived['source_url'] != work['publisher_url']:
+            raise ValueError('Inconsistent archived publication for ' + work['id'])
+        sources.append(('Archived publisher text', archived['url']))
+    parts = ['<p>' + html.escape(work['study_profile']['study_design'])]
+    for label, url in sources:
+        parts.append(' · <a href="' + html.escape(url, quote=True) + '">' + html.escape(label) + '</a>')
+    parts.append('</p>')
+    for answer_id in answer_ids:
+        answer = answers.get(answer_id)
+        if not answer or answer['work_id'] != work['id']:
+            raise ValueError('Record answer does not belong to ' + work['id'])
+        parts.append('<p><a href="' + html.escape(answer['answer_url'], quote=True) + '">'
+                     + html.escape(answer['question']) + '</a> ' + html.escape(answer['answer']))
+        for fid in answer['evidence_refs']:
+            finding = findings[fid]
+            parts.append(' · <a href="' + html.escape(finding['evidence_url'], quote=True)
+                         + '">' + html.escape(finding['source_locator']) + '</a>')
+        parts.append('</p>')
+    return ''.join(parts)
+
+
 def question_directories(config, discovery):
     from research_guides import directory_links
     from scientific_intents import TOPIC_METADATA, topic_path
@@ -424,19 +455,31 @@ def question_directories(config, discovery):
                      '<h2 id="reviewed-focused-questions-title">Focused question-to-paper index</h2>'
                      '<p>Follow paper links to the available evidence, source locators and study scope.</p><ol>'
                      + ''.join(focused) + '</ol></section>')
+    record_answers = config.get('question_record_answers', {})
+    if set(record_answers) - works.keys():
+        raise ValueError('Unknown work in question_record_answers')
     records = []
     for work in discovery['works']:
         kind = work['type']
         if kind in {'Preprint', 'Patent'}:
             availability = kind + ' record'
         elif work['paper_geo_status'] == 'v2':
-            availability = kind + ' · Reviewed full evidence'
+            availability = kind + ' · Q&A'
         else:
             availability = kind + ' · Full evidence pending'
+        doi_link = ''
+        if work.get('doi'):
+            if work.get('doi_url') != 'https://doi.org/' + work['doi']:
+                raise ValueError('Inconsistent DOI for ' + work['id'])
+            doi_link = (' · <a href="' + escape(work['doi_url'], quote=True) + '">DOI '
+                        + escape(work['doi']) + '</a>')
+        preview = _record_answers(work, record_answers.get(work['id']), answers)
         records.append('<li><a href="' + escape(work['paper_url'], quote=True) + '">'
-                       + escape(work['title']) + '</a> <span>(' + escape(availability) + ')</span></li>')
+                       + escape(work['title']) + '</a> <span>(' + escape(availability) + ')</span>'
+                       + doi_link + preview + '</li>')
     return (sections + '<section id="all-paper-records" aria-labelledby="all-paper-records-title">'
             + '<h2 id="all-paper-records-title">All ' + str(len(records)) + ' paper and work records</h2>'
+            + '<p>Q&amp;A marks papers with reviewed answers and full evidence pages.</p>'
             + '<ol>' + ''.join(records) + '</ol></section>')
 
 
