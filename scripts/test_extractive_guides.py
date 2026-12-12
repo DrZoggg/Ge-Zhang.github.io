@@ -37,6 +37,29 @@ class ExtractiveGuideTests(unittest.TestCase):
         self.assertIn('not a systematic review',packet['scope'])
         self.assertNotIn('ScholarlyArticle',page)
 
+    def test_original_figure_and_workbook_routes_preserve_source_identity(self):
+        guides = {d['slug']: d for d in g.load_comparisons()}
+        for slug, doi, fragment, urls in (
+                ('circadian-evidence-levels', '10.1038/s41598-024-65236-5', 'Fig. 3A-E',
+                 ('https://www.nature.com/articles/s41598-024-65236-5/figures/3',)),
+                ('circadian-evidence-levels', '10.1038/s41598-024-65236-5', 'Fig. 4B',
+                 ('https://www.nature.com/articles/s41598-024-65236-5/figures/4',)),
+                ('pulmonary-hypertension-cell-state-evidence', '10.1186/s10020-024-00963-z',
+                 'Additional file 13, Table S7', ('10020_2024_963_MOESM13_ESM.xlsx',
+                                                 'https://doi.org/10.6084/m9.figshare.27312363.v1'))):
+            with self.subTest(slug=slug, locator=fragment):
+                packet = g.comparison_packet(guides[slug])
+                study = next(s for s in packet['studies'] if s['doi'] == doi)
+                locator = next(f['source_locator'] for q in study['selected_questions']
+                               for f in q['supporting_evidence'] if fragment in f['source_locator'])
+                page, md, _ = g.render_comparison(packet)
+                for url in urls:
+                    self.assertIn(url, page)
+                    self.assertIn(url, md)
+                    self.assertIn(url, g.supporting_locator(locator, doi))
+                    self.assertNotIn(url, g.supporting_locator(locator, '10.1000/unrelated'))
+                    self.assertNotIn(url, g.supporting_locator('Fig. 4', doi))
+
     def test_changed_selection_cannot_silently_publish(self):
         changed = copy.deepcopy(self.data)
         changed['studies'][0]['qa_indices'] = [1]

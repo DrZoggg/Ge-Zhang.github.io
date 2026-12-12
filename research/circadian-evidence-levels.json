@@ -16,7 +16,7 @@
       "paper_url": "https://drgezhang.com/papers/circadian-ihd.html",
       "doi_url": "https://doi.org/10.1038/s41598-024-65236-5",
       "source_json": "data/deep_geo/circadian-ihd.json",
-      "source_fingerprint": "96784822ccf5fcf8f25ed3f79cda6e74d59c2258d2402779283e01df208f0d27",
+      "source_fingerprint": "219a9d89b6587bcee4c2d9adf7c5ae6bbc910b3e02ed42dcfb34cf7a0a51cbe6",
       "study_profile": {
         "profile_type": "multicohort_omics",
         "study_design": "Retrospective public single-cell and bulk transcriptomic analysis",
@@ -105,8 +105,47 @@
           ]
         },
         {
+          "question": "Does the discovery dataset represent 436 independent patients?",
+          "answer": "GSE59867 includes repeated sampling of 111 patients after ST-elevation myocardial infarction and samples from 46 stable coronary disease controls. The 436 measurements are expression samples. The Results text gives 124, 93, 87 and 132 samples for Types 1–4. Figure 3E labels the groups 85, 90, 139 and 122. Both sets total 436, but the group counts differ.",
+          "evidence_refs": [
+            "KF4"
+          ],
+          "answer_url": "https://drgezhang.com/papers/circadian-ihd.html#qa-4",
+          "source_pointer": "data/deep_geo/circadian-ihd.json#/qa/3",
+          "supporting_evidence": [
+            {
+              "id": "KF4",
+              "claim": "Expression-based subtyping of GSE59867 yielded four groups.",
+              "context": "The sample counts follow the subtype identification Results. Figure 3E labels Types 1–4 as 85, 90, 139 and 122. The discrepancy is unresolved.",
+              "evidence": [
+                {
+                  "label": "Type1 samples",
+                  "value": "124"
+                },
+                {
+                  "label": "Type2 samples",
+                  "value": "93"
+                },
+                {
+                  "label": "Type3 samples",
+                  "value": "87"
+                },
+                {
+                  "label": "Type4 samples",
+                  "value": "132"
+                },
+                {
+                  "label": "Total expression samples",
+                  "value": "436"
+                }
+              ],
+              "source_locator": "Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E"
+            }
+          ]
+        },
+        {
           "question": "What kind of external validation was performed?",
-          "answer": "NTP was used to evaluate subtype assignment in four external expression datasets. Datasets: GSE20680; GSE20681; GSE43292; GSE62646. External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.",
+          "answer": "Nearest template prediction reproduced four expression subtypes. Type2 had the highest CRDscore across all four series (Fig. 4A). GEO records identify whole blood (GSE20680 and GSE20681), paired carotid tissue (GSE43292) and peripheral blood mononuclear cells (GSE62646). The authors reported worse Type2 outcomes in the discovery series GSE59867 (Fig. 4B). The study did not report an external test of survival prediction.",
           "evidence_refs": [
             "KF5"
           ],
@@ -116,14 +155,22 @@
             {
               "id": "KF5",
               "claim": "NTP was used to evaluate subtype assignment in four external expression datasets.",
-              "context": "External expression-template evaluation.",
+              "context": "Type2 had the highest CRDscore in all four series (Fig. 4A). The authors reported worse outcomes for Type2 in the survival comparison in discovery series GSE59867 (Fig. 4B).",
               "evidence": [
                 {
                   "label": "Datasets",
                   "value": "GSE20680; GSE20681; GSE43292; GSE62646"
+                },
+                {
+                  "label": "Specimens in the GEO records",
+                  "value": "Whole blood in GSE20680 and GSE20681, paired carotid tissue in GSE43292 and peripheral blood mononuclear cells in GSE62646."
+                },
+                {
+                  "label": "Participant overlap",
+                  "value": "The public records leave overlap between GSE62646 and GSE59867 unresolved (Pan et al., 2026, Methods and Table 1)."
                 }
               ],
-              "source_locator": "Methods: Construction and validation of the CRD-related subtypes of CAD; Fig. 4"
+              "source_locator": "Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867)."
             }
           ]
         },
@@ -179,6 +226,7 @@
         "The score does not directly measure an individual's circadian phase, amplitude or period. The two data-layer cutoffs are not one clinical threshold.",
         "The evidence does not establish that all four reference experiments are verified mouse circadian interventions. No intended replacement accession is inferred.",
         "These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses.",
+        "Pan et al. could not rule out participant overlap between GSE62646 and GSE59867 using public records (2026, Methods and Table 1, DOI 10.3389/fcvm.2026.1904246).",
         "External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.",
         "Computational estimates and expression associations do not establish causal plaque transitions or benefit from immunotherapy or chronotherapy.",
         "Direct measurement of physiological circadian phase, amplitude or period.",

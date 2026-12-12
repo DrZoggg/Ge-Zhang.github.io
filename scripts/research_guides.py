@@ -88,6 +88,16 @@ def references(refs, sources, markdown=False):
 def supporting_locator(text, doi, markdown=False, file_fallback=False):
     """Link reviewed original-source locators without changing their wording."""
     rendered = text if markdown else html.escape(text)
+    if (doi or '').lower() == '10.1038/s41598-024-65236-5':
+        figures = {
+            'Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E': (3, 'Original Figure 3, including sample labels in panel E'),
+            'Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867).': (4, 'Original Figure 4, expression and survival'),
+        }
+        if text in figures:
+            number, label = figures[text]
+            url = f'https://www.nature.com/articles/s41598-024-65236-5/figures/{number}'
+            link = f'[{label}]({url})' if markdown else f'<a href="{url}">{label}</a>'
+            return rendered + ' (' + link + ')'
     if (doi or '').lower() == '10.18063/ijb.740' and 'Pluronic F-127 (sec3-6;' in text:
         url = 'https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf#page=12'
         label = 'Original Section 3.2.1: Pluronic F-127'
@@ -297,7 +307,7 @@ def search_documents(root, start):
 # Extractive comparisons reuse this guide pipeline. The original frozen guide
 # and its contract above remain unchanged; each new selection is reviewed alone.
 COMPARISONS = {
-    'circadian-evidence-levels': '82177c68ac9c9961ca3fef0434251dc62f737f08d874e7ef1d816b042e74521f',
+    'circadian-evidence-levels': 'e5e65deee24ae5d58b2458cba4ace8f3f0f7a7b15c260371f3c1772966f71c8a',
     'cardiovascular-prediction-evidence': 'db5fe9eda4ddf15062b6faa8688f6c9527766e93dfc3b6c6e008a99e3d0de515',
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
     'cancer-omics-validation': '62bcd3c5e1f23809c5cdf4afeb39df20a6e22b8a34cb2e4a6c8798eec3e707aa',
@@ -790,8 +800,8 @@ def render_comparison(packet):
             md += ['### ' + qa['question'], qa['answer'], '[Unchanged reviewed answer](' + qa['answer_url'] + ')']
             for f in qa['supporting_evidence']:
                 href = s['paper_url'] + '#' + f['id'].lower()
-                body.append('<li>' + link(f['id'],href) + ' — ' + esc(f['source_locator']) + '</li>')
-                md.append('- ['+f['id']+']('+href+') — '+f['source_locator'])
+                body.append('<li>' + link(f['id'],href) + ' — ' + supporting_locator(f['source_locator'], s['doi']) + '</li>')
+                md.append('- ['+f['id']+']('+href+') — '+supporting_locator(f['source_locator'], s['doi'], markdown=True))
             body.append('</ul></section>')
         if contribution_first:
             body.append('<h3>Reviewed study profile</h3>' + value_html(s['study_profile']))

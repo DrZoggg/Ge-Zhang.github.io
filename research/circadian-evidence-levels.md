@@ -88,13 +88,21 @@ CRDscore was constructed as a research score from target-gene expression and a r
 
 - [KF2](https://drgezhang.com/papers/circadian-ihd.html#kf2) — Methods: Calculation of CRDscore based on circadian-related genes
 
+### Does the discovery dataset represent 436 independent patients?
+
+GSE59867 includes repeated sampling of 111 patients after ST-elevation myocardial infarction and samples from 46 stable coronary disease controls. The 436 measurements are expression samples. The Results text gives 124, 93, 87 and 132 samples for Types 1–4. Figure 3E labels the groups 85, 90, 139 and 122. Both sets total 436, but the group counts differ.
+
+[Unchanged reviewed answer](https://drgezhang.com/papers/circadian-ihd.html#qa-4)
+
+- [KF4](https://drgezhang.com/papers/circadian-ihd.html#kf4) — Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E ([Original Figure 3, including sample labels in panel E](https://www.nature.com/articles/s41598-024-65236-5/figures/3))
+
 ### What kind of external validation was performed?
 
-NTP was used to evaluate subtype assignment in four external expression datasets. Datasets: GSE20680; GSE20681; GSE43292; GSE62646. External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.
+Nearest template prediction reproduced four expression subtypes. Type2 had the highest CRDscore across all four series (Fig. 4A). GEO records identify whole blood (GSE20680 and GSE20681), paired carotid tissue (GSE43292) and peripheral blood mononuclear cells (GSE62646). The authors reported worse Type2 outcomes in the discovery series GSE59867 (Fig. 4B). The study did not report an external test of survival prediction.
 
 [Unchanged reviewed answer](https://drgezhang.com/papers/circadian-ihd.html#qa-5)
 
-- [KF5](https://drgezhang.com/papers/circadian-ihd.html#kf5) — Methods: Construction and validation of the CRD-related subtypes of CAD; Fig. 4
+- [KF5](https://drgezhang.com/papers/circadian-ihd.html#kf5) — Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867). ([Original Figure 4, expression and survival](https://www.nature.com/articles/s41598-024-65236-5/figures/4))
 
 ### Do subtype-associated immune patterns establish treatment benefit?
 
@@ -128,6 +136,7 @@ Type2 showed higher CRDscore and immune-inflammatory expression characteristics.
 - The score does not directly measure an individual's circadian phase, amplitude or period. The two data-layer cutoffs are not one clinical threshold.
 - The evidence does not establish that all four reference experiments are verified mouse circadian interventions. No intended replacement accession is inferred.
 - These are expression-sample groups, not 436 independent patients. The grouping does not resolve independence of repeated follow-up samples or outcome analyses.
+- Pan et al. could not rule out participant overlap between GSE62646 and GSE59867 using public records (2026, Methods and Table 1, DOI 10.3389/fcvm.2026.1904246).
 - External expression-template reproducibility is not prospective risk prediction or demonstrated clinical utility.
 - Computational estimates and expression associations do not establish causal plaque transitions or benefit from immunotherapy or chronotherapy.
 - Direct measurement of physiological circadian phase, amplitude or period.

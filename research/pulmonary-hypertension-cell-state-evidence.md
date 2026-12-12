@@ -92,7 +92,7 @@ The reported score is 2.6926723 × RARRES2 + 0.7410611 × TC2N expression. It wa
 
 - [KF3](https://drgezhang.com/papers/doi-10-1186-s10020-024-00963-z.html#kf3) — PMC11513636: Results — Identification of EndMT-related modules and genes; Figure 6B–F; main-text description of Table S6. Table S4 has 604 unique gene rows while the main text reports 602 EC3 markers; the discrepant marker count is not used as an accepted quantitative claim here.
 
-- [KF4](https://drgezhang.com/papers/doi-10-1186-s10020-024-00963-z.html#kf4) — PMC11513636: Materials and methods — PETS generated from integrative machine-learning program; Results — Machine learning-based integrative program generates PETS; Figure 7A–D; Additional file 13, Table S7, glmNet row (worksheet row 3, columns B–G).
+- [KF4](https://drgezhang.com/papers/doi-10-1186-s10020-024-00963-z.html#kf4) — PMC11513636: Materials and methods — PETS generated from integrative machine-learning program; Results — Machine learning-based integrative program generates PETS; Figure 7A–D; Additional file 13, Table S7, glmNet row (worksheet row 3, columns B–G). ([Original Table S7 workbook (publisher)](https://static-content.springer.com/esm/art%3A10.1186%2Fs10020-024-00963-z/MediaObjects/10020_2024_963_MOESM13_ESM.xlsx); [Supplement DOI](https://doi.org/10.6084/m9.figshare.27312363.v1))
 
 ### Does pseudotime prove that endothelial cells became mesenchymal cells?
 
