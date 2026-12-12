@@ -625,15 +625,15 @@ def render_questions(rows, config, discovery=None):
 <main class="wrap"><section class="discovery-intro"><div class="eyebrow">Research discovery</div><h1>Scientific questions</h1>
 <p class="lead">Explore research questions, reviewed findings and original-paper sources from this research program.</p>
 </section>
-<section class="discovery-search" aria-labelledby="discovery-search-title"><h2 id="discovery-search-title">Find a question, concept or original work</h2>
-<label for="pubSearch">Search existing paper evidence, questions, concepts, title or DOI</label>
+<section class="discovery-search" aria-labelledby="discovery-search-title"><h2 id="discovery-search-title">Find evidence</h2>
+<label for="pubSearch">Search by question, concept, title or DOI</label>
 <input id="pubSearch" type="search" autocomplete="off" placeholder="Question, research concept or DOI" aria-describedby="evidenceSearchStatus">
-<p id="evidenceSearchStatus" role="status" aria-live="polite">Search runs locally using the existing evidence index. No answer is generated and query text is not sent to a server.</p>
+<p id="evidenceSearchStatus" role="status" aria-live="polite">Search runs locally. No answer is generated and query text is not sent to a server.</p>
 <noscript><p>Interactive search needs JavaScript. Every indexed question and work link remains in the HTML below.</p></noscript>
 {intent_navigation}
 <p class="discovery-shortcuts"><a href="#reviewed-focused-questions">Focused questions</a> · <a href="#all-paper-records">All works</a> · <a href="questions.json">Machine-readable question index</a> · <a href="../publications.html">Browse all publications</a></p>
 <div id="evidenceResults"></div></section>
-<p>Follow a question to its evidence or browse the <a href="../llms-full.txt" type="text/plain">full publication index (plain text)</a>.</p>
+<p><a href="../llms-full.txt" type="text/plain">Full publication index (plain text)</a></p>
 <p>{counts}</p>
 {directories}{intent_layer}
 <div class="question-index">{''.join(cards)}</div>{extra}</main>

@@ -146,6 +146,20 @@ class QuestionTests(unittest.TestCase):
             self.assertEqual(source['url'], 'https://pmc.ncbi.nlm.nih.gov/articles/' + work['pmcid'] + '/#' + fragment)
             self.assertIn(source['url'], early)
 
+    def test_question_directory_keeps_short_original_routes(self):
+        page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
+        first = page.split('id="focused-evidence-guides"', 1)[0]
+        self.assertIn('for="pubSearch"', first)
+        self.assertIn('query text is not sent to a server', first)
+        self.assertIn('No answer is generated', first)
+        self.assertIn('text/plain', first)
+        # A longer intro previously pushed a DOI beyond a 25k-character reader.
+        # This checks the static copy only. Verify conversion budgets on the live output.
+        intro = first.split('<main', 1)[1].split('>', 1)[1].rsplit('<section', 1)[0]
+        intro = re.sub(r'<noscript>.*?</noscript>|<details .*?</details>', '', intro, flags=re.S)
+        visible = ' '.join(html.unescape(re.sub('<[^<>]+>', ' ', intro)).split())
+        self.assertLessEqual(len(visible), 520)
+
     def test_early_focused_index_preserves_reviewed_labels_and_every_paper_relationship(self):
         payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
         page=(ROOT/'research/questions.html').read_text(encoding='utf-8')
