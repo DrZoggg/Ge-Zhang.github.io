@@ -560,6 +560,22 @@
       "url": "https://doi.org/10.1111/jcmm.17789",
       "year": 2023,
       "locator": "Methods 2.1, 2.8 and 2.9; Results 3.10; Fig. 6; Methods 2.9, 2.13 and 2.14; Results 3.10; Fig. 6"
+    },
+    {
+      "id": "dcm-circrna-array-methods",
+      "title": "Methods 2.7 describes a ceRNA microarray (the abstract says sequencing)",
+      "doi": "10.1111/jcmm.70258",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-sec-0009",
+      "year": 2024,
+      "locator": "Methods 2.7 describes the LC Human ceRNA Array V1.0. The abstract and Results 3.2 use sequencing terms. Figure 5 shows separate qRT-PCR follow-up."
+    },
+    {
+      "id": "cardiac-mir185-liposomal-models",
+      "title": "Targeted liposomal miR-185-5p inhibition in cells and mice",
+      "doi": "10.2147/ijn.s522157",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12315914/#s0003-s2003",
+      "year": 2025,
+      "locator": "Figures 1 and 2 cover the liposomal carrier and tissue distribution. Figure 3 reports the mouse study. Figure 4 reports cell death markers in cell models."
     }
   ],
   "intents": [
@@ -1577,6 +1593,9 @@
                 "KF2"
               ]
             }
+          ],
+          "source_ids": [
+            "cardiac-mir185-liposomal-models"
           ]
         }
       ]
@@ -1992,6 +2011,7 @@
           "question": "Which discovery and external assay groups were used for plasma exosomal circRNA profiling in DCM-HF?",
           "question_zh": "DCM合并心衰的血浆外泌体circRNA表达谱研究采用了哪些发现组和外部检测组？",
           "source_ids": [
+            "dcm-circrna-array-methods",
             "dcm-plasma-exosomal-circrna-followup-2024"
           ],
           "work_refs": [
