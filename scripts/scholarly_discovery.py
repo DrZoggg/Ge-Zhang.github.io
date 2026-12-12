@@ -461,7 +461,7 @@ def question_directories(config, discovery):
     if focused:
         sections += ('<section id="reviewed-focused-questions" aria-labelledby="reviewed-focused-questions-title">'
                      '<h2 id="reviewed-focused-questions-title">Focused question-to-paper index</h2>'
-                     '<p>Follow paper links to the available evidence, source locators and study scope.</p><ol>'
+                     '<p>See available evidence, source locators and study scope.</p><ol>'
                      + ''.join(focused) + '</ol></section>')
     record_answers = config.get('question_record_answers', {})
     if set(record_answers) - works.keys():
@@ -616,7 +616,7 @@ def render_questions(rows, config, discovery=None):
              + '<p>These records retain their limited-evidence or patent boundaries; no reviewed answer is inferred.</p>'
              + '<div class="question-index">' + ''.join(other) + '</div></section>') if other else ''
     counts = (str(len(discovery['all_questions'])) + ' reviewed Q&amp;A across ' + str(len(rows))
-              + ' full evidence pages; ' + str(len(discovery['works'])) + ' public works have record links below.') if works else ''
+              + ' full evidence pages; ' + str(len(discovery['works'])) + ' public works.') if works else ''
     url = config['site_url'] + '/' + QUESTION_PATH
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -627,17 +627,17 @@ def render_questions(rows, config, discovery=None):
 <script src="../assets/evidence-search.js" defer></script></head><body class="scientific-discovery">
 <header><nav><a class="brand" href="../index.html">{escape(config['researcher_name'])}</a><div class="navlinks"><a href="../publications.html">All publications</a></div></nav></header>
 <main class="wrap"><section class="discovery-intro"><div class="eyebrow">Research discovery</div><h1>Scientific questions</h1>
-<p class="lead">Explore research questions, reviewed findings and original-paper sources from this research program.</p>
+<p class="lead">Browse reviewed findings and original-paper sources by question.</p>
 </section>
 <section class="discovery-search" aria-labelledby="discovery-search-title"><h2 id="discovery-search-title">Find evidence</h2>
-<label for="pubSearch">Search by question, concept, title or DOI</label>
+<label for="pubSearch">Question, concept, title or DOI</label>
 <input id="pubSearch" type="search" autocomplete="off" placeholder="Question, research concept or DOI" aria-describedby="evidenceSearchStatus">
-<p id="evidenceSearchStatus" role="status" aria-live="polite">Search runs locally. No answer is generated and query text is not sent to a server.</p>
+<p id="evidenceSearchStatus" role="status" aria-live="polite">No answer is generated and query text is not sent to a server.</p>
 <noscript><p>Interactive search needs JavaScript. Every indexed question and work link remains in the HTML below.</p></noscript>
 {intent_navigation}
-<p class="discovery-shortcuts"><a href="#reviewed-focused-questions">Focused questions</a> · <a href="#all-paper-records">All works</a> · <a href="questions.json">Machine-readable question index</a> · <a href="../publications.html">Browse all publications</a></p>
+<p class="discovery-shortcuts"><a href="#reviewed-focused-questions">Focused questions</a> · <a href="#all-paper-records">All works</a> · <a href="questions.json">Machine-readable question index</a> · <a href="../publications.html">Publications</a></p>
 <div id="evidenceResults"></div></section>
-<p><a href="../llms-full.txt" type="text/plain">Full publication index (plain text)</a></p>
+<p><a href="../llms-full.txt" type="text/plain">All works (text)</a></p>
 <p>{counts}</p>
 {directories}{intent_layer}
 <div class="question-index">{''.join(cards)}</div>{extra}</main>

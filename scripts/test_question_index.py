@@ -146,6 +146,19 @@ class QuestionTests(unittest.TestCase):
             self.assertEqual(source['url'], 'https://pmc.ncbi.nlm.nih.gov/articles/' + work['pmcid'] + '/#' + fragment)
             self.assertIn(source['url'], early)
 
+    def test_aneurysm_question_pairs_circulating_proteins_and_tissue_profiles(self):
+        data = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        query, = [q for group in data['intents'] for q in group['focused_queries']
+                  if q['id'] == 'cardiovascular-biomarkers-2']
+        for term in ('circulating extracellular vesicle proteins', 'tissue T cells', 'abdominal aortic aneurysm'):
+            self.assertIn(term, query['question'])
+        self.assertIn('腹主动脉瘤', query['question_zh'])
+        ev, tissue = query['work_refs']
+        self.assertEqual(ev['doi'].lower(), '10.1111/jcmm.70725')
+        self.assertEqual(tissue['doi'].lower(), '10.1186/s12915-025-02400-x')
+        self.assertEqual(tissue['question_ids'], [tissue['work_id'] + '--qa-' + n for n in ('1', '2')])
+        self.assertEqual(tissue['preview_question_id'], tissue['question_ids'][0])
+
     def test_question_directory_keeps_short_original_routes(self):
         page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
         first = page.split('id="focused-evidence-guides"', 1)[0]

@@ -884,8 +884,8 @@
         },
         {
           "id": "cardiovascular-biomarkers-2",
-          "question": "What does circulating extracellular-vesicle proteomics reveal about vascular disease biomarkers?",
-          "question_zh": "循环细胞外囊泡蛋白组学能为血管疾病标志物提供什么线索？",
+          "question": "What do circulating extracellular vesicle proteins and tissue T cells show in abdominal aortic aneurysm?",
+          "question_zh": "腹主动脉瘤的循环细胞外囊泡蛋白和瘤壁 T 细胞谱有何不同？",
           "work_refs": [
             {
               "work_id": "doi-10-1111-jcmm-70725",
@@ -896,6 +896,14 @@
                 "doi-10-1111-jcmm-70725--qa-5"
               ],
               "preview_question_id": "doi-10-1111-jcmm-70725--qa-3"
+            },
+            {
+              "work_id": "doi-10-1186-s12915-025-02400-x",
+              "question_ids": [
+                "doi-10-1186-s12915-025-02400-x--qa-1",
+                "doi-10-1186-s12915-025-02400-x--qa-2"
+              ],
+              "preview_question_id": "doi-10-1186-s12915-025-02400-x--qa-1"
             }
           ]
         },
