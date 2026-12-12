@@ -633,7 +633,7 @@ def render_questions(rows, config, discovery=None):
 {intent_navigation}
 <p class="discovery-shortcuts"><a href="#reviewed-focused-questions">Focused questions</a> · <a href="#all-paper-records">All works</a> · <a href="questions.json">Machine-readable question index</a> · <a href="../publications.html">Browse all publications</a></p>
 <div id="evidenceResults"></div></section>
-<p>Start with a broad research direction, follow a focused question, and locate the corresponding study, reviewed answer and formal citation.</p>
+<p>Follow a question to its evidence or browse the <a href="../llms-full.txt" type="text/plain">full publication index (plain text)</a>.</p>
 <p>{counts}</p>
 {directories}{intent_layer}
 <div class="question-index">{''.join(cards)}</div>{extra}</main>

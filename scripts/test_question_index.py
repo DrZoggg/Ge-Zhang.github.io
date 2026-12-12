@@ -109,6 +109,25 @@ class QuestionTests(unittest.TestCase):
         self.assertLess(page.index('id="research-topic-navigation"'),page.index('id="focused-evidence-guides"'))
         self.assertEqual(page.count('id="pubSearch"'),1)
         self.assertIn('query text is not sent to a server',page)
+    def test_plain_text_directory_reachable_before_long_sections(self):
+        page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
+        before = page.split('id="focused-evidence-guides"', 1)[0]
+        target = '../llms-full.txt'
+        self.assertEqual([link.get('href') for link in Document(before).links
+                          if link.get('href') == target], [target])
+        catalogue = (ROOT/'research'/target).read_text(encoding='utf-8')
+        data = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        records = catalogue.split('\n## ')[1:]
+        self.assertEqual(len(records), len(data['works']))
+        by_url = {r['paper_url']: r for r in data['works']}
+        for record in records:
+            url = next(line[8:] for line in record.splitlines() if line.startswith('- HTML: '))
+            work = by_url.pop(url)
+            self.assertEqual(record.splitlines()[0], work['title'])
+            if work.get('doi'):
+                self.assertIn('- DOI: ' + work['doi'], record.splitlines())
+        self.assertFalse(by_url)
+
     def test_early_focused_index_preserves_reviewed_labels_and_every_paper_relationship(self):
         payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
         page=(ROOT/'research/questions.html').read_text(encoding='utf-8')
