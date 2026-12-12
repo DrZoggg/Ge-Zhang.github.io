@@ -422,7 +422,10 @@ def question_directories(config, discovery):
             refs = query['work_refs']
             label = escape(query['question'])
             if len(refs) == 1:
-                label = '<a href="' + escape(refs[0]['paper_url'], quote=True) + '">' + label + '</a>'
+                ref = refs[0]
+                if 'index_label' in ref:
+                    label += ' · ' + escape(ref['index_label']) + ' · ' + escape(ref['doi'])
+                label = '<a href="' + escape(ref['paper_url'], quote=True) + '">' + label + '</a>'
             label += ' <span lang="zh">' + escape(query['question_zh']) + '</span>'
             if len(refs) > 1:
                 label += ' · ' + ' · '.join(
