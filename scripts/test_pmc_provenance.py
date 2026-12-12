@@ -22,6 +22,32 @@ class PMCProvenanceTests(unittest.TestCase):
         cls.content = load_deep_content(cls.paper)
         cls.meta = cls.metadata[cls.paper['doi']]
 
+    def test_myocardial_expression_links_and_source_identity(self):
+        from evidence_presentation import myocardial_expression_sources as render
+        doi = '10.1111/jcmm.70475'
+        publication = self.papers[doi]
+        content = load_deep_content(publication)
+        meta = self.metadata[doi]
+        self.assertEqual(render(self.paper['doi'], content, meta), '')
+        for key in ('pmcid', 'article_url', 'official_geo_gse57338_url',
+                    'reported_comparison_geo_gse57345_url'):
+            bad = copy.deepcopy(content)
+            bad['provenance'][key] = 'other'
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                render(doi, bad, meta)
+        with self.assertRaises(ValueError):
+            render(doi, content, self.meta)
+        for ext in ('html', 'md'):
+            page = (ROOT / 'papers' / (publication['slug'] + '.' + ext)).read_text(encoding='utf-8')
+            block = render(doi, content, meta, markdown=ext == 'md')
+            self.assertEqual(page.count(block), 1)
+            self.assertLess(page.index('Text reproduced verbatim'), page.index(block))
+            self.assertLess(page.index(block), page.index('Author Evidence Summary'))
+            for text in ('#jcmm70475-sec-0021', '#jcmm70475-fig-0009', 'male mouse myocardium',
+                         '0.967', '#jcmm70475-fig-0005', 'acc=GSE57345', 'acc=GSE57338',
+                         'independence from the training samples remains unverified', 'PMC13598392/#s6a1'):
+                self.assertIn(text, block)
+
     def test_reviewed_sources_and_rendered_parity(self):
         for doi, pmcid in PMC_LINKS.items():
             with self.subTest(doi=doi):

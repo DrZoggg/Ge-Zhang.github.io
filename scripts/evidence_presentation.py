@@ -120,6 +120,47 @@ def migrated_limited_v2(doi):
     return configured_modes().get(doi.lower()) == MIGRATED_LIMITED_V2
 
 
+def myocardial_expression_sources(doi, content, citation, *, markdown=False):
+    """Keep data reuse and the original assay panels separate from the official abstract."""
+    if doi != '10.1111/jcmm.70475' or not content:
+        return ''
+    src = content['provenance']
+    paper = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11897062/'
+    geo = 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='
+    if (norm_doi(content['doi']) != doi or src.get('pmcid') != 'PMC11897062'
+            or (citation or {}).get('pmcid') != src['pmcid'] or src.get('article_url') != paper
+            or src.get('official_geo_gse57338_url') != geo + 'GSE57338'
+            or src.get('reported_comparison_geo_gse57345_url') != geo + 'GSE57345'):
+        raise ValueError('Check the myocardial expression paper and GEO sources')
+
+    def link(label, url):
+        if markdown:
+            return f'[{label}]({url})'
+        return f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>'
+
+    heading = 'Interpreting the five-gene signature'
+    scope = (
+        'Tan et al. profiled human myocardium '
+        + link('(Fig. 2D–E)', paper + '#jcmm70475-sec-0021')
+        + ' and measured the five proteins in male mouse myocardium '
+        + link('(Fig. 9A–B)', paper + '#jcmm70475-fig-0009')
+        + '. These expression differences do not establish that disulfidptosis occurred.'
+    )
+    validation = (
+        'For ischaemic cardiomyopathy versus controls, the authors reported an AUC of 0.967 '
+        'with fivefold cross-validation in ' + link('GSE57345', geo + 'GSE57345') + ' '
+        + link('(Fig. 5F)', paper + '#jcmm70475-fig-0005')
+        + '. The discovery series ' + link('GSE57338', geo + 'GSE57338')
+        + ' is part of GSE57345, so independence from the training samples remains unverified. '
+        + link('Ding et al. (§6.1.1)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13598392/#s6a1')
+        + ' also used GSE57338 in a broader heart failure analysis.'
+    )
+    if markdown:
+        return f'**{heading}**\n\n{scope}\n\n{validation}\n'
+    return (f'<aside class="paper-geo-v2__section" id="myocardial-expression-evidence" aria-label="{heading}">'
+            f'<p><strong>{heading}</strong></p><p>{scope}</p><p>{validation}</p></aside>\n')
+
+
 def question_summary(content, *, anchor=False, legacy_limited=False):
     return ('<section class="paper-geo-v2__section" data-v2-section="research-question"><h2>Research Question</h2><p>'
             + html.escape(content['research_question']) + '</p></section>\n'

@@ -2218,7 +2218,8 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
         deep_html += export_html(publication, deep_content)
     if pilot:
         deep_html = evidence_presentation.finding_sections(deep_html)
-    early_html = (
+    early_html = evidence_presentation.myocardial_expression_sources(doi, deep_content, citation_data)
+    early_html += (
         evidence_presentation.question_summary(
             deep_content, anchor=True, legacy_limited=evidence_presentation.migrated_limited_v2(doi)
         )
@@ -2363,6 +2364,9 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
     if deep_content is not None:
         if official_abstract:
             lines.append(render_official_abstract_markdown(official_abstract, doi))
+        if context := evidence_presentation.myocardial_expression_sources(
+                doi, deep_content, citation_data, markdown=True):
+            lines.append(context)
         if evidence_presentation.migrated_limited_v2(doi):
             lines.extend(['<a id="limited-evidence"></a>', ""])
         lines.append(render_deep_markdown(deep_content, related_papers=related_papers,
