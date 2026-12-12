@@ -42,6 +42,8 @@ The rows retain the site, reported results and limitations of each formal public
 
 - **Check source and denominator:** Use descriptive-series language for the esophageal paper and matched-design language for the junctional paper. Preserve the reporting discrepancy. [1](https://www.sciencedirect.com/science/article/pii/S0748798324005791) [2](https://www.nature.com/articles/s41598-025-98859-3)
 
+- **Check for overlapping patients before pooling reports:** Wang et al. found that 6 of their 11 cases with tumors at the cardia or esophagogastric junction also appeared in the earlier junctional study by Zhu et al. The overlap concerns this subgroup in the broader gastric cohort. The report does not identify which of the six entered the earlier matched pairs. [6](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1989009/full) [7](https://pmc-oa-opendata.s3.amazonaws.com/PMC13848080.1/DataSheet1.docx) [2](https://www.nature.com/articles/s41598-025-98859-3)
+
 ### How the selected papers contribute
 
 - **[Count procedures in the original esophageal series](https://drgezhang.com/papers/doi-10-1016-j-ejso-2024-108527.html):** Use the full reviewed case series for observed allocation and techniques. The matrix represents the junctional paper separately with its source limitations. [1](https://www.sciencedirect.com/science/article/pii/S0748798324005791) [2](https://www.nature.com/articles/s41598-025-98859-3)
@@ -60,7 +62,7 @@ Use the junctional study for its reported matched-design approach and document t
 
 - **Trace a published Discussion use:** Reference 18 in the editorial cites the esophageal series when discussing selected endoscopic cases. Reference 7 in the separate case report places the study in the context of neoadjuvant treatment followed by surgery. [1](https://www.sciencedirect.com/science/article/pii/S0748798324005791) [3](https://pmc.ncbi.nlm.nih.gov/articles/PMC13349985/) [4](https://pmc.ncbi.nlm.nih.gov/articles/PMC12643604/)
 
-- **Review the proposed matched comparison:** Preserve the junctional study setting and mark the conflicting denominator before making any comparative safety or efficacy claim. [2](https://www.nature.com/articles/s41598-025-98859-3)
+- **Compare how tumor size entered the analyses:** Zhu et al. restricted eligibility to 2–5 cm tumors and included size in the propensity score for 1:1 matching. Table 1 labels size in millimeters, whereas eligibility uses centimeters. Keep the unit discrepancy visible. Wang et al. included gastric tumors of at least 2 cm and used size as a continuous predictor for propensity score overlap weighting. That statistical weighting is separate from the patient overlap documented in Section 2.3. [2](https://www.nature.com/articles/s41598-025-98859-3) [6](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1989009/full)
 
 ### Sources and locators
 
@@ -73,6 +75,10 @@ Use the junctional study for its reported matched-design approach and document t
 - [Endoscopic Resection of an Esophageal Gastrointestinal Stromal Tumor After Neoadjuvant Treatment: A New Paradigm for Minimally Invasive Therapy?](https://pmc.ncbi.nlm.nih.gov/articles/PMC12643604/) · DOI: [10.14309/crj.0000000000001901](https://doi.org/10.14309/crj.0000000000001901) — Introduction and Discussion, reference 7 within references 5–8. A separate case cites the earlier study for context on neoadjuvant treatment followed by surgery.
 
 - [Gastrointestinal stromal tumour (GIST): British Sarcoma Group clinical practice guidelines](https://doi.org/10.1038/s41416-024-02672-0) · DOI: [10.1038/s41416-024-02672-0](https://doi.org/10.1038/s41416-024-02672-0) — Diagnosis and Localised disease—surgery. This guideline provides context for why anatomic site and treatment setting matter.
+
+- [Perioperative recovery and resection quality after endoscopic versus surgical resection of gastric gastrointestinal stromal tumors ≥2 cm: a propensity score-weighted cohort study](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1989009/full) · DOI: [10.3389/fonc.2026.1989009](https://doi.org/10.3389/fonc.2026.1989009) — Section 2.3 and reference 30 document overlap with Zhu et al. See Table 4 for the location subgroup and Section 2.7 for the propensity model.
+
+- [Data Sheet 1_Perioperative recovery and resection quality after endoscopic versus surgical resection of gastric gastrointestinal stromal tumors ≥2 cm: a propensity score-weighted cohort study.docx](https://pmc-oa-opendata.s3.amazonaws.com/PMC13848080.1/DataSheet1.docx) · DOI: [10.3389/fonc.2026.1989009.s001](https://doi.org/10.3389/fonc.2026.1989009.s001) — Supplementary Methods 3, paragraphs 1–3, record reconciliation for the cardia and esophagogastric junction cases. This supplement belongs to Wang et al.
 
 ## Reported management pathways and endoscopic techniques in esophageal GIST
 

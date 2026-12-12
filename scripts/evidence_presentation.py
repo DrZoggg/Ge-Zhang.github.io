@@ -13,6 +13,10 @@ PILOT_DOIS = frozenset(('10.1021/acs.jproteome.4c00522', '10.1111/jcmm.17789',
                         '10.1186/s12967-022-03795-9', '10.1136/jitc-2024-010127'))
 STYLESHEET = '<link rel="stylesheet" href="../assets/evidence-presentation.css">'
 PAPER_GUIDE_LINKS = {
+    ('10.1038/s41598-025-98859-3', 'gist-resection-evidence'): {
+        'anchor': 'resection-evidence-task-workspace',
+        'label': 'Check patient overlap between junctional and gastric GIST reports',
+    },
     ('10.1186/s10020-024-00963-z', 'pulmonary-hypertension-cell-state-evidence'): {
         'anchor': 'pah-cell-state-evidence',
         'label': 'Compare the PETS analysis and immune estimates from GSE117261',

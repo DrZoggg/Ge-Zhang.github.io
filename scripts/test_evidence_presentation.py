@@ -212,7 +212,7 @@ class PresentationTests(unittest.TestCase):
                     '10.1038/s41467-024-50415-9','10.1200/po.24.00089',
                     '10.1038/s41598-024-65236-5','10.1177/00368504261499186',
                     '10.1186/s10020-024-00963-z','10.1186/s12931-024-02978-w',
-                    '10.1007/s10238-024-01439-4'}
+                    '10.1007/s10238-024-01439-4','10.1038/s41598-025-98859-3'}
         self.assertEqual({p['doi'].lower() for p in load_master() if guide_navigation(p.get('doi',''))}, expected)
         self.reject(self.after.replace('related-evidence-guide', 'unexpected-guide', 1))
         self.reject(self.after + guide_navigation(self.doi))
