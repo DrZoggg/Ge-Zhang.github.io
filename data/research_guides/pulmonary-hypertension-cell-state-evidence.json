@@ -2,7 +2,7 @@
   "slug": "pulmonary-hypertension-cell-state-evidence",
   "title": "Pulmonary arterial hypertension: cell states and lineage",
   "question": "Which pulmonary-hypertension studies test modifiable endothelial signaling, describe human EndMT-associated states, track endothelial ancestry, or identify cells recovered from blood?",
-  "scope": "Compare human lung transcriptomes by disease subtype, cell interventions, endothelial lineage in mice, blood-culture identity and candidate signature validation.",
+  "scope": "Compare lung cell states, immune estimates from bulk expression, lineage experiments, blood-culture identity and candidate classifiers. Check whether studies reuse the same lung series.",
   "reading_rule": "Match species, sampled compartment, preparation, time and reference population before comparing conclusions.",
   "contribution_first": true,
   "studies": [
@@ -15,6 +15,17 @@
       "qa_indices": [
         3,
         2
+      ]
+    },
+    {
+      "id": "doi-10-1186-s12931-024-02978-w",
+      "task": "Disulfidptosis-related expression clusters and inferred immune composition",
+      "source_doi": "10.1186/s12931-024-02978-w",
+      "source_json": "data/deep_geo/doi-10-1186-s12931-024-02978-w.json",
+      "source_fingerprint": "bc290e4ffaa774f8b1ff84ac334fc6861e7b10a5135ad442aa8859b85ff78e7e",
+      "qa_indices": [
+        2,
+        3
       ]
     }
   ],
@@ -72,6 +83,20 @@
         "doi": "10.3390/ijms27198799",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13665573/",
         "locator": "Introduction paragraph 2, sentence 4 and references 4 and 9 (Awad and Wu). Results §§2.1–2.2, Methods §4.2 and Discussion sampling and limitations 1–5 describe the blood cultures."
+      },
+      {
+        "id": "doi-10-1186-s12931-024-02978-w",
+        "title": "Exploring the diagnostic and immune infiltration roles of disulfidptosis related genes in pulmonary hypertension",
+        "doi": "10.1186/s12931-024-02978-w",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465917/#Sec19",
+        "locator": "Compare the Abstract with Methods, Data source, and Figure 1 for accessions. The paragraph accompanying Figure 3E in Results gives the cluster sizes. See Results and Supplementary Figure S3 for estimated immune proportions."
+      },
+      {
+        "id": "chen-ph-immune-2025",
+        "title": "Comprehensive analysis of disulfidptosis-related genes in pulmonary hypertension through machine learning and immune infiltration: Spotlight on USP32 and ZNF655 as key regulators",
+        "doi": "10.1371/journal.pone.0330832",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0330832#pone.0330832.ref022",
+        "locator": "Methods, dataset selection and immune analysis. Discussion, opening sentence and reference 22 identify the context in which Chen et al. cite Tan et al."
       }
     ],
     "checklist": [
@@ -80,6 +105,14 @@
         "text": "Public lung single-cell analyses retained 28,906 cells from three PAH and six control samples. Endothelial trajectories inferred with Slingshot and Monocle2 linked an EC3 state to mesenchymal and extracellular-matrix programs. Bulk analyses and selected hypoxia expression experiments complemented these states and the RARRES2/TC2N PETS classifier. PETS was evaluated through an internal dataset split used in algorithm comparison, which can produce optimistic performance estimates. Pseudotime supplies inferred ordering, not lineage tracing; this study does not establish an externally validated clinical test.",
         "source_ids": [
           "doi-10-1186-s10020-024-00963-z"
+        ]
+      },
+      {
+        "dimension": "Which lung expression series did the studies share?",
+        "text": "Wu et al. split GSE117261 to evaluate PETS. Tan et al. name that same series in Methods and Figure 1 for a disulfidptosis analysis. Their abstract lists different accessions. Treat the two reported uses as potentially overlapping until sample identifiers can be matched.",
+        "source_ids": [
+          "doi-10-1186-s10020-024-00963-z",
+          "doi-10-1186-s12931-024-02978-w"
         ]
       },
       {
@@ -120,10 +153,18 @@
         "source_ids": [
           "doi-10-1186-s10020-024-00963-z"
         ]
+      },
+      {
+        "work_id": "doi-10-1186-s12931-024-02978-w",
+        "role": "Disulfidptosis and immune signatures in pulmonary hypertension",
+        "text": "Tan et al. grouped 58 pulmonary hypertension profiles into clusters of 48 and 10. The smaller cluster had higher CIBERSORT estimates for follicular helper T cells, activated NK cells and activated dendritic cells (Figure 3E and Supplementary Figure S3).",
+        "source_ids": [
+          "doi-10-1186-s12931-024-02978-w"
+        ]
       }
     ],
     "comparison": {
-      "caption": "Wu et al.: two distinct outputs from human expression data",
+      "caption": "Lung transcriptome analyses by biological question and unit of evidence",
       "rows": [
         {
           "work_id": "doi-10-1186-s10020-024-00963-z",
@@ -136,12 +177,25 @@
           "source_ids": [
             "doi-10-1186-s10020-024-00963-z"
           ]
+        },
+        {
+          "work_id": "doi-10-1186-s12931-024-02978-w",
+          "design": "Bulk expression clustering and immune deconvolution",
+          "population": "The Methods section reports 58 pulmonary hypertension profiles and 25 controls in GSE117261. Clustering used the 58 disease profiles.",
+          "endpoint": "Expression subgroups and inferred relative immune-cell proportions.",
+          "validation": "The comparison is within one series. Direct measurements would be needed to establish cell counts or ongoing cell death.",
+          "metrics": "Cluster 1 contained 48 profiles and cluster 2 contained 10 (Results, paragraph accompanying Figure 3E).",
+          "doi": "10.1186/s12931-024-02978-w",
+          "source_ids": [
+            "doi-10-1186-s12931-024-02978-w"
+          ]
         }
       ]
     },
-    "comparison_note": "Evaluate the classifier and the inferred endothelial trajectories as separate outputs.",
+    "comparison_note": "Keep the single-cell trajectories separate from the bulk analyses. The shared accession concerns the PETS split and the expression screen. The two papers address different outcomes and supply no direct comparison of classifier performance.",
     "comparison_note_source_ids": [
-      "doi-10-1186-s10020-024-00963-z"
+      "doi-10-1186-s10020-024-00963-z",
+      "doi-10-1186-s12931-024-02978-w"
     ],
     "research_uses": [
       {
@@ -156,6 +210,14 @@
         "text": "Use human transcriptomic states to nominate disease-associated programs and candidate signatures.",
         "source_ids": [
           "doi-10-1186-s10020-024-00963-z"
+        ]
+      },
+      {
+        "use": "Compare studies of cell death and immunity",
+        "text": "Chen et al. used single-sample gene set enrichment to assess immune signatures in GSE15197 and evaluated marker performance in GSE113439. Their Discussion cites Tan et al. in its opening sentence about disease burden. Cite Tan et al. directly for the comparison of estimated immune proportions across expression clusters. The two analyses use different immune measures.",
+        "source_ids": [
+          "chen-ph-immune-2025",
+          "doi-10-1186-s12931-024-02978-w"
         ]
       },
       {
@@ -191,7 +253,7 @@
       },
       {
         "use": "Controls for experimental lineage studies",
-        "text": "In tractable models, coordinated marker changes within lineage-labeled cells and orthogonal protein/spatial evidence strengthen transition claims; these are proposed design checks, not procedures all four studies performed.",
+        "text": "In tractable models, coordinated marker changes within lineage-labeled cells and orthogonal protein/spatial evidence strengthen transition claims; these are proposed checks for future studies.",
         "source_ids": [
           "rodor-lineage",
           "awad-2024"

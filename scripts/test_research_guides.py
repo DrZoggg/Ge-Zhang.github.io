@@ -86,15 +86,43 @@ class EvidenceNavigationTests(unittest.TestCase):
         lines = markdown.splitlines()
         header = '| Evidence role | Reviewed contribution | Scope | Direct source answers |'
         start = lines.index(header)
-        table = lines[start:start + 5]
-        self.assertEqual(len(table), 5)
+        table = lines[start:start + 6]
+        self.assertEqual(len(table), 6)
         self.assertEqual(table[1], '| --- | --- | --- | --- |')
         self.assertEqual([line.split('|')[1].strip() for line in table[2:]],
-                         ['Patient prognosis', 'Tissue-expression comparison', 'Cell perturbation'])
+                         ['Patient prognosis', 'Tissue-expression comparison', 'Cell perturbation', 'Shared survival cohorts'])
         for line, row in zip(table[2:], packet['evidence_navigation']['rows']):
             for source in row['links']:
                 self.assertIn('](' + source['answer_url'] + ')', line)
-        self.assertEqual(lines[start + 5], '')
+        self.assertEqual(lines[start + 6], '')
+
+    def test_shared_cohort_routes_retain_sources_and_scope(self):
+        guides = {d['slug']: d for d in g.load_comparisons()}
+        for slug, series, doi, original, caveat in [
+                ('pulmonary-hypertension-cell-state-evidence', 'GSE117261',
+                 '10.1186/s12931-024-02978-w', 'PMC11465917/#Sec19', 'potentially overlapping'),
+                ('cancer-omics-validation', 'GSE31210',
+                 '10.1007/s10238-024-01439-4', 'PMC11272744/#Fig4', 'nomogram combining ERAS')]:
+            packet = g.comparison_packet(guides[slug])
+            with self.subTest(guide=slug):
+                for output in g.render_comparison(packet):
+                    for marker in (series, doi, original, caveat):
+                        self.assertIn(marker, output)
+                ref = next(row for row in guides[slug]['research_use']['sources'] if row['doi'] == doi)
+                self.assertTrue(ref['url'].endswith(original))
+
+    def test_shared_cohort_papers_link_back_to_comparisons(self):
+        from evidence_presentation import guide_navigation
+        for dois, slug, anchor, series in [
+                (('10.1186/s10020-024-00963-z', '10.1186/s12931-024-02978-w'),
+                 'pulmonary-hypertension-cell-state-evidence', 'pah-cell-state-evidence', 'GSE117261'),
+                (('10.1007/s10238-024-01439-4', '10.1111/jcmm.18408'),
+                 'cancer-omics-validation', 'luad-biomarker-evidence', 'GSE31210')]:
+            for doi in dois:
+                for markdown in (True, False):
+                    link = guide_navigation(doi, markdown=markdown)
+                    self.assertIn('/research/' + slug + '.html#' + anchor, link)
+                    self.assertIn(series, link)
 
     def test_unreviewed_source_and_wrong_identity_are_rejected(self):
         for field, value in [('source_fingerprint', '0'*64), ('source_doi', '10.9999/missing')]:

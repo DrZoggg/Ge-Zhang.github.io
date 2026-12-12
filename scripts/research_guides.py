@@ -331,9 +331,9 @@ COMPARISONS = {
     'circadian-evidence-levels': 'e5e65deee24ae5d58b2458cba4ace8f3f0f7a7b15c260371f3c1772966f71c8a',
     'cardiovascular-prediction-evidence': '9750808684f4107d5ccf8b91eb0b1cee761818b302f55d809a439cca0aec9602',
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
-    'cancer-omics-validation': '62bcd3c5e1f23809c5cdf4afeb39df20a6e22b8a34cb2e4a6c8798eec3e707aa',
+    'cancer-omics-validation': '4179009ea40f13b8f96f83370d8b5a11116a74032ec47a5817fcb7968da28062',
     'gist-resection-evidence': '0eae15deb0785213e2ed718b4343f0b60cd3e1e56db998547722b7947581b800',
-    'pulmonary-hypertension-cell-state-evidence': 'e2830d91ee008c7aa56a3af83a2219272b243697b33719aeac38eb8a1f7bed48',
+    'pulmonary-hypertension-cell-state-evidence': '5b251e97a89f79c8d9327523742c6a9e5fb621aef65db39616ffc22cf6ce50e1',
 }
 
 

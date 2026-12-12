@@ -3,7 +3,7 @@
   "kind": "selective_author_evidence_comparison",
   "title": "Pulmonary arterial hypertension: cell states and lineage",
   "question": "Which pulmonary-hypertension studies test modifiable endothelial signaling, describe human EndMT-associated states, track endothelial ancestry, or identify cells recovered from blood?",
-  "scope": "Compare human lung transcriptomes by disease subtype, cell interventions, endothelial lineage in mice, blood-culture identity and candidate signature validation.",
+  "scope": "Compare lung cell states, immune estimates from bulk expression, lineage experiments, blood-culture identity and candidate classifiers. Check whether studies reuse the same lung series.",
   "reading_rule": "Match species, sampled compartment, preparation, time and reference population before comparing conclusions.",
   "canonical_url": "https://drgezhang.com/research/pulmonary-hypertension-cell-state-evidence.html",
   "studies": [
@@ -213,6 +213,182 @@
         "journal": "Molecular Medicine",
         "type": "Article"
       }
+    },
+    {
+      "id": "doi-10-1186-s12931-024-02978-w",
+      "task": "Disulfidptosis-related expression clusters and inferred immune composition",
+      "doi": "10.1186/s12931-024-02978-w",
+      "title": "Exploring the diagnostic and immune infiltration roles of disulfidptosis related genes in pulmonary hypertension",
+      "evidence_unit": "doi:10.1186/s12931-024-02978-w",
+      "paper_url": "https://drgezhang.com/papers/doi-10-1186-s12931-024-02978-w.html",
+      "doi_url": "https://doi.org/10.1186/s12931-024-02978-w",
+      "source_json": "data/deep_geo/doi-10-1186-s12931-024-02978-w.json",
+      "source_fingerprint": "bc290e4ffaa774f8b1ff84ac334fc6861e7b10a5135ad442aa8859b85ff78e7e",
+      "study_profile": {
+        "profile_type": "multicohort_omics",
+        "study_design": "Retrospective public-expression analysis with candidate screening, consensus clustering, CIBERSORT, GSVA, SVM/RF/GLM/XGB comparisons, nomogram and additional dataset ROC analyses; predicted ceRNA/drug networks and docking; separate four-week hypoxic-rat experiment.",
+        "evidence_type": "Bulk-expression association; published model-evaluation summaries; inferred immune/pathway patterns; computational networks/docking; animal lung histology, right ventricular pressure and Western blot.",
+        "population": "Article-reported PH/control expression samples and additional PH-related datasets; male SPF animals described principally as rats allocated to control or hypoxic pulmonary hypertension groups.",
+        "primary_endpoint": "Prioritization and expression characterization of disulfidptosis-related candidates in PH.",
+        "secondary_endpoint": "Molecular clusters, reported model/nomogram evaluations, relative immune patterns, GSVA, predicted ceRNA/drug relationships, and animal lung/pressure/protein readouts.",
+        "data_modalities": [
+          "Public bulk gene expression",
+          "Inferred relative immune-cell proportions",
+          "GSVA pathway/function scores",
+          "Computational ceRNA and drug-target networks",
+          "Molecular docking",
+          "Animal lung histology and protein",
+          "Animal right ventricular pressure"
+        ],
+        "external_validation": true,
+        "scale_metrics": [
+          {
+            "label": "Methods discovery samples",
+            "value": "GSE117261: 25 controls and 58 PH expression profiles"
+          },
+          {
+            "label": "Screening and prioritization",
+            "value": "23 candidates; 12 differential genes; 5 prioritized genes"
+          },
+          {
+            "label": "PH clusters",
+            "value": "Cluster 1: 48 profiles; Cluster 2: 10 profiles"
+          },
+          {
+            "label": "Additional dataset analyses",
+            "value": "Figure 5D: GSE24988 PH; Figure 5E/F: GSE33463 idiopathic PAH/scleroderma-associated PAH; the supplied supplements contain the sample table heading only"
+          },
+          {
+            "label": "Animal allocation",
+            "value": "Methods: control n=6 and HPH n=6; Figure 8C Western blot caption: n=3"
+          },
+          {
+            "label": "Hypoxia exposure",
+            "value": "10% oxygen, 8 hours/day, 6 days/week for 4 weeks"
+          }
+        ],
+        "counting_note": "Expression profiles, inferred cell proportions and animal assay units are separate. The 25/58 discovery count is the Methods report; abstract accessions differ. Additional dataset group counts and unique-patient independence are not reconstructed. Animal allocation n=6/group and Western blot caption n=3 are retained separately; assay reuse and biological-versus-technical replication are not inferred. The article reports evaluation in additional datasets. Sample independence and transfer of a frozen model remain unclear."
+      },
+      "selected_questions": [
+        {
+          "question": "What do the two molecular clusters represent?",
+          "answer": "They are computational clusters of the 58 PH expression profiles: C1 n=48 and C2 n=10. NDUFS1, DSTN and TLN1 are higher in C1; SLC7A11, LRPPRC, SLC3A2 and IQGAP1 are higher in C2. The clusters describe expression heterogeneity within the dataset.",
+          "evidence_refs": [
+            "KF2"
+          ],
+          "answer_url": "https://drgezhang.com/papers/doi-10-1186-s12931-024-02978-w.html#qa-2",
+          "source_pointer": "data/deep_geo/doi-10-1186-s12931-024-02978-w.json#/qa/1",
+          "supporting_evidence": [
+            {
+              "id": "KF2",
+              "claim": "Two PH expression clusters showed different inferred immune and pathway patterns.",
+              "context": "Consensus clustering of the 58 PH profiles; CIBERSORT and GSVA analysis.",
+              "evidence": [
+                {
+                  "label": "Cluster allocation",
+                  "value": "k=2; Cluster 1 n=48 and Cluster 2 n=10"
+                },
+                {
+                  "label": "Expression examples",
+                  "value": "NDUFS1, DSTN and TLN1 higher in Cluster 1; SLC7A11, LRPPRC, SLC3A2 and IQGAP1 higher in Cluster 2"
+                },
+                {
+                  "label": "Immune evidence",
+                  "value": "Figure S3 and Results show higher inferred proportions in C2 for follicular helper T cells (**), activated NK cells (*) and activated dendritic cells (**). The caption defines * P < 0.05 and ** P < 0.01."
+                },
+                {
+                  "label": "Pathway context",
+                  "value": "Actual KEGG image in Figure S5 shows drug/xenobiotic and propanoate metabolism toward C2; NOD-like receptor, NK-mediated cytotoxicity, MAPK and cytokine-receptor pathways toward C1. Actual S4 contains GO terms; the text/caption S4/S5 references are reversed."
+                },
+                {
+                  "label": "Measurement unit",
+                  "value": "Relative expression-derived proportions of 22 immune-cell types and GSVA scores, rather than directly counted cells or established clinical PH subtypes"
+                }
+              ],
+              "source_locator": "Methods Sec5/Sec8; Results Identification of PH disulfidptosis cluster (Sec19); Figure 3; Supplementary Material 1 Figures S1-S5 (actual images, S4 GO/S5 KEGG); PDF pp. 5-6."
+            }
+          ]
+        },
+        {
+          "question": "What immune and pathway evidence is available?",
+          "answer": "CIBERSORT estimates relative proportions of 22 immune-cell types. Figure S3 and Results show higher inferred proportions in C2 for follicular helper T cells (**), activated NK cells (*) and activated dendritic cells (**). The figure caption defines * P < 0.05 and ** P < 0.01. The actual S5 KEGG image contrasts metabolic pathways toward C2 with immune/signaling pathways toward C1; actual S4 contains GO terms. The article references those two figures in reverse order.",
+          "evidence_refs": [
+            "KF2"
+          ],
+          "answer_url": "https://drgezhang.com/papers/doi-10-1186-s12931-024-02978-w.html#qa-3",
+          "source_pointer": "data/deep_geo/doi-10-1186-s12931-024-02978-w.json#/qa/2",
+          "supporting_evidence": [
+            {
+              "id": "KF2",
+              "claim": "Two PH expression clusters showed different inferred immune and pathway patterns.",
+              "context": "Consensus clustering of the 58 PH profiles; CIBERSORT and GSVA analysis.",
+              "evidence": [
+                {
+                  "label": "Cluster allocation",
+                  "value": "k=2; Cluster 1 n=48 and Cluster 2 n=10"
+                },
+                {
+                  "label": "Expression examples",
+                  "value": "NDUFS1, DSTN and TLN1 higher in Cluster 1; SLC7A11, LRPPRC, SLC3A2 and IQGAP1 higher in Cluster 2"
+                },
+                {
+                  "label": "Immune evidence",
+                  "value": "Figure S3 and Results show higher inferred proportions in C2 for follicular helper T cells (**), activated NK cells (*) and activated dendritic cells (**). The caption defines * P < 0.05 and ** P < 0.01."
+                },
+                {
+                  "label": "Pathway context",
+                  "value": "Actual KEGG image in Figure S5 shows drug/xenobiotic and propanoate metabolism toward C2; NOD-like receptor, NK-mediated cytotoxicity, MAPK and cytokine-receptor pathways toward C1. Actual S4 contains GO terms; the text/caption S4/S5 references are reversed."
+                },
+                {
+                  "label": "Measurement unit",
+                  "value": "Relative expression-derived proportions of 22 immune-cell types and GSVA scores, rather than directly counted cells or established clinical PH subtypes"
+                }
+              ],
+              "source_locator": "Methods Sec5/Sec8; Results Identification of PH disulfidptosis cluster (Sec19); Figure 3; Supplementary Material 1 Figures S1-S5 (actual images, S4 GO/S5 KEGG); PDF pp. 5-6."
+            }
+          ]
+        }
+      ],
+      "evidence_scope": {
+        "supports": [
+          "The article-reported expression differences and computational PH-profile clusters.",
+          "Published model estimates as source-specific summaries, including the discrepant labels and GLM value.",
+          "Predicted ceRNA/drug relationships, docking hypotheses and animal hypoxia-associated injury/protein directions."
+        ],
+        "does_not_establish": [
+          "A fully specified, independently validated clinical PH test or prospective decision benefit.",
+          "A causal role for the five genes or direct demonstration of disulfidptosis from expression follow-up.",
+          "Experimental folic-acid binding, target engagement or treatment efficacy in this study."
+        ]
+      },
+      "limitations": [
+        "Dataset identity differs between abstract, Methods and ROC Results: the source-specific accession mapping is retained in KF1/KF4; additional dataset group counts and analytical independence are not reconstructed.",
+        "Model task and partition wording differ between PH diagnosis, patient-cluster differentiation, training-data cross-validation and testing-cohort caption. Figure 4D gives GLM AUC 0.576 versus 0.756 in Results.",
+        "CIBERSORT estimates relative immune proportions. Results reverses the references to S4 and S5. The supplement captions describe S4 as pathway activity and S5 as biological function, while the corresponding images contain GO terms and KEGG pathways, respectively.",
+        "Animal allocation n=6/group and Western blot caption n=3 are different units. Assay reuse/replicate type are incompletely described, and one allocation sentence switches species terminology.",
+        "Expression follow-up and predicted ceRNA/drug networks supply hypotheses; candidate perturbation, direct disulfidptosis assays and folic-acid treatment effects were not tested."
+      ],
+      "publication": {
+        "authors": [
+          "Xin Tan",
+          "Ningning Zhang",
+          "Ge Zhang",
+          "Shuai Xu",
+          "Yiyao Zeng",
+          "Fenlan Bian",
+          "Bi Tang",
+          "Hongju Wang",
+          "Jili Fan",
+          "Xiaohong Bo",
+          "Yangjun Fu",
+          "Huimin Fan",
+          "Yafeng Zhou",
+          "Pinfang Kang"
+        ],
+        "year": 2024,
+        "journal": "Respiratory Research",
+        "type": "Article"
+      }
     }
   ],
   "presentation": "contribution-first-v1",
@@ -271,6 +447,20 @@
         "doi": "10.3390/ijms27198799",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13665573/",
         "locator": "Introduction paragraph 2, sentence 4 and references 4 and 9 (Awad and Wu). Results §§2.1–2.2, Methods §4.2 and Discussion sampling and limitations 1–5 describe the blood cultures."
+      },
+      {
+        "id": "doi-10-1186-s12931-024-02978-w",
+        "title": "Exploring the diagnostic and immune infiltration roles of disulfidptosis related genes in pulmonary hypertension",
+        "doi": "10.1186/s12931-024-02978-w",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465917/#Sec19",
+        "locator": "Compare the Abstract with Methods, Data source, and Figure 1 for accessions. The paragraph accompanying Figure 3E in Results gives the cluster sizes. See Results and Supplementary Figure S3 for estimated immune proportions."
+      },
+      {
+        "id": "chen-ph-immune-2025",
+        "title": "Comprehensive analysis of disulfidptosis-related genes in pulmonary hypertension through machine learning and immune infiltration: Spotlight on USP32 and ZNF655 as key regulators",
+        "doi": "10.1371/journal.pone.0330832",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0330832#pone.0330832.ref022",
+        "locator": "Methods, dataset selection and immune analysis. Discussion, opening sentence and reference 22 identify the context in which Chen et al. cite Tan et al."
       }
     ],
     "checklist": [
@@ -279,6 +469,14 @@
         "text": "Public lung single-cell analyses retained 28,906 cells from three PAH and six control samples. Endothelial trajectories inferred with Slingshot and Monocle2 linked an EC3 state to mesenchymal and extracellular-matrix programs. Bulk analyses and selected hypoxia expression experiments complemented these states and the RARRES2/TC2N PETS classifier. PETS was evaluated through an internal dataset split used in algorithm comparison, which can produce optimistic performance estimates. Pseudotime supplies inferred ordering, not lineage tracing; this study does not establish an externally validated clinical test.",
         "source_ids": [
           "doi-10-1186-s10020-024-00963-z"
+        ]
+      },
+      {
+        "dimension": "Which lung expression series did the studies share?",
+        "text": "Wu et al. split GSE117261 to evaluate PETS. Tan et al. name that same series in Methods and Figure 1 for a disulfidptosis analysis. Their abstract lists different accessions. Treat the two reported uses as potentially overlapping until sample identifiers can be matched.",
+        "source_ids": [
+          "doi-10-1186-s10020-024-00963-z",
+          "doi-10-1186-s12931-024-02978-w"
         ]
       },
       {
@@ -319,10 +517,18 @@
         "source_ids": [
           "doi-10-1186-s10020-024-00963-z"
         ]
+      },
+      {
+        "work_id": "doi-10-1186-s12931-024-02978-w",
+        "role": "Disulfidptosis and immune signatures in pulmonary hypertension",
+        "text": "Tan et al. grouped 58 pulmonary hypertension profiles into clusters of 48 and 10. The smaller cluster had higher CIBERSORT estimates for follicular helper T cells, activated NK cells and activated dendritic cells (Figure 3E and Supplementary Figure S3).",
+        "source_ids": [
+          "doi-10-1186-s12931-024-02978-w"
+        ]
       }
     ],
     "comparison": {
-      "caption": "Wu et al.: two distinct outputs from human expression data",
+      "caption": "Lung transcriptome analyses by biological question and unit of evidence",
       "rows": [
         {
           "work_id": "doi-10-1186-s10020-024-00963-z",
@@ -335,12 +541,25 @@
           "source_ids": [
             "doi-10-1186-s10020-024-00963-z"
           ]
+        },
+        {
+          "work_id": "doi-10-1186-s12931-024-02978-w",
+          "design": "Bulk expression clustering and immune deconvolution",
+          "population": "The Methods section reports 58 pulmonary hypertension profiles and 25 controls in GSE117261. Clustering used the 58 disease profiles.",
+          "endpoint": "Expression subgroups and inferred relative immune-cell proportions.",
+          "validation": "The comparison is within one series. Direct measurements would be needed to establish cell counts or ongoing cell death.",
+          "metrics": "Cluster 1 contained 48 profiles and cluster 2 contained 10 (Results, paragraph accompanying Figure 3E).",
+          "doi": "10.1186/s12931-024-02978-w",
+          "source_ids": [
+            "doi-10-1186-s12931-024-02978-w"
+          ]
         }
       ]
     },
-    "comparison_note": "Evaluate the classifier and the inferred endothelial trajectories as separate outputs.",
+    "comparison_note": "Keep the single-cell trajectories separate from the bulk analyses. The shared accession concerns the PETS split and the expression screen. The two papers address different outcomes and supply no direct comparison of classifier performance.",
     "comparison_note_source_ids": [
-      "doi-10-1186-s10020-024-00963-z"
+      "doi-10-1186-s10020-024-00963-z",
+      "doi-10-1186-s12931-024-02978-w"
     ],
     "research_uses": [
       {
@@ -355,6 +574,14 @@
         "text": "Use human transcriptomic states to nominate disease-associated programs and candidate signatures.",
         "source_ids": [
           "doi-10-1186-s10020-024-00963-z"
+        ]
+      },
+      {
+        "use": "Compare studies of cell death and immunity",
+        "text": "Chen et al. used single-sample gene set enrichment to assess immune signatures in GSE15197 and evaluated marker performance in GSE113439. Their Discussion cites Tan et al. in its opening sentence about disease burden. Cite Tan et al. directly for the comparison of estimated immune proportions across expression clusters. The two analyses use different immune measures.",
+        "source_ids": [
+          "chen-ph-immune-2025",
+          "doi-10-1186-s12931-024-02978-w"
         ]
       },
       {
@@ -390,7 +617,7 @@
       },
       {
         "use": "Controls for experimental lineage studies",
-        "text": "In tractable models, coordinated marker changes within lineage-labeled cells and orthogonal protein/spatial evidence strengthen transition claims; these are proposed design checks, not procedures all four studies performed.",
+        "text": "In tractable models, coordinated marker changes within lineage-labeled cells and orthogonal protein/spatial evidence strengthen transition claims; these are proposed checks for future studies.",
         "source_ids": [
           "rodor-lineage",
           "awad-2024"
