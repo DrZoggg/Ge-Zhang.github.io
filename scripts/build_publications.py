@@ -1348,13 +1348,20 @@ def verified_pmc_provenance(publication, content, citation_data=None):
     return destination if any(same_source(v) for v in citation_data.get("verified_sources", []) + existing) else ""
 
 
+def snapshot_term(label, value):
+    # Plain-text readers can concatenate adjacent dt/dd text, changing identifiers
+    # and statistical thresholds. A visible separator survives whitespace folding.
+    boundary = " — " if label.rstrip()[-1:].isdigit() and value.lstrip()[:1].isdigit() else ""
+    return html.escape(label) + boundary
+
+
 def render_deep_v2_html(content, related_papers, *, early_summary=False, pmc_url="", trial_registry_context=None):
     study = content["study_profile"]
     profile_type = study["profile_type"]
     model = content.get("model_profile") or {}
     snapshot = "".join(
         '<div class="paper-geo-v2__evidence"><dt>'
-        + html.escape(label)
+        + snapshot_term(label, value)
         + "</dt><dd>"
         + html.escape(value)
         + "</dd></div>"
