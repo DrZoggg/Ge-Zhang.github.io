@@ -97,6 +97,11 @@ PRIORITY_FIELDS = {
         "publication_date": "2024-08-28", "online_publication_date": "2024-06-25",
         "journal_abbrev": "Cancer Lett", "volume": "598", "article_number": "217079",
     },
+    "10.32604/or.2025.059290": {
+        "publication_date": "2025-05-29", "volume": "33", "issue": "6",
+        "first_page": "1437", "last_page": "1458", "pmid": "40486880",
+        "pmcid": "PMC12144630",
+    },
     "10.2147/jir.s495784": {
         "publication_date": "2025-02-22", "journal_abbrev": "J Inflamm Res",
         "volume": "18", "first_page": "2629", "last_page": "2646",
