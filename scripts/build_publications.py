@@ -2497,6 +2497,7 @@ def render_publications_page(items, config, *, citation_metadata=None):
 <title>{html.escape(page_title)}</title>
 <meta name="description" content="{html.escape(meta_description, quote=True)}">
 <link rel="canonical" href="{html.escape(publications_url, quote=True)}">
+<link rel="alternate" type="application/json" href="paper_index.json" title="Publication records and available full-text sources">
 <meta property="og:title" content="{html.escape(page_title, quote=True)}">
 <meta property="og:description" content="{html.escape(meta_description, quote=True)}">
 <meta property="og:type" content="website">
@@ -2508,7 +2509,8 @@ def render_publications_page(items, config, *, citation_metadata=None):
 <div class="eyebrow">Publication record</div><h1 style="font-size:clamp(2.8rem,6vw,4.7rem)">Publications</h1>
 <p class="lead">This author-controlled publication record for {html.escape(config["researcher_name"])} ({html.escape(config["researcher_name_zh"])}) uses ORCID {html.escape(config["orcid"])} as the identity anchor. Every public record has a permanent HTML page and a machine-friendly Markdown version.</p>
 <div class="publication-count"><div class="count">{len(items)}</div><div class="meta">public works in the current database</div>
-<div class="meta">Deep GEO complete for {complete} of {len(formal)} formal publications.</div></div>
+<div class="meta">Deep GEO complete for {complete} of {len(formal)} formal publications.</div>
+<div class="meta"><a href="paper_index.json" type="application/json">Publication records and available full-text sources (JSON)</a></div></div>
 </div></section>
 <section class="publication-search"><label for="pubSearch">Search publications and evidence</label><input id="pubSearch" class="search" placeholder="Search title or journal..." aria-label="Search publications">
 {ui('<p>Search title, journal, DOI, authors and visible scientific evidence. Text relevance is not evidence strength.</p><p id="evidenceSearchStatus" role="status" aria-live="polite">Browse the complete publication list below, or search visible evidence text.</p><div id="evidenceResults"></div>')}

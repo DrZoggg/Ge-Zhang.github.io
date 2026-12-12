@@ -28,12 +28,21 @@ def validate_interfaces(root=ROOT):
     index=json.loads((root/'paper_index.json').read_text(encoding='utf-8'))
     assert index['version']==2
     by_url={p['paper_url']:p for p in index['papers']}
-    identifiers=load_identifiers(items,load_citation_metadata(items),root)
+    metadata=load_citation_metadata(items)
+    identifiers=load_identifiers(items,metadata,root)
     publication=Document((root/'publications.html').read_text(encoding='utf-8'))
+    index_links = [link for link in publication.links if link.get('type') == 'application/json']
+    assert [link['href'] for link in index_links if link.get('rel') == 'alternate'] == ['paper_index.json']
+    assert [link['href'] for link in index_links if not link.get('rel')] == ['paper_index.json']
+    assert len(by_url) == len(index['papers']) == len(items)
     for item in items:
         text=(root/'papers'/f'{item["slug"]}.html').read_text(encoding='utf-8');p=Document(text)
         assert len(p.ids)==len(set(p.ids)),item['slug']+' duplicate anchor'
         eligible=not citation_skip_reason(item);row=by_url[item['paper_url']]
+        assert (row.get('doi') or None) == (item.get('doi') or None)
+        for kind in ('fulltext_pdf','fulltext_html','fulltext_text'):
+            if row.get(kind):
+                assert row['doi'] and row[kind] == metadata[row['doi']][kind]
         csl=[l for l in p.links if l.get('type')=='application/vnd.citationstyles.csl+json']
         cite=[l for l in p.links if l.get('rel')=='cite-as']
         assert bool(csl)==bool(cite)==eligible
