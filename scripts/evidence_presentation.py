@@ -13,6 +13,22 @@ PILOT_DOIS = frozenset(('10.1021/acs.jproteome.4c00522', '10.1111/jcmm.17789',
                         '10.1186/s12967-022-03795-9', '10.1136/jitc-2024-010127'))
 STYLESHEET = '<link rel="stylesheet" href="../assets/evidence-presentation.css">'
 PAPER_GUIDE_LINKS = {
+    ('10.1186/s10020-024-00963-z', 'pulmonary-hypertension-cell-state-evidence'): {
+        'anchor': 'pah-cell-state-evidence',
+        'label': 'Compare the PETS analysis and immune estimates from GSE117261',
+    },
+    ('10.1186/s12931-024-02978-w', 'pulmonary-hypertension-cell-state-evidence'): {
+        'anchor': 'pah-cell-state-evidence',
+        'label': 'Compare inferred immune composition and classifier evaluation in GSE117261',
+    },
+    ('10.1007/s10238-024-01439-4', 'cancer-omics-validation'): {
+        'anchor': 'luad-biomarker-evidence',
+        'label': 'Compare survival scores evaluated in GSE31210',
+    },
+    ('10.1111/jcmm.18408', 'cancer-omics-validation'): {
+        'anchor': 'luad-biomarker-evidence',
+        'label': 'Compare LPAS and other survival scores evaluated in GSE31210',
+    },
     ('10.1200/po.24.00089', 'cancer-omics-validation'): {
         'anchor': 'cancer-validation-task-selection',
         'label': 'Compare clinical prognosis, local recurrence and surgical associations',

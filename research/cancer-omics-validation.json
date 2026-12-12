@@ -942,6 +942,64 @@
             ]
           }
         ]
+      },
+      {
+        "role": "Shared survival cohorts",
+        "observation": "Wen et al. evaluated a 10-gene endoplasmic reticulum stress score (ERAS) in GSE31210 (Figure 4C). The nine-gene LPAS study also reports survival in this series (Figure 4G).",
+        "boundary": "Count GSE31210 once when listing data sources. The 1-, 3- and 5-year AUCs of 0.740, 0.754 and 0.754 in Figure 6F–H refer to a nomogram combining ERAS, age and stage. Figure 6A gives the separate results for ERAS in GSE31210.",
+        "links": [
+          {
+            "work_id": "doi-10-1007-s10238-024-01439-4",
+            "title": "Deciphering the prognostic role of endoplasmic reticulum stress in lung adenocarcinoma: integrating prognostic prediction and immunotherapy strategies",
+            "doi": "10.1007/s10238-024-01439-4",
+            "doi_url": "https://doi.org/10.1007/s10238-024-01439-4",
+            "question": "How many genes are in ERAS?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1007-s10238-024-01439-4.html#qa-1",
+            "source_pointer": "data/deep_geo/doi-10-1007-s10238-024-01439-4.json#/qa/0",
+            "source_fingerprint": "47d7bae6f11b7cdd8afa00ed4d30d2a5bea3a69bfdf6033a735bc52a5f21369a",
+            "supporting_evidence": [
+              {
+                "id": "KF1",
+                "source_locator": "Methods: Dataset source; Results: Model construction and evaluation, Par17; Fig. 4A-C; Supplementary Fig. 1 (MOESM1)",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1007-s10238-024-01439-4.html#kf1"
+              }
+            ]
+          },
+          {
+            "work_id": "doi-10-1007-s10238-024-01439-4",
+            "title": "Deciphering the prognostic role of endoplasmic reticulum stress in lung adenocarcinoma: integrating prognostic prediction and immunotherapy strategies",
+            "doi": "10.1007/s10238-024-01439-4",
+            "doi_url": "https://doi.org/10.1007/s10238-024-01439-4",
+            "question": "What survival discrimination was reported for the ERAS nomogram?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1007-s10238-024-01439-4.html#qa-2",
+            "source_pointer": "data/deep_geo/doi-10-1007-s10238-024-01439-4.json#/qa/1",
+            "source_fingerprint": "47d7bae6f11b7cdd8afa00ed4d30d2a5bea3a69bfdf6033a735bc52a5f21369a",
+            "supporting_evidence": [
+              {
+                "id": "KF2",
+                "source_locator": "Results: Independent prognostic analysis of the ERAS and construction of the nomogram, Par18; Fig. 6F-H",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1007-s10238-024-01439-4.html#kf2"
+              }
+            ]
+          },
+          {
+            "work_id": "doi-10-1111-jcmm-18408",
+            "title": "Deciphering lung adenocarcinoma evolution: Integrative single-cell genomics identifies the prognostic lung progression associated signature",
+            "doi": "10.1111/jcmm.18408",
+            "doi_url": "https://doi.org/10.1111/jcmm.18408",
+            "question": "Was LPAS externally evaluated?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#qa-3",
+            "source_pointer": "data/deep_geo/doi-10-1111-jcmm-18408.json#/qa/2",
+            "source_fingerprint": "aefdf7b42f26e75bbe979387926f49e16fa284d523119fd2edd0098937ed8507",
+            "supporting_evidence": [
+              {
+                "id": "KF3",
+                "source_locator": "PMC11149493: Methods §2.8 (jcmm18408-sec-0010); Results §§3.3–3.4 (jcmm18408-sec-0026, jcmm18408-sec-0027); Figures 4B–G and 5A–F.",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html#kf3"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1059,6 +1117,27 @@
         "doi": "10.1016/j.tranon.2026.102805",
         "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC13194165/ascii",
         "locator": "PMC13194165 full text (NIH BioC XML). Methods: Single-cell sequencing data sources; Results: B and plasma cell heterogeneity underlies differential immune landscapes in TN and TN-BRCA1 tumors, Figure 3A–H. GSE161529 is the reused single-cell series."
+      },
+      {
+        "id": "doi-10-1007-s10238-024-01439-4",
+        "title": "Deciphering the prognostic role of endoplasmic reticulum stress in lung adenocarcinoma: integrating prognostic prediction and immunotherapy strategies",
+        "doi": "10.1007/s10238-024-01439-4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272744/#Fig4",
+        "locator": "Dataset source and Figure 4C show the survival cohorts. Figure 6B and F–H distinguish the nomogram from the expression score."
+      },
+      {
+        "id": "liu-autophagy-2019",
+        "title": "Prognostic implications of autophagy-associated gene signatures in non-small cell lung cancer",
+        "doi": "10.18632/aging.102544",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932887/#f6",
+        "locator": "Figure 6C reports overall survival for the GSE31210 lung adenocarcinoma group."
+      },
+      {
+        "id": "sun-hypoxia-2020",
+        "title": "Development and validation of a hypoxia-related gene signature to predict overall survival in early-stage lung adenocarcinoma patients",
+        "doi": "10.1177/1758835920937904",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7333486/#fig5-1758835920937904",
+        "locator": "Methods, cohort selection, and Figure 5C give the pooled first validation group."
       }
     ],
     "checklist": [
@@ -1233,6 +1312,16 @@
         "source_ids": [
           "doi-10-3389-fonc-2025-1538574",
           "sun-tnbc-brca1-b-cells-2026"
+        ]
+      },
+      {
+        "use": "Compare lung adenocarcinoma survival scores in GSE31210",
+        "text": "Wen et al. plotted survival by ERAS group for GSE31210 (Figure 4C). The LPAS analysis also used this series (Figure 4G). Liu et al. reported their autophagy score separately for 226 stage I–II cases in GSE31210 (Figure 6C). Sun et al. pooled this series with four others for their hypoxia score (Figure 5C). To compare scores directly, match eligible patients, follow-up and survival endpoints before applying each score to the same tumors.",
+        "source_ids": [
+          "doi-10-1007-s10238-024-01439-4",
+          "doi-10-1111-jcmm-18408",
+          "liu-autophagy-2019",
+          "sun-hypoxia-2020"
         ]
       },
       {
