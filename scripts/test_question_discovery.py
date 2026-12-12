@@ -77,6 +77,7 @@ class QuestionDiscoveryTests(unittest.TestCase):
             work = work_by_id[question['work_id']]
             gold = self.contents[work['doi']]
             qa = gold['qa'][question['qa_index'] - 1]
+            self.assertEqual(question.get('source_locator'), qa.get('source_locator'))
             self.assertEqual(question['evidence_refs'], qa.get('evidence_refs', []))
             expected_status = 'resolved' if qa.get('evidence_refs') else 'not_encoded'
             self.assertEqual(question['evidence_refs_status'], expected_status)
@@ -92,6 +93,29 @@ class QuestionDiscoveryTests(unittest.TestCase):
         self.assertEqual(no_encoded_refs, [(p['slug'], i) for p in self.items if p['paper_geo_status'] == 'v2'
                                          for i, qa in enumerate(self.contents[p['doi']]['qa'], 1)
                                          if not qa.get('evidence_refs')])
+
+    def test_field_backed_answers_have_reviewed_paragraphs_in_both_formats(self):
+        from v2_coverage import check_qa_refs
+        import copy
+        import re
+        for work in self.data['works']:
+            if work['paper_geo_status'] != 'v2':
+                continue
+            source = self.contents[work['doi']]
+            for exception in check_qa_refs(source):
+                index = exception['qa_index'] - 1
+                with self.subTest(work=work['id'], question=index + 1):
+                    locator = source['qa'][index]['source_locator']
+                    anchors = re.findall(r'\b(?:Par|p)\d+\b', locator)
+                    self.assertTrue(anchors)
+                    for suffix in ('.html', '.md'):
+                        page = (ROOT/'papers'/(work['id'] + suffix)).read_text(encoding='utf-8')
+                        for anchor in anchors:
+                            self.assertIn(f"https://pmc.ncbi.nlm.nih.gov/articles/{work['pmcid']}/#{anchor}", page)
+                    changed = copy.deepcopy(source)
+                    changed['qa'][index]['source_locator'] += ' changed'
+                    with self.assertRaisesRegex(ValueError, 'editorial re-review'):
+                        check_qa_refs(changed)
 
     def test_limited_and_patent_records_reuse_scope_without_generating_answers(self):
         limited = json.loads((ROOT / 'data/limited_evidence.json').read_text(encoding='utf-8'))['papers']

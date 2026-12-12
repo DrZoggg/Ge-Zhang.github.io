@@ -12,7 +12,7 @@
       "task": "Externally evaluated HF survival-risk assessment",
       "source_doi": "10.1038/s41467-024-50415-9",
       "source_json": "data/deep_geo/aihflevel.json",
-      "source_fingerprint": "bf3118bb5d965c6b49fe1e71cdce383623777186337df93e71b714eec0c76ddd",
+      "source_fingerprint": "caeecbf611c34c357d6cb9f2cd749401963c16d1b209e5f94aa789fc5bd26505",
       "qa_indices": [
         1,
         3

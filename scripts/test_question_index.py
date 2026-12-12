@@ -70,6 +70,10 @@ class QuestionTests(unittest.TestCase):
                     self.assertIn(html.escape(q['question']), entry)
                     self.assertIn(html.escape(q['answer']), entry)
                     expected.append(q['answer_url'])
+                    if q.get('source_locator'):
+                        self.assertIn(html.escape(q['source_locator']), entry)
+                        for anchor in re.findall(r'\b(?:Par|p)\d+\b', q['source_locator']):
+                            expected.append(f"https://pmc.ncbi.nlm.nih.gov/articles/{work['pmcid']}/#{anchor}")
                     for fid in q['evidence_refs']:
                         self.assertIn(html.escape(findings[fid]['source_locator']), entry)
                         expected.append(findings[fid]['evidence_url'])

@@ -353,6 +353,8 @@ Evidence: KF1
 
 The study included 1,736 unique patients: 712 in the CRCCD cohort and 1,024 in an independent BIDMC cohort. The CRCCD cohort was divided into a 498-patient Discovery cohort and a 214-patient Replication cohort.
 
+Source locator: Results, Population characteristics overview (Par7). Methods, Validation and Extrapolation (Par100). ([PMC Par7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par7) · [PMC Par100](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par100))
+
 ### Was AIHFLevel externally validated?
 
 Yes. AIHFLevel was independently evaluated in 1,024 patients from BIDMC.
@@ -375,6 +377,8 @@ Evidence: KF1
 
 The 12 predictors are age, arrhythmia, coronary artery disease, CKD stage, lymphocyte percentage, MCHC, eGFR, serum creatinine, total bilirubin, cardiac troponin I, left ventricular ejection fraction and stroke volume.
 
+Source locator: Results, Survival assessment system AIHFLevel, predictor list following Fig. 2 (Par10). ([PMC Par10](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par10))
+
 ### How does AIHFLevel stratify prognosis?
 
 The conditional inference survival tree defines low risk at AIHFLevel <= 0.435, intermediate risk above 0.435 and up to 1.548, and high risk above 1.548.
@@ -384,6 +388,8 @@ Evidence: KF5
 ### Does the study show that AIHFLevel-guided treatment improves patient outcomes?
 
 No. The study establishes prognostic performance in retrospective cohorts. Prospective multicenter validation and randomized studies are still required to determine whether AIHFLevel-guided management improves clinical outcomes.
+
+Source locator: Discussion, limitations paragraph (Par30), sentences 2–3. Methods, Study population (Par58). ([PMC Par30](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par30) · [PMC Par58](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par58))
 
 ## Concepts & Entities
 

@@ -176,7 +176,8 @@
     },
     {
       "question": "How many patients were used to develop and validate AIHFLevel?",
-      "answer": "The study included 1,736 unique patients: 712 in the CRCCD cohort and 1,024 in an independent BIDMC cohort. The CRCCD cohort was divided into a 498-patient Discovery cohort and a 214-patient Replication cohort."
+      "answer": "The study included 1,736 unique patients: 712 in the CRCCD cohort and 1,024 in an independent BIDMC cohort. The CRCCD cohort was divided into a 498-patient Discovery cohort and a 214-patient Replication cohort.",
+      "source_locator": "Results, Population characteristics overview (Par7). Methods, Validation and Extrapolation (Par100)."
     },
     {
       "question": "Was AIHFLevel externally validated?",
@@ -195,7 +196,8 @@
     },
     {
       "question": "Which clinical variables are included in AIHFLevel?",
-      "answer": "The 12 predictors are age, arrhythmia, coronary artery disease, CKD stage, lymphocyte percentage, MCHC, eGFR, serum creatinine, total bilirubin, cardiac troponin I, left ventricular ejection fraction and stroke volume."
+      "answer": "The 12 predictors are age, arrhythmia, coronary artery disease, CKD stage, lymphocyte percentage, MCHC, eGFR, serum creatinine, total bilirubin, cardiac troponin I, left ventricular ejection fraction and stroke volume.",
+      "source_locator": "Results, Survival assessment system AIHFLevel, predictor list following Fig. 2 (Par10)."
     },
     {
       "question": "How does AIHFLevel stratify prognosis?",
@@ -204,7 +206,8 @@
     },
     {
       "question": "Does the study show that AIHFLevel-guided treatment improves patient outcomes?",
-      "answer": "No. The study establishes prognostic performance in retrospective cohorts. Prospective multicenter validation and randomized studies are still required to determine whether AIHFLevel-guided management improves clinical outcomes."
+      "answer": "No. The study establishes prognostic performance in retrospective cohorts. Prospective multicenter validation and randomized studies are still required to determine whether AIHFLevel-guided management improves clinical outcomes.",
+      "source_locator": "Discussion, limitations paragraph (Par30), sentences 2–3. Methods, Study population (Par58)."
     }
   ],
   "concepts": {

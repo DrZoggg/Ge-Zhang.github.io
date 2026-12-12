@@ -21,11 +21,11 @@ from paper_discovery import validate_layer, render_html, render_markdown
 # Freeze both the exact QA object and its supporting fields. Any change requires
 # a fresh editorial decision; missing refs on every other QA are a failure.
 FIELD_SOURCE_EXCEPTIONS = {
-    ("10.1038/s41467-024-50415-9", 2): ("dab7189b525618168a56f0bcb8acfab46bfc3ab04141d0538e176de57ba2c4a2", ("/study_profile/unique_total_n", "/study_profile/cohorts"), "464d645730c607b977e4bcceb121a59077ccac2fb46774efdeeb9383d7740a1f"),
-    ("10.1038/s41467-024-50415-9", 6): ("d855e91b476605e3ff8af964fdf1f8c7fdcd4b8b9fde0a015d5fd0d02d7f17f5", ("/model_profile/final_predictors",), "42bb38339162462cd0231c75acad38506c7cb8f904e960b27f9256c9820792d0"),
-    ("10.1038/s41467-024-50415-9", 8): ("0cc6078805287ed33f7b8d0f071e601e4869a37ba7d372c1e6371e3e2ac0aa56", ("/evidence_scope/does_not_establish", "/limitations"), "79665d1d4dbef43ba0da6b2bacce6dd0cebc9b3d5f628ac4ac1a396987d20aae"),
-    ("10.1016/j.isci.2023.107587", 8): ("c843e3c851407d6809ad68f008c1a80765b39862c11e2aecec1ddc157f7404c8", ("/evidence_scope/does_not_establish", "/limitations"), "ca24a541f45620fccc89b9b370c1ab6fbf349a6ab8a2ac9559cc3ba14a62a175"),
-    ("10.1186/s12967-022-03795-9", 8): ("6ccb85d31b3beaaf6a1122473c0d668c0ed9d350a65cd002d9f3788b2f8041cc", ("/evidence_scope/does_not_establish", "/limitations"), "27e2234bfbca7457b46ecd9b88ebdfbcc2e46a58762fadf366362bf568e3b29c"),
+    ("10.1038/s41467-024-50415-9", 2): ("da37b15f4d9fa4576de01b2a90d27029b0193e89fd47a775602675cfdb8dbdc9", ("/study_profile/unique_total_n", "/study_profile/cohorts"), "464d645730c607b977e4bcceb121a59077ccac2fb46774efdeeb9383d7740a1f"),
+    ("10.1038/s41467-024-50415-9", 6): ("d782139a1abfc34d8288bb8fb584bbd2a36920bcb87faec09f05b676a1755300", ("/model_profile/final_predictors",), "42bb38339162462cd0231c75acad38506c7cb8f904e960b27f9256c9820792d0"),
+    ("10.1038/s41467-024-50415-9", 8): ("9a433787f31d3216189cfeb1e65f13399a5863a81e3759f2211f7812774273c2", ("/evidence_scope/does_not_establish", "/limitations"), "79665d1d4dbef43ba0da6b2bacce6dd0cebc9b3d5f628ac4ac1a396987d20aae"),
+    ("10.1016/j.isci.2023.107587", 8): ("44de8dfffe236ce3f56f72c310ea728f2b68c10956eefc2151248892e6647497", ("/evidence_scope/does_not_establish", "/limitations"), "ca24a541f45620fccc89b9b370c1ab6fbf349a6ab8a2ac9559cc3ba14a62a175"),
+    ("10.1186/s12967-022-03795-9", 8): ("0d77c019fd2d19cb12cc9c878fd305206520678ce3a5bddbcbf2fa2f14cac2f4", ("/evidence_scope/does_not_establish", "/limitations"), "27e2234bfbca7457b46ecd9b88ebdfbcc2e46a58762fadf366362bf568e3b29c"),
 }
 PILOT_ALTERNATIVES = {"10.1002/mdr2.70052": "Existing narrative-review chronotherapy evidence matrix and selected evidence sources"}
 

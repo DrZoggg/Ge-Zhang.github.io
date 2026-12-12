@@ -421,6 +421,8 @@ Evidence: KF4, KF5
 
 No. The evidence is primarily retrospective and transcriptomics-based. Prospective multicenter validation, direct comparison with established clinical biomarkers, and additional experimental validation are required before clinical translation.
 
+Source locator: Limitations of the study (p0195), on prospective cohorts, comparison with biomarkers and experimental follow-up. ([PMC p0195](https://pmc.ncbi.nlm.nih.gov/articles/PMC10470306/#p0195))
+
 ## Concepts & Entities
 
 ### Conditions
