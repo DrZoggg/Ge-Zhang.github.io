@@ -41,6 +41,10 @@ class PMCProvenanceTests(unittest.TestCase):
             page = (ROOT / 'papers' / (publication['slug'] + '.' + ext)).read_text(encoding='utf-8')
             block = render(doi, content, meta, markdown=ext == 'md')
             self.assertEqual(page.count(block), 1)
+            if ext == 'html':
+                # Main-text extractors discard entire aside elements.
+                self.assertTrue(block.startswith('<div '))
+                self.assertNotIn('<aside', block)
             self.assertLess(page.index('Text reproduced verbatim'), page.index(block))
             self.assertLess(page.index(block), page.index('Author Evidence Summary'))
             for text in ('#jcmm70475-sec-0021', '#jcmm70475-fig-0009', 'male mouse myocardium',

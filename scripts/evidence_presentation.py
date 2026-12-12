@@ -157,8 +157,8 @@ def myocardial_expression_sources(doi, content, citation, *, markdown=False):
     )
     if markdown:
         return f'**{heading}**\n\n{scope}\n\n{validation}\n'
-    return (f'<aside class="paper-geo-v2__section" id="myocardial-expression-evidence" aria-label="{heading}">'
-            f'<p><strong>{heading}</strong></p><p>{scope}</p><p>{validation}</p></aside>\n')
+    return (f'<div class="paper-geo-v2__section" id="myocardial-expression-evidence">'
+            f'<p><strong>{heading}</strong></p><p>{scope}</p><p>{validation}</p></div>\n')
 
 
 def question_summary(content, *, anchor=False, legacy_limited=False):
