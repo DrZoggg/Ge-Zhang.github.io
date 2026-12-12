@@ -128,6 +128,24 @@ class QuestionTests(unittest.TestCase):
                 self.assertIn('- DOI: ' + work['doi'], record.splitlines())
         self.assertFalse(by_url)
 
+    def test_guide_names_and_original_rna_evidence_are_links(self):
+        from research_guides import directory_links
+        data = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
+        early = page.split('id="all-paper-records"', 1)[0]
+        for url, title in directory_links():
+            self.assertIn('<a href="' + html.escape(url, quote=True) + '">' + html.escape(title) + '</a>', early)
+        queries = {q['id']: q for group in data['intents'] for q in group['focused_queries']}
+        works = {w['id']: w for w in data['works']}
+        for key, fragment in [('dcm-vesicle-rna-1', 'jcmm70258-sec-0009'),
+                              ('cardiac-microrna-delivery-1', 's0003-s2003')]:
+            query = queries[key]
+            work = works[query['work_refs'][0]['work_id']]
+            source = query['related_sources'][0]
+            self.assertEqual(source['doi'].lower(), work['doi'].lower())
+            self.assertEqual(source['url'], 'https://pmc.ncbi.nlm.nih.gov/articles/' + work['pmcid'] + '/#' + fragment)
+            self.assertIn(source['url'], early)
+
     def test_early_focused_index_preserves_reviewed_labels_and_every_paper_relationship(self):
         payload=json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
         page=(ROOT/'research/questions.html').read_text(encoding='utf-8')

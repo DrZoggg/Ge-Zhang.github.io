@@ -400,7 +400,7 @@ def question_directories(config, discovery):
         for topic_id, metadata in TOPIC_METADATA.items()
     ]
     guides = ''.join(
-        '<li>' + escape(title) + ' · <a href="' + escape(url, quote=True) + '">Read evidence</a></li>'
+        '<li><a href="' + escape(url, quote=True) + '">' + escape(title) + '</a></li>'
         for url, title in guide_entries
     )
     sections = ('<section id="focused-evidence-guides" aria-labelledby="focused-evidence-guides-title">'
