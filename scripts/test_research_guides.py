@@ -124,6 +124,24 @@ class EvidenceNavigationTests(unittest.TestCase):
                     self.assertIn('/research/' + slug + '.html#' + anchor, link)
                     self.assertIn(series, link)
 
+    def test_gist_overlap_links_both_studies_and_the_record_audit(self):
+        from evidence_presentation import guide_navigation
+        slug = 'gist-resection-evidence'
+        data = next(d for d in g.load_comparisons() if d['slug'] == slug)
+        use = data['research_use']
+        decision = next(row for row in use['task_workspace']['decisions'] if '6 of' in row['text'])
+        sources = {row['id']: row['doi'] for row in use['sources']}
+        junction = '10.1038/s41598-025-98859-3'
+        cohort = '10.3389/fonc.2026.1989009'
+        self.assertEqual({sources[k] for k in decision['source_ids']}, {junction, cohort, cohort + '.s001'})
+        html, markdown, machine = g.render_comparison(g.comparison_packet(data))
+        anchor = use['id'] + '-task-workspace'
+        self.assertIn('id="' + anchor + '"', html)
+        self.assertIn(slug + '.html#' + anchor, guide_navigation(junction))
+        for output in (html, markdown, machine):
+            for marker in ('6 of their 11', 'earlier matched pairs', cohort + '.s001', 'millimeters', junction):
+                self.assertIn(marker, output)
+
     def test_unreviewed_source_and_wrong_identity_are_rejected(self):
         for field, value in [('source_fingerprint', '0'*64), ('source_doi', '10.9999/missing')]:
             data = copy.deepcopy(self.navigation)

@@ -64,6 +64,20 @@
         "title": "Gastrointestinal stromal tumour (GIST): British Sarcoma Group clinical practice guidelines",
         "url": "https://doi.org/10.1038/s41416-024-02672-0",
         "locator": "Diagnosis and Localised disease—surgery. This guideline provides context for why anatomic site and treatment setting matter."
+      },
+      {
+        "id": "wang-gastric-gist-2026",
+        "title": "Perioperative recovery and resection quality after endoscopic versus surgical resection of gastric gastrointestinal stromal tumors ≥2 cm: a propensity score-weighted cohort study",
+        "doi": "10.3389/fonc.2026.1989009",
+        "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1989009/full",
+        "locator": "Section 2.3 and reference 30 document overlap with Zhu et al. See Table 4 for the location subgroup and Section 2.7 for the propensity model."
+      },
+      {
+        "id": "wang-gastric-gist-2026-supplement",
+        "title": "Data Sheet 1_Perioperative recovery and resection quality after endoscopic versus surgical resection of gastric gastrointestinal stromal tumors ≥2 cm: a propensity score-weighted cohort study.docx",
+        "doi": "10.3389/fonc.2026.1989009.s001",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13848080.1/DataSheet1.docx",
+        "locator": "Supplementary Methods 3, paragraphs 1–3, record reconciliation for the cardia and esophagogastric junction cases. This supplement belongs to Wang et al."
       }
     ],
     "checklist": [
@@ -129,10 +143,11 @@
         ]
       },
       {
-        "use": "Review the proposed matched comparison",
-        "text": "Preserve the junctional study setting and mark the conflicting denominator before making any comparative safety or efficacy claim.",
+        "use": "Compare how tumor size entered the analyses",
+        "text": "Zhu et al. restricted eligibility to 2–5 cm tumors and included size in the propensity score for 1:1 matching. Table 1 labels size in millimeters, whereas eligibility uses centimeters. Keep the unit discrepancy visible. Wang et al. included gastric tumors of at least 2 cm and used size as a continuous predictor for propensity score overlap weighting. That statistical weighting is separate from the patient overlap documented in Section 2.3.",
         "source_ids": [
-          "doi-10-1038-s41598-025-98859-3"
+          "doi-10-1038-s41598-025-98859-3",
+          "wang-gastric-gist-2026"
         ]
       }
     ],
@@ -200,6 +215,15 @@
           "text": "Use descriptive-series language for the esophageal paper and matched-design language for the junctional paper. Preserve the reporting discrepancy.",
           "source_ids": [
             "doi-10-1016-j-ejso-2024-108527",
+            "doi-10-1038-s41598-025-98859-3"
+          ]
+        },
+        {
+          "rule": "Check for overlapping patients before pooling reports",
+          "text": "Wang et al. found that 6 of their 11 cases with tumors at the cardia or esophagogastric junction also appeared in the earlier junctional study by Zhu et al. The overlap concerns this subgroup in the broader gastric cohort. The report does not identify which of the six entered the earlier matched pairs.",
+          "source_ids": [
+            "wang-gastric-gist-2026",
+            "wang-gastric-gist-2026-supplement",
             "doi-10-1038-s41598-025-98859-3"
           ]
         }

@@ -332,7 +332,7 @@ COMPARISONS = {
     'cardiovascular-prediction-evidence': '9750808684f4107d5ccf8b91eb0b1cee761818b302f55d809a439cca0aec9602',
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
     'cancer-omics-validation': '4179009ea40f13b8f96f83370d8b5a11116a74032ec47a5817fcb7968da28062',
-    'gist-resection-evidence': '0eae15deb0785213e2ed718b4343f0b60cd3e1e56db998547722b7947581b800',
+    'gist-resection-evidence': 'ed62e919fd50ac2a335796f99e32361644f3e8994f0d8e864ca8c01164d0346f',
     'pulmonary-hypertension-cell-state-evidence': '5b251e97a89f79c8d9327523742c6a9e5fb621aef65db39616ffc22cf6ce50e1',
 }
 
