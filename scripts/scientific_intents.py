@@ -212,7 +212,11 @@ def build_intent_layer(discovery, root=ROOT):
     works, questions = _lookup(discovery)
     sources = {}
     for source in config['sources']:
-        _keys(source, ('id', 'title', 'doi', 'url', 'year', 'locator'), 'review source')
+        source_keys = ('id', 'title', 'doi', 'url', 'year', 'locator')
+        if isinstance(source, dict) and 'index_label' in source:
+            _text(source['index_label'], 'source index label')
+            source_keys += ('index_label',)
+        _keys(source, source_keys, 'review source')
         sid = _identifier(source['id'], 'source')
         if sid in sources:
             raise ValueError('Duplicate intent review-source ID')
@@ -265,6 +269,9 @@ def build_intent_layer(discovery, root=ROOT):
             links, seen_works = [], set()
             for ref in query['work_refs']:
                 ref_keys = ('work_id', 'question_ids', 'preview_question_id')
+                if isinstance(ref, dict) and 'index_label' in ref:
+                    _text(ref['index_label'], 'work index label')
+                    ref_keys += ('index_label',)
                 if isinstance(ref, dict) and 'preview_finding_ids' in ref:
                     ref_keys += ('preview_finding_ids',)
                 if isinstance(ref, dict) and 'preview_note_headings' in ref:
@@ -303,6 +310,10 @@ def build_intent_layer(discovery, root=ROOT):
                               'doi_url': work.get('doi_url'), 'scope_url': scope_url,
                               'citation_url': paper_url + '#cite-this-paper'
                               if work.get('citation_csl_json_url') else None})
+                if 'index_label' in ref:
+                    if len(query['work_refs']) == 1 or not work.get('doi'):
+                        raise ValueError('Comparison labels require multiple papers and a DOI')
+                    links[-1]['index_label'] = ref['index_label']
                 if 'preview_finding_ids' in ref:
                     fids = _unique(ref['preview_finding_ids'], wid + '/preview finding IDs')
                     if not fids or work.get('evidence_status') != 'reviewed_v2':
