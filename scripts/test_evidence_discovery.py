@@ -37,6 +37,24 @@ def check_inline_locator_visibility():
         assert 'UI-only label' not in visible_text(page)
 
 
+def check_numeric_snapshot_boundaries(public, content):
+    """Check all rendered snapshots as a reader that joins dt and dd text."""
+    from build_publications import v2_snapshot_items, snapshot_term
+    assert snapshot_term("GSE120521", "4 samples") == "GSE120521 — "
+    assert snapshot_term("p<0.05", "33") == "p&lt;0.05 — "
+    assert snapshot_term("Figure 1", "n=4") == "Figure 1"
+    assert snapshot_term("Panel 1 ", " 6") == "Panel 1  — "
+    for item in public:
+        study = content.get(item.get('doi'))
+        if not study:
+            continue
+        page = (ROOT / 'papers' / (item['slug'] + '.html')).read_text(encoding='utf-8')
+        for label, value in v2_snapshot_items(study):
+            if label.strip()[-1:].isdigit() and value.strip()[:1].isdigit():
+                pair = '<dt>' + html.escape(label) + ' — </dt><dd>' + html.escape(value) + '</dd>'
+                assert pair in page, (item['slug'], label, value)
+
+
 def check_article_context(public, content):
     # Context, study relationships and endpoint caveats need to reach article readers.
     from html.parser import HTMLParser
@@ -88,6 +106,7 @@ def check():
     # members; ordinary V2 pages also contribute their full evidence to search.
     content = {p.get('doi',''): load_deep_content(p, allow_missing=True) for p in public if p.get('paper_geo_status')=='v2'}
     check_article_context(public, content)
+    check_numeric_snapshot_boundaries(public, content)
     data = json.loads((ROOT / 'assets/evidence-search.json').read_text(encoding='utf-8'))
     assert data == search_corpus(ROOT, public, content)
     assert {d['doi'] for d in data['documents'] if d['category']=='Research & review context'} == set(content)
