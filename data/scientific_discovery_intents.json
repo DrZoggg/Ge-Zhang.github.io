@@ -402,6 +402,14 @@
       "locator": "Publisher PDF p. 2, Methods 2.1–2.2 and Fig. 1; pp. 3–4, Table 1.; Publisher PDF p. 2, Methods 2.3; p. 5, Discussion limitations.; Publisher PDF p. 3, Methods 2.5; p. 4, Results 3.2 and Table 2, continuous MDS row and footnote a."
     },
     {
+      "id": "mds-depressive-symptoms-sudan-2026",
+      "title": "The Association Between Magnesium Depletion Score and Depression Among Men in Central Sudan: A Community-Based Cross-Sectional Study",
+      "doi": "10.1002/hsr2.73448",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13711358/#hsr273448-sec-0180",
+      "year": 2026,
+      "locator": "Methods section on depression assessment, Results and Discussion. In 312 men in East Gezira, the study used an Arabic PHQ-9 cutoff of 8. It cites Cai et al. (10.1016/j.jtemb.2024.127543) for the NHANES comparison. Interpret the two surveys with their own populations and thresholds. For the Sudan study, check Table 4 and its discrepancy with the narrative continuous-score estimate before using that estimate."
+    },
+    {
       "id": "drug-safety-irbesartan-dual-database-2024",
       "title": "A real-world pharmacovigilance analysis of adverse events associated with irbesartan using the FAERS and JADER databases",
       "doi": "10.3389/fphar.2024.1485190",
@@ -1658,6 +1666,9 @@
           "id": "population-health-scores-depressive-symptoms-2",
           "question": "What does the magnesium depletion score measure, and how was each score point associated with PHQ-9-defined depressive symptoms?",
           "question_zh": "镁耗竭评分衡量什么，其每增加1分与PHQ-9界定抑郁症状有何关联？",
+          "source_ids": [
+            "mds-depressive-symptoms-sudan-2026"
+          ],
           "work_refs": [
             {
               "work_id": "doi-10-1016-j-jtemb-2024-127543",
