@@ -178,6 +178,14 @@
       "locator": "PubMed38982146 Abstract; EuropePMC core record38982146 abstractText"
     },
     {
+      "id": "cart-heterogeneity-combination-citing-review",
+      "title": "Exploring the potential of the convergence between extracellular vesicles and CAR technology as a novel immunotherapy approach",
+      "doi": "10.1002/jex2.70011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11424882/#jex270011-sec-0180",
+      "year": 2024,
+      "locator": "Section 2.5.5, Tumour heterogeneity, cites Zhou et al. (10.1016/j.canlet.2024.217079) when discussing the rationale for combining CAR-T with other immunotherapies."
+    },
+    {
       "id": "als-lipid-research-review-2026",
       "title": "Cholesterol in amyotrophic lateral sclerosis: a bystander, a biomarker, or a target?",
       "doi": "10.1016/j.athplu.2026.100576",
@@ -1138,11 +1146,18 @@
           "id": "tumour-immunity-therapy-3",
           "question": "Where does immunogenic cell death fit into combination strategies for CAR-T research?",
           "question_zh": "免疫原性细胞死亡在CAR-T联合策略研究中处于什么位置？",
+          "source_ids": [
+            "cart-heterogeneity-combination-citing-review"
+          ],
           "work_refs": [
             {
               "work_id": "icd-cart",
               "question_ids": [],
-              "preview_question_id": null
+              "preview_question_id": null,
+              "preview_note_headings": [
+                "Review question",
+                "Evidence level"
+              ]
             }
           ]
         },
