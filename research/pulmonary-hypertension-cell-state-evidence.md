@@ -14,6 +14,11 @@ Match species, sampled compartment, preparation, time and reference population b
 
 肺组织转录组能为肺动脉高压中的内皮细胞状态、谱系和候选分类器提供哪些证据？
 
+**Selected papers by research task**
+
+- [Human lung endothelial states and the candidate PETS classifier](https://drgezhang.com/papers/doi-10-1186-s10020-024-00963-z.html) · [10.1186/s10020-024-00963-z](https://doi.org/10.1186/s10020-024-00963-z)
+- [Disulfidptosis-related expression clusters and inferred immune composition](https://drgezhang.com/papers/doi-10-1186-s12931-024-02978-w.html) · [10.1186/s12931-024-02978-w](https://doi.org/10.1186/s12931-024-02978-w)
+
 **Source-linked methodological synthesis:** Wu et al. used human lung expression to identify endothelial states associated with endothelial-to-mesenchymal transition (EndMT) and used a separate bulk dataset for internal PETS evaluation. Tuhy et al. compared banked lungs across PAH subtypes and observed stronger epithelial-to-mesenchymal transition gene-set enrichment in vascular endothelial cells in systemic sclerosis-associated PAH than in idiopathic PAH. Interpret both as expression evidence in the sampled tissues. Rodor et al. used permanent endothelial labels in mice to test ancestry at a defined time point. Boyarskaya et al. cite Wu in their Introduction (reference 9) for context on endothelial state changes. The original evidence in Boyarskaya concerns adherent blood cultures. [1](https://link.springer.com/article/10.1186/s10020-024-00963-z#Sec13) [3](https://pmc.ncbi.nlm.nih.gov/articles/PMC12313177/#F3) [5](https://pmc.ncbi.nlm.nih.gov/articles/PMC9400412/) [6](https://pmc.ncbi.nlm.nih.gov/articles/PMC13665573/)
 
 Wu 等用人肺组织表达数据识别与内皮向间充质转变（EndMT）相关的内皮细胞状态，并在另一份整体转录组数据集中对 PETS 进行内部评估。Tuhy 等比较了不同肺动脉高压亚型的库存肺组织，发现系统性硬化相关肺动脉高压血管内皮细胞的上皮向间充质转变基因集富集强于特发性肺动脉高压。这些结果反映了所取组织的表达特征。Rodor 等用小鼠永久内皮标记检验特定时间点的细胞谱系。Boyarskaya 等在引言中引用 Wu（参考文献 9）作为内皮状态变化的背景，其原始结果来自血液来源的贴壁培养。

@@ -14,7 +14,7 @@ class StagedGuideTests(unittest.TestCase):
         self.stage=Path(self.tmp.name)
         for folder in ('research','papers','assets','citations'):
             shutil.copytree(ROOT/folder,self.stage/folder)
-        for name in ('index.html','publications.html','sitemap.xml'):
+        for name in ('index.html','publications.html','sitemap.xml','llms-full.txt'):
             shutil.copy2(ROOT/name,self.stage/name)
 
     def test_complete(self): self.assertEqual(validate_staged(self.stage)['guides'],len(guide_urls()))
@@ -26,6 +26,11 @@ class StagedGuideTests(unittest.TestCase):
     def test_missing_research(self):
         shutil.rmtree(self.stage/'research')
         with self.assertRaisesRegex(ValueError,'Missing staged guide'): validate_staged(self.stage)
+
+    def test_missing_plain_text_paper_index(self):
+        (self.stage/'llms-full.txt').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing/unsafe staged research target: .*llms-full'):
+            validate_staged(self.stage)
 
     def test_missing_markdown(self):
         (self.stage/'research'/(SLUG+'.md')).unlink()

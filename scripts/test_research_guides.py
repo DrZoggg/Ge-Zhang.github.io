@@ -1,5 +1,6 @@
 """Frozen contract and source mapping regressions, not new scientific verification."""
 import copy
+import html
 import csv
 import io
 import json
@@ -222,6 +223,30 @@ class TaskWorkspaceTests(unittest.TestCase):
         return {'title':'Workspace regression', 'question':'Fixture task?', 'scope':'Fixture scope.',
                 'reading_rule':'Fixture reading rule.', 'canonical_url':self.url, 'studies':self.studies,
                 'research_use':g.research_use_packet(use,self.studies)}
+
+    def test_selected_studies_keep_their_task_paper_and_doi_before_the_synthesis(self):
+        # A bibliography may also include methods, reviews and supplements.
+        # Those must not be attributed to the papers in the study comparison.
+        for data in g.load_comparisons():
+            if 'research_use' not in data:
+                continue
+            with self.subTest(slug=data['slug']):
+                packet = g.comparison_packet(data)
+                use, studies = packet['research_use'], packet['studies']
+                page, lines = g.render_research_use(use, studies, packet['canonical_url'])
+                front = page.split('Source-linked methodological synthesis', 1)[0]
+                text = '\n'.join(lines).split('Source-linked methodological synthesis', 1)[0]
+                self.assertIn('Selected papers by research task', front)
+                self.assertIn('Selected papers by research task', text)
+                self.assertEqual(front.count('<li>'), len(studies))
+                self.assertEqual(text.count('](https://doi.org/'), len(studies))
+                for row, study in zip(front.split('<li>')[1:], studies):
+                    task, doi = study['task'], study['doi']
+                    paper, resolver = study['paper_url'], 'https://doi.org/' + doi
+                    self.assertEqual(study['doi_url'], resolver)
+                    self.assertIn(f'<a href="{paper}">{html.escape(task)}</a>', row.split('</li>')[0])
+                    self.assertIn(f'<a href="{resolver}">{doi}</a>', row.split('</li>')[0])
+                    self.assertIn(f'- [{task}]({paper}) · [{doi}]({resolver})', text)
 
     def test_optional_section_preserves_original_packet_and_render_behavior(self):
         packet = g.research_use_packet(self.use,self.studies)

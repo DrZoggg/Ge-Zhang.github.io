@@ -37,7 +37,14 @@ class HeartFailureResearchUseTests(unittest.TestCase):
                 self.assertIn(html.escape(row[key]), page)
                 self.assertIn(row[key], markdown)
         for source in self.use['sources']:
-            for key in ('title', 'doi', 'url', 'locator'):
+            # The AIHFLevel locator links a phrase to the original supplement.
+            locator = source['locator']
+            label = 'comparator predictor-set refitting'
+            url = 'https://www.ebi.ac.uk/biostudies/files/S-EPMC11310499/41467_2024_50415_MOESM1_ESM.pdf#page=63'
+            title = 'Supplementary Figures 5–6 (BioStudies), pp. 63–64'
+            self.assertIn(html.escape(locator).replace(label, f'<a href="{url}" title="{title}">{label}</a>'), page)
+            self.assertIn(locator.replace(label, f'[{label}]({url} "{title}")'), markdown)
+            for key in ('title', 'doi', 'url'):
                 self.assertIn(html.escape(source[key], quote=True), page)
                 self.assertIn(source[key], markdown)
         self.assertLess(page.index(html.escape(self.use['answer'])), page.index('<article id="aihflevel">'))
@@ -84,6 +91,9 @@ class HeartFailureResearchUseTests(unittest.TestCase):
         packet = guides.comparison_packet(circadian)
         self.assertNotIn('research_use', packet)
         for ext, rendered in zip(('html', 'md', 'json'), guides.render_comparison(packet)):
+            if ext == 'html':
+                route = guides.search_metadata.route(guides.comparison_url(circadian))
+                rendered = guides.search_metadata.project(rendered, guides.search_metadata.load(guides.ROOT).get(route))
             self.assertEqual(rendered, (guides.ROOT / 'research' / (circadian['slug'] + '.' + ext)).read_text(encoding='utf-8'))
 
     def test_unknown_source_missing_source_and_changed_study_identity_fail(self):
