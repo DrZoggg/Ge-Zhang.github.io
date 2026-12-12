@@ -193,6 +193,29 @@ class QuestionTests(unittest.TestCase):
                     self.assertIn(html.escape(src['title']), page)
                     self.assertIn(html.escape(src['locator']), page)
 
+    def test_review_pointers_distinguish_original_experiments_and_abstract_scope(self):
+        data = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        queries = {q['id']: q for group in data['intents'] for q in group['focused_queries']}
+        page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
+        for key, doi, scope in [('tumour-immunity-therapy-3', '10.1016/j.canlet.2024.217079', 'Review abstract'),
+                                ('vascular-biomaterials-engineering-1', '10.18063/ijb.740', 'Review §§3.1–3.2')]:
+            ref, = queries[key]['work_refs']
+            self.assertEqual(ref['doi'].lower(), doi)
+            self.assertTrue(ref['index_label'].startswith(scope))
+            entry = page.split(f'data-early-focused-query="{key}">', 1)[1].split('</li>', 1)[0]
+            self.assertIn(f'{ref["index_label"]} · {ref["doi"]}</a>', entry)
+        self.assertFalse(queries['tumour-immunity-therapy-3']['work_refs'][0]['question_ids'])
+        template, tube = queries['vascular-biomaterials-engineering-1']['related_sources']
+        bath, fresh = queries['vascular-biomaterials-engineering-2']['related_sources']
+        for source, doi, number in [(template, '10.3390/ma11091581', 66),
+                                    (tube, '10.1016/j.biomaterials.2016.07.038', 175),
+                                    (fresh, '10.1126/sciadv.1500758', 196)]:
+            self.assertEqual(source['doi'], doi)
+            self.assertIn(f'ref. {number}', source['index_label'])
+            self.assertIn(f'reference {number}', source['locator'])
+        self.assertTrue(fresh['url'].endswith('/PMC4646826/#F3'))
+        self.assertIn('Retained support', bath['index_label'])
+
     def test_question_directory_keeps_short_original_routes(self):
         page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
         first = page.split('id="focused-evidence-guides"', 1)[0]

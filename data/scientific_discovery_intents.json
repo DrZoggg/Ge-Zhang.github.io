@@ -184,7 +184,8 @@
       "doi": "10.1002/jex2.70011",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11424882/#jex270011-sec-0180",
       "year": 2024,
-      "locator": "Section 2.5.5, Tumour heterogeneity, cites Zhou et al. (10.1016/j.canlet.2024.217079) when discussing the rationale for combining CAR-T with other immunotherapies."
+      "locator": "Section 2.5.5, Tumour heterogeneity, cites Zhou et al. (10.1016/j.canlet.2024.217079) when discussing the rationale for combining CAR-T with other immunotherapies.",
+      "index_label": "Citing review §2.5.5"
     },
     {
       "id": "als-lipid-research-review-2026",
@@ -256,7 +257,8 @@
       "doi": "10.3390/ma11091581",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6163305/",
       "year": 2018,
-      "locator": "Primary in vitro study cited as reference 66 in the linked review. Results §3.3 and Figures 6–7 show how a removable Pluronic F127 template created branched channels that were subsequently seeded with endothelial cells."
+      "locator": "Primary in vitro study cited as reference 66 in the linked review. Results §3.3 and Figures 6–7 show how a removable Pluronic F127 template created branched channels that were subsequently seeded with endothelial cells.",
+      "index_label": "Removable template, ref. 66, Figs. 6–7"
     },
     {
       "id": "vascular-biomaterials-jia-coaxial-2016",
@@ -264,7 +266,8 @@
       "doi": "10.1016/j.biomaterials.2016.07.038",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5300870/",
       "year": 2016,
-      "locator": "Primary in vitro study cited as reference 175 in the linked review. See Results and Discussion and Figures 3–4 for coaxially printed hollow tubes and fluorescent-bead perfusion of the constructs."
+      "locator": "Primary in vitro study cited as reference 175 in the linked review. See Results and Discussion and Figures 3–4 for coaxially printed hollow tubes and fluorescent-bead perfusion of the constructs.",
+      "index_label": "Coaxial tubes, ref. 175, Figs. 3–4"
     },
     {
       "id": "vascular-biomaterials-pegnb-suspension-2025",
@@ -272,7 +275,8 @@
       "doi": "10.1016/j.actbio.2025.06.006",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277018/#F4",
       "year": 2025,
-      "locator": "Original in vitro study, Results §3.2 and Figure 4A–F. The PEG-norbornene bead bath supported deposition of both gelatin and Pluronic F-127. Crosslinking retained the bead bath as a scaffold, while gelatin removal left a patterned channel that was perfused with dyed glycerol."
+      "locator": "Original in vitro study, Results §3.2 and Figure 4A–F. The PEG-norbornene bead bath supported deposition of both gelatin and Pluronic F-127. Crosslinking retained the bead bath as a scaffold, while gelatin removal left a patterned channel that was perfused with dyed glycerol.",
+      "index_label": "Retained support, Fig. 4"
     },
     {
       "id": "vascular-biomaterials-hou-endothelial-assays",
@@ -280,7 +284,8 @@
       "doi": "10.1016/j.jma.2023.05.007",
       "url": "https://www.jmamg.com/uploadfiles/2025/03/20250307113750039.pdf#page=12",
       "year": 2024,
-      "locator": "Journal version of record. Results §3.7 and Figure 8, printed pp. 4997–5000 (PDF pp. 10–13), report cultured endothelial-cell growth, CD31, nitric oxide release and scratch migration on the tested surfaces. The endothelial measurements came from cell assays."
+      "locator": "Journal version of record. Results §3.7 and Figure 8, printed pp. 4997–5000 (PDF pp. 10–13), report cultured endothelial-cell growth, CD31, nitric oxide release and scratch migration on the tested surfaces. The endothelial measurements came from cell assays.",
+      "index_label": "Original assays, Fig. 8"
     },
     {
       "id": "vascular-biomaterials-xu-vascular-stents-review-2026",
@@ -288,7 +293,8 @@
       "doi": "10.3390/pharmaceutics18070880",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13414956/#sec3dot3-pharmaceutics-18-00880",
       "year": 2026,
-      "locator": "Section 3.3, Nanoparticle Carriers, cites the linked magnesium-alloy study as reference 126 in a discussion of bioactive stent coatings. Use the original study for the assay measurements."
+      "locator": "Section 3.3, Nanoparticle Carriers, cites the linked magnesium-alloy study as reference 126 in a discussion of bioactive stent coatings. Use the original study for the assay measurements.",
+      "index_label": "Coatings review §3.3, ref. 126"
     },
     {
       "id": "cart-secondary-malignancy-clonal-study-2024",
@@ -589,6 +595,15 @@
       "year": 2026,
       "locator": "Phenotypic switching, reference 47 and Table 1. Sun et al. cite Miao et al. (10.1172/JCI194175) for smooth muscle KLF4 turnover. In human aortic smooth muscle cells, Figures 7–8 of the original study link KIF13B to KCTD10-dependent ubiquitination and proteasomal degradation of KLF4. Figure 6 tests how KLF4 affects cytokine and collagen secretion. Figure 2 reports smooth muscle-specific deletion in mice. The human plaque observations in Figure 1 are associative.",
       "index_label": "E3 ligase review, ref. 47"
+    },
+    {
+      "id": "vascular-biomaterials-fresh-hinton-2015",
+      "title": "Three-dimensional printing of complex biological structures by freeform reversible embedding of suspended hydrogels",
+      "doi": "10.1126/sciadv.1500758",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4646826/#F3",
+      "year": 2015,
+      "locator": "Section 4.4 of the vascular bioprinting review cites Hinton et al. as reference 196. Figure 1 of the original study shows the gelatin support bath around the printed material. Figure 3D–I shows a branched alginate model and dye passage through its lumen. The flow demonstration is an in vitro test of a printed model.",
+      "index_label": "Gelatin bath, ref. 196, Figs. 1 and 3"
     }
   ],
   "intents": [
@@ -1224,7 +1239,8 @@
               "preview_note_headings": [
                 "Review question",
                 "Evidence level"
-              ]
+              ],
+              "index_label": "Review abstract, proposed combination in solid tumors"
             }
           ]
         },
@@ -1412,7 +1428,8 @@
               "question_ids": [
                 "doi-10-18063-ijb-740--qa-3"
               ],
-              "preview_question_id": "doi-10-18063-ijb-740--qa-3"
+              "preview_question_id": "doi-10-18063-ijb-740--qa-3",
+              "index_label": "Review §§3.1–3.2, structural support vs removable lumen templates"
             }
           ]
         },
@@ -1421,7 +1438,8 @@
           "question": "Which printing families and embedded-support strategy are compared for vascular construct fabrication?",
           "question_zh": "血管构建体制造中比较了哪些打印技术类别及嵌入式支撑策略？",
           "source_ids": [
-            "vascular-biomaterials-pegnb-suspension-2025"
+            "vascular-biomaterials-pegnb-suspension-2025",
+            "vascular-biomaterials-fresh-hinton-2015"
           ],
           "work_refs": [
             {

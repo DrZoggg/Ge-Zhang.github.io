@@ -311,8 +311,8 @@ def build_intent_layer(discovery, root=ROOT):
                               'citation_url': paper_url + '#cite-this-paper'
                               if work.get('citation_csl_json_url') else None})
                 if 'index_label' in ref:
-                    if len(query['work_refs']) == 1 or not work.get('doi'):
-                        raise ValueError('Comparison labels require multiple papers and a DOI')
+                    if not work.get('doi'):
+                        raise ValueError('A work index label requires a DOI')
                     links[-1]['index_label'] = ref['index_label']
                 if 'preview_finding_ids' in ref:
                     fids = _unique(ref['preview_finding_ids'], wid + '/preview finding IDs')

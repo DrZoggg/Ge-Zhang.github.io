@@ -291,10 +291,11 @@ class ScientificIntentTests(unittest.TestCase):
             with self.subTest(changed=changed[-80:]), self.assertRaises(ValueError):
                 validate_intent_html(changed, discovery)
 
-    def test_comparison_labels_require_nonempty_text_and_distinct_papers(self):
+    def test_index_labels_require_nonempty_text_and_canonical_doi(self):
         self.ref['index_label'] = 'A single paper'
-        with self.assertRaisesRegex(ValueError, 'Comparison labels'):
-            self.build()
+        with patch.dict(self.work, {'doi': None}):
+            with self.assertRaisesRegex(ValueError, 'work index label requires a DOI'):
+                self.build()
         for record in (self.ref, self.source):
             record['index_label'] = '  '
             with self.assertRaisesRegex(ValueError, 'index label'):
