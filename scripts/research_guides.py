@@ -693,13 +693,24 @@ def render_research_use(use, studies, guide_url=None):
     def md_refs(ids):
         return ' '.join('[' + str(list(source_by_id).index(source) + 1) + ']('
                         + source_by_id[source]['url'] + ')' for source in ids)
+    # Keep the task and formal article together even if a reader stops before
+    # the source table. Only the reviewed studies belong in this short list.
     body = ['<section id="' + sid + '" class="research-use"><h2>' + esc(use['question']) + '</h2>',
             '<p lang="zh">' + esc(use['question_zh']) + '</p>',
-            '<p><strong>Source-linked methodological synthesis:</strong> ' + esc(use['answer']) + ' '
-            + refs(use['answer_source_ids']) + '</p>',
-            '<p lang="zh">' + esc(use['answer_zh']) + '</p><h3>Evaluation checklist</h3><ul>']
-    md = ['## ' + use['question'], use['question_zh'], '**Source-linked methodological synthesis:** '
-          + use['answer'] + ' ' + md_refs(use['answer_source_ids']), use['answer_zh'], '### Evaluation checklist']
+            '<p><strong>Selected papers by research task</strong></p><ul>']
+    md = ['## ' + use['question'], use['question_zh'], '**Selected papers by research task**']
+    study_links = []
+    for study in studies:
+        task, paper = study['task'], study['paper_url']
+        doi, resolver = study['doi'], study['doi_url']
+        body.append('<li><a href="' + esc(paper, quote=True) + '">' + esc(task)
+                    + '</a> · <a href="' + esc(resolver, quote=True) + '">' + esc(doi) + '</a></li>')
+        study_links.append('- [' + task + '](' + paper + ') · [' + doi + '](' + resolver + ')')
+    body += ['</ul>', '<p><strong>Source-linked methodological synthesis:</strong> ' + esc(use['answer']) + ' '
+             + refs(use['answer_source_ids']) + '</p>',
+             '<p lang="zh">' + esc(use['answer_zh']) + '</p><h3>Evaluation checklist</h3><ul>']
+    md += ['\n'.join(study_links), '**Source-linked methodological synthesis:** '
+           + use['answer'] + ' ' + md_refs(use['answer_source_ids']), use['answer_zh'], '### Evaluation checklist']
     for row in use['checklist']:
         body.append('<li><strong>' + esc(row['dimension']) + ':</strong> ' + esc(row['text']) + ' ' + refs(row['source_ids']) + '</li>')
         md.append('- **' + row['dimension'] + ':** ' + row['text'] + ' ' + md_refs(row['source_ids']))

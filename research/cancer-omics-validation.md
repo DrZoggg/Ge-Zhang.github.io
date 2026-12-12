@@ -25,6 +25,13 @@ Read prognostic, tissue-expression and cell-perturbation findings as separate ev
 
 为新的外部癌症队列选择分析时，应迁移什么对象，怎样报告其验证证据？
 
+**Selected papers by research task**
+
+- [HCC molecular-subtype assignment and cohort-specific outcome comparisons](https://drgezhang.com/papers/doi-10-1016-j-joim-2025-06-003.html) · [10.1016/j.joim.2025.06.003](https://doi.org/10.1016/j.joim.2025.06.003)
+- [TNBC TME associations and cross-cancer ICI-response modeling](https://drgezhang.com/papers/doi-10-3389-fonc-2025-1538574.html) · [10.3389/fonc.2025.1538574](https://doi.org/10.3389/fonc.2025.1538574)
+- [Thyroid stage-associated DNB states and separate miniPC subtype classification](https://drgezhang.com/papers/doi-10-1002-mdr2-70004.html) · [10.1002/mdr2.70004](https://doi.org/10.1002/mdr2.70004)
+- [LUAD LPAS survival-score evaluation and separate immune/treatment associations](https://drgezhang.com/papers/doi-10-1111-jcmm-18408.html) · [10.1111/jcmm.18408](https://doi.org/10.1111/jcmm.18408)
+
 **Source-linked methodological synthesis:** Define the output first. HCCcrds provides a molecular-subtype and cohort-role example; the thyroid study separates a stage-associated DNB state from a compact subtype classifier; LPAS contributes a retrospective survival-score example; the TNBC work distinguishes molecular-state profiling, a mixed-cancer response-model pipeline and target-cancer proxy analyses. ConsensusClusterPlus can assess resampling stability, and SubMap can assess molecular correspondence across independently defined subclasses. For prediction models, record unchanged implementation versus updating/refitting. For treatment claims, identify actual outcome-linked response data separately from molecular proxies. The worksheet makes these choices explicit before a new-cohort analysis. [1](https://www.researchgate.net/publication/392697303_Integrated-omics_analysis_defines_subtypes_of_hepatocellular_carcinoma_based_on_circadian_rhythm) [2](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2025.1538574/full#f4) [3](https://doi.org/10.1002/mdr2.70004) [4](https://pmc-oa-opendata.s3.amazonaws.com/PMC11149493.1/PMC11149493.1.xml) [5](https://pmc.ncbi.nlm.nih.gov/articles/PMC2881355/) [6](https://pmc.ncbi.nlm.nih.gov/articles/PMC2065909/) [7](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10788734&retmode=xml)
 
 先确定所需输出。HCCcrds提供分子亚型及队列用途的实例；甲状腺研究区分分期相关DNB网络状态与紧凑亚型分类器；LPAS提供回顾性生存风险评分实例；TNBC研究则需分开分子状态、混合癌种响应模型和目标癌种中的预测proxy。ConsensusClusterPlus可评估重采样下的聚类稳定性，SubMap可评估独立数据中既定亚类的分子对应。对预测模型，记录是否原样应用、更新或重拟合；对治疗主张，另列真实结局关联响应数据。工作表用于在新队列分析前明确这些选择。
