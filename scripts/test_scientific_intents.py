@@ -291,6 +291,16 @@ class ScientificIntentTests(unittest.TestCase):
             with self.subTest(changed=changed[-80:]), self.assertRaises(ValueError):
                 validate_intent_html(changed, discovery)
 
+    def test_comparison_labels_require_nonempty_text_and_distinct_papers(self):
+        self.ref['index_label'] = 'A single paper'
+        with self.assertRaisesRegex(ValueError, 'Comparison labels'):
+            self.build()
+        for record in (self.ref, self.source):
+            record['index_label'] = '  '
+            with self.assertRaisesRegex(ValueError, 'index label'):
+                self.build()
+            del record['index_label']
+
     def test_guide_reference_derives_context_without_adding_an_answer_store(self):
         self.query['guide_ref'] = {'slug': 'reviewed-guide', 'section_id': 'evaluation'}
         use = {'question': self.query['question'], 'question_zh': self.query['question_zh'],

@@ -334,7 +334,7 @@ COMPARISONS = {
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
     'cancer-omics-validation': '4179009ea40f13b8f96f83370d8b5a11116a74032ec47a5817fcb7968da28062',
     'gist-resection-evidence': 'ed62e919fd50ac2a335796f99e32361644f3e8994f0d8e864ca8c01164d0346f',
-    'pulmonary-hypertension-cell-state-evidence': '5b251e97a89f79c8d9327523742c6a9e5fb621aef65db39616ffc22cf6ce50e1',
+    'pulmonary-hypertension-cell-state-evidence': '247b3e083aa255394e875318cd23dca850de4b5bd37ad98d5cf32760594e882c',
 }
 
 

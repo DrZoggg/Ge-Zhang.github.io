@@ -7,7 +7,8 @@
       "doi": "10.3389/fpubh.2026.1909373",
       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1909373/full#sec34",
       "year": 2026,
-      "locator": "Introduction, paragraph 2 (references 12–14), and Discussion, Clinical interpretation of the predictors (blood urea nitrogen paragraph, reference 14). The citing study uses longitudinal TyG:eGFRcr-cys evidence as context for interpreting blood urea nitrogen in a cross-sectional classifier of prevalent metabolic syndrome. BIO Integration Table 2 and Figure 5 report cardiovascular outcome associations and independent association replication. The cited cohort did not evaluate blood urea nitrogen for metabolic-syndrome prediction or incremental prediction performance."
+      "locator": "Introduction, paragraph 2 (references 12–14), and Discussion, Clinical interpretation of the predictors (blood urea nitrogen paragraph, reference 14). The citing study uses longitudinal TyG:eGFRcr-cys evidence as context for interpreting blood urea nitrogen in a cross-sectional classifier of prevalent metabolic syndrome. BIO Integration Table 2 and Figure 5 report cardiovascular outcome associations and independent association replication. The cited cohort did not evaluate blood urea nitrogen for metabolic-syndrome prediction or incremental prediction performance.",
+      "index_label": "Metabolic syndrome model, ref. 14"
     },
     {
       "id": "hf-omics-hf-ai-review-2018",
@@ -479,7 +480,8 @@
       "doi": "10.1007/s12672-025-02521-3",
       "url": "https://link.springer.com/article/10.1007/s12672-025-02521-3#Sec6",
       "year": 2025,
-      "locator": "Methods 2.4 and Figure 1E–F. Liu et al. used irGSEA to score the human MSigDB circadian gene set in published colorectal single-cell data. Tumor epithelial cells had lower expression scores than normal epithelial cells across the reported scoring algorithms. Compare this gene-set approach with ClockProCRC’s colon rhythmic reference. Human circadian phase and amplitude require separate time-resolved evidence."
+      "locator": "Methods 2.4 and Figure 1E–F. Liu et al. used irGSEA to score the human MSigDB circadian gene set in published colorectal single-cell data. Tumor epithelial cells had lower expression scores than normal epithelial cells across the reported scoring algorithms. Compare this gene-set approach with ClockProCRC’s colon rhythmic reference. Human circadian phase and amplitude require separate time-resolved evidence.",
+      "index_label": "CRC irGSEA, Methods 2.4 and Fig. 1E–F"
     },
     {
       "id": "tuhy-pah-lung-single-cell-2025",
@@ -495,7 +497,8 @@
       "doi": "10.1038/s44161-025-00737-8",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611775/",
       "year": 2025,
-      "locator": "Original Results Figures 3C–D and 4C–D: smooth-muscle Prdm16 loss increased the collagen-stained fraction of mouse aortic-arch lesion area. Figure 5G and Extended Data Figure 7C: a separate lineage-labeled cohort linked Prdm16 loss with a higher proportion of synthetic modulated smooth-muscle cells. The linked JCI study’s Figure 2J–K measures collagen after a different perturbation in aortic-root plaques."
+      "locator": "Original Results Figures 3C–D and 4C–D: smooth-muscle Prdm16 loss increased the collagen-stained fraction of mouse aortic-arch lesion area. Figure 5G and Extended Data Figure 7C: a separate lineage-labeled cohort linked Prdm16 loss with a higher proportion of synthetic modulated smooth-muscle cells. The linked JCI study’s Figure 2J–K measures collagen after a different perturbation in aortic-root plaques.",
+      "index_label": "PRDM16 in mice, Figs. 3–4"
     },
     {
       "id": "jcdd-vsmc-review-2026",
@@ -503,7 +506,8 @@
       "doi": "10.3390/jcdd13090472",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13607131/",
       "year": 2026,
-      "locator": "Review sections 4.1 and 4.4, second paragraph in each. Reference 89 points to the JCI original study in the discussion of matrix- and cap-supporting smooth-muscle states."
+      "locator": "Review sections 4.1 and 4.4, second paragraph in each. Reference 89 points to the JCI original study in the discussion of matrix- and cap-supporting smooth-muscle states.",
+      "index_label": "Plaque cap review, ref. 89"
     },
     {
       "id": "single-patient-public-record-letter-2026",
@@ -576,6 +580,15 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12315914/#s0003-s2003",
       "year": 2025,
       "locator": "Figures 1 and 2 cover the liposomal carrier and tissue distribution. Figure 3 reports the mouse study. Figure 4 reports cell death markers in cell models."
+    },
+    {
+      "id": "vsmc-turnover-sun-2026",
+      "title": "Ubiquitin E3 ligases in atherosclerosis: mechanisms of vascular cell plasticity and opportunities for targeted protein degradation",
+      "doi": "10.1016/j.cophys.2026.101000",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13855292/#R47",
+      "year": 2026,
+      "locator": "Phenotypic switching, reference 47 and Table 1. Sun et al. cite Miao et al. (10.1172/JCI194175) for smooth muscle KLF4 turnover. In human aortic smooth muscle cells, Figures 7–8 of the original study link KIF13B to KCTD10-dependent ubiquitination and proteasomal degradation of KLF4. Figure 6 tests how KLF4 affects cytokine and collagen secretion. Figure 2 reports smooth muscle-specific deletion in mice. The human plaque observations in Figure 1 are associative.",
+      "index_label": "E3 ligase review, ref. 47"
     }
   ],
   "intents": [
@@ -715,7 +728,8 @@
                 "doi-10-1172-jci194175--qa-7",
                 "doi-10-1172-jci194175--qa-9"
               ],
-              "preview_question_id": "doi-10-1172-jci194175--qa-5"
+              "preview_question_id": "doi-10-1172-jci194175--qa-5",
+              "index_label": "KLF4 turnover, Figs. 7–8"
             },
             {
               "work_id": "doi-10-1093-eurheartj-ehaf523",
@@ -724,13 +738,17 @@
                 "doi-10-1093-eurheartj-ehaf523--qa-4",
                 "doi-10-1093-eurheartj-ehaf523--qa-5"
               ],
-              "preview_question_id": "doi-10-1093-eurheartj-ehaf523--qa-4"
+              "preview_question_id": "doi-10-1093-eurheartj-ehaf523--qa-4",
+              "index_label": "MERTK rescue, Fig. 5"
             }
           ],
           "guide_ref": {
             "slug": "atherosclerosis-cell-mechanisms",
             "section_id": "cell-type-mechanisms"
-          }
+          },
+          "source_ids": [
+            "vsmc-turnover-sun-2026"
+          ]
         }
       ]
     },
@@ -1056,7 +1074,20 @@
               "preview_finding_ids": [
                 "KF2",
                 "KF4"
-              ]
+              ],
+              "index_label": "PAH endothelial pseudotime, Fig. 4"
+            },
+            {
+              "work_id": "doi-10-1186-s12931-024-02978-w",
+              "question_ids": [
+                "doi-10-1186-s12931-024-02978-w--qa-2",
+                "doi-10-1186-s12931-024-02978-w--qa-3"
+              ],
+              "preview_question_id": "doi-10-1186-s12931-024-02978-w--qa-3",
+              "preview_finding_ids": [
+                "KF2"
+              ],
+              "index_label": "PH immune estimates, Fig. S3"
             }
           ],
           "guide_ref": {

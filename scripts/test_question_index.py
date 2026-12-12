@@ -159,6 +159,40 @@ class QuestionTests(unittest.TestCase):
         self.assertEqual(tissue['question_ids'], [tissue['work_id'] + '--qa-' + n for n in ('1', '2')])
         self.assertEqual(tissue['preview_question_id'], tissue['question_ids'][0])
 
+    def test_vascular_comparisons_keep_roles_and_citing_review_separate(self):
+        payload = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        queries = {q['id']: q for group in payload['intents'] for q in group['focused_queries']}
+        page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
+        early = page.split('id="all-paper-records"', 1)[0]
+        for key, expected in {
+            'multiomics-subtypes-3': [('10.1186/s10020-024-00963-z', 'PAH endothelial pseudotime, Fig. 4'),
+                                      ('10.1186/s12931-024-02978-w', 'PH immune estimates, Fig. S3')],
+            'vascular-cell-states-3': [('10.1172/jci194175', 'KLF4 turnover, Figs. 7–8'),
+                                       ('10.1093/eurheartj/ehaf523', 'MERTK rescue, Fig. 5')],
+        }.items():
+            entry = early.split(f'data-early-focused-query="{key}">', 1)[1].split('</li>', 1)[0]
+            refs = queries[key]['work_refs']
+            self.assertEqual([(r['doi'].lower(), r['index_label']) for r in refs], expected)
+            for ref in refs:
+                self.assertIn(f'<a href="{ref["paper_url"]}">{ref["index_label"]} · {ref["doi"]}</a>', entry)
+        lung = queries['multiomics-subtypes-3']['work_refs'][1]
+        self.assertEqual(lung['preview_question_id'], lung['work_id'] + '--qa-3')
+        self.assertEqual(lung['finding_previews'][0]['id'], 'KF2')
+        guide = json.loads((ROOT/'research/pulmonary-hypertension-cell-state-evidence.json').read_text(encoding='utf-8'))
+        role, = [r for r in guide['research_use']['study_roles'] if r['work_id'] == lung['work_id']]
+        self.assertIn('48 and 10 (Results, paragraph accompanying Figure 3E)', role['text'])
+        self.assertIn('activated dendritic cells (Supplementary Figure S3)', role['text'])
+        review, = queries['vascular-cell-states-3']['related_sources']
+        self.assertEqual(review['doi'], '10.1016/j.cophys.2026.101000')
+        self.assertEqual(review['url'], 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13855292/#R47')
+        self.assertIn('10.1172/JCI194175', review['locator'])
+        for q in queries.values():
+            for src in q.get('related_sources', []):
+                if 'index_label' in src:
+                    self.assertIn(f'<a href="{src["url"]}">{html.escape(src["index_label"])}</a>', early)
+                    self.assertIn(html.escape(src['title']), page)
+                    self.assertIn(html.escape(src['locator']), page)
+
     def test_question_directory_keeps_short_original_routes(self):
         page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
         first = page.split('id="focused-evidence-guides"', 1)[0]

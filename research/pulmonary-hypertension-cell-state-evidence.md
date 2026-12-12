@@ -41,7 +41,7 @@ Wu 等用人肺组织表达数据识别与内皮向间充质转变（EndMT）相
 
 - **[Human lung transcriptional states and the candidate PETS classifier](https://drgezhang.com/papers/doi-10-1186-s10020-024-00963-z.html):** The selected answers explain the two-gene score and the limits of the inferred endothelial trajectory. [1](https://link.springer.com/article/10.1186/s10020-024-00963-z#Sec13)
 
-- **[Disulfidptosis and immune signatures in pulmonary hypertension](https://drgezhang.com/papers/doi-10-1186-s12931-024-02978-w.html):** Tan et al. grouped 58 pulmonary hypertension profiles into clusters of 48 and 10. The smaller cluster had higher CIBERSORT estimates for follicular helper T cells, activated NK cells and activated dendritic cells (Figure 3E and Supplementary Figure S3). [7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11465917/#Sec19)
+- **[Disulfidptosis and immune signatures in pulmonary hypertension](https://drgezhang.com/papers/doi-10-1186-s12931-024-02978-w.html):** Tan et al. grouped 58 pulmonary hypertension profiles into clusters of 48 and 10 (Results, paragraph accompanying Figure 3E). The smaller cluster had higher CIBERSORT estimates for follicular helper T cells, activated NK cells and activated dendritic cells (Supplementary Figure S3). [7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11465917/#Sec19)
 
 ### Lung transcriptome analyses by biological question and unit of evidence
 

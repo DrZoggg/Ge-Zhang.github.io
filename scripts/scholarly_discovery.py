@@ -427,6 +427,7 @@ def question_directories(config, discovery):
             if len(refs) > 1:
                 label += ' · ' + ' · '.join(
                     '<a href="' + escape(ref['paper_url'], quote=True) + '">'
+                    + (escape(ref['index_label']) + ' · ' if 'index_label' in ref else '')
                     + escape(ref['doi'] or 'Paper evidence') + '</a>' for ref in refs
                 )
             if query['id'] in preview_ids:
@@ -446,7 +447,7 @@ def question_directories(config, discovery):
                           + '">Evidence guide</a>')
             for source in query.get('related_sources', []):
                 label += (' · <a href="' + escape(source['url'], quote=True) + '">'
-                          + escape(source['title']) + '</a>')
+                          + escape(source.get('index_label', source['title'])) + '</a>')
             focused.append('<li data-early-focused-query="' + escape(query['id'], quote=True)
                            + '">' + label + '</li>')
     for query in discovery.get('additional_front_qa_refs', []):
