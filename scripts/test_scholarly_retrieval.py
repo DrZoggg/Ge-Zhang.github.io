@@ -50,7 +50,14 @@ class RetrievalTests(unittest.TestCase):
     def test_exact_markup_and_scientific_relation_fail_closed(self):
         rows = reviewed_backlinks(self.items, self.contents)['b']
         page = backlink_html(rows)
-        validate_backlink_html(page, rows)
+        self.assertEqual(validate_backlink_html(page, rows), page)
+        old = page.replace('<div role="group"', '<aside').replace('</div>', '</aside>')
+        self.assertNotEqual(old, page)
+        self.assertEqual(validate_backlink_html(old, rows, historical=True), old)
+        with self.assertRaises(ValueError):
+            validate_backlink_html(old, rows)
+        with self.assertRaises(ValueError):
+            validate_backlink_html(page, rows, historical=True)
         for changed in ['', page + page, page.replace('not shared validation', 'shared validation'),
                         page.replace('/a.html', '/c.html'), page.replace('Work a', 'Unreviewed title')]:
             with self.assertRaises(ValueError): validate_backlink_html(changed, rows)

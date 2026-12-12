@@ -61,7 +61,8 @@ def render_html(content):
                 + ''.join('<li>' + html.escape(v) + '</li>' for v in value) + '</ul>'
                 if isinstance(value, list) else html.escape(value))
         rows.append('<div><dt>' + label + '</dt><dd>' + body + '</dd></div>')
-    return ui('<aside class="paper-geo-v2__section" id="paper-discovery" '
+    # This scope qualifies the article. Main-text readers can discard complementary asides.
+    return ui('<div role="group" class="paper-geo-v2__section" id="paper-discovery" '
               'data-discovery-layer="1" aria-labelledby="paper-discovery-title">'
               '<h2 id="paper-discovery-title">' + html.escape(HEADING) + '</h2>'
               '<dl class="paper-discovery__grid">' + ''.join(rows) + '</dl>'
@@ -69,7 +70,7 @@ def render_html(content):
               '<a href="#qa">Questions &amp; evidence</a> · '
               '<a href="#ev-scope">Evidence limits</a> · '
               '<a href="#cite-this-paper">Original article &amp; citation downloads</a>'
-              '</p></aside>')
+              '</p></div>')
 
 
 def render_markdown(content):

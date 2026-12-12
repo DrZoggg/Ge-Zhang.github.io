@@ -22,6 +22,7 @@ SLUG = 'dcm-hf-circulating-biomarkers'
 URL = 'https://drgezhang.com/research/' + SLUG + '.html'
 DATA = 'data/research_guides/' + SLUG + '.json'
 CONTRACT_SHA256 = '7cc2c31ef8cc2bcabc270954f3fc1d03e083caa774cc7c78d57abec9250d46dd'
+SCOPE_STYLE = ' style="padding:4px 20px;border-left:4px solid var(--strong-line,#52738b);background:var(--soft,#eef3f6)"'
 GUIDE_READING_STYLE = '<style>body{font:17px/1.65 system-ui,sans-serif;color:#172b3a;background:#fafcfd;margin:0}main{max-width:1120px;margin:auto;padding:24px;overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{margin-top:2rem}a{color:#075d93}aside{padding:4px 20px;border-left:4px solid #52738b;background:#eef3f6}.eyebrow{color:#486275}.comparison{max-width:100%;overflow-x:auto;margin:2rem 0}table{border-collapse:collapse;min-width:900px;width:100%;font-size:15px}caption{text-align:left;font-weight:bold;padding:12px}th,td{border:1px solid #bdcdd8;padding:14px;vertical-align:top;text-align:left}thead{background:#e7eff5}th[scope=row]{min-width:170px}td{min-width:150px}article{margin:2rem 0}li{margin:.4rem 0}@media(max-width:480px){main{padding:16px}}</style>'
 FIELDS = [('discovery', 'Material / discovery'), ('follow_up', 'Follow-up'),
           ('candidates', 'Candidates'), ('additional', 'Additional evaluation'),
@@ -187,7 +188,7 @@ def render(data, sources):
     body = ['<nav><a href="../publications.html">Publications</a> · <a href="' + SLUG + '.md">Markdown version</a></nav>',
             '<p class="eyebrow">Selected evidence guide · not a research article</p>',
             '<h1>' + esc(data['title']) + '</h1>', '<h2>Primary question</h2><p>' + esc(data['question']) + '</p>',
-            '<aside id="scope"><h2>Scope</h2><p>' + esc(data['scope']) + '</p></aside>',
+            '<div id="scope"' + SCOPE_STYLE + '><h2>Scope</h2><p>' + esc(data['scope']) + '</p></div>',
             '<p>' + esc(data['answer']) + '</p>', '<div class="comparison" role="region" aria-label="Study comparison" tabindex="0">',
             '<table><caption>Three selected studies — different analytes and evaluation units</caption><thead><tr>'
             '<th scope="col">Study / source</th><th scope="col">Material / discovery</th><th scope="col">Follow-up / additional evaluation</th>'
@@ -755,8 +756,6 @@ def render_comparison(packet):
     url = packet['canonical_url']
     contribution_first = packet.get('presentation') == 'contribution-first-v1'
     label = 'Selected author evidence guide' if contribution_first else 'Selected evidence comparison · not a research article'
-    scope_tag = 'div' if contribution_first else 'aside'
-    scope_style = ' style="padding:4px 20px;border-left:4px solid var(--strong-line,#52738b);background:var(--soft,#eef3f6)"' if contribution_first else ''
     link = lambda label, href: '<a href="' + esc(href, quote=True) + '">' + esc(label) + '</a>'
     def value_html(value):
         if isinstance(value, dict):
@@ -771,7 +770,7 @@ def render_comparison(packet):
     body = ['<nav>' + link('Publications', '../publications.html') + ' · ' + link('Markdown', url[:-5]+'.md') + ' · ' + link('Source matrix JSON', url[:-5]+'.json') + '</nav>',
             '<p class="eyebrow">' + label + '</p>',
             '<h1>' + esc(packet['title']) + '</h1><h2>' + esc(packet['question']) + '</h2>',
-            '<' + scope_tag + ' id="scope"' + scope_style + '><p>' + esc(packet['scope']) + '</p><p>' + esc(packet['reading_rule']) + '</p></' + scope_tag + '>',
+            '<div id="scope"' + SCOPE_STYLE + '><p>' + esc(packet['scope']) + '</p><p>' + esc(packet['reading_rule']) + '</p></div>',
             '<div class="comparison" role="region" aria-label="Research task comparison" tabindex="0"><table><caption>Different research tasks and evidence types</caption><thead><tr><th>Research task</th><th>Reviewed design</th><th>Reviewed evidence type</th></tr></thead><tbody>']
     md = ['# ' + packet['title'], '**Selected author evidence guide**' if contribution_first else '**Selected evidence comparison — not a research article**',
           '[Canonical comparison](' + url + ')', '## ' + packet['question'], packet['scope'], packet['reading_rule']]

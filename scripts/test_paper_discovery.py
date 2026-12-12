@@ -34,7 +34,7 @@ from autonomous_release_contract import (BASE as BASELINE, RELEASE,
                                       reviewed_source, restore_reviewed_text,
                                       newline_hashes, validate_new_source)
 
-BACKLINK = re.compile(r'<aside\b[^>]*\bid="reviewed-backlinks"[^>]*>.*?</aside>', re.S)
+BACKLINK = re.compile(r'<(aside|div)\b[^>]*\bid="reviewed-backlinks"[^>]*>.*?</\1>', re.S)
 
 
 def digest(value):

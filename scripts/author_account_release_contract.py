@@ -17,7 +17,6 @@ BASE = RELEASE['base_sha']
 CONTENT_DATE = RELEASE.get('content_date', '2026-10-27')
 ICM = '10.1016/j.intimp.2024.112574'
 HMG = '10.1093/hmg/ddae189'
-BACKLINK = re.compile(r'<aside\b[^>]*\bid="reviewed-backlinks"[^>]*>.*?</aside>', re.S)
 BACKLINK_ONLY = {
     'time-cart', 'doi-10-3389-fpubh-2025-1521372',
     'doi-10-1038-s41598-025-98859-3', 'icd-cart',
@@ -110,8 +109,8 @@ def backlink_core(slug, page, baseline=False):
     if slug not in BACKLINK_ONLY:
         raise ValueError('Unapproved relationship-only page: ' + slug)
     items, rows = backlink_context(baseline)
-    validate_backlink_html(page, rows.get(items[slug].get('doi')))
-    return BACKLINK.sub('', page)
+    block = validate_backlink_html(page, rows.get(items[slug].get('doi')), historical=baseline)
+    return page.replace(block, '', 1) if block else page
 
 
 DERIVED_PATHS = frozenset({
