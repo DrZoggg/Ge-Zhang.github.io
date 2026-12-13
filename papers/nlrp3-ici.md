@@ -123,7 +123,7 @@ Context: B16F10-bearing mouse anti-PD-1 model plus GSE180045 public human PBMC s
 | mouse evidence | Anti-PD-1 cardiac injury and NLRP3/IL1B activation |
 | human GSE180045 evidence | NLRP3/IL1B expression patterns in monocytes/neutrophils and association with ICI use/myocarditis; no human intervention |
 
-Source locator: Fig. 1; Supplementary Fig. 1
+[DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 1; Supplementary Fig. 1
 
 <a id="kf2"></a>
 ### KF2: MCC950 mitigated cardiac injury in the tested anti-PD-1 mouse model.
@@ -136,7 +136,7 @@ Context: Preclinical cardiac phenotyping under the reported experimental conditi
 | tissue and immune readouts | Cardiac immune infiltration, apoptosis and fibrosis |
 | molecular readouts | Inflammatory and chemokine expression |
 
-Source locator: Fig. 2
+[DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 2
 
 <a id="kf3"></a>
 ### KF3: MCC950 altered tumor and immune phenotypes in the B16F10 mouse melanoma model and, under the reported conditions, combination with anti-PD-1 reduced tumor burden.
@@ -149,7 +149,7 @@ Context: Tumor findings are preclinical and do not establish human cancer effica
 | reported combination outcome | MCC950 with anti-PD-1 reduced tumor burden under the reported conditions |
 | associated observations | Altered tumor and immune phenotypes |
 
-Source locator: Fig. 3
+[DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 3
 
 <a id="kf4"></a>
 ### KF4: Cardiac scRNA-seq identified treatment-associated remodeling of immune states.
@@ -167,7 +167,7 @@ Context: Six hearts per sample were pooled; 68,058 cells do not represent indepe
 | Macrophages4 | Early/proliferative |
 | treatment-associated states | Anti-PD-1 increased Macrophages1/3; MCC950 reduced them and increased Macrophages2 |
 
-Source locator: Fig. 4; Supplementary Fig. 4
+[DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 4; Supplementary Fig. 4
 
 <a id="kf5"></a>
 ### KF5: Intercellular communication and macrophage-depletion experiments supported a macrophage/T-cell inflammatory network in the mouse model.
@@ -179,7 +179,7 @@ Context: Mechanism-supporting preclinical evidence; it does not definitively att
 | communication | TNF/CXCL/CCL communication changes |
 | macrophage depletion | Clodronate macrophage-depletion effects supported the macrophage/T-cell inflammatory network |
 
-Source locator: Fig. 5; Supplementary Figs. 5-6
+[DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 5; Supplementary Figs. 5-6
 
 <a id="kf6"></a>
 ### KF6: MCC950 mitigated cardiac phenotypes during dual anti-PD-1 + anti-CTLA-4 therapy in the tested B16F10 mouse model and was associated with reduced tumor burden.
@@ -191,7 +191,7 @@ Context: Preclinical dual-ICI experiment; no human cardiac or antitumor treatmen
 | dual-ICI experiment | n=8/group |
 | cardiac and tumor observations | Mitigated cardiac phenotypes and reduced tumor burden in the tested B16F10 model |
 
-Source locator: Fig. 6
+[DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 6
 
 <a id="kf7"></a>
 ### KF7: MCC950 was evaluated after cardiac injury had already been established in a mouse anti-PD-1 protocol and ameliorated the reported echocardiographic impairment.
@@ -203,7 +203,7 @@ Context: Mouse treatment-after-injury experiment; this is not clinical treatment
 | experimental timing | MCC950 after established cardiac injury in a mouse anti-PD-1 protocol |
 | reported outcome | Ameliorated echocardiographic impairment |
 
-Source locator: Supplementary Fig. 7
+[DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Supplementary Fig. 7
 
 ## How the Study Was Done
 
@@ -386,43 +386,43 @@ Evidence: [KF1](#kf1)
 
 B16F10-bearing female C57BL/6J mice were studied under anti-PD-1 treatment; the study also included a dual anti-PD-1 plus anti-CTLA-4 experiment. Human GSE180045 data provided supportive associations.
 
-Evidence: KF1, KF6
+Evidence: KF1, KF6 · [DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: KF1 — Fig. 1; Supplementary Fig. 1 · KF6 — Fig. 6
 
 ### What cardiac effects were observed after MCC950 in mice?
 
 The tested anti-PD-1 mouse experiments reported mitigation of cardiac injury across cTnT, echocardiography, immune infiltration, apoptosis, fibrosis and inflammatory/chemokine readouts.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 2
 
 ### What does the human GSE180045 analysis contribute?
 
 Public human PBMC single-cell data show supportive NLRP3/IL1B patterns in monocytes/neutrophils associated with ICI use/myocarditis. These are associations, not a human MCC950 intervention or efficacy-validation cohort.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 1; Supplementary Fig. 1
 
 ### What did cardiac scRNA-seq show?
 
 The analysis described 68,058 cells, 14 clusters and eight immune classes. Anti-PD-1 increased Macrophages1/3, while MCC950 reduced them and increased reparative Macrophages2. Six hearts per sample were pooled; cells are not independent mice.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 4; Supplementary Fig. 4
 
 ### What did macrophage depletion contribute mechanistically?
 
 Clodronate depletion effects and TNF/CXCL/CCL communication changes supported a macrophage/T-cell inflammatory network in the mouse model, without definitively assigning every effect to one canonical NLRP3 pathway.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 5; Supplementary Figs. 5-6
 
 ### What happened in the dual-ICI mouse experiment?
 
 With n=8 per group, MCC950 mitigated cardiac phenotypes during anti-PD-1 plus anti-CTLA-4 treatment and was associated with reduced tumor burden in the tested B16F10 model.
 
-Evidence: KF6
+Evidence: KF6 · [DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: Fig. 6
 
 ### Does this study establish MCC950 as a human treatment?
 
 No. The intervention, tumor and treatment-after-injury findings are preclinical. The latter was a mouse treatment-after-injury experiment with ameliorated echocardiographic impairment, and does not establish human efficacy, safety or approved use.
 
-Evidence: KF1, KF2, KF3, KF6, KF7
+Evidence: KF1, KF2, KF3, KF6, KF7 · [DOI 10.1136/jitc-2024-010127](https://doi.org/10.1136/jitc-2024-010127) · Source locator: KF1 — Fig. 1; Supplementary Fig. 1 · KF2 — Fig. 2 · KF3 — Fig. 3 · KF6 — Fig. 6 · KF7 — Supplementary Fig. 7
 
 ## Concepts & Entities
 

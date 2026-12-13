@@ -102,7 +102,7 @@ Context: Candidate expression changes were aligned with the labelled CellAge sig
 | Brain expression screen | GSE33000: 310 AD and 157 controls; 410 direction-consistent candidates |
 | Supporting blood score comparison | Figure S1 plots higher AD scores in GSE63060 (145 AD and 104 controls, P=1.6×10⁻⁸) and GSE63061 (139 AD and 134 controls, P=5.5×10⁻⁵). |
 
-Source locator: Publisher advance-article PDF pp. 2 and 5 (Differentially expressed CS genes from blood/brain), pp. 8-9 (Data source and processing; Cellular senescence score calculation); Figures 1, 2A and 4A; supplementary_table_ddae189.xlsx, Supplementary Tables 9-10; supplementary_figure_ddae189.docx, Figure S1.
+[DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF pp. 2 and 5 (Differentially expressed CS genes from blood/brain), pp. 8-9 (Data source and processing; Cellular senescence score calculation); Figures 1, 2A and 4A; supplementary_table_ddae189.xlsx, Supplementary Tables 9-10; supplementary_figure_ddae189.docx, Figure S1.
 
 <a id="kf2"></a>
 ### KF2: The blood eQTL analysis highlighted five direction-concordant genes with different colocalization results.
@@ -117,7 +117,7 @@ Context: Figure 2C and Table S1 report estimates from the study’s summary-leve
 | Heterogeneity qualification | SLFN12 IVW Cochran Q P = 4.29e-5 in Table S2; it is not a uniformly consistent set of instruments |
 | Tested rows and FDR | Table S1 lists 94 tested gene rows, with 13 adjusted P values below 0.05. Figure 2 highlights five direction-concordant genes. |
 
-Source locator: Publisher advance-article PDF p. 2 (Integration analysis from blood), p. 4 Figure 2C-I; supplementary_table_ddae189.xlsx, Supplementary Table 1 rows 15, 42, 49, 83 and 93 and Supplementary Table 2 rows 3-11; Table 9 supplies the expression-direction categories.
+[DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 2 (Integration analysis from blood), p. 4 Figure 2C-I; supplementary_table_ddae189.xlsx, Supplementary Table 1 rows 15, 42, 49, 83 and 93 and Supplementary Table 2 rows 3-11; Table 9 supplies the expression-direction categories.
 
 <a id="kf3"></a>
 ### KF3: The brain eQTL analysis highlighted CDKN2B and ITGAV, with stronger reported colocalization for CDKN2B.
@@ -130,7 +130,7 @@ Context: Figure 4C and Table S4 report higher AD odds estimates for both genes. 
 | ITGAV | OR 1.09 (1.04-1.14); FDR 0.0284; IVW using 5 SNPs; PPH4 0.452 |
 | Tested rows and FDR | Table S4 lists 170 tested gene rows and four adjusted P values below 0.05. The Results report 179 genes after instrument selection and highlight two direction-concordant genes. The source does not explain the difference between 179 and 170. |
 
-Source locator: Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories. Supplementary Figure S5 records the display from GSE33000.
+[DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories. Supplementary Figure S5 records the display from GSE33000.
 
 <a id="kf4"></a>
 ### KF4: Separate blood and brain methylation screens identified candidate probes, and the reported blood mediation annotations disagree across figures.
@@ -144,7 +144,7 @@ Context: The three-step analysis links methylation, expression and AD in the aut
 | EXOSC9 probe identity | Figure 1 labels cg25588844 on the arrow into the candidate group containing EXOSC9. Table 1, Figure 3C and Figure S3 label the EXOSC9 probe cg06713675. |
 | Expression-to-AD coefficients | EXOSC9 β is −0.01 in the p. 3 narrative/Figure 3C, −0.11 in Figure 2C and −0.112 in Table S1. Figure 3D labels the SLFN12 link −0.01, while Figure 2C and Table S1 show +0.12 and +0.125 respectively. |
 
-Source locator: Publisher advance-article PDF pp. 2 and 5 (blood/brain cis-mQTL analyses), p. 5 Table 1, pp. 6-7 Figures 3B and 4D; supplementary_table_ddae189.xlsx, Supplementary Tables 3 and 6; supplementary_figure_ddae189.docx, Figures S2-S4. Figures 1 and 3C-D contain unresolved mediation annotations.
+[DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF pp. 2 and 5 (blood/brain cis-mQTL analyses), p. 5 Table 1, pp. 6-7 Figures 3B and 4D; supplementary_table_ddae189.xlsx, Supplementary Tables 3 and 6; supplementary_figure_ddae189.docx, Figures S2-S4. Figures 1 and 3C-D contain unresolved mediation annotations.
 
 <a id="kf5"></a>
 ### KF5: The cell experiments reported increased CDKN2B and ITGAV expression after amyloid-beta exposure in PC12 cells.
@@ -158,7 +158,7 @@ Context: Methods and Figure 4 identify PC12 cells. The Results wording refers to
 | Recorded measurements | Table S7 lists 4 values per group for each qPCR target; Table S8 lists 3 labelled entries per group for protein quantification; independence of biological repeats is not specified |
 | Reported direction and scale | CDKN2B and ITGAV mRNA and protein signals were higher in the exposed PC12 group. The ITGAV qPCR plot and worksheet have different fold scales, so use the direction with its assay locator. |
 
-Source locator: Publisher advance-article PDF p. 5 (Validation of the target genes expression), p. 7 Figure 4E-G, p. 9 (PC12 cell culture; qPCR; Western blot); supplementary_table_ddae189.xlsx, Supplementary Table 7 rows 2-12 and Supplementary Table 8 rows 2-26; supplementary_figure_ddae189.docx, Figures S5-S6.
+[DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 5 (Validation of the target genes expression), p. 7 Figure 4E-G, p. 9 (PC12 cell culture; qPCR; Western blot); supplementary_table_ddae189.xlsx, Supplementary Table 7 rows 2-12 and Supplementary Table 8 rows 2-26; supplementary_figure_ddae189.docx, Figures S5-S6.
 
 <a id="kf6"></a>
 ### KF6: The Methods and the STROBE-MR supplement report different AD GWAS denominators under the same FinnGen R9 label.
@@ -171,7 +171,7 @@ Context: The official R9 endpoint independently lists the Methods case count aft
 | Supplementary STROBE-MR checklist item 4d | finngen_R9_G6_ALZHEIMER, 7,759 cases and 334,740 controls. |
 | Official R9 endpoint documentation | G6_ALZHEIMER lists 9,301 cases. The analyzed input file and denominator remain unresolved. |
 
-Source locator: Publisher advance-article PDF p. 8, GWAS data for Alzheimer’s disease; Supplementary Table S10, FinnGen AD outcome row; supplementary_materials_ddae189.docx, STROBE-MR item 4d; FinnGen R9 Risteys endpoint G6_ALZHEIMER.
+[DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 8, GWAS data for Alzheimer’s disease; Supplementary Table S10, FinnGen AD outcome row; supplementary_materials_ddae189.docx, STROBE-MR item 4d; FinnGen R9 Risteys endpoint G6_ALZHEIMER.
 
 ## Study Design & Analytical Framework
 
@@ -312,73 +312,55 @@ Evidence: [KF6](#kf6)
 
 Table S1 has 94 tested rows and 13 adjusted P values below 0.05. Table S4 has 170 tested rows and four below 0.05. The Results report 179 brain genes after instrument selection and do not explain the difference from the table. The article highlights the five blood and two brain expression candidates with concordant directions.
 
-Evidence: KF2, KF3
-
-Source locator: supplementary_table_ddae189.xlsx: Supplementary Tables 1, 4 and 9; main Figures 2C and 4C.
+Evidence: KF2, KF3 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: supplementary_table_ddae189.xlsx: Supplementary Tables 1, 4 and 9; main Figures 2C and 4C. · KF2 — Publisher advance-article PDF p. 2 (Integration analysis from blood), p. 4 Figure 2C-I; supplementary_table_ddae189.xlsx, Supplementary Table 1 rows 15, 42, 49, 83 and 93 and Supplementary Table 2 rows 3-11; Table 9 supplies the expression-direction categories. · KF3 — Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories. Supplementary Figure S5 records the display from GSE33000.
 
 ### Which blood genes are highlighted?
 
 Figure 2C reports ORs below one for CENPW, EXOSC9 and HSPB11, and above one for SLC44A2 and SLFN12. CENPW (PPH4 0.554) and SLFN12 (0.876) cross the study cutoff. SLFN12 also shows significant IVW heterogeneity (Table S2, Q P=4.29×10⁻⁵).
 
-Evidence: KF2
-
-Source locator: Publisher advance-article PDF p. 2 (Integration analysis from blood), p. 4 Figure 2C-I; supplementary_table_ddae189.xlsx, Supplementary Table 1 rows 15, 42, 49, 83 and 93 and Supplementary Table 2 rows 3-11; Table 9 supplies the expression-direction categories.
+Evidence: KF2 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 2 (Integration analysis from blood), p. 4 Figure 2C-I; supplementary_table_ddae189.xlsx, Supplementary Table 1 rows 15, 42, 49, 83 and 93 and Supplementary Table 2 rows 3-11; Table 9 supplies the expression-direction categories.
 
 ### How do CDKN2B and ITGAV differ genetically?
 
 Reported ORs are 1.28 for CDKN2B and 1.09 for ITGAV. CDKN2B uses the rs490005 Wald ratio and has PPH4 0.607. ITGAV uses a five-SNP IVW model and has PPH4 0.452. The latter is below the study’s colocalization cutoff of 0.5.
 
-Evidence: KF3
-
-Source locator: Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories.
+Evidence: KF3 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories. · KF3 — Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories. Supplementary Figure S5 records the display from GSE33000.
 
 ### How were the gene expression MR and colocalization estimates produced?
 
 The Methods specify TwoSampleMR, a Wald ratio for one instrument and inverse-variance weighting for multiple instruments, plus coloc for region-level colocalization. The instrument criteria include P < 5×10⁻⁶ and LD clumping at r² < 0.1. The SMR resource provides QTL data.
 
-Evidence: KF2, KF3
-
-Source locator: Publisher PDF p. 9, Mendelian randomization analysis and Colocalization analysis; p. 10, Data availability; Table S10.
+Evidence: KF2, KF3 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher PDF p. 9, Mendelian randomization analysis and Colocalization analysis; p. 10, Data availability; Table S10. · KF2 — Publisher advance-article PDF p. 2 (Integration analysis from blood), p. 4 Figure 2C-I; supplementary_table_ddae189.xlsx, Supplementary Table 1 rows 15, 42, 49, 83 and 93 and Supplementary Table 2 rows 3-11; Table 9 supplies the expression-direction categories. · KF3 — Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories. Supplementary Figure S5 records the display from GSE33000.
 
 ### What supports the methylation analysis, and where do the annotations disagree?
 
 The reported methylation screens contain 18 blood probes across seven genes and 15 brain probes across six. The EXOSC9 probe identity and EXOSC9/SLFN12 expression-to-AD coefficients differ across Figures 1, 2C and 3C–D, Table 1, Table S1 and Figure S3. These discrepancies limit mechanistic interpretation of the proposed mediation paths.
 
-Evidence: KF4
-
-Source locator: Publisher advance-article PDF pp. 2 and 5 (blood/brain cis-mQTL analyses), p. 5 Table 1, pp. 6-7 Figures 3B and 4D; supplementary_table_ddae189.xlsx, Supplementary Tables 3 and 6; supplementary_figure_ddae189.docx, Figures S2-S4. Figures 1 and 3C-D contain unresolved mediation annotations.
+Evidence: KF4 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF pp. 2 and 5 (blood/brain cis-mQTL analyses), p. 5 Table 1, pp. 6-7 Figures 3B and 4D; supplementary_table_ddae189.xlsx, Supplementary Tables 3 and 6; supplementary_figure_ddae189.docx, Figures S2-S4. Figures 1 and 3C-D contain unresolved mediation annotations.
 
 ### Which cell model was used to examine CDKN2B and ITGAV?
 
 The Methods and Figure 4 identify rat-derived PC12 cells treated with 7 μM Aβ1–42 for 12 hours. The source’s reference to AD neurons in the Results does not identify another human cell experiment.
 
-Evidence: KF5
-
-Source locator: Publisher advance-article PDF p. 5 (Validation of the target genes expression), p. 7 Figure 4E-G, p. 9 (PC12 cell culture; qPCR; Western blot); supplementary_table_ddae189.xlsx, Supplementary Table 7 rows 2-12 and Supplementary Table 8 rows 2-26; supplementary_figure_ddae189.docx, Figures S5-S6.
+Evidence: KF5 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 5 (Validation of the target genes expression), p. 7 Figure 4E-G, p. 9 (PC12 cell culture; qPCR; Western blot); supplementary_table_ddae189.xlsx, Supplementary Table 7 rows 2-12 and Supplementary Table 8 rows 2-26; supplementary_figure_ddae189.docx, Figures S5-S6.
 
 ### What changed in the PC12 expression comparison?
 
 CDKN2B and ITGAV mRNA and protein signals were higher after Aβ1–42 exposure. The qPCR table records four measurements per group and target. The protein sheet records three labelled measurements per group. The biological independence of those measurements is unspecified. Figure 4F and Table S7 disagree on the ITGAV qPCR fold scale.
 
-Evidence: KF5
-
-Source locator: Publisher advance-article PDF p. 5 (Validation of the target genes expression), p. 7 Figure 4E-G, p. 9 (PC12 cell culture; qPCR; Western blot); supplementary_table_ddae189.xlsx, Supplementary Table 7 rows 2-12 and Supplementary Table 8 rows 2-26; supplementary_figure_ddae189.docx, Figures S5-S6.
+Evidence: KF5 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 5 (Validation of the target genes expression), p. 7 Figure 4E-G, p. 9 (PC12 cell culture; qPCR; Western blot); supplementary_table_ddae189.xlsx, Supplementary Table 7 rows 2-12 and Supplementary Table 8 rows 2-26; supplementary_figure_ddae189.docx, Figures S5-S6.
 
 ### Which denominator is documented for the FinnGen AD outcome?
 
 Methods and Table S10 give 9,301 cases and 367,976 controls. STROBE-MR item 4d gives 7,759 and 334,740 under the same R9 label. Official R9 Risteys lists 9,301 cases. It does not identify the file analyzed in the paper.
 
-Evidence: KF6
-
-Source locator: Publisher advance-article PDF p. 8, GWAS data for Alzheimer’s disease; Supplementary Table S10, FinnGen AD outcome row; supplementary_materials_ddae189.docx, STROBE-MR item 4d; FinnGen R9 Risteys endpoint G6_ALZHEIMER.
+Evidence: KF6 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher advance-article PDF p. 8, GWAS data for Alzheimer’s disease; Supplementary Table S10, FinnGen AD outcome row; supplementary_materials_ddae189.docx, STROBE-MR item 4d; FinnGen R9 Risteys endpoint G6_ALZHEIMER.
 
 ### How can these results inform Alzheimer’s disease research?
 
 They provide tissue-specific candidates for studying relationships among senescence-associated expression, genetic associations and Aβ1–42 exposure. Report the relevant tissue and assay and distinguish the candidate association from clinical validation. Cite the original study for its results and use the linked figure or table for the specific observation.
 
-Evidence: KF1, KF2, KF3, KF5
-
-Source locator: Publisher PDF pp. 8-9, Discussion limitations and Materials and Methods; Figures 2 and 4.
+Evidence: KF1, KF2, KF3, KF5 · [DOI 10.1093/hmg/ddae189](https://doi.org/10.1093/hmg/ddae189) · Source locator: Publisher PDF pp. 8-9, Discussion limitations and Materials and Methods; Figures 2 and 4. · KF1 — Publisher advance-article PDF pp. 2 and 5 (Differentially expressed CS genes from blood/brain), pp. 8-9 (Data source and processing; Cellular senescence score calculation); Figures 1, 2A and 4A; supplementary_table_ddae189.xlsx, Supplementary Tables 9-10; supplementary_figure_ddae189.docx, Figure S1. · KF2 — Publisher advance-article PDF p. 2 (Integration analysis from blood), p. 4 Figure 2C-I; supplementary_table_ddae189.xlsx, Supplementary Table 1 rows 15, 42, 49, 83 and 93 and Supplementary Table 2 rows 3-11; Table 9 supplies the expression-direction categories. · KF3 — Publisher advance-article PDF p. 5 (Integration analysis from brain), p. 7 Figure 4C; supplementary_table_ddae189.xlsx, Supplementary Table 4 rows 22 and 71 and Supplementary Table 5 rows 3-4; Table 9 supplies the expression-direction categories. Supplementary Figure S5 records the display from GSE33000. · KF5 — Publisher advance-article PDF p. 5 (Validation of the target genes expression), p. 7 Figure 4E-G, p. 9 (PC12 cell culture; qPCR; Western blot); supplementary_table_ddae189.xlsx, Supplementary Table 7 rows 2-12 and Supplementary Table 8 rows 2-26; supplementary_figure_ddae189.docx, Figures S5-S6.
 
 ## Concepts & Entities
 

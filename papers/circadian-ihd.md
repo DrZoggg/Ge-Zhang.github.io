@@ -112,7 +112,7 @@ Context: GSE184073 single-cell expression analysis.
 | Analyzed samples | 2 |
 | Non-grey modules | 8 |
 
-Source locator: Results: Construction of WGCNA network in scRNA-seq dataset; Fig. 1
+[DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Results: Construction of WGCNA network in scRNA-seq dataset; Fig. 1
 
 <a id="kf2"></a>
 ### KF2: CRDscore was constructed as a research score from target-gene expression and a random background.
@@ -126,7 +126,7 @@ Context: Single-cell and bulk expression scoring.
 | Single-cell cutoff | 75th percentile |
 | Bulk cutoff | Median |
 
-Source locator: Methods: Calculation of CRDscore based on circadian-related genes
+[DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods: Calculation of CRDscore based on circadian-related genes
 
 <a id="kf3"></a>
 ### KF3: The article reports external reference-data evaluation, but the use of GSE70049 requires qualification.
@@ -138,7 +138,7 @@ Context: Identity of a cited reference expression dataset.
 | GSE70049 organism | Danio rerio |
 | GSE70049 experiment | setb morphant expression experiment |
 
-Source locator: Methods: Data processing; NCBI GEO GSE70049 record
+[DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods: Data processing; NCBI GEO GSE70049 record
 
 <a id="kf4"></a>
 ### KF4: Expression-based subtyping of GSE59867 yielded four groups.
@@ -153,7 +153,7 @@ Context: The sample counts follow the subtype identification Results. Figure 3E 
 | Type4 samples | 132 |
 | Total expression samples | 436 |
 
-Source locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E ([Original Figure 3, including sample labels in panel E](https://www.nature.com/articles/s41598-024-65236-5/figures/3))
+[DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E ([Original Figure 3, including sample labels in panel E](https://www.nature.com/articles/s41598-024-65236-5/figures/3))
 
 <a id="kf5"></a>
 ### KF5: NTP was used to evaluate subtype assignment in four external expression datasets.
@@ -166,7 +166,7 @@ Context: Type2 had the highest CRDscore in all four series (Fig. 4A). The author
 | Specimens in the GEO records | Whole blood in GSE20680 and GSE20681, paired carotid tissue in GSE43292 and peripheral blood mononuclear cells in GSE62646. |
 | Participant overlap | The public records leave overlap between GSE62646 and GSE59867 unresolved (Pan et al., 2026, Methods and Table 1). |
 
-Source locator: Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867). ([Original Figure 4, expression and survival](https://www.nature.com/articles/s41598-024-65236-5/figures/4))
+[DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867). ([Original Figure 4, expression and survival](https://www.nature.com/articles/s41598-024-65236-5/figures/4))
 
 <a id="kf6"></a>
 ### KF6: Type2 showed higher CRDscore and immune-inflammatory expression characteristics.
@@ -178,7 +178,7 @@ Context: Subtype-associated expression and computational annotations.
 | Contractile markers | Lower expression |
 | Immune and collagen pathways | Associated enrichment differences |
 
-Source locator: Results: functional and immune microenvironment analyses; Figs. 5-6
+[DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Results: functional and immune microenvironment analyses; Figs. 5-6
 
 ## Study Design & Analytical Framework
 
@@ -341,37 +341,37 @@ Evidence: [KF6](#kf6)
 
 The analysis of GSE184073 constructed a single-cell co-expression foundation related to coronary disease. Post-QC cells: 2,237; Analyzed samples: 2; Non-grey modules: 8. Cells are not independent patients; two analyzed samples do not establish population-level robustness.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Results: Construction of WGCNA network in scRNA-seq dataset; Fig. 1
 
 ### What does CRDscore measure, and what does it not directly measure?
 
 CRDscore was constructed as a research score from target-gene expression and a random background. Formula: CRDscore = Srandom - SCADCRgenes; Random features: 1,000; Single-cell cutoff: 75th percentile; Bulk cutoff: Median. The score does not directly measure an individual's circadian phase, amplitude or period. The two data-layer cutoffs are not one clinical threshold.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods: Calculation of CRDscore based on circadian-related genes
 
 ### Are all cited reference datasets verified mouse circadian experiments?
 
 The article reports external reference-data evaluation, but the use of GSE70049 requires qualification. GSE70049 organism: Danio rerio; GSE70049 experiment: setb morphant expression experiment. The evidence does not establish that all four reference experiments are verified mouse circadian interventions. No intended replacement accession is inferred.
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods: Data processing; NCBI GEO GSE70049 record
 
 ### Does the discovery dataset represent 436 independent patients?
 
 GSE59867 includes repeated sampling of 111 patients after ST-elevation myocardial infarction and samples from 46 stable coronary disease controls. The 436 measurements are expression samples. The Results text gives 124, 93, 87 and 132 samples for Types 1–4. Figure 3E labels the groups 85, 90, 139 and 122. Both sets total 436, but the group counts differ.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods: Construction and validation of the CRD-related subtypes of CAD; Results: subtype identification; Fig. 3A-E ([Original Figure 3, including sample labels in panel E](https://www.nature.com/articles/s41598-024-65236-5/figures/3))
 
 ### What kind of external validation was performed?
 
 Nearest template prediction reproduced four expression subtypes. Type2 had the highest CRDscore across all four series (Fig. 4A). GEO records identify whole blood (GSE20680 and GSE20681), paired carotid tissue (GSE43292) and peripheral blood mononuclear cells (GSE62646). The authors reported worse Type2 outcomes in the discovery series GSE59867 (Fig. 4B). The study did not report an external test of survival prediction.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Methods, nearest template prediction. Results, Fig. 4A (expression across four series) and Fig. 4B (survival in GSE59867). ([Original Figure 4, expression and survival](https://www.nature.com/articles/s41598-024-65236-5/figures/4))
 
 ### Do subtype-associated immune patterns establish treatment benefit?
 
 Type2 showed higher CRDscore and immune-inflammatory expression characteristics. Contractile markers: Lower expression; Immune and collagen pathways: Associated enrichment differences. Computational estimates and expression associations do not establish causal plaque transitions or benefit from immunotherapy or chronotherapy.
 
-Evidence: KF6
+Evidence: KF6 · [DOI 10.1038/s41598-024-65236-5](https://doi.org/10.1038/s41598-024-65236-5) · Source locator: Results: functional and immune microenvironment analyses; Figs. 5-6
 
 ## Concepts & Entities
 

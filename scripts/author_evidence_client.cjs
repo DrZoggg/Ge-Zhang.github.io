@@ -59,6 +59,7 @@ function parseDataset(text, label) {
   return value;
 }
 
+const localRoots = new WeakMap();
 function loadLocal(root = ROOT) {
   const data = {}, datasets = {};
   for (const [key, relative] of Object.entries(PATHS)) {
@@ -68,7 +69,9 @@ function loadLocal(root = ROOT) {
     data[key] = parseDataset(text, relative);
     datasets[key] = {source:relative, sha256_lf:digest(text), mode:'local_snapshot'};
   }
-  return {...data, retrieval:{mode:'local_snapshot', retrieved_at:new Date().toISOString(), datasets}};
+  const loaded = {...data, retrieval:{mode:'local_snapshot', retrieved_at:new Date().toISOString(), datasets}};
+  localRoots.set(loaded, path.resolve(root));
+  return loaded;
 }
 
 function retryDelay(value) {
@@ -135,6 +138,26 @@ async function ordinary503(response, signal) {
 
 async function fetchDataset(relative, fetchImpl = globalThis.fetch) {
   if (!Object.values(PATHS).includes(relative)) throw Error('Only fixed public export paths are allowed');
+  return readPublicJson(relative, fetchImpl);
+}
+
+// The dataset allowlist stays closed. A selected citation has its own fixed
+// directory and filename, checked here before either local or live I/O.
+async function loadCitation(id, url, loaded, live, fetchImpl = globalThis.fetch) {
+  if (typeof id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw Error('Invalid citation ID');
+  const relative = 'citations/' + id + '.csl.json';
+  if (url !== ORIGIN + '/' + relative) throw Error('Unexpected citation URL');
+  if (live === true) return readPublicJson(relative, fetchImpl);
+  if (!localRoots.has(loaded)) throw Error('Unknown local snapshot root');
+  const file = path.join(localRoots.get(loaded), relative);
+  if (fs.statSync(file).size > MAX_BYTES) throw Error('Local citation exceeds 4 MiB');
+  const bytes = fs.readFileSync(file);
+  if (bytes.length > MAX_BYTES) throw Error('Local citation exceeds 4 MiB');
+  const text = new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+  return {value:parseDataset(text, relative), metadata:{source:relative, sha256_lf:digest(text), mode:'local_snapshot'}};
+}
+
+async function readPublicJson(relative, fetchImpl) {
   const url = ORIGIN + '/' + relative;
   const deadline = performance.now() + TIMEOUT_MS, signal = AbortSignal.timeout(TIMEOUT_MS);
   const options = {redirect:'error', signal, headers:{Accept:'application/json'}};
@@ -776,7 +799,7 @@ async function main(argv = process.argv.slice(2)) {
   console.log(JSON.stringify(args[0] === 'search' ? client.search(args[1]) : client.fetch(args[1]), null, 2));
 }
 
-module.exports = {createClient, loadLocal, loadLive, fetchDataset, digest, MAX_BYTES, main};
+module.exports = {createClient, loadLocal, loadLive, fetchDataset, loadCitation, digest, MAX_BYTES, main};
 if (require.main === module) main().catch(error => {
   console.error(JSON.stringify({error:error.message, source_kind:SOURCE_KIND, no_answer_generated:true}));
   process.exitCode = 1;

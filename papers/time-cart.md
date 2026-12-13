@@ -102,7 +102,7 @@ Context: The review discusses immune-excluded and inflamed TIME patterns and spa
 | Spatial dimensions | Stroma, tumor core and invasive margin |
 | Evidence format | Narrative examples from cited observational research |
 
-Source locator: PMC11201788: Classification of the TIME (Sec3), Spatial architecture of the TIME (Sec4), Distribution of immune cells and immune checkpoints (Sec5), Distance between immune cells and tumor/immune cells (Sec6); Figures 1–2.
+[DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Classification of the TIME (Sec3), Spatial architecture of the TIME (Sec4), Distribution of immune cells and immune checkpoints (Sec5), Distance between immune cells and tumor/immune cells (Sec6); Figures 1–2.
 
 <a id="kf2"></a>
 ### KF2: Multiple host- and tumor-derived molecular layers can be used to characterize immune heterogeneity.
@@ -115,7 +115,7 @@ Context: Genomics, transcriptomics, proteomics and microbiome observations are c
 | Spatial dimension | Histology, cellular distribution and intercellular context |
 | Reporting nature | Literature synthesis; no newly generated study cohort |
 
-Source locator: PMC11201788: Multi-omics characteristics shape TIME profiles (Sec7); Hostogenetics (Sec8); Genetics and epigenetics (Sec9); Transcriptome (Sec10); Proteomics (Sec11); Microbiome (Sec12); Figure 3.
+[DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Multi-omics characteristics shape TIME profiles (Sec7); Hostogenetics (Sec8); Genetics and epigenetics (Sec9); Transcriptome (Sec10); Proteomics (Sec11); Microbiome (Sec12); Figure 3.
 
 <a id="kf3"></a>
 ### KF3: The review groups potential CAR-T improvements into antigen selection and cellular-state or trafficking strategies.
@@ -128,7 +128,7 @@ Context: These are research design considerations illustrated by prior reports a
 | Cell-intrinsic axis | Metabolic maintenance and reduced exhaustion |
 | Microenvironment axis | Resistance to suppressive cells/cytokines and improved infiltration |
 
-Source locator: PMC11201788: Advancing the efficacy of CAR-T immunotherapy (Sec13); Optimize target antigen choice (Sec14); Maintain T cell metabolic activity (Sec15); Resist immunosuppression (Sec16–18); Enhance infiltration (Sec19); Prevent exhaustion (Sec20); Figure 4.
+[DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Advancing the efficacy of CAR-T immunotherapy (Sec13); Optimize target antigen choice (Sec14); Maintain T cell metabolic activity (Sec15); Resist immunosuppression (Sec16–18); Enhance infiltration (Sec19); Prevent exhaustion (Sec20); Figure 4.
 
 <a id="kf4"></a>
 ### KF4: Machine-learning approaches are discussed as tools to analyze spatial TIME structure and predict candidate antigens or therapy response.
@@ -141,7 +141,7 @@ Context: The article reviews computational research, not a newly trained and cli
 | Input caveat | MHC affinity alone is not evidence that a peptide is immunogenic |
 | Evidence boundary | Proposed or cited models need prospective validation in defined clinical settings |
 
-Source locator: PMC11201788: ML and TIME (Sec22); CAR construction (Sec24); Neoantigen (Sec25); ML and prediction of immunotherapy response (Sec26).
+[DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: ML and TIME (Sec22); CAR construction (Sec24); Neoantigen (Sec25); ML and prediction of immunotherapy response (Sec26).
 
 <a id="kf5"></a>
 ### KF5: The review identifies barriers to carrying omics-informed CAR-T strategies into clinical solid-tumor use.
@@ -154,7 +154,7 @@ Context: Scientific possibilities remain conditional on tumor type, product desi
 | Clinical questions | Safety, reproducibility, patient benefit and scalable integrated analysis |
 | Article time scope | Review perspective published 2024 |
 
-Source locator: PMC11201788: Perspective and conclusion (Sec27); Figure 4 and cited studies.
+[DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Perspective and conclusion (Sec27); Figure 4 and cited studies.
 
 ## Review Design & Evidence Synthesis
 
@@ -281,37 +281,37 @@ Evidence: [KF4](#kf4), [KF5](#kf5)
 
 No. This is a narrative review synthesizing existing studies and does not report a newly recruited clinical cohort or original therapeutic efficacy estimate.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Perspective and conclusion (Sec27); Figure 4 and cited studies.
 
 ### Why do spatial immune-cell patterns matter?
 
 Cells that remain in stromal or peripheral compartments may have different relationships with tumor cells than cells infiltrating malignant nests. The review summarizes these patterns from prior studies.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Classification of the TIME (Sec3), Spatial architecture of the TIME (Sec4), Distribution of immune cells and immune checkpoints (Sec5), Distance between immune cells and tumor/immune cells (Sec6); Figures 1–2.
 
 ### Which omics layers are discussed in TIME?
 
 Host genetics, tumor genomes and epigenomes, transcriptomics, proteomics and microbiome data, alongside spatial and cellular measurements.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Multi-omics characteristics shape TIME profiles (Sec7); Hostogenetics (Sec8); Genetics and epigenetics (Sec9); Transcriptome (Sec10); Proteomics (Sec11); Microbiome (Sec12); Figure 3.
 
 ### Which CAR-T engineering challenges does the review organize?
 
 Antigen targeting, metabolic fitness, resistance to suppressive signals, tissue infiltration and exhaustion are discussed as areas for research, not proven universal solutions.
 
-Evidence: KF3, KF5
+Evidence: KF3, KF5 · [DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: KF3 — PMC11201788: Advancing the efficacy of CAR-T immunotherapy (Sec13); Optimize target antigen choice (Sec14); Maintain T cell metabolic activity (Sec15); Resist immunosuppression (Sec16–18); Enhance infiltration (Sec19); Prevent exhaustion (Sec20); Figure 4. · KF5 — PMC11201788: Perspective and conclusion (Sec27); Figure 4 and cited studies.
 
 ### Does the review validate a machine-learning predictor for CAR-T response?
 
 No. It discusses candidate machine-learning applications to pathology, antigen discovery and treatment response; no original prospective performance validation is established.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: ML and TIME (Sec22); CAR construction (Sec24); Neoantigen (Sec25); ML and prediction of immunotherapy response (Sec26).
 
 ### Can the clinical-trial counts in Table 1 be summed as this review’s patients?
 
 No. The table describes cited external studies; its reported enrollment values are not new participants in the review or a pooled meta-analytic sample.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1186/s12943-024-02047-2](https://doi.org/10.1186/s12943-024-02047-2) · Source locator: PMC11201788: Perspective and conclusion (Sec27); Figure 4 and cited studies.
 
 ## Concepts & Entities
 

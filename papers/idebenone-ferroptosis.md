@@ -110,7 +110,7 @@ Context: H2O2-associated cell death is not exclusively ferroptosis, and these ob
 | intervention timing | Idebenone pretreatment |
 | readouts | Cell viability; ROS; lipid peroxidation |
 
-Source locator: Author-deposited full text: Results 3.1-3.2; Figs. 1-2
+[DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.1-3.2; Figs. 1-2
 
 <a id="kf2"></a>
 ### KF2: RSL3 experiments, ferroptosis-related interventions and GPX4/FTH1/FPN1 readouts supported ferroptosis involvement; DFO/ferrostatin-1-related controls were described in the text.
@@ -123,7 +123,7 @@ Context: This is experimental mechanistic support. Marker changes do not by them
 | protein readouts | GPX4; FTH1; FPN1 |
 | related controls | DFO; ferrostatin-1 |
 
-Source locator: Author-deposited full text: Results 3.2 and 3.5; Figs. 2 and 7
+[DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.2 and 3.5; Figs. 2 and 7
 
 <a id="kf3"></a>
 ### KF3: Metformin/rapamycin experiments and AMPK-mTOR-related readouts supported the proposed pathway, alongside LC3/p62 and autophagy-associated observations.
@@ -136,7 +136,7 @@ Context: Pharmacologic perturbations are not complete gene-specific validation. 
 | pathway readouts | p-AMPK/AMPK; p-mTOR/mTOR |
 | autophagy associated readouts | LC3; p62 |
 
-Source locator: Author-deposited full text: Results 3.3-3.5; Figs. 3-7
+[DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.3-3.5; Figs. 3-7
 
 <a id="kf4"></a>
 ### KF4: The LAD-ligation model used three main groups—sham+vehicle, MI+vehicle and MI+idebenone—with dosing 24 h and 2 h before surgery followed by continued dosing and short- and longer-term observations.
@@ -151,7 +151,7 @@ Context: This is a pretreatment-containing perioperative regimen, not a validate
 | subsequent dosing | Continued after surgery |
 | observation windows | Short-term and longer-term |
 
-Source locator: Author-deposited full text: Methods 2.11-2.12; Results 3.6; Fig. 8A
+[DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Methods 2.11-2.12; Results 3.6; Fig. 8A
 
 <a id="kf5"></a>
 ### KF5: At four weeks, Results reported EF of 21.82% in MI and 33.76% in MI+idebenone, with Fig. 8 reporting n=5; histological/fibrosis readouts also improved qualitatively.
@@ -166,7 +166,7 @@ Context: The percentages are EF values themselves, not relative percentage impro
 | Fig 8 reported n | 5 |
 | histology fibrosis | Qualitatively improved readouts |
 
-Source locator: Author-deposited full text: Results 3.6; Fig. 8B-F
+[DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.6; Fig. 8B-F
 
 <a id="kf6"></a>
 ### KF6: Myocardial oxidative, iron-handling and autophagy-associated readouts changed with intervention, including ROS/MDA/Fe2+, GPX4/FTH1/FPN1, LC3/p62 and tissue observations.
@@ -179,7 +179,7 @@ Context: Readouts from different timepoints and materials cannot be treated as o
 | protein readouts | GPX4; FTH1; FPN1 |
 | autophagy tissue readouts | LC3; p62; tissue observations |
 
-Source locator: Author-deposited full text: Results 3.7-3.8; Figs. 9-10
+[DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.7-3.8; Figs. 9-10
 
 ## How the Study Was Done
 
@@ -330,37 +330,37 @@ Evidence: [KF6](#kf6)
 
 Idebenone pretreatment reduced reported H2O2-associated injury in H9c2 cells, assessed using cell viability, ROS and lipid-peroxidation readouts. H2O2-associated cell death is not exclusively ferroptosis, and these observations do not exclude other protective actions.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.1-3.2; Figs. 1-2
 
 ### What evidence specifically addresses ferroptosis?
 
 RSL3 experiments, ferroptosis-related interventions and GPX4/FTH1/FPN1 readouts supported ferroptosis involvement; DFO/ferrostatin-1-related controls were described in the text. This is experimental mechanistic support. Marker changes do not by themselves establish a complete, specific causal chain.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.2 and 3.5; Figs. 2 and 7
 
 ### How strong is the proposed autophagy/AMPK-mTOR pathway evidence?
 
 Metformin/rapamycin experiments and AMPK-mTOR-related readouts supported the proposed pathway, alongside LC3/p62 and autophagy-associated observations. Pharmacologic perturbations are not complete gene-specific validation. These results do not imply that all ferroptosis depends on autophagy.
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.3-3.5; Figs. 3-7
 
 ### Was idebenone started only after myocardial infarction?
 
 The LAD-ligation model used three main groups—sham+vehicle, MI+vehicle and MI+idebenone—with dosing 24 h and 2 h before surgery followed by continued dosing and short- and longer-term observations. This is a pretreatment-containing perioperative regimen, not a validated rescue regimen initiated exclusively after myocardial infarction. No dose recommendation or cross-species conversion is supplied.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Methods 2.11-2.12; Results 3.6; Fig. 8A
 
 ### What mouse cardiac-function result was reported?
 
 At four weeks, Results reported EF of 21.82% in MI and 33.76% in MI+idebenone, with Fig. 8 reporting n=5; histological/fibrosis readouts also improved qualitatively. The percentages are EF values themselves, not relative percentage improvements. Mouse cardiac-function and histological observations do not establish human survival benefit or clinical utility.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.6; Fig. 8B-F
 
 ### Do myocardial molecular changes establish human clinical efficacy?
 
 Myocardial oxidative, iron-handling and autophagy-associated readouts changed with intervention, including ROS/MDA/Fe2+, GPX4/FTH1/FPN1, LC3/p62 and tissue observations. Readouts from different timepoints and materials cannot be treated as one continuous causal chain in a patient. Ambiguous fold-change wording is not recalculated into new effect sizes, and these tissue findings are not human clinical efficacy evidence.
 
-Evidence: KF6
+Evidence: KF6 · [DOI 10.1016/j.ejphar.2023.175569](https://doi.org/10.1016/j.ejphar.2023.175569) · Source locator: Author-deposited full text: Results 3.7-3.8; Figs. 9-10
 
 ## Concepts & Entities
 

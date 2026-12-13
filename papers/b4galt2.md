@@ -116,7 +116,7 @@ Context: TCGA discovery and six GEO retrospective reapplications; selecting mode
 | Algorithm selection | Stepcox (both) + SuperPC; mean C-index across evaluated cohorts |
 | Feature discovery | 31 survival-associated PTM-related genes |
 
-Source locator: PMC11865799: Methods Multi-source data integration (s2-1), Identification and evaluation of a PTMLS (s2-2); Results PTMLS development (s3-2) and Clinical validation (s3-3); Figures 3–4. Figure 2 interpretation must use correction DOI 10.1136/jitc-2024-010787corr1.
+[DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Multi-source data integration (s2-1), Identification and evaluation of a PTMLS (s2-2); Results PTMLS development (s3-2) and Clinical validation (s3-3); Figures 3–4. Figure 2 interpretation must use correction DOI 10.1136/jitc-2024-010787corr1.
 
 <a id="kf2"></a>
 ### KF2: Lower PTMLS scores were associated with immune-signature and retrospectively observed treatment-response patterns.
@@ -129,7 +129,7 @@ Context: Computational immune deconvolution and heterogeneous treatment cohorts 
 | Immune-score trend | Lower PTMLS generally showed higher estimated lymphocyte and immune-score signatures |
 | Clinical boundary | Retrospective association across heterogeneous regimens and cancers |
 
-Source locator: PMC11865799: Results PTMLS: a novel prognostic and immunotherapy response predictor (s3-2); PTMLS as a determinant of tumor immune landscape (s3-6); Figures 3I–T, 5A–F; supplemental Figure S1.
+[DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Results PTMLS: a novel prognostic and immunotherapy response predictor (s3-2); PTMLS as a determinant of tumor immune landscape (s3-6); Figures 3I–T, 5A–F; supplemental Figure S1.
 
 <a id="kf3"></a>
 ### KF3: B4GALT2 expression correlated with the PTMLS and unfavorable retrospective prognostic patterns.
@@ -142,7 +142,7 @@ Context: Correlation and reported Kaplan–Meier analyses are observational, not
 | Reported survival association | HR 1.62, 95% CI 1.36–1.92 in the article-reported analysis |
 | Immune marker association | Inverse associations with CD8A expression |
 
-Source locator: PMC11865799: Results B4GALT2: a key determinant in LUAD progression and immune response (s3-7); Figure 6A–Q.
+[DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Results B4GALT2: a key determinant in LUAD progression and immune response (s3-7); Figure 6A–Q.
 
 <a id="kf4"></a>
 ### KF4: The institutional tissue cohort associated high B4GALT2 expression with an immune-desert CD8 distribution phenotype.
@@ -155,7 +155,7 @@ Context: Archival observational immunohistochemistry measures spatial phenotype 
 | CD8 spatial classes | Desert, Excluded and Inflamed |
 | Reported B4GALT2-high survival comparison | Log-rank p=0.033 |
 
-Source locator: PMC11865799: Methods Construction of an in-house LUAD cohort (s2-9), Multiplexed immunohistochemistry (s2-10); Results B4GALT2 and CD8+ T cell distribution (s3-8); Figure 7A–G.
+[DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Construction of an in-house LUAD cohort (s2-9), Multiplexed immunohistochemistry (s2-10); Results B4GALT2 and CD8+ T cell distribution (s3-8); Figure 7A–G.
 
 <a id="kf5"></a>
 ### KF5: B4GALT2 silencing was associated with reduced LUAD cell growth and increased anti-PD-1 activity in an experimental mouse model.
@@ -168,7 +168,7 @@ Context: Direct perturbation supports a preclinical functional contribution; mou
 | In-vivo system | C57BL/6 mice bearing LLC tumors with anti-PD-1 or isotype treatment |
 | Immune readouts | CD8 effector-marker flow cytometry; CD44/CD69/GZMB |
 
-Source locator: PMC11865799: Methods Cell Culture and Lentiviral Transfection (s2-7), Mouse model for immune response assessment (s2-11); Results B4GALT2 role in immune regulation (s3-9), B4GALT2 inhibition potentiates anti-PD-1 (s3-10); Figures 8C–J and 9A–B.
+[DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Cell Culture and Lentiviral Transfection (s2-7), Mouse model for immune response assessment (s2-11); Results B4GALT2 role in immune regulation (s3-9), B4GALT2 inhibition potentiates anti-PD-1 (s3-10); Figures 8C–J and 9A–B.
 
 ## Study Design & Model Development
 
@@ -308,37 +308,37 @@ Evidence: [KF1](#kf1)
 
 PTMLS is an expression-based post-translational modification learning signature, developed in TCGA-LUAD and evaluated across six GEO survival cohorts using algorithm selection that includes validation-set comparisons.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Multi-source data integration (s2-1), Identification and evaluation of a PTMLS (s2-2); Results PTMLS development (s3-2) and Clinical validation (s3-3); Figures 3–4. Figure 2 interpretation must use correction DOI 10.1136/jitc-2024-010787corr1.
 
 ### Was the prognostic model tested outside the discovery cohort?
 
 The article applied it to six GEO LUAD datasets. These are retrospective datasets and not evidence that clinical decisions based on the score improve outcomes.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Multi-source data integration (s2-1), Identification and evaluation of a PTMLS (s2-2); Results PTMLS development (s3-2) and Clinical validation (s3-3); Figures 3–4. Figure 2 interpretation must use correction DOI 10.1136/jitc-2024-010787corr1.
 
 ### Which tumor immune phenotype is linked with high B4GALT2 in patient tissue?
 
 In a 171-case institutional LUAD tissue series, higher B4GALT2 expression was associated with CD8-low/desert-like patterns and less favorable survival, without causal assignment.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Construction of an in-house LUAD cohort (s2-9), Multiplexed immunohistochemistry (s2-10); Results B4GALT2 and CD8+ T cell distribution (s3-8); Figure 7A–G.
 
 ### What does the B4GALT2 knockdown experiment add?
 
 It adds culture-based and mouse-tumor perturbation evidence, including increased CD8 effector readouts with anti-PD-1 combination in mice. This does not establish human treatment efficacy.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Cell Culture and Lentiviral Transfection (s2-7), Mouse model for immune response assessment (s2-11); Results B4GALT2 role in immune regulation (s3-9), B4GALT2 inhibition potentiates anti-PD-1 (s3-10); Figures 8C–J and 9A–B.
 
 ### Was Figure 2 corrected after publication?
 
 Yes. The original differential-gene heatmap was corrected in an official June 2025 notice (DOI 10.1136/jitc-2024-010787corr1). Use the corrected figure for specific PTM-gene claims.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Multi-source data integration (s2-1), Identification and evaluation of a PTMLS (s2-2); Results PTMLS development (s3-2) and Clinical validation (s3-3); Figures 3–4. Figure 2 interpretation must use correction DOI 10.1136/jitc-2024-010787corr1.
 
 ### Is the mouse inoculation cell count unambiguous?
 
 No. Methods reports 2×10^5 cells while the Figure 8H caption reports 1×10^6 cells; the evidence summary does not choose between these conflicting numbers.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1136/jitc-2024-010787](https://doi.org/10.1136/jitc-2024-010787) · Source locator: PMC11865799: Methods Cell Culture and Lentiviral Transfection (s2-7), Mouse model for immune response assessment (s2-11); Results B4GALT2 role in immune regulation (s3-9), B4GALT2 inhibition potentiates anti-PD-1 (s3-10); Figures 8C–J and 9A–B.
 
 ## Concepts & Entities
 
