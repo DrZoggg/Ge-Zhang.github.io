@@ -14,6 +14,14 @@ This is a selective guide to three publications in this research program, chosen
 
 These studies address complementary molecular layers rather than one jointly validated test. The protein study includes an independent plasma ELISA comparison and separate cardiac transcriptomic evaluation. The RNA studies evaluate vesicle-associated expression patterns with small external qRT-PCR comparisons. The specimen, assay and evaluation unit determine which claim each article can support.
 
+## Which DCM findings describe circulating RNA, and which test a delivery vehicle?
+
+Circulating circRNA. A plasma exosome study comparing patients with DCM and heart failure against controls reported a final set of 49 differentially expressed circRNAs (Table 1 and Figure 2B). [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf3) · [Original Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/#jcmm70258-tbl-0001)
+
+Circulating miRNA. A separate report identified 92 differentially expressed miRNAs in its final plasma exosome analysis (Table 1 and Figure 3A). The discovery set included miR-185-5p. The external qRT-PCR panel tested ten other miRNAs (Results 3.10 and Figure 6A). [10.1111/jcmm.17789](https://doi.org/10.1111/jcmm.17789): [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-17789.html#kf3), [KF5](https://drgezhang.com/papers/doi-10-1111-jcmm-17789.html#kf5), [KF6](https://drgezhang.com/papers/doi-10-1111-jcmm-17789.html#kf6) · [Original Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC10339102/#jcmm17789-tbl-0001) · [Original Figure 6A](https://pmc.ncbi.nlm.nih.gov/articles/PMC10339102/#jcmm17789-fig-0006)
+
+Related mouse experiment. A study of a miR-185-5p inhibitor used liposomes as carriers. Peptide-targeted liposomes (Lipo-HT) produced a stronger cardiac fluorescence signal than non-targeted liposomes (Lipo-V) in mice (Figure 2A). The signal tracks the labelled preparation. It cannot establish therapeutic exosome delivery in patients. [10.2147/ijn.s522157](https://doi.org/10.2147/ijn.s522157): [KF1](https://drgezhang.com/papers/doi-10-2147-ijn-s522157.html#kf1), [KF2](https://drgezhang.com/papers/doi-10-2147-ijn-s522157.html#kf2) · [Original Figure 2A](https://pmc.ncbi.nlm.nih.gov/articles/PMC12315914/#f0002)
+
 ## Three selected studies
 
 ### Targeted plasma proteins
