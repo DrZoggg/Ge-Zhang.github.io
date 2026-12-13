@@ -350,8 +350,12 @@ Only supply reviewed records from the trusted review step. A checksum detects
 drift, it cannot establish scientific support or authenticate who reviewed a
 claim. Do not derive the approved records from the export under test. The check
 restores missing numeric markers, the references heading and missing rows in
-this Markdown format. It rejects conflicting text and references. Offsets and
-retention cover the returned Markdown. A downstream renderer needs its own
+this Markdown format. The same text with an unmarked References heading and
+one terminal LF or CRLF is accepted. Statistical asterisks in extracts are
+escaped for Markdown. The checker accepts their exact literal plain-text
+counterparts and rejects missing asterisks, changed values and conflicting
+references. Claim text remains literal. Offsets and retention cover the
+returned Markdown, including escape characters. A downstream renderer needs its own
 visible-output check. Keep outside studies with their own sources in the
 caller's bibliography. This adapter handles the selected local corpus only.
 

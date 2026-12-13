@@ -86,6 +86,39 @@ async function test() {
   assert.equal(repaired.markdown,final.markdown);
   assert((await w.pandoc({...input,exported:missing})).includes(reviewed[0].text+' [@'+p.work_id+']'));
   assert.deepEqual(repaired.repairs.map(r=>r.missing),['inline','heading','reference']);
+  const plain = final.markdown.replace('## References', 'References');
+  for (const eol of ['\n','\r\n']) {
+    for (const [text, lost] of [[plain,[]], [plain.replace(' [1]', ''),['inline']],
+      [missing,['inline','heading','reference']], [final.markdown,[]]]) {
+      const exported = text.replace(/\n/g, eol) + eol;
+      const checked = await w.deliver({...input,exported});
+      assert.equal(checked.markdown, final.markdown);
+      assert.deepEqual(checked.repairs.map(r=>r.missing), lost);
+      assert.equal(await w.pandoc({...input,exported}), await w.pandoc(input));
+    }
+  }
+  const multiple = extract.markdown.replace('## References','References');
+  const truncated = multiple.split('\n\n').slice(0,-1).join('\n\n') + '\n';
+  const fixed = await w.deliver({ids,exported:truncated});
+  assert.equal(fixed.markdown, extract.markdown);
+  assert.deepEqual(fixed.repairs,[{missing:'reference',number:2}]);
+  for (const bad of [plain.replace('0.788','0.978'), plain.replace('[1]', '[2]'),
+    plain.replace(citation.DOI,'10.9999/other'), plain + '\n\n[2] Other',
+    plain.replace('References','References for review'), plain + ' ', plain + '\n']) {
+    await assert.rejects(w.deliver({...input,exported:bad+'\r\n'}));
+    await assert.rejects(w.pandoc({...input,exported:bad+'\r\n'}));
+  }
+  const stars = {ids:['doi-10-1186-s12931-024-02978-w--qa-3']};
+  const marked = await w.deliver(stars);
+  const starClaim = marked.claims[0];
+  assert(starClaim.text.includes('(**)'));
+  const escaped = marked.markdown.slice(starClaim.start,starClaim.marker_start-1);
+  assert(escaped.includes('(\\*\\*)') && escaped.includes('\\*\\* P < 0.01'));
+  const starDraft = await w.pandoc(stars);
+  assert(starDraft.includes('(\\*\\*)') && starDraft.includes('\\*\\* P \\< 0.01'));
+  const rendered = marked.markdown.replace(/\\\*/g, '*');
+  assert.equal((await w.deliver({...stars,exported:rendered})).markdown,marked.markdown);
+  await assert.rejects(w.deliver({...stars,exported:rendered.replace('(**)','()')}));
   const rows = extract.markdown.split('\n\n');
   rows.splice(2,1);
   assert.equal((await w.deliver({ids,exported:rows.join('\n\n')})).markdown,extract.markdown);
