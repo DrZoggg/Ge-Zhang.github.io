@@ -89,7 +89,7 @@ Context: The opening paragraph contrasts the previously reported human outcome w
 | --- | --- |
 | Argument | Preserve the public translational record |
 
-Source locator: Print p. 38, right column, Letter paragraph 1
+[DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 38, right column, Letter paragraph 1
 
 <a id="kf2"></a>
 ### KF2: Treat a current public record as consequential when an individual outcome may be the available human evidence.
@@ -100,7 +100,7 @@ Context: The authors explain why families, clinicians, ethics committees and oth
 | --- | --- |
 | Argument | Single-patient evidence visibility |
 
-Source locator: Print p. 38, right column, paragraph 2, continuing at p. 39, left column
+[DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 38, right column, paragraph 2, continuing at p. 39, left column
 
 <a id="kf3"></a>
 ### KF3: Distinguish safety reporting to oversight bodies from the publicly accessible account of translation.
@@ -111,7 +111,7 @@ Context: Safety reports, registries and journal articles serve different purpose
 | --- | --- |
 | Argument | Different reporting channels and schedules |
 
-Source locator: Print p. 39, left column, Letter paragraph 3
+[DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 39, left column, Letter paragraph 3
 
 <a id="kf4"></a>
 ### KF4: Coordinate protocol disclosure, serious-outcome reporting, cross-links and dated publication updates.
@@ -122,7 +122,7 @@ Context: The authors propose disclosure of directly related human protocols befo
 | --- | --- |
 | Argument | Proposed public reporting practices |
 
-Source locator: Print p. 39, left column, Letter paragraph 4; reference 3 provides the cited registration-standard context
+[DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 39, left column, Letter paragraph 4; reference 3 provides the cited registration-standard context
 
 <a id="kf5"></a>
 ### KF5: Use public notices to preserve the human experience without assigning blame or settling causality.
@@ -133,7 +133,7 @@ Context: The concluding paragraph sets an explicit boundary: the reporting propo
 | --- | --- |
 | Boundary | Reporting is distinct from causal attribution |
 
-Source locator: Print p. 39, left column, Letter paragraph 5, immediately before the author line
+[DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 39, left column, Letter paragraph 5, immediately before the author line
 
 ## Article Scope & Approach
 
@@ -262,31 +262,31 @@ Evidence: [KF5](#kf5)
 
 The authors describe a gap between a previously reported human outcome and the registry or preclinical publication, and argue that directly related human protocols and major outcomes should remain visible in current public records. The case is contextual evidence from other sources, not a new study in this Letter.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 38, right column, Letter paragraph 1
 
 ### Why can an outdated registry matter in single-patient research?
 
 An individual outcome may be the available human evidence. The Letter argues that families, clinicians, ethics committees and other researchers can rely on the public entry when judging continued testing and emerging risks.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 38, right column, paragraph 2, continuing at p. 39, left column
 
 ### Does reporting to regulators ensure that the public record is updated?
 
 The Letter distinguishes safety reports, trial registries and journal articles because their purposes and update schedules differ. Clinical information reaching an oversight body can still be absent from the public account of translation.
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 39, left column, Letter paragraph 3
 
 ### Which changes do the authors propose for registries and preclinical papers?
 
 They propose disclosure and updating of directly related human protocols before preclinical manuscript acceptance, reporting of treatment-emergent deaths and life-threatening events separately from causal assessment, links between preclinical papers and trial records, and dated notices for major later human outcomes.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 39, left column, Letter paragraph 4; reference 3 provides the cited registration-standard context
 
 ### Does this Letter establish treatment causality or assign responsibility?
 
 No. Its conclusion explicitly separates documenting subsequent human experience from assigning blame or settling causality. Its proposals concern reporting and governance, with no new clinical experiment or quantified treatment effect.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1126/science.aek9583](https://doi.org/10.1126/science.aek9583) · Source locator: Print p. 39, left column, Letter paragraph 5, immediately before the author line
 
 ## Concepts & Entities
 

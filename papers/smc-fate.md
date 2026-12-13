@@ -134,7 +134,7 @@ Context: Single-cell profiling of diseased right-coronary-artery segments from f
 | SMCs analyzed | 5,419 |
 | SMC clusters | 9 |
 
-Source locator: Results: The landscapes of human atherosclerotic plaques revealed by scRNA-seq analysis, Fig. 2A; Results: SMC lineages' phenotypic and functional heterogeneity, Fig. 3A-E
+[DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: The landscapes of human atherosclerotic plaques revealed by scRNA-seq analysis, Fig. 2A; Results: SMC lineages' phenotypic and functional heterogeneity, Fig. 3A-E
 
 <a id="kf2"></a>
 ### KF2: Pseudotime analysis organized plaque SMCs into a structured differentiation trajectory with distinct early, intermediate, and terminal state distributions.
@@ -150,7 +150,7 @@ Context: Monocle2 reconstruction of SMC state relationships
 | terminal-state enrichment | SMC1, SMC8 and SMC9 |
 | phenotypic trend | contractile-like features declined; fibroblast-like markers increased through the middle-to-late trajectory before decreasing at the terminal end |
 
-Source locator: Results: Trajectory reconstruction revealed SMC cell fate decisions, Fig. 4A-C
+[DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: Trajectory reconstruction revealed SMC cell fate decisions, Fig. 4A-C
 
 <a id="kf3"></a>
 ### KF3: SMC state-associated genes were distilled into the SMC cell fate decision signature (SCFDS).
@@ -165,7 +165,7 @@ Context: Integration of trajectory-ordering genes, state-associated genes, varia
 | upregulated SCFDS programs | extracellular matrix, inflammatory response and TGF-beta-related processes |
 | downregulated SCFDS programs | vasculature development and AGE-RAGE-related processes |
 
-Source locator: Results: Trajectory reconstruction revealed SMC cell fate decisions, Fig. 4D-H; Additional file 3: Table S1; Additional file 4: Table S2
+[DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: Trajectory reconstruction revealed SMC cell fate decisions, Fig. 4D-H; Additional file 3: Table S1; Additional file 4: Table S2
 
 <a id="kf4"></a>
 ### KF4: SCFDS-based analysis separated atherosclerosis into three molecular subtypes with distinct biology and different coronary stenosis patterns.
@@ -180,7 +180,7 @@ Context: Consensus molecular subtyping in the discovery bulk transcriptomic coho
 | C3 | stromal-rich type |
 | coronary stenosis association | C2 showed greater stenosis severity and C3 lower severity; p<0.05 in the discovery analysis |
 
-Source locator: Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5A-I; coronary stenosis comparison in Fig. 5E
+[DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5A-I; coronary stenosis comparison in Fig. 5E
 
 <a id="kf5"></a>
 ### KF5: The three-subtype expression taxonomy was reproduced across five independent retrospective external transcriptomic cohorts using nearest-template prediction.
@@ -194,7 +194,7 @@ Context: Cross-cohort evaluation of subtype-specific expression templates
 | datasets shown in Fig. 6 | GSE20681, GSE21545, GSE59867, GSE62646 and GSE90074 |
 | validation type | retrospective expression-template reproducibility across distinct platforms |
 
-Source locator: Results: Performance of SCFDS subtypes verified by nearest template prediction, Fig. 6B-C
+[DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: Performance of SCFDS subtypes verified by nearest template prediction, Fig. 6B-C
 
 <a id="kf6"></a>
 ### KF6: The three SCFDS subtypes were associated with distinct molecular and plaque-microenvironment programs.
@@ -207,7 +207,7 @@ Context: Pathway enrichment and inferred cell-landscape analyses
 | C2 programs | stronger immune and inflammatory activation with a more complex inflammatory lesion environment |
 | C3 programs | stromal/ECM metabolism, greater fibrous content and a relatively immune-suppressed microenvironment |
 
-Source locator: Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5G-I; Results: Assessment of multi-dimensional potential biological implications, Fig. 7A-G
+[DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5G-I; Results: Assessment of multi-dimensional potential biological implications, Fig. 7A-G
 
 ## Study Design & Analytical Framework
 
@@ -379,49 +379,49 @@ Evidence: [KF6](#kf6)
 
 The study retained 11,756 post-QC plaque cells from four donors. Among 5,419 SMCs analyzed in depth, nine transcriptionally distinct SMC clusters were identified, with differences in contractile, inflammatory, matrix-associated and other state-related programs.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: The landscapes of human atherosclerotic plaques revealed by scRNA-seq analysis, Fig. 2A; Results: SMC lineages' phenotypic and functional heterogeneity, Fig. 3A-E
 
 ### How were SMC fate transitions reconstructed in this study?
 
 Monocle2 pseudotime analysis organized plaque SMCs into five computational differentiation states. SMC4 and SMC6 were enriched near the beginning of the trajectory, SMC2, SMC5 and SMC7 in intermediate high-plasticity states, and SMC1, SMC8 and SMC9 in terminal states.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: Trajectory reconstruction revealed SMC cell fate decisions, Fig. 4A-C
 
 ### What is the SMC cell fate decision signature (SCFDS)?
 
 SCFDS was derived after identifying 1,072 SMC cell-fate leader genes and grouping them into eight temporal Mfuzz modules. Progressively upregulated and downregulated modules, identified as Cluster 2 and Cluster 6, were used to represent SMC cell-fate-associated transcriptional programs.
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: Trajectory reconstruction revealed SMC cell fate decisions, Fig. 4D-H; Additional file 3: Table S1; Additional file 4: Table S2
 
 ### Can SMC fate-associated signatures define molecular subtypes of atherosclerosis?
 
 In the retrospective discovery analysis, SCFDS supported three molecular subtypes: C1 DNA-damage repair type, C2 immune-activated type and C3 stromal-rich type. These subtypes showed distinct pathway and coronary stenosis patterns.
 
-Evidence: KF4, KF6
+Evidence: KF4, KF6 · [DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: KF4 — Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5A-I; coronary stenosis comparison in Fig. 5E · KF6 — Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5G-I; Results: Assessment of multi-dimensional potential biological implications, Fig. 7A-G
 
 ### Which SCFDS subtype was associated with more severe coronary stenosis?
 
 C2, the immune-activated subtype, showed greater coronary stenosis severity in the discovery analysis, whereas C3 showed lower severity. This was an association and does not establish that the subtype causes the difference in stenosis.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5A-I; coronary stenosis comparison in Fig. 5E
 
 ### What biological programs distinguish C1, C2 and C3?
 
 C1 was enriched for DNA-repair, replication and oxidative-phosphorylation programs; C2 for immune and inflammatory activation; and C3 for stromal, extracellular-matrix and fibrous programs with a relatively immune-suppressed microenvironment.
 
-Evidence: KF6
+Evidence: KF6 · [DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: The molecular subtyping of atherosclerosis based on cell fate decision signature, Fig. 5G-I; Results: Assessment of multi-dimensional potential biological implications, Fig. 7A-G
 
 ### Were the SCFDS subtypes externally validated?
 
 Their expression-template structure was evaluated by nearest-template prediction across five independent retrospective transcriptomic cohorts from different platforms. This supports cross-cohort reproducibility but is not prospective clinical validation.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Results: Performance of SCFDS subtypes verified by nearest template prediction, Fig. 6B-C
 
 ### Has SCFDS been prospectively validated for clinical decision-making or treatment selection?
 
 No. The study was retrospective and primarily computational. The authors explicitly called for additional experimental validation and prospective multicenter studies before clinical relevance or treatment-guided utility can be established.
 
-Source locator: Discussion, final paragraph (Par42). See also Par38 on future use in treatment decisions. ([PMC Par42](https://pmc.ncbi.nlm.nih.gov/articles/PMC9724432/#Par42) · [PMC Par38](https://pmc.ncbi.nlm.nih.gov/articles/PMC9724432/#Par38))
+[DOI 10.1186/s12967-022-03795-9](https://doi.org/10.1186/s12967-022-03795-9) · Source locator: Discussion, final paragraph (Par42). See also Par38 on future use in treatment decisions. ([PMC Par42](https://pmc.ncbi.nlm.nih.gov/articles/PMC9724432/#Par42) · [PMC Par38](https://pmc.ncbi.nlm.nih.gov/articles/PMC9724432/#Par38))
 
 ## Concepts & Entities
 

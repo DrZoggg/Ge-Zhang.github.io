@@ -138,7 +138,7 @@ Context: Human findings are associative, not evidence that manipulating KIF13B c
 | Human carotid tissue | Early n=6 and advanced n=6 lesions showed lower KIF13B protein in advanced plaques, with macrophage co-localization. |
 | Mouse progression | Ldlr-deficient mice, n=6 per group, showed lower plaque KIF13B after 20 versus 12 weeks of Western diet. |
 
-Source locator: Results: The expression of KIF13B is negatively correlated with the progression of atherosclerosis in patients and mice; Figure 1 and Supplementary Figure S1.
+[DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: The expression of KIF13B is negatively correlated with the progression of atherosclerosis in patients and mice; Figure 1 and Supplementary Figure S1.
 
 <a id="kf2"></a>
 ### KF2: Global Kif13b loss worsened experimental atherosclerosis in Ldlr-deficient mice, but circulating lipids also increased in that model.
@@ -151,7 +151,7 @@ Context: The global Ldlr-deficient comparison does not isolate a lipid-independe
 | Plaque phenotype | Necrotic-core area rose up to approximately twofold, CD68-positive macrophage infiltration more than threefold, and apoptotic-cell accumulation increased. |
 | Apoe background | Worsened plaques were also reported in the Apoe-deficient background without the same circulating-lipid change. |
 
-Source locator: Results: Deletion of Kif13b in Ldlr−/− mice exacerbates atherosclerosis; Figure 2 and Supplementary Figure S2.
+[DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: Deletion of Kif13b in Ldlr−/− mice exacerbates atherosclerosis; Figure 2 and Supplementary Figure S2.
 
 <a id="kf3"></a>
 ### KF3: Single-cell and macrophage analyses implicated altered macrophage states with lower Kif13b during experimental atherosclerosis.
@@ -164,7 +164,7 @@ Context: The study-generated aortic single-cell comparison pooled five mice into
 | Study-generated single-cell | Five aortas were pooled per genotype into one library, yielding 14 clusters and eight cell types; Cd80-positive, Il1b-positive, Spp1-positive and Cd206-positive macrophage states were emphasized, with Kif13b loss associated with fewer Cd206-positive and more Il1b-positive and Spp1-positive states. |
 | Independent observations | GSE215103 Apoe-deficient macrophage reanalysis and ox-LDL-treated BMDM and THP-1 experiments also showed lower KIF13B. |
 
-Source locator: Results: Kif13b deficiency primarily affects macrophage dynamics in mouse atherosclerosis; Figure 3.
+[DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: Kif13b deficiency primarily affects macrophage dynamics in mouse atherosclerosis; Figure 3.
 
 <a id="kf4"></a>
 ### KF4: Myeloid conditional deletion and Kif13b-deficient bone-marrow transfer worsened plaque phenotypes without corresponding plasma-lipid changes in their mouse models.
@@ -176,7 +176,7 @@ Context: These results support a lipid-independent myeloid or hematopoietic cont
 | Lyz2-Cre model | Kif13b-floxed controls n=9 versus Lyz2-Cre;Kif13b-floxed mice n=6 after AAV8-PCSK9 and 12 weeks of Western diet; lesions, necrotic core, macrophages and apoptotic cells increased without material total-cholesterol, triglyceride or lipoprotein differences. |
 | Bone-marrow transfer | Ldlr-deficient recipients of control versus Kif13b-deficient donor marrow, n=6 per group after 12 weeks of Western diet, showed worse plaque outcomes without plasma-lipid change. |
 
-Source locator: Results: Myeloid-specific deletion of Kif13b aggravates atherosclerosis in a lipid-independent manner; Figure 4 and Supplementary Figures S3–S4.
+[DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: Myeloid-specific deletion of Kif13b aggravates atherosclerosis in a lipid-independent manner; Figure 4 and Supplementary Figures S3–S4.
 
 <a id="kf5"></a>
 ### KF5: Kif13b-deficient macrophages had impaired efferocytosis and reduced MERTK protein; restoring MERTK in deficient BMDMs improved efferocytosis.
@@ -189,7 +189,7 @@ Context: The genetic rescue was a macrophage cell experiment, not a demonstrated
 | Functional phenotype | BMDM efferocytosis assays n=5 per group and MERTK immunofluorescence n=10 per group implicated lower MERTK among evaluated efferocytosis proteins; in vivo conditional and marrow-transfer models also had impaired efferocytosis. |
 | MERTK restoration | MERTK restoration in Kif13b-deficient BMDMs improved efferocytosis; western blot n=3 per group and efferocytosis rescue n=10 per group. |
 
-Source locator: Results: Loss of Kif13b inhibits MERTK-mediated macrophage efferocytosis; Figure 5.
+[DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: Loss of Kif13b inhibits MERTK-mediated macrophage efferocytosis; Figure 5.
 
 <a id="kf6"></a>
 ### KF6: The KIF13B–ITCH–CBL–MERTK data support post-translational MERTK regulation, while the exact proposed ITCH-mediated CBL degradation step remains incompletely demonstrated.
@@ -203,7 +203,7 @@ Context: CBL is the endogenous gene/protein investigated; CBLB is distinct. Unch
 | ITCH interaction and rescue | KIF13B and ITCH co-immunoprecipitated, ITCH fell with KIF13B loss, and ITCH overexpression in deficient BMDMs reversed higher CBL and lower MERTK; direct proof of each proposed ITCH-to-CBL degradation step is incomplete. |
 | Human association | Advanced human plaque tissues n=6 per group showed lower KIF13B, ITCH and MERTK and higher CBL; this is associative. |
 
-Source locator: Results: KIF13B decreases CBL-mediated ubiquitination of MERTK by interacting with itch in macrophages; Figure 6.
+[DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: KIF13B decreases CBL-mediated ubiquitination of MERTK by interacting with itch in macrophages; Figure 6.
 
 <a id="kf7"></a>
 ### KF7: NX-1607 improved MERTK and efferocytosis phenotypes in macrophages and reduced atherosclerotic phenotypes in mice; its target identity does not unambiguously validate endogenous CBL.
@@ -216,7 +216,7 @@ Context: The article calls NX-1607 a CBL inhibitor, while external authoritative
 | Mouse schedule and outcome | Ldlr-deficient and Kif13b-deficient Ldlr-deficient mice received 20 weeks total Western diet, with NX-1607 5 mg/kg/day only in the final 16 weeks, n=6 per group; plaque burden, necrotic core, macrophage and apoptotic-cell accumulation declined, and MERTK/efferocytosis increased without reported lipid change. |
 | Safety and clinical boundary | ALT and AST showed no reported liver-toxicity signal in these mouse measurements, but white blood cells and lymphocytes declined; NCT05107674 is a Phase I advanced-malignancy trial, not an atherosclerosis trial. |
 
-Source locator: Results: The CBL inhibitor NX-1607 effectively ameliorates atherosclerosis by enhancing macrophage efferocytosis; Figure 7 and Supplementary Figures S6–S7.
+[DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: The CBL inhibitor NX-1607 effectively ameliorates atherosclerosis by enhancing macrophage efferocytosis; Figure 7 and Supplementary Figures S6–S7.
 
 ## Study Design & Analytical Framework
 
@@ -408,49 +408,49 @@ These studies provide complementary cell-type-specific experimental evidence for
 
 KIF13B was lower in 40 atherosclerotic versus 40 non-atherosclerotic arterial-wall samples in GSE40231 and in advanced versus early carotid lesions (n=6 tissue samples per group). These are tissue associations; no human KIF13B intervention or causal human effect was tested.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: The expression of KIF13B is negatively correlated with the progression of atherosclerosis in patients and mice; Figure 1 and Supplementary Figure S1.
 
 ### Did Kif13b loss worsen mouse plaques independently of circulating lipids?
 
 Global Kif13b deletion in the Ldlr-deficient model worsened plaques and increased total cholesterol and triglycerides, so that comparison is lipid-confounded. Lyz2-Cre myeloid deletion and Kif13b-deficient donor-marrow transfer worsened lesion, necrotic-core, macrophage and apoptotic-cell outcomes without corresponding plasma-lipid changes in their tested mouse models. These approaches are not macrophage-exclusive.
 
-Evidence: KF2, KF4
+Evidence: KF2, KF4 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: KF2 — Results: Deletion of Kif13b in Ldlr−/− mice exacerbates atherosclerosis; Figure 2 and Supplementary Figure S2. · KF4 — Results: Myeloid-specific deletion of Kif13b aggravates atherosclerosis in a lipid-independent manner; Figure 4 and Supplementary Figures S3–S4.
 
 ### What do the single-cell experiments show, and how many independent libraries were there?
 
 Public datasets and the study-generated aortic comparison implicated macrophage state changes with lower Kif13b. The generated experiment pooled five mice into one library per genotype, not five independent libraries. Its Results describe 20 weeks of Western diet while Figure 3E describes 12 weeks of high-fat diet, so this page does not resolve the duration. Figure 3 uses one GSE155513 library per 8-week and 26-week time point.
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: Kif13b deficiency primarily affects macrophage dynamics in mouse atherosclerosis; Figure 3.
 
 ### Is MERTK involved in the efferocytosis phenotype, and was it rescued in vivo?
 
 Kif13b-deficient BMDMs had lower MERTK protein and impaired efferocytosis. Restoring MERTK in deficient BMDMs improved efferocytosis, supporting functional involvement in cells. This was not a demonstrated in vivo MERTK-restoration therapy or human treatment.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: Loss of Kif13b inhibits MERTK-mediated macrophage efferocytosis; Figure 5.
 
 ### How certain is the proposed KIF13B–ITCH–CBL–MERTK mechanism?
 
 Unchanged Mertk mRNA, faster MERTK protein loss, proteasome-sensitive degradation, increased MERTK ubiquitination, KIF13B–ITCH interaction and ITCH overexpression rescue support a post-translational model. The precise proposed ITCH-mediated CBL ubiquitination/degradation step was not fully demonstrated; alternative routes including CBL self-ubiquitination remain possible.
 
-Evidence: KF6
+Evidence: KF6 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: KIF13B decreases CBL-mediated ubiquitination of MERTK by interacting with itch in macrophages; Figure 6.
 
 ### What did NX-1607 do in cells and mice, and what safety findings were reported?
 
 In BMDMs, NX-1607 at 50 nM increased MERTK and 50–100 nM improved efferocytosis. In mice, 5 mg/kg/day was given only for the final 16 weeks of a 20-week Western-diet protocol, reducing plaque-related outcomes without reported lipid change. ALT/AST showed no reported liver-toxicity signal, but white blood cells and lymphocytes declined. This is preclinical intervention, not reversal after 20 completed weeks of established disease.
 
-Evidence: KF7
+Evidence: KF7 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: The CBL inhibitor NX-1607 effectively ameliorates atherosclerosis by enhancing macrophage efferocytosis; Figure 7 and Supplementary Figures S6–S7.
 
 ### Has NX-1607 shown clinical benefit for atherosclerosis?
 
 No human atherosclerosis treatment efficacy was tested. NCT05107674 is a Phase I advanced-malignancy study, not an atherosclerosis trial; its existence does not establish clinical vascular benefit.
 
-Evidence: KF7
+Evidence: KF7 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: Results: The CBL inhibitor NX-1607 effectively ameliorates atherosclerosis by enhancing macrophage efferocytosis; Figure 7 and Supplementary Figures S6–S7.
 
 ### Does NX-1607 prove the endogenous CBL mechanism?
 
 No. The article describes NX-1607 as a CBL inhibitor, whereas external authoritative drug-development sources identify it as a CBL-B/CBLB inhibitor. CBL and CBLB are distinct genes. The observed preclinical rescue cannot by itself unambiguously assign the drug effect to the endogenous CBL mechanism proposed in this paper.
 
-Evidence: KF6, KF7
+Evidence: KF6, KF7 · [DOI 10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) · Source locator: KF6 — Results: KIF13B decreases CBL-mediated ubiquitination of MERTK by interacting with itch in macrophages; Figure 6. · KF7 — Results: The CBL inhibitor NX-1607 effectively ameliorates atherosclerosis by enhancing macrophage efferocytosis; Figure 7 and Supplementary Figures S6–S7.
 
 ## Concepts & Entities
 

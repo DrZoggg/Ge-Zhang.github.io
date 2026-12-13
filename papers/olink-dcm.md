@@ -114,7 +114,7 @@ Context: Olink Cardiovascular III profiling in the 38-participant discovery coho
 | focused DEP significance | P<0.001 in Results; remained significant after FDR correction |
 | Fig. 1D display threshold | absolute logFC >0.5 and p<0.05 |
 
-Source locator: Results 3.2: Identification of Cardiovascular-Related Biomarkers Using Olink; Fig. 1A-D; Fig. 2; Table S1
+[DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Results 3.2: Identification of Cardiovascular-Related Biomarkers Using Olink; Fig. 1A-D; Fig. 2; Table S1
 
 <a id="kf2"></a>
 ### KF2: Five candidate plasma markers were prioritized from the differential-protein set for focused validation.
@@ -127,7 +127,7 @@ Context: Candidate prioritization after Olink differential-abundance and bioinfo
 | Methods selection description | DEPs with at least 1.3-fold change and pivotal roles in KEGG pathways |
 | Results selection description | selected based on the highest fold changes and bioinformatics analysis |
 
-Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6: ELISA Validation of Differentially Expressed Proteins in DCM-HF Plasma
+[DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6: ELISA Validation of Differentially Expressed Proteins in DCM-HF Plasma
 
 <a id="kf3"></a>
 ### KF3: The five prioritized plasma markers showed directionally consistent replication with ELISA in an independent local cohort.
@@ -143,7 +143,7 @@ Context: Independent plasma ELISA cohort using a second assay
 | direction | all five higher in DCM-HF |
 | reported group-comparison significance | P<0.001 |
 
-Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6; Fig. 4A-E; [Table S5](https://doi.org/10.1021/acs.jproteome.4c00522.s005) ([Original supplement (BioStudies)](https://www.ebi.ac.uk/biostudies/files/S-EPMC11385702/pr4c00522_si_005.xlsx))
+[DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6; Fig. 4A-E; [Table S5](https://doi.org/10.1021/acs.jproteome.4c00522.s005) ([Original supplement (BioStudies)](https://www.ebi.ac.uk/biostudies/files/S-EPMC11385702/pr4c00522_si_005.xlsx))
 
 <a id="kf4"></a>
 ### KF4: The corresponding five-gene expression panel showed diagnostic discrimination across three external human cardiac transcriptomic datasets.
@@ -158,7 +158,7 @@ Context: Cross-dataset ROC evaluation of cardiac gene-expression markers rather 
 | external modality | human cardiac transcriptomics |
 | interpretation boundary | diagnostic discrimination in existing datasets, not prospective incident-DCM prediction |
 
-Source locator: Methods 2.7-2.8; Results 3.6; Fig. 5A-C
+[DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7-2.8; Results 3.6; Fig. 5A-C
 
 <a id="kf5"></a>
 ### KF5: The differential-protein profile was associated with clinical measures of heart-failure severity and systemic physiology.
@@ -171,7 +171,7 @@ Context: Correlation analysis between DCM-HF-associated plasma proteins and clin
 | reported negative associations | included albumin, eGFR and LVEF |
 | correlation-screening threshold | r = 0.3 and p<0.05 |
 
-Source locator: Results 3.5: Relationship between Differentially Expressed Proteins and DCM-HF; Table 2; Tables S2-S4; Fig. S3
+[DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Results 3.5: Relationship between Differentially Expressed Proteins and DCM-HF; Table 2; Tables S2-S4; Fig. S3
 
 <a id="kf6"></a>
 ### KF6: Functional-enrichment and protein-interaction analyses placed the DCM-HF-associated protein set within inflammatory, remodeling, adhesion, fibrinolytic, and related biological programs.
@@ -186,7 +186,7 @@ Context: Computational biological interpretation of the 13-protein differential-
 | interconnected candidates | included SPP1, PLAUR, F11R, CHI3L1, CCL15, CCL2 and CDH5 |
 | evidence scope | computational association and hypothesis generation, not mechanistic confirmation |
 
-Source locator: Results 3.3: GO Enrichment Analysis of Target Genes of DCM-HF DEPs; Results 3.4: Protein-Protein Interaction Network Analysis of DEPs in DCM-HF; Fig. 3A-E; Fig. S2
+[DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Results 3.3: GO Enrichment Analysis of Target Genes of DCM-HF DEPs; Results 3.4: Protein-Protein Interaction Network Analysis of DEPs in DCM-HF; Fig. 3A-E; Fig. S2
 
 ## Study Design & Analytical Framework
 
@@ -355,49 +355,49 @@ Evidence: [KF6](#kf6)
 
 The article reports 103 local participants: 50 DCM-HF patients and 53 healthy controls. Thirty-eight participants formed the Olink discovery cohort, and a separate 65 participants formed the ELISA validation cohort.
 
-Evidence: KF1, KF3
+Evidence: KF1, KF3 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: KF1 — Results 3.2: Identification of Cardiovascular-Related Biomarkers Using Olink; Fig. 1A-D; Fig. 2; Table S1 · KF3 — Methods 2.7: ELISA Validation in Plasma; Results 3.6; Fig. 4A-E; [Table S5](https://doi.org/10.1021/acs.jproteome.4c00522.s005) ([Original supplement (BioStudies)](https://www.ebi.ac.uk/biostudies/files/S-EPMC11385702/pr4c00522_si_005.xlsx))
 
 ### How many proteins were profiled with Olink in DCM-HF?
 
 The Olink Cardiovascular III panel measured 92 targeted cardiovascular-related plasma proteins in 20 DCM-HF patients and 18 healthy controls.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Results 3.2: Identification of Cardiovascular-Related Biomarkers Using Olink; Fig. 1A-D; Fig. 2; Table S1
 
 ### Which plasma proteins were prioritized for validation?
 
 SPP1, IGFBP7, F11R, CHI3L1 and PLAUR were prioritized from the differential-protein analysis for focused validation.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6: ELISA Validation of Differentially Expressed Proteins in DCM-HF Plasma
 
 ### Were the five Olink biomarkers replicated with another plasma assay?
 
 Yes. In an independent cohort of 30 DCM-HF patients and 35 healthy controls, ELISA showed higher plasma levels of SPP1, IGFBP7, F11R, CHI3L1 and PLAUR, with P<0.001 for the reported group comparisons.
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7: ELISA Validation in Plasma; Results 3.6; Fig. 4A-E; [Table S5](https://doi.org/10.1021/acs.jproteome.4c00522.s005) ([Original supplement (BioStudies)](https://www.ebi.ac.uk/biostudies/files/S-EPMC11385702/pr4c00522_si_005.xlsx))
 
 ### Were the five plasma proteins independently validated in external proteomic cohorts?
 
 No. The external GEO evidence came from human cardiac gene-expression datasets. It supports the corresponding five-gene transcriptomic signal rather than independent plasma-protein replication.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7-2.8; Results 3.6; Fig. 5A-C
 
 ### What diagnostic discrimination did the five-marker gene panel show in external datasets?
 
 The combined five-gene AUCs were 0.959 in GSE116250, 0.773 in GSE141910 and 0.803 in GSE165303.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7-2.8; Results 3.6; Fig. 5A-C
 
 ### Does this study show that these proteins predict future DCM-HF?
 
 No. The study evaluated cross-sectional or case-control discrimination and external transcriptomic classification. It did not test incident DCM-HF prediction in a prospective longitudinal cohort.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: Methods 2.7-2.8; Results 3.6; Fig. 5A-C
 
 ### Are SPP1, IGFBP7, F11R, CHI3L1 or PLAUR validated therapeutic targets for DCM-HF?
 
 No. The study used association, enrichment and network analyses and did not experimentally test target inhibition, target activation, or biomarker-guided treatment. Therapeutic implications remain hypothesis-generating.
 
-Evidence: KF5, KF6
+Evidence: KF5, KF6 · [DOI 10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522) · Source locator: KF5 — Results 3.5: Relationship between Differentially Expressed Proteins and DCM-HF; Table 2; Tables S2-S4; Fig. S3 · KF6 — Results 3.3: GO Enrichment Analysis of Target Genes of DCM-HF DEPs; Results 3.4: Protein-Protein Interaction Network Analysis of DEPs in DCM-HF; Fig. 3A-E; Fig. S2
 
 ## Concepts & Entities
 

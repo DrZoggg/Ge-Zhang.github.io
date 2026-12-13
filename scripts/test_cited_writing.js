@@ -1,0 +1,104 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {loadLocal, fetchDataset, loadCitation, MAX_BYTES} = require('./author_evidence_client.cjs');
+const {createWriter, binding} = require('./cited_writing.cjs');
+
+async function test() {
+  const snapshot = loadLocal();
+  const w = createWriter(snapshot);
+  const id = 'aihflevel--qa-4', other = 'doi-10-2147-cia-s493841#KF3';
+  const p = w.client.fetch(id);
+  const q = w.client.search('mortality');
+  assert(!p.then && !q.then && !p.citation);
+  const a = await w.attachCitation(p);
+  const {citation, citation_source, ...rest} = a;
+  assert.deepEqual(rest,p);
+  assert.equal(citation.DOI,p.publication.doi);
+  assert.equal(citation_source.mode,'local_snapshot');
+  const empty = await w.deliver({ids:[]});
+  assert.equal(empty.markdown,'');
+  assert.equal(empty.retention,null);
+  await assert.rejects(w.deliver({ids:[],exported:'## References\n\n[1] ' + citation.URL}));
+  await assert.rejects(w.attachCitation({...p,work_id:'other'}));
+  await assert.rejects(w.attachCitation(w.client.fetch('icd-cart')));
+  await assert.rejects(w.attachCitation(w.client.fetch('doi-10-2139-ssrn-5292589')));
+  const ids = [id,other,'aihflevel#KF4'];
+  const extract = await w.deliver({ids});
+  assert.equal(extract.bibliography.length,2);
+  assert.deepEqual(extract.claims.map(c => c.reference),[1,2,1]);
+  assert(extract.markdown.startsWith(p.question + ' ' + p.answer));
+  for (const c of extract.claims) {
+    assert.equal(extract.markdown.slice(c.start,c.marker_start-1),c.text);
+    assert.equal(extract.markdown.slice(c.marker_start,c.marker_start+3),'['+c.reference+']');
+  }
+  const {source, packets} = await w.prepare([id]);
+  function review(text) {
+    const item = {id,text,doi:citation.DOI,primary_url:p.links.pmc_url,locator:'Figures 2e and 6d'};
+    return {...item,binding:binding(source.claims[0],packets[0],item)};
+  }
+  const reviewed = [review('The external one-year AUC was 0.788.')];
+  const input = {ids:[id],reviewed};
+  const final = await w.deliver(input);
+  assert.equal(final.claims[0].reviewed_at_source,p.links.pmc_url);
+  assert.equal(final.claims[0].read_from,p.links.answer_url);
+  const missing = final.markdown.split('\n\n')[0].replace(' [1]','');
+  const repaired = await w.deliver({...input,exported:missing});
+  assert.equal(repaired.markdown,final.markdown);
+  assert.deepEqual(repaired.repairs.map(r=>r.missing),['inline','heading','reference']);
+  const rows = extract.markdown.split('\n\n');
+  rows.splice(2,1);
+  assert.equal((await w.deliver({ids,exported:rows.join('\n\n')})).markdown,extract.markdown);
+  for (const bad of [final.markdown.replace('0.788','0.988'),final.markdown.replace('[1]','[2]'),
+    final.markdown.replace(citation.DOI,'10.9999/other'),final.markdown + '\n\n[2] Other']) {
+    await assert.rejects(w.deliver({...input,exported:bad}));
+  }
+  for (const change of [{text:'The treatment prevented death.'},{id:other},{primary_url:'https://example.org/'},
+    {doi:'10.9999/other'},{locator:'Other'},{binding:'arbitrary'}]) {
+    await assert.rejects(w.deliver({...input,reviewed:[{...reviewed[0],...change}]}));
+  }
+  for (const s of ['<!-- hidden','Claim [1, 2]','Claim\n# Heading']) {
+    await assert.rejects(w.deliver({ids:[id],reviewed:[review(s)]}));
+  }
+  const calls = [];
+  function response(url, value) {
+    const r = new Response(JSON.stringify(value),{headers:{'content-type':'application/json'}});
+    Object.defineProperty(r,'url',{value:url});
+    return r;
+  }
+  const online = {...snapshot,retrieval:{...snapshot.retrieval,mode:'public_https'}};
+  const live = createWriter(online,{live:true,fetchImpl:async(url,options)=>{
+    assert.equal(options.redirect,'error');
+    calls.push(url);
+    return response(url,citation);
+  }});
+  live.client.search('mortality');
+  live.client.fetch(other.split('#')[0]);
+  assert.equal(calls.length,0);
+  const ready = await live.deliver({ids:[id,'aihflevel#KF4']});
+  assert.deepEqual(calls,[p.links.citation_csl_json_url]);
+  ready.packets[0].citation.title='changed';
+  assert.deepEqual((await live.attachCitation(live.client.fetch(id))).citation,citation);
+  for (const change of [{DOI:'10.9999/other'},{type:'manuscript'},{id:'another'},
+    {title:'Different'},{author:[]},{issued:{'date-parts':[[2011]]}},{PMID:'0'}]) {
+    const broken=createWriter(online,{live:true,fetchImpl:async url=>response(url,{...citation,...change})});
+    await assert.rejects(broken.deliver({ids:[id]}),/mismatch/);
+  }
+  await assert.rejects(fetchDataset('citations/aihflevel.csl.json'),/fixed/);
+  await assert.rejects(loadCitation('../aihflevel',p.links.citation_csl_json_url,online,true),/Invalid/);
+  await assert.rejects(loadCitation('aihflevel','https://example.org/',online,true),/Unexpected/);
+  for (const fetchImpl of [async()=>response('https://example.org/',citation),
+    async url=>response(url,'x'.repeat(MAX_BYTES)), async()=>{throw Error('offline');}]) {
+    await assert.rejects(createWriter(online,{live:true,fetchImpl}).deliver({ids:[id]}));
+  }
+  // No real network or hit counters. Check every applicable *local* CSL once.
+  const eligible = snapshot.questions.works.filter(work=>work.evidence_status==='reviewed_v2');
+  for (const work of eligible) {
+    const c = await w.attachCitation(w.client.fetch(work.id));
+    assert.equal(c.citation.id,work.id);
+    assert.equal(c.citation.type,'article-journal');
+  }
+  console.log('Verified ' + eligible.length + ' local CSL identities, selected-only loading, snapshot integrity, omission repair and negative cases');
+}
+const previous = globalThis.fetch;
+globalThis.fetch=()=>{throw Error('Unexpected network access');};
+test().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{globalThis.fetch=previous;});

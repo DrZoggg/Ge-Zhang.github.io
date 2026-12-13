@@ -110,7 +110,7 @@ Context: APVS generation and model selection across nine classical machine-learn
 | learner evaluation | 10-fold cross-validation with 100 repetitions |
 | feature selection | RF-RFE with 10-fold, 10-repeated cross-validation |
 
-Source locator: Results: Machine learning-based integrative program generates APVS; Fig. 2A-E; Methods: APVS generated from an integrative program
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Machine learning-based integrative program generates APVS; Fig. 2A-E; Methods: APVS generated from an integrative program
 
 <a id="kf2"></a>
 ### KF2: The APVS classifier showed strong discrimination across independent datasets spanning clinical and pathological atherosclerotic states.
@@ -127,7 +127,7 @@ Context: Independent external validation of STEMI/CCS, plaque-stage, plaque-rupt
 | GSE60993 STEMI vs healthy AUC | 0.916 |
 | GSE141512 STEMI vs healthy AUC | 1.000 |
 
-Source locator: Results: Robust performance of APVS-based classifier; Fig. S2B and Fig. 3A-B
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Robust performance of APVS-based classifier; Fig. S2B and Fig. 3A-B
 
 <a id="kf3"></a>
 ### KF3: Higher APVSLevel was associated with worse cardiovascular prognosis and greater coronary atherosclerotic severity.
@@ -141,7 +141,7 @@ Context: Clinical interpretability analyses across MACE and coronary stenosis da
 | APVSLevel vs coronary stenosis degree | p<0.001 |
 | APVSLevel vs Duke CAD Index | p<0.01 |
 
-Source locator: Results: The clinical interpretability underlying APVSLevel; Fig. 4A-D and Fig. 4J
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: The clinical interpretability underlying APVSLevel; Fig. 4A-D and Fig. 4J
 
 <a id="kf4"></a>
 ### KF4: APVSLevel reproduced plaque-vulnerability differences at single-cell resolution.
@@ -155,7 +155,7 @@ Context: Two single-cell RNA-sequencing cohorts comparing atherosclerotic core w
 | GSE184073 cells | 2,237 |
 | vulnerable STEMI vs stable CCS plaque APVSLevel | higher in vulnerable STEMI plaques; p<0.0001 |
 
-Source locator: Results: Single-cell resolution interpretation of the biological significance of APVSLevel; Fig. 7A-B and Fig. S13A
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Single-cell resolution interpretation of the biological significance of APVSLevel; Fig. 7A-B and Fig. S13A
 
 <a id="kf5"></a>
 ### KF5: High plaque vulnerability was linked to inflammatory macrophage states and loss of plaque-stabilizing fibrotic macrophage phenotypes.
@@ -168,7 +168,7 @@ Context: Single-cell macrophage-state analysis in vulnerable STEMI versus stable
 | C1Q+ fibrotic macrophages | lower APVSLevel in STEMI plaques |
 | APVSLevel-high atherosclerotic core | more monocyte/macrophage and endothelial cells; fewer myofibroblast and SMC populations |
 
-Source locator: Results: Single-cell resolution interpretation; Fig. 7C-E and Fig. S14
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Single-cell resolution interpretation; Fig. 7C-E and Fig. S14
 
 <a id="kf6"></a>
 ### KF6: APVSLevel-high plaques showed a more inflammatory, procoagulant, and matrix-destabilizing molecular state, whereas APVSLevel-low plaques were relatively stromal-rich and fibrotic.
@@ -182,7 +182,7 @@ Context: Bulk and single-cell pathway-level biological interpretation
 | APVSLevel-low phenotype | stromal-rich, fibroblast migration, fibrous content, relative immune suppression |
 | single-cell high-vulnerability programs | coagulation, hypoxia, TNF signaling, heme metabolism, oxidative stress, senescence, DNA damage |
 
-Source locator: Results: The biological implications underlying APVSLevel; Fig. 5, Fig. S6-S8, Fig. 7E, and Fig. S14D-E
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: The biological implications underlying APVSLevel; Fig. 5, Fig. S6-S8, Fig. 7E, and Fig. S14D-E
 
 <a id="kf7"></a>
 ### KF7: Plaque vulnerability was accompanied by remodeling of macrophage-myofibroblast communication networks.
@@ -196,7 +196,7 @@ Context: CellChat and NicheNet analyses of APVSLevel-high versus APVSLevel-low a
 | Mono/Mac-directed ligand-target axes | IL34/CTSK; IL6/SOCS3; AGT/SPP1; APOE/SPP1 |
 | myofibroblast-directed ligand-target axes | CXCL2/CDKN1A; ADM/CCL2; NRG1/FOS; ITGB2/CCL2 |
 
-Source locator: Results: Intercellular crosstalk within the atherosclerotic core was remodeled by APVS; Fig. 7F-K and Fig. S15-S16
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Intercellular crosstalk within the atherosclerotic core was remodeled by APVS; Fig. 7F-K and Fig. S15-S16
 
 ## Study Design & Model Development
 
@@ -379,49 +379,49 @@ Evidence: [KF7](#kf7)
 
 APVS is a 14-gene atherosclerotic plaque vulnerability signature derived from 96 dysregulated co-expression pattern genes using an integrative nine-learner machine-learning framework.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Machine learning-based integrative program generates APVS; Fig. 2A-E; Methods: APVS generated from an integrative program
 
 ### Can APVS distinguish STEMI from chronic coronary syndrome?
 
 Yes. The APVS classifier achieved AUCs of 0.985 in GSE59867 and 0.997 in GSE62646 for STEMI versus chronic coronary syndrome classification.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Robust performance of APVS-based classifier; Fig. S2B and Fig. 3A-B
 
 ### Can APVS distinguish ruptured from stable atherosclerotic plaques?
 
 Yes. In GSE41571, the APVS classifier achieved an AUC of 0.972 for ruptured versus stable plaque classification.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Robust performance of APVS-based classifier; Fig. S2B and Fig. 3A-B
 
 ### Can APVS distinguish advanced from early atherosclerotic plaques?
 
 Yes. In GSE28829, the APVS classifier achieved an AUC of 0.952 for advanced versus early-stage plaque classification.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: Robust performance of APVS-based classifier; Fig. S2B and Fig. 3A-B
 
 ### What is APVSLevel?
 
 APVSLevel is a continuous molecular quantification system derived from the APVS expression profile and principal-coordinate information to represent atherosclerosis severity and plaque vulnerability.
 
-Evidence: KF3, KF4
+Evidence: KF3, KF4 · [DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: KF3 — Results: The clinical interpretability underlying APVSLevel; Fig. 4A-D and Fig. 4J · KF4 — Results: Single-cell resolution interpretation of the biological significance of APVSLevel; Fig. 7A-B and Fig. S13A
 
 ### Is APVSLevel associated with cardiovascular outcomes and disease severity?
 
 Yes. Higher APVSLevel was associated with increased MACE risk (HR 3.819, p<0.01), greater coronary stenosis (p<0.001), and a higher Duke Coronary Artery Disease Index (p<0.01).
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Results: The clinical interpretability underlying APVSLevel; Fig. 4A-D and Fig. 4J
 
 ### What single-cell states are associated with high atherosclerotic plaque vulnerability?
 
 Higher APVSLevel was associated with vulnerable plaque microenvironments enriched in inflammatory monocyte/macrophage programs, including CXCL3+/IL1B+ macrophage states, while C1Q+ fibrotic plaque-stabilizing macrophage phenotypes showed lower APVSLevel in STEMI plaques.
 
-Evidence: KF4, KF5
+Evidence: KF4, KF5 · [DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: KF4 — Results: Single-cell resolution interpretation of the biological significance of APVSLevel; Fig. 7A-B and Fig. S13A · KF5 — Results: Single-cell resolution interpretation; Fig. 7C-E and Fig. S14
 
 ### Is APVS or APVSLevel ready to replace clinical plaque assessment?
 
 No. The evidence is primarily retrospective and transcriptomics-based. Prospective multicenter validation, direct comparison with established clinical biomarkers, and additional experimental validation are required before clinical translation.
 
-Source locator: Limitations of the study (p0195), on prospective cohorts, comparison with biomarkers and experimental follow-up. ([PMC p0195](https://pmc.ncbi.nlm.nih.gov/articles/PMC10470306/#p0195))
+[DOI 10.1016/j.isci.2023.107587](https://doi.org/10.1016/j.isci.2023.107587) · Source locator: Limitations of the study (p0195), on prospective cohorts, comparison with biomarkers and experimental follow-up. ([PMC p0195](https://pmc.ncbi.nlm.nih.gov/articles/PMC10470306/#p0195))
 
 ## Concepts & Entities
 

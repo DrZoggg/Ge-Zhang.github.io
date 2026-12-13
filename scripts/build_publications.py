@@ -1355,6 +1355,42 @@ def snapshot_term(label, value):
     return html.escape(label) + boundary
 
 
+def render_v2_source(item, doi, findings=None, *, markdown=False):
+    """Keep the article identity and reviewed locators inside each extractable block."""
+    is_finding = findings is None
+    refs = item.get("evidence_refs", [])
+    url = doi_url(doi)
+    source = (
+        f"[DOI {doi}]({url})" if markdown
+        else f'<a href="{html.escape(url, quote=True)}">DOI {html.escape(doi)}</a>'
+    )
+    if refs:
+        ids = ", ".join(refs)
+        evidence = "Evidence: " + ids if markdown else "<strong>Evidence:</strong> " + html.escape(ids)
+        source = evidence + " · " + source
+
+    direct = item.get("source_locator")
+    mapped = [(ref, findings[ref]["source_locator"]) for ref in refs]
+    include_direct = direct and all(direct != locator for _, locator in mapped)
+    locations = []
+    for ref, locator in mapped:
+        label = ref + " — " if len(refs) > 1 or include_direct else ""
+        locations.append(label + research_guides.supporting_locator(
+            locator, doi, markdown=markdown, file_fallback=True
+        ))
+    if include_direct:
+        locations.insert(0, research_guides.supporting_locator(
+            direct, doi, markdown=markdown, file_fallback=is_finding
+        ))
+    if locations:
+        heading = "Source locator: " if markdown else "<strong>Source locator:</strong> "
+        source += " · " + heading + " · ".join(locations)
+    if markdown:
+        return source
+    style = "refs" if refs else "source"
+    return f'<p class="paper-geo-v2__{style}">{source}</p>'
+
+
 def render_deep_v2_html(content, related_papers, *, early_summary=False, pmc_url="", trial_registry_context=None):
     study = content["study_profile"]
     profile_type = study["profile_type"]
@@ -1382,9 +1418,8 @@ def render_deep_v2_html(content, related_papers, *, early_summary=False, pmc_url
         + html.escape(finding["context"])
         + "</p>"
         + render_v2_evidence_html(finding)
-        + '<p class="paper-geo-v2__source"><strong>Source locator:</strong> '
-        + research_guides.supporting_locator(finding["source_locator"], content["doi"], file_fallback=True)
-        + "</p></article>"
+        + render_v2_source(finding, content["doi"])
+        + "</article>"
         for finding in content["key_findings"]
     )
     cohort_rows = "".join(
@@ -1465,26 +1500,14 @@ def render_deep_v2_html(content, related_papers, *, early_summary=False, pmc_url
     limitations = "".join(
         f"<li>{html.escape(item)}</li>" for item in content["limitations"]
     )
+    findings_by_id = {finding["id"]: finding for finding in content["key_findings"]}
     qa = "".join(
         f'<article class="paper-geo-v2__qa" id="qa-{position}"><h3>'
         + html.escape(item["question"])
         + "</h3><p>"
         + html.escape(item["answer"])
         + "</p>"
-        + (
-            '<p class="paper-geo-v2__refs"><strong>Evidence:</strong> '
-            + html.escape(", ".join(item["evidence_refs"]))
-            + "</p>"
-            if item.get("evidence_refs")
-            else ""
-        )
-        + (
-            '<p class="paper-geo-v2__source"><strong>Source locator:</strong> '
-            + research_guides.supporting_locator(item["source_locator"], content["doi"])
-            + "</p>"
-            if "source_locator" in item
-            else ""
-        )
+        + render_v2_source(item, content["doi"], findings_by_id)
         + "</article>"
         for position, item in enumerate(content["qa"], 1)
     )
@@ -1733,7 +1756,7 @@ def render_deep_v2_markdown(content, related_papers, *, pmc_url="", trial_regist
                     for item in finding["evidence"]
                 ],
                 "",
-                "Source locator: " + research_guides.supporting_locator(finding['source_locator'], content['doi'], markdown=True, file_fallback=True),
+                render_v2_source(finding, content["doi"], markdown=True),
                 "",
             ]
         )
@@ -1843,13 +1866,10 @@ def render_deep_v2_markdown(content, related_papers, *, pmc_url="", trial_regist
     if content.get("_research_cluster"):
         parts.extend(render_research_cluster_markdown(content["_research_cluster"]))
     parts.extend(["## Q&A", ""])
+    findings_by_id = {finding["id"]: finding for finding in content["key_findings"]}
     for item in content["qa"]:
         parts.extend([f"### {item['question']}", "", item["answer"], ""])
-        if item.get("evidence_refs"):
-            parts.extend(["Evidence: " + ", ".join(item["evidence_refs"]), ""])
-        if "source_locator" in item:
-            locator = research_guides.supporting_locator(item["source_locator"], content["doi"], markdown=True)
-            parts.extend(["Source locator: " + locator, ""])
+        parts.extend([render_v2_source(item, content["doi"], findings_by_id, markdown=True), ""])
     parts.extend(["## Concepts & Entities", ""])
     for category, values in content["concepts"].items():
         parts.extend([f"### {v2_label(category)}", "", ", ".join(values), ""])

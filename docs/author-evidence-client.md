@@ -293,6 +293,68 @@ the caller's bibliography, check the original publications, and reassess any
 rewritten synthesis against the relevant sections or figures. The check does
 not judge the scientific fit of a claim or establish independent adoption.
 
+### Attach CSL records and check the delivered paragraph
+
+For a writing task with a trusted selection, use the optional Node adapter
+`scripts/cited_writing.cjs`. The existing search and fetch methods remain
+synchronous. Loading a local export and attaching records use no network.
+
+```js
+const {loadLocal} = require('./scripts/author_evidence_client.cjs');
+const {createWriter} = require('./scripts/cited_writing.cjs');
+const writer = createWriter(loadLocal());
+const packet = writer.client.fetch(selectedId);
+const ready = await writer.attachCitation(packet);
+const draft = await writer.deliver({ids});
+const checked = await writer.deliver({ids, exported: renderedMarkdown});
+```
+
+The caller supplies an answer or work ID for fetch and answer or finding IDs
+for delivery. Use the verified `ready.citation` in an existing CSL processor.
+`deliver` loads the same records automatically and returns Markdown, evidence
+packets, the original extract, CSL-backed bibliography, repairs and claim
+positions in UTF-16 code units. Use the returned Markdown after checking.
+An empty selection has no references. Local files come from the same snapshot
+root. For explicit network access use `createWriter(await loadLive(), {live:true})`.
+Only selected journal works load CSL, once per DOI per writer. A mismatch in
+source identity, version or type stops delivery. Issue year can differ from
+online-first year.
+
+The CLI accepts the same JSON selection on stdin. Include `exported` to check
+a previously rendered paragraph with the original, independently held selection.
+
+```sh
+node scripts/cited_writing.cjs < selection.json > checked.json
+```
+
+By default delivery preserves the reviewed answer with its question or the
+finding with its context. For original prose, first use `writer.prepare(ids)`.
+Review each statement against its actual source, including the figures and
+limitations needed for that statement. Keep a plain-text record for each
+selected claim, with `id`, normalized `doi`, `text`, `primary_url` (the
+corresponding answer, finding, PMC or publisher URL) and `locator`. The
+author export remains a separate route even when the primary source was read.
+After that review, bind the exact records and keep them in the calling workflow.
+
+```js
+const {binding} = require('./scripts/cited_writing.cjs');
+const {source, packets} = await writer.prepare(ids);
+const reviewed = approved.map((item, i) => ({
+  ...item, binding: binding(source.claims[i], packets[i], item)
+}));
+const delivery = await writer.deliver({ids, reviewed});
+const verified = await writer.deliver({ids, reviewed, exported: renderedMarkdown});
+```
+
+Only supply reviewed records from the trusted review step. A checksum detects
+drift, it cannot establish scientific support or authenticate who reviewed a
+claim. Do not derive the approved records from the export under test. The check
+restores missing numeric markers, the references heading and missing rows in
+this Markdown format. It rejects conflicting text and references. Offsets and
+retention cover the returned Markdown. A downstream renderer needs its own
+visible-output check. Keep outside studies with their own sources in the
+caller's bibliography. This adapter handles the selected local corpus only.
+
 ### PubMed discovery for question-led writing
 
 Choose the API sort explicitly: question relevance and a newest-literature scan

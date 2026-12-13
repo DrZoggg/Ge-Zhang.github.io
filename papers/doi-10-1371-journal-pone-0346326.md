@@ -102,7 +102,7 @@ Context: Retrospective FAERS and WHO-VigiAccess pharmacovigilance, with database
 | Evidence unit | Spontaneously submitted suspected-event reports, not the number of exposed patients |
 | Methods | ROR, PRR, BCPNN and MGPS disproportionality methods; MedDRA version 26.0 PT/SOC standardization |
 
-Source locator: Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2.
+[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2.
 
 <a id="kf2"></a>
 ### KF2: The published analyses identify five shared organ-system reporting-signal categories.
@@ -117,7 +117,7 @@ Context: Source-specific SOC summaries in FAERS and VigiAccess.
 | Cardiac disorders | FAERS: 1,655 entries, ROR 3.31 (95% CI 3.15-3.48); VigiAccess: 1,102 entries, ROR 2.84 (95% CI 2.67-3.02) |
 | Comparison scope | Agreement in published reporting categories; overlap between databases and unresolved comparison-cell construction preclude treating this as independent clinical-risk validation |
 
-Source locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption.
+[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption.
 
 <a id="kf3"></a>
 ### KF3: The most frequent reported terms differ from the terms with the largest printed disproportionality estimates.
@@ -131,7 +131,7 @@ Context: PT-level descriptive and signal-strength tables, used to distinguish fr
 | Small-count high-ROR example | FAERS paradoxical pressor response: n=3, printed ROR 775.96 (95% CI 216.46-2781.64) |
 | Interpretation | A large reporting ratio can accompany very few reports and a wide interval; it is not an incidence estimate or a ranking of event severity |
 
-Source locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
+[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
 
 <a id="kf4"></a>
 ### KF4: The 2,209 reports with usable onset information had a median reported onset time of 62 days.
@@ -146,7 +146,7 @@ Context: Descriptive time-to-onset analysis of the FAERS reports with usable dat
 | After 360 days | 450 reports: 20.37% of the usable-onset subset, or 8.04% of all 5,596 FAERS reports |
 | Figure interpretation | Figure 6 plots cumulative percent of reported onset times; it does not supply an exposed-population cumulative-incidence denominator |
 
-Source locator: Results: Analysis of the onset time of aliskiren AEs; Figures 5-6 and Figure 6 caption; S3 Table, TABLE 1 onset-time rows and TABLE 6.
+[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Analysis of the onset time of aliskiren AEs; Figures 5-6 and Figure 6 caption; S3 Table, TABLE 1 onset-time rows and TABLE 6.
 
 <a id="kf5"></a>
 ### KF5: Demographic descriptions are strongly affected by missing age information.
@@ -161,7 +161,7 @@ Context: Report-characteristic tables, with recorded demographics distinguished 
 | Female reports | FAERS: 2,701 (48.27%); VigiAccess: 2,792 (50.32%) |
 | Interpretation | These are characteristics of submitted reports; differential exposure, missingness and reporting behavior are not measured by these proportions |
 
-Source locator: Results: Descriptive analysis of AE report characteristics; Table 1 Sex/Age rows and Table 2 Sex/Age rows; S3 Table, TABLE 1.
+[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Descriptive analysis of AE report characteristics; Table 1 Sex/Age rows and Table 2 Sex/Age rows; S3 Table, TABLE 1.
 
 ## Study Design & Analytical Framework
 
@@ -290,49 +290,49 @@ Evidence: [KF4](#kf4), [KF5](#kf5)
 
 The main descriptive totals are 5,596 FAERS and 5,549 VigiAccess aliskiren-associated spontaneous reports. They are not exposed-patient denominators and should not be pooled as an independent patient cohort. A report can contribute more than one event term or outcome category.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2.
 
 ### How were the reports standardized and signals identified?
 
 The article describes FAERS primary-suspect selection, latest-record deduplication by CASEID/FDA_DT and MedDRA 26.0 PT/SOC standardization. It uses ROR, PRR, BCPNN and MGPS. Main text thresholds include a lower 95% ROR limit above 1, PRR at least 2 with chi-square at least 4, IC025 above 0 and EBGM above 2. S3 additionally specifies at least 3 reports and EBGM05 above 2, so the point-estimate versus lower-bound criterion remains source-specific.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2.
 
 ### Which organ-system reporting patterns were shared?
 
 The published tables identify investigations, cardiac, renal/urinary, vascular and metabolism/nutrition disorders as the shared signal categories. For example, the printed renal/urinary RORs are 3.30 (95%CI 3.12-3.50) in FAERS and 3.27 (95%CI 3.06-3.50) in VigiAccess. These are reporting associations, with the comparison-cell and denominator issues retained in provenance.
 
-Evidence: KF2
+Evidence: KF2 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption.
 
 ### Why should frequency and reporting-ratio rankings be read separately?
 
 Blood pressure increased is frequent in both tables, with 395 FAERS and 465 VigiAccess entries. In contrast, the FAERS paradoxical pressor response estimate is based on 3 reports but has a printed ROR of 775.96 and a wide 95% CI 216.46-2781.64. High disproportionality is not the same as common occurrence or greater clinical severity.
 
-Evidence: KF3
+Evidence: KF3 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
 
 ### What does the reported 62-day onset median mean?
 
 It describes 2,209 reports with usable onset dates, with IQR 7-282 days. The 861 reports within 30 days are 38.98% of that subset but 15.39% of all 5,596 FAERS reports. Figure 6 plots cumulative percent of reported onset times; there is no exposed-user cohort or at-risk follow-up denominator for a cumulative-incidence interpretation.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Analysis of the onset time of aliskiren AEs; Figures 5-6 and Figure 6 caption; S3 Table, TABLE 1 onset-time rows and TABLE 6.
 
 ### Can the demographic tables identify higher-risk age or sex groups?
 
 They describe the demographics of submitted reports. Age is missing or unknown in 49.32% of FAERS and 46.17% of VigiAccess reports. Without age/sex-specific exposure denominators and control of reporting differences, the older-age and female reporting counts cannot establish which aliskiren users have higher clinical risk.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Descriptive analysis of AE report characteristics; Table 1 Sex/Age rows and Table 2 Sex/Age rows; S3 Table, TABLE 1.
 
 ### Which source discrepancies matter for reproducing the analyses?
 
 Methods give FAERS 2004 Q1-2025 Q3, whereas Table 1's caption gives Q4 2023-Q4 2024 and S3 contains annual rows 2005-2025. Table 1's Serious count 1,037 is not reconciled with its Hospitalization count 1,735. S4 uses a 17,094 term-count total; for blood pressure increased it stores ROR 13.005587 at M2, while main Table 5 prints 16.73 with the same n 465. These are recorded separately rather than averaged or silently corrected.
 
-Evidence: KF1, KF2, KF3
+Evidence: KF1, KF2, KF3 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: KF1 — Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2. · KF2 — Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. · KF3 — Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
 
 ### How is this study useful for a safety-research discussion?
 
 It is useful for discussing cross-database signal generation, frequency versus disproportionality, report missingness and the need to preserve the unit and denominator of each safety summary. Suspected signals can motivate further clinical or epidemiologic investigation, while this design itself does not establish drug causation or a prescribing recommendation.
 
-Evidence: KF1, KF2, KF3, KF4, KF5
+Evidence: KF1, KF2, KF3, KF4, KF5 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: KF1 — Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2. · KF2 — Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. · KF3 — Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4. · KF4 — Results: Analysis of the onset time of aliskiren AEs; Figures 5-6 and Figure 6 caption; S3 Table, TABLE 1 onset-time rows and TABLE 6. · KF5 — Results: Descriptive analysis of AE report characteristics; Table 1 Sex/Age rows and Table 2 Sex/Age rows; S3 Table, TABLE 1.
 
 ## Concepts & Entities
 

@@ -110,7 +110,7 @@ Context: Comprehensive evaluation of 132 candidate modeling schemes
 | --- | --- |
 | average C-index | 0.821 |
 
-Source locator: Results: Survival assessment system AIHFLevel; Fig. 2b
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Results: Survival assessment system AIHFLevel; Fig. 2b
 
 <a id="kf2"></a>
 ### KF2: AIHFLevel demonstrated strong time-dependent discrimination in the CRCCD Replication cohort.
@@ -124,7 +124,7 @@ Context: Internal validation cohort, n=214
 | 24-month AUC | 0.932 |
 | 30-month AUC | 0.903 |
 
-Source locator: Fig. 2e
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Fig. 2e
 
 <a id="kf3"></a>
 ### KF3: AIHFLevel demonstrated strong time-dependent discrimination in the CRCCD Discovery cohort.
@@ -138,7 +138,7 @@ Context: CRCCD Discovery cohort, n=498
 | 24-month AUC | 0.973 |
 | 30-month AUC | 0.976 |
 
-Source locator: Supplementary Fig. 3c
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Supplementary Fig. 3c
 
 <a id="kf4"></a>
 ### KF4: AIHFLevel retained prognostic discrimination in an independent BIDMC external cohort.
@@ -152,7 +152,7 @@ Context: Independent external validation cohort, n=1,024
 | 3-year AUC | 0.824 |
 | 4-year AUC | 0.846 |
 
-Source locator: Fig. 6d
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Fig. 6d
 
 <a id="kf5"></a>
 ### KF5: Conditional inference survival-tree analysis defined three prognostic states.
@@ -165,7 +165,7 @@ Context: Conditional inference survival-tree analysis
 | intermediate risk | 0.435 < AIHFLevel <= 1.548 |
 | high risk | AIHFLevel > 1.548 |
 
-Source locator: Fig. 4a-c
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Fig. 4a-c
 
 ## Study Design & Model Development
 
@@ -347,49 +347,49 @@ Evidence: [KF5](#kf5)
 
 AIHFLevel is an explainable 12-predictor survival-risk assessment system developed for patients with advanced heart failure and renal dysfunction.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Results: Survival assessment system AIHFLevel; Fig. 2b
 
 ### How many patients were used to develop and validate AIHFLevel?
 
 The study included 1,736 unique patients: 712 in the CRCCD cohort and 1,024 in an independent BIDMC cohort. The CRCCD cohort was divided into a 498-patient Discovery cohort and a 214-patient Replication cohort.
 
-Source locator: Results, Population characteristics overview (Par7). Methods, Validation and Extrapolation (Par100). ([PMC Par7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par7) · [PMC Par100](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par100))
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Results, Population characteristics overview (Par7). Methods, Validation and Extrapolation (Par100). ([PMC Par7](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par7) · [PMC Par100](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par100))
 
 ### Was AIHFLevel externally validated?
 
 Yes. AIHFLevel was independently evaluated in 1,024 patients from BIDMC.
 
-Evidence: KF4
+Evidence: KF4 · [DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Fig. 6d
 
 ### How accurately did AIHFLevel predict all-cause mortality?
 
 In the CRCCD Replication cohort, AUCs at 6, 12, 24 and 30 months were 0.902, 0.932, 0.932 and 0.903. In the independent BIDMC cohort, AUCs at 1, 2, 3 and 4 years were 0.788, 0.816, 0.824 and 0.846.
 
-Evidence: KF2, KF4
+Evidence: KF2, KF4 · [DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: KF2 — Fig. 2e · KF4 — Fig. 6d
 
 ### How was AIHFLevel developed?
 
 Ninety-three EHR variables were initially evaluated, 46 candidate survival features entered the modeling framework, and 132 modeling schemes were compared. The selected strategy combined Surv.gbm and Surv.Xgboost with a Filter & Wrapper Hybrid Method.
 
-Evidence: KF1
+Evidence: KF1 · [DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Results: Survival assessment system AIHFLevel; Fig. 2b
 
 ### Which clinical variables are included in AIHFLevel?
 
 The 12 predictors are age, arrhythmia, coronary artery disease, CKD stage, lymphocyte percentage, MCHC, eGFR, serum creatinine, total bilirubin, cardiac troponin I, left ventricular ejection fraction and stroke volume.
 
-Source locator: Results, Survival assessment system AIHFLevel, predictor list following Fig. 2 (Par10). ([PMC Par10](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par10))
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Results, Survival assessment system AIHFLevel, predictor list following Fig. 2 (Par10). ([PMC Par10](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par10))
 
 ### How does AIHFLevel stratify prognosis?
 
 The conditional inference survival tree defines low risk at AIHFLevel <= 0.435, intermediate risk above 0.435 and up to 1.548, and high risk above 1.548.
 
-Evidence: KF5
+Evidence: KF5 · [DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Fig. 4a-c
 
 ### Does the study show that AIHFLevel-guided treatment improves patient outcomes?
 
 No. The study establishes prognostic performance in retrospective cohorts. Prospective multicenter validation and randomized studies are still required to determine whether AIHFLevel-guided management improves clinical outcomes.
 
-Source locator: Discussion, limitations paragraph (Par30), sentences 2–3. Methods, Study population (Par58). ([PMC Par30](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par30) · [PMC Par58](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par58))
+[DOI 10.1038/s41467-024-50415-9](https://doi.org/10.1038/s41467-024-50415-9) · Source locator: Discussion, limitations paragraph (Par30), sentences 2–3. Methods, Study population (Par58). ([PMC Par30](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par30) · [PMC Par58](https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#Par58))
 
 ## Concepts & Entities
 
