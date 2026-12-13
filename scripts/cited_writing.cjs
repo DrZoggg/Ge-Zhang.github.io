@@ -71,9 +71,51 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
     return {...current, citation:structuredClone(value), citation_source:structuredClone(metadata)};
   }
 
-  async function prepare(ids) {
+  // A bibliography can describe a different signed item under the same DOI.
+  // Only reconcile an already selected reference. Never walk or rank the list.
+  function resolveReference(row) {
+    const ids = row?.identifiers;
+    if (!ids || typeof ids !== 'object' || Array.isArray(ids) ||
+        (row.identifier_issues !== undefined && !equal(row.identifier_issues, [])) ||
+        row.citation_available === false || !Object.keys(ids).length ||
+        ['doi','DOI','pmid','pmcid'].some(k => Object.hasOwn(row,k)) ||
+        Object.entries(ids).some(([k,v]) => !['pmid','pmcid','doi'].includes(k) ||
+          typeof v !== 'string' || !v.trim())) throw Error('Review missing or disputed reference identifiers');
+    let packet;
+    for (const key of ['pmid','pmcid']) {
+      if (!Object.hasOwn(ids,key)) continue;
+      const match = client.fetch(key + ':' + ids[key].trim().toUpperCase());
+      if (packet && packet.work_id !== match.work_id) throw Error('Conflicting reference identifiers');
+      packet = match;
+    }
+    if (Object.hasOwn(ids,'doi')) {
+      const doi = ids.doi.trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\/|^doi:\s*/, '');
+      const matches = loaded.questions.works.filter(w => w.doi && w.doi.toLowerCase() === doi);
+      if (!packet && matches.length === 1) packet = client.fetch(matches[0].id);
+      if (!packet || packet.publication.doi?.toLowerCase() !== doi) throw Error('Unresolved or conflicting reference DOI');
+    }
+    if (!packet || packet.publication.evidence_status !== 'reviewed_v2') throw Error('No reviewed reference match');
+    if (packet.publication.type !== 'Article' && !Object.hasOwn(ids,'pmid')) {
+      throw Error('Verify the signed item using its own PMID');
+    }
+    const titleKey = t => t.normalize('NFC').trim().replace(/\s+/g,' ').replace(/\.$/,'').toLowerCase();
+    if (row.title != null && (typeof row.title !== 'string' ||
+        titleKey(row.title) !== titleKey(packet.publication.title))) throw Error('Review conflicting reference title');
+    return packet;
+  }
+
+  async function prepare(ids, references) {
     const source = client.compose(ids);
     client.verify(ids, source);
+    const claims = source.claims.map(c => ({...c}));
+    if (references !== undefined) {
+      if (!Array.isArray(references) || references.length !== ids.length) throw Error('Expected one reference per selection');
+      for (const [i, claim] of claims.entries()) {
+        const work = resolveReference(references[i]);
+        if (work.work_id !== source.references[claim.reference-1].work_id) throw Error('Reference does not match selected evidence');
+        claim.external_reference = structuredClone(references[i]);
+      }
+    }
     const packets = [];
     for (const claim of source.claims) {
       packets.push(await attachCitation(client.fetch(claim.id.split('#')[0])));
@@ -84,17 +126,17 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
       // publication type (e.g. Letter) even when CSL uses article-journal.
       return {...ref, csl:record, text:formatReference(record, ref.type)};
     });
-    return {source, packets, bibliography};
+    return {source, packets, bibliography, claims};
   }
 
   // No prose supplied -> exact reviewed extracts. Free prose must have passed
   // the caller's separate claim-to-source review, bound to this snapshot.
-  async function deliver({ids, reviewed, exported}) {
-    const {source, packets, bibliography} = await prepare(ids);
+  async function deliver({ids, reviewed, exported, references}) {
+    const {source, packets, bibliography, claims:selected} = await prepare(ids, references);
     if (reviewed !== undefined && (!Array.isArray(reviewed) || reviewed.length !== ids.length)) {
       throw Error('Review selection differs');
     }
-    const claims = source.claims.map((claim, i) => {
+    const claims = selected.map((claim, i) => {
       const p = packets[i];
       const result = {...claim, basis:p.source_kind, work_id:p.work_id};
       if (reviewed === undefined) return result;
@@ -133,7 +175,7 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
       prose:reviewed === undefined ? 'exact_extract' : 'caller_reviewed',
       retained, retention:claims.length ? retained / claims.length : null, natural_discovery_proven:false};
   }
-  return {client, attachCitation, prepare, deliver};
+  return {client, resolveReference, attachCitation, prepare, deliver};
 }
 
 // A change detector, not a signature or an inference of scientific support.
