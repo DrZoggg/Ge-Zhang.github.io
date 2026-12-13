@@ -80,6 +80,24 @@ reference number. Use the returned work ID and a supported finding for writing.
 When a PDF carries its own license notice, its route retains the PDF terms
 separately from those of the article page.
 
+For a biomedical result, pass its exact `primaryId` to `fetch` when it has the
+form `pmid:<number>` or `pmcid:PMC<number>`. The client also recognizes a bare
+`PMC<number>`, the corresponding HTTPS PubMed and PMC article URLs, and the
+numeric NCBI article URLs in OpenAlex's `ids.pmcid` field. It matches strings
+locally. Bare numbers, version suffixes, query parameters and fragments are
+not lookup keys.
+
+```sh
+node scripts/author_evidence_client.cjs fetch pmid:39117613
+node scripts/author_evidence_client.cjs fetch pmcid:PMC11310499 --live
+```
+
+Keep the original result and check the title, author list and any accompanying
+DOI against the returned record. One DOI may cover several signed letters.
+Resolve each letter by its own PMID. If the lookup fails, continue evaluating
+the candidate in the original database. A reading route records a location.
+Check access and read the original before citing a specific finding.
+
 If a search result leads directly to a study-level evidence CSV, pass its URL
 to `fetch` to get the paper's citation, source locators and original reading routes.
 For example, the IJB evidence table resolves to the existing work packet.
