@@ -225,6 +225,30 @@ async function run() {
   const ijbTable=tables.broader_related.find(hit=>hit.record_kind==='resource'
     && hit.source_doi==='10.18063/ijb.740' && hit.parent_url.endsWith('doi-10-18063-ijb-740.html'));
   assert(ijbTable);
+  assert.equal(ijbTable.id, 'doi-10-18063-ijb-740');
+  assert.equal(ijbTable.fetch_context_available, true);
+  assert.equal(ijbTable.doi, null);
+  assert.deepEqual(client.fetch(ijbTable.id),client.fetch(ijbTable.url));
+  // Two questions from Ai2 OpenSciLM (outer whitespace trimmed), CC BY 4.0.
+  // https://huggingface.co/datasets/allenai/openscilm_queries
+  // https://creativecommons.org/licenses/by/4.0/
+  for (const [question, work] of [
+    ['How to find differentially expressed proteins in heart failure','olink-dcm'],
+    ['What are the challenges for car T cells in solid tumors','time-cart'],
+  ]) {
+    const results = client.search(question);
+    const table = [...results.best_matches, ...results.broader_related]
+      .find(hit => hit.url.endsWith('/assets/evidence/' + work + '.csv'));
+    assert(table && table.fetch_context_available);
+    assert.equal(table.record_kind,'resource');
+    assert.equal(table.id,work);
+    assert.equal(table.doi,null);
+    const packet = client.fetch(table.id);
+    assert.equal(packet.publication.doi,table.source_doi);
+    assert.equal(packet.links.canonical_paper_url,table.parent_url);
+    assert.deepEqual(packet,client.fetch(table.url));
+    assert(packet.work_key_findings.length);
+  }
   assert.deepEqual(client.fetch(ijbTable.url),client.fetch('doi-10-18063-ijb-740'));
   const jdiTable=loaded.search.documents.find(doc=>doc.source_doi==='10.1111/jdi.70462'
     && doc.url.endsWith('/assets/evidence/doi-10-1111-jdi-70462.csv'));
@@ -235,6 +259,10 @@ async function run() {
   conflictingTables.documents.find(doc=>doc.url===ijbTable.url).source_doi=jdiTable.source_doi;
   const conflictingClient=createClient(catalog,conflictingTables);
   assert.throws(()=>conflictingClient.fetch(ijbTable.url),/Unknown stable/);
+  const blocked = conflictingClient.search('vascular bioprinting bioinks evidence table csv')
+    .broader_related.find(hit=>hit.url===ijbTable.url);
+  assert(blocked && !blocked.fetch_context_available);
+  assert.equal(blocked.id,null);
   assert.equal(conflictingClient.fetch('doi-10-18063-ijb-740').publication.doi,'10.18063/ijb.740');
   const paraphrase=client.search('What happened after knocking down SYNE1 in CRC cells?');
   assert(paraphrase.broader_related.some(hit=>hit.id==='doi-10-1038-s41698-026-01699-1--qa-6'));

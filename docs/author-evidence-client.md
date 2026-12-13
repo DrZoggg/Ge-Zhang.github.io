@@ -100,6 +100,12 @@ Check access and read the original before citing a specific finding.
 
 If a search result leads directly to a study-level evidence CSV, pass its URL
 to `fetch` to get the paper's citation, source locators and original reading routes.
+For a verified study table, search now reports `fetch_context_available: true`
+and the parent work's stable `id`. Pass either this ID or the table URL to
+`fetch`. The hit stays a `resource` with its own URL. Its `source_doi`
+identifies the parent study, while the table itself has no publication DOI.
+Use the URL to distinguish resources that share a parent paper ID.
+General worksheets and tables with conflicting parents have no paper ID.
 For example, the IJB evidence table resolves to the existing work packet.
 
 ```sh

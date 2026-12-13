@@ -665,14 +665,17 @@ function createClient(questions, searchCorpus, retrieval = {}) {
     const format = hit => {
       const work = workByUrl.get(hit.url.split('#')[0]);
       const qa = qaByUrl.get(hit.url);
-      return {id:qa ? qa.id : work ? work.id : null,
+      // A verified study table can supply the same context as fetch(table.url).
+      // Keep the resource distinct from its parent paper and its publication DOI.
+      const tableWork = hit.result_kind === 'resource' ? workByEvidenceCsv.get(hit.url) : null;
+      return {id:qa ? qa.id : work?.id ?? tableWork?.id ?? null,
         record_kind:qa ? 'reviewed_question' : work ? 'work' : hit.result_kind,
         title:hit.title, doi:hit.doi || null, publication_type:work ? work.type : null,
         evidence_status:work ? work.evidence_status : null, evidence_unit:work ? evidenceUnit(work) : null,
         url:hit.url, matched_section:hit.category, matched_text:hit.text,
         ...(hit.doiMatch ? {doi_match:clone(hit.doiMatch)} : {}),
         limitation:Boolean(hit.limitation), match_group:hit.matchGroup,
-        fetch_context_available:Boolean(work),
+        fetch_context_available:Boolean(work || tableWork),
         ...(hit.result_kind === 'resource' ? {resource_type:hit.resource_type,
           parent_url:hit.parent_url, source_doi:hit.source_doi || null} : {}),
         ...(hit.resultContext?.length ? {result_context:clone(hit.resultContext)} : {}),
