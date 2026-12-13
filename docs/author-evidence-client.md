@@ -355,6 +355,37 @@ retention cover the returned Markdown. A downstream renderer needs its own
 visible-output check. Keep outside studies with their own sources in the
 caller's bibliography. This adapter handles the selected local corpus only.
 
+### Carry a selected bibliography row into writing
+
+After reading a review paragraph, keep its actual JATS reference row from
+`citation_contexts[].references` or `bibliography_references`. The optional
+writer can check the row before any CSL requests. Pass one row per selected
+answer or finding, including repeats. The caller chooses the evidence after
+checking the original paper.
+
+```js
+const work = writer.resolveReference(selectedRow);
+const ids = [work.work_id + '#' + selectedFinding];
+const references = [selectedRow];
+const {claims, packets} = await writer.prepare(ids, references);
+const extract = await writer.deliver({ids, references});
+```
+
+For reviewed prose use `claims[i]` from this preparation in the binding
+step above, then pass the same `references` to delivery and export checking.
+The original extract stays available as `source`. Each delivered claim retains
+its external row and the source actually read. Supplying a row does not
+establish that the original paper was read.
+
+Keep all reported identifiers in `identifiers` as strings (`pmid`, `pmcid`,
+`doi`). Preserve the reference title and any parser issues. A conflict, an
+unresolved key or an out-of-corpus work requires separate review. Do not strip
+a disagreeing field to force a match. A shared DOI can cover separately
+signed letters. For letters and correspondence this automatic path requires
+the item's PMID. Verify authors and page spans when adjudicating them.
+Keep outside studies in the caller's usual bibliography even if absent from
+this export. This check neither selects papers nor changes their order.
+
 ### PubMed discovery for question-led writing
 
 Choose the API sort explicitly: question relevance and a newest-literature scan

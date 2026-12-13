@@ -15,6 +15,34 @@ async function test() {
   assert.deepEqual(rest,p);
   assert.equal(citation.DOI,p.publication.doi);
   assert.equal(citation_source.mode,'local_snapshot');
+  const article = {reference_id:'B18',title:p.publication.title,identifier_issues:[],
+    identifiers:{doi:p.publication.doi,pmid:'39117613',pmcid:'PMC11310499'}};
+  const letter = {reference_id:'B21',title:'Aspirin after PCI in Acute Coronary Syndromes',
+    identifier_issues:[],identifiers:{doi:'10.1056/NEJMc2518964',pmid:'41780015'}};
+  const signed = 'doi-10-1056-nejmc2518964';
+  assert.equal(w.resolveReference(article).work_id,p.work_id);
+  assert.equal(w.resolveReference(letter).work_id,signed);
+  // Four separately signed items share the NEJM DOI.
+  for (const pmid of ['41780014','41780016','41780017']) {
+    assert.throws(()=>w.resolveReference({...letter,identifiers:{...letter.identifiers,pmid}}));
+  }
+  assert.throws(()=>w.resolveReference({...letter,identifiers:{doi:letter.identifiers.doi}}));
+  for (const change of [{title:letter.title},{identifier_issues:['conflicting DOI']},
+    {identifiers:{...article.identifiers,doi:letter.identifiers.doi}},
+    {identifiers:{...article.identifiers,pmcid:'PMC12673264'}},
+    {identifiers:{doi:'10.9999/unknown'}}]) {
+    assert.throws(()=>w.resolveReference({...article,...change}));
+  }
+  const selected = [id,signed+'--qa-1','aihflevel#KF4'];
+  const linked = await w.deliver({ids:selected,references:[article,letter,article]});
+  assert.deepEqual(linked.claims.map(c=>c.external_reference.reference_id),['B18','B21','B18']);
+  assert(w.client.verify(selected,linked.source).verified);
+  const doiOnly = {identifiers:{doi:'https://doi.org/' + citation.DOI.toUpperCase()}};
+  assert.equal(w.resolveReference(doiOnly).work_id,p.work_id);
+  assert.throws(()=>w.resolveReference({...doiOnly,pmid:'12345'}));
+  for (const references of [[article,letter],[letter,article,article]]) {
+    await assert.rejects(w.deliver({ids:selected,references}));
+  }
   const empty = await w.deliver({ids:[]});
   assert.equal(empty.markdown,'');
   assert.equal(empty.retention,null);
