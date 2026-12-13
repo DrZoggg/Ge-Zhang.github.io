@@ -37,6 +37,67 @@ class MarkerTests(unittest.TestCase):
         self.assertNotIn("citation_contexts", read(body))
         self.assertEqual(read(body)["sections"], read(body, "--include-cited-references")["sections"])
 
+    def test_mixed_citation_prose_keeps_its_source_and_role(self):
+        body = 'See <xref ref-type="bibr" rid="r1">1</xref>.'
+        out = read(body, "--include-cited-references")
+        ref = out["bibliography_references"][0]
+        self.assertIsNone(ref["title"])
+        self.assertEqual(ref["citation_text"], "Study 1.")
+        self.assertEqual(ref["identifiers"]["doi"], "10.1234/p1")
+        linked = out["citation_contexts"][0]["references"][0]
+        self.assertEqual(linked["citation_text"], ref["citation_text"])
+        self.assertTrue(linked["citation_text_locator"].endswith("/ref[1]/mixed-citation[1]"))
+        self.assertNotIn("citation_text", json.dumps(read(body)))
+
+    def test_mixed_alternatives_preserve_order_and_tagged_title(self):
+        refs = (
+            '<ref id="a"><citation-alternatives>'
+            '<mixed-citation>Lee. <italic>Cell</italic> states. <pub-id pub-id-type="pmid">12</pub-id>'
+            '2024.<response>Foreign</response></mixed-citation>Outside'
+            '<mixed-citation>Another rendering.</mixed-citation></citation-alternatives></ref>'
+            '<ref id="b"><citation-alternatives><mixed-citation>Unparsed.</mixed-citation>'
+            '<element-citation><article-title>Named</article-title></element-citation>'
+            '</citation-alternatives></ref>'
+            '<ref id="c"><mixed-citation><pub-id pub-id-type="pmid">14</pub-id></mixed-citation></ref>'
+            '<ref id="d"><mixed-citation>Prose 10.1234/test</mixed-citation></ref>'
+        )
+        xml = f"<article><body><p>Body</p></body><back><ref-list>{refs}</ref-list></back></article>"
+        out = json.loads(subprocess.check_output(
+            [sys.executable, "-B", str(READER), "-", "--include-cited-references"], input=xml.encode()))
+        a, b, c, d = out["bibliography_references"]
+        self.assertEqual(a["citation_text"], "Lee. Cell states. 2024.")
+        self.assertTrue(a["citation_text_locator"].endswith("/citation-alternatives[1]/mixed-citation[1]"))
+        self.assertEqual(b["title"], "Named")
+        self.assertNotIn("citation_text", b)
+        self.assertNotIn("citation_text", c)
+        self.assertFalse(d["identifiers"])
+        self.assertIsNone(d["title"])
+
+    def test_link_only_and_empty_alternatives_do_not_hide_a_readable_record(self):
+        refs = (
+            '<ref id="a"><citation-alternatives>'
+            '<mixed-citation>doi: <pub-id pub-id-type="doi">10.1234/p1</pub-id>.</mixed-citation>'
+            '<mixed-citation><ext-link ext-link-type="doi">10.1234/p1</ext-link></mixed-citation>'
+            '<mixed-citation>Lee, et al. Limb development. 2024.</mixed-citation>'
+            '</citation-alternatives></ref>'
+            '<ref id="b"><citation-alternatives>'
+            '<mixed-citation><article-title/>. J Med 2024.</mixed-citation>'
+            '<mixed-citation><article-title>Cell <italic>growth</italic></article-title>. Journal.</mixed-citation>'
+            '</citation-alternatives></ref>'
+            '<ref id="c"><mixed-citation><article-title/>Smith. Embryology. J Med 2024.</mixed-citation></ref>'
+        )
+        xml = f"<article><body><p>Body</p></body><back><ref-list>{refs}</ref-list></back></article>"
+        out = json.loads(subprocess.check_output(
+            [sys.executable, "-B", str(READER), "-", "--include-cited-references"], input=xml.encode()))
+        a, b, c = out["bibliography_references"]
+        self.assertEqual(a["citation_text"], "Lee, et al. Limb development. 2024.")
+        self.assertTrue(a["citation_text_locator"].endswith("/mixed-citation[3]"))
+        self.assertEqual(a["identifiers"]["doi"], "10.1234/p1")
+        self.assertEqual(b["title"], "Cell growth")
+        self.assertNotIn("citation_text", b)
+        self.assertIsNone(c["title"])
+        self.assertEqual(c["citation_text"], "Smith. Embryology. J Med 2024.")
+
     def test_ranges_foreign_material_and_unknowns(self):
         ctx = self.context('Range <xref ref-type="bibr" rid="r1">1</xref>–<xref ref-type="bibr" rid="r3">3</xref>. '
                            '<xref ref-type="fig" rid="fig1">Fig. 1</xref>Then '

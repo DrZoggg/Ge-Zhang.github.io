@@ -113,12 +113,12 @@ def comments_in(xml_text: str) -> list[str]:
     return [collapse_ws(match) for match in re.findall(r"<!--(.*?)-->", xml_text, re.DOTALL)]
 
 
-def element_text(element: ET.Element) -> str:
+def element_text(element: ET.Element, *, skip: frozenset[str] = SKIP_TAGS) -> str:
     """Flattened text of an element, skipping non-reading-order tags."""
     parts: list[str] = []
 
     def walk(node: ET.Element) -> None:
-        if node.tag in SKIP_TAGS:
+        if node.tag in skip:
             # Keep the tail: text following an <xref> continues the sentence.
             if node.tail:
                 parts.append(node.tail)
@@ -313,6 +313,20 @@ def declared_supplementary_material(article: ET.Element) -> list[dict[str, Any]]
     return declarations
 
 
+def citation_field(node: ET.Element, *, mixed: bool = False) -> str:
+    """Read only this field, without its following punctuation or journal."""
+    wrapper = copy(node)
+    wrapper.tail = None
+    if not mixed:
+        return element_text(wrapper)
+    text = element_text(wrapper, skip=SKIP_TAGS | {"pub-id"})
+    # A representation containing only identifier labels/links can precede
+    # the actual reference. Never manufacture a title from the remaining prose.
+    words = re.sub(r"https?://\S+|\b10\.\d{4,9}/\S+|\b(?:doi|pmid|pmcid|pmc)\b|\bpmc\d+\b",
+                   " ", text, flags=re.IGNORECASE)
+    return text if any(ch.isalpha() for ch in words) else ""
+
+
 def bibliography(article: ET.Element) -> list[dict[str, Any]]:
     """Explicit identifiers from reference lists in the owning article only."""
     paths = element_locators(article)
@@ -377,17 +391,28 @@ def bibliography(article: ET.Element) -> list[dict[str, Any]]:
                         # Preserve a clean field's first spelling; never choose a conflicting value.
                         identities.setdefault(field, value)
                     sources.append({"field": field, "encoding": node.tag, "locator": paths[node]})
-            title = next((node for item in citations
-                          if (node := item.find("article-title")) is not None), None)
+            title = next((value for item in citations for node in item.findall("article-title")
+                          if (value := citation_field(node))), None)
             publication_type = (citation.get("publication-type") if citation is not None else
                                 next((item.get("publication-type") for item in citations
                                       if item.get("publication-type")), None))
             record = {"reference_id": ref_id, "label": collapse_ws(ref.findtext("label")),
-                "title": element_text(title) if title is not None else None,
+                "title": title,
                 "publication_type": publication_type,
                 "identifiers": identities, "reference_locator": paths[ref],
                 "identifier_sources": sources, "identifier_issues": issues,
                 "citation_available": bool(citations)}
+            if not record["title"]:
+                # Untagged prose can contain the study question. Never infer a
+                # title or an identifier from it, or mix different renderings.
+                for item in citations:
+                    if item.tag != "mixed-citation":
+                        continue
+                    wording = citation_field(item, mixed=True)
+                    if wording:
+                        record["citation_text"] = wording
+                        record["citation_text_locator"] = paths[item]
+                        break
             if conflicts:
                 record["identifier_conflicts"] = conflicts
             records.append(record)
