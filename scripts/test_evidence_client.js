@@ -303,7 +303,8 @@ async function run() {
   }
   const b4=client.fetch('b4galt2');
   assert.equal(b4.links.publisher_url,'https://jitc.bmj.com/content/13/2/e010787');
-  assert.deepEqual(b4.primary_sources.identifiers,{pmid:'40010763',pmcid:'PMC11865799',openalex_id:'https://openalex.org/W4407984543'});
+  assert.deepEqual(b4.primary_sources.identifiers,{pmid:'40010763',pmcid:'PMC11865799',openalex_id:'https://openalex.org/W4407984543',
+    semantic_scholar_id:'2acd4d3e51dff57806754cd27bfc0e36ae7d7393'});
   assert.equal(b4.provenance.correction_doi_url,'https://doi.org/10.1136/jitc-2024-010787corr1');
   assert.equal(b4.provenance.correction_pmc_url,'https://pmc.ncbi.nlm.nih.gov/articles/PMC12164647/');
   assert(!b4.primary_sources.reading_routes.some(route=>route.url.includes('PMC12164647')));
@@ -313,7 +314,7 @@ async function run() {
   let sourceRouteCases=0;
   function routeFixture(overrides) {
     const fixture=structuredClone(catalog),work=fixture.works.find(w=>w.id==='aihflevel');
-    delete work.openalex_id;
+    delete work.openalex_id; delete work.semantic_scholar_id;
     // These route cases intentionally replace provenance. Clear the optional
     // provenance-bound routes as well, so each case isolates its stated field.
     delete work.publisher_pdf_url; delete work.fulltext_pdf; delete work.fulltext_html;
@@ -591,6 +592,37 @@ async function run() {
     assert.deepEqual(primary.reading_routes, ctmRoutes.filter(route => route !== vor));
     assert(primary.metadata_issues.some(issue => issue.reason === 'invalid_same_work_licensed_pdf'));
   }
+  // Graph results can omit DOI, and list positions can vary between providers.
+  for (const work of catalog.works) {
+    const s2 = work.semantic_scholar_id, oa = work.openalex_id;
+    for (const key of [
+      ...(s2 ? [s2, 'https://www.semanticscholar.org/paper/' + s2, 'http://www.semanticscholar.org/paper/' + s2] : []),
+      ...(oa ? [oa, oa.split('/').pop()] : []),
+    ]) {
+      const packet = client.fetch(key);
+      assert.equal(packet.work_id, work.id);
+      assert.equal(packet.publication.doi, work.doi);
+      assert.deepEqual(packet.publication.authors, work.authors);
+    }
+  }
+  const cviaId = 'doi-10-15212-cvia-2024-0023';
+  const cvia = works.get(cviaId), s2Id = '6048b64d39131b59b78315c0d39227fcdb0c445d';
+  assert.deepEqual(client.fetch(s2Id),client.fetch(cviaId));
+  assert.deepEqual(client.fetch('W4394787832'),client.fetch(cviaId));
+  for (const key of [s2Id + ' ', s2Id.toUpperCase(), 'https://example.org/paper/' + s2Id,
+    'https://www.semanticscholar.org/paper/' + s2Id + '?q=1', 'W04394787832', 'W4394787832#ref',
+    // Other signed correspondence and the reply share this letter's DOI.
+    'W7133488087', '0e388291ddc5efdcbd2b1c343459b2e8380089d4']) {
+    assert.throws(() => client.fetch(key), /Unknown stable/);
+  }
+  const ambiguous = structuredClone(catalog);
+  Object.assign(ambiguous.works.find(w => w.id === 'aihflevel'),
+    {semantic_scholar_id:s2Id,openalex_id:cvia.openalex_id});
+  const mixed = createClient(ambiguous,loaded.search);
+  for (const key of [s2Id,'W4394787832']) assert.throws(() => mixed.fetch(key), /Unknown stable/);
+  assert.equal(mixed.fetch(cviaId).publication.doi, cvia.doi);
+  assert.equal(routeFixture({semantic_scholar_id:'bad'}).primary_sources.metadata_issues[0].field,
+    'work.semantic_scholar_id');
   const publisherPdfCases = [
     ['doi-10-1016-j-jma-2023-05-007',
       'https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf',
@@ -600,21 +632,24 @@ async function run() {
       'formal_pdf_url','https://creativecommons.org/licenses/by-nc/4.0/'],
     ['doi-10-3980-j-issn-1672-5123-2020-12-13',
       'https://gjyk.ijournals.cn/gjykcn/article/pdf/202012013','publisher_pdf_url',undefined],
+    [cviaId,
+      'https://www.scienceopen.com/document_file/3a9f8227-43e7-4923-ad30-2636c91cca88/ScienceOpen/CVIA.2024.0023.pdf',
+      'publisher_pdf_url','https://creativecommons.org/licenses/by-nc/4.0/','publisher_pdf_license'],
   ];
   const publisherPdfs = packet => packet.primary_sources.reading_routes
     .filter(route => route.kind === 'publisher_version_of_record_pdf');
-  for (const [id, url, field, licenseUrl] of publisherPdfCases) {
+  for (const [id, url, field, licenseUrl, notice = 'license'] of publisherPdfCases) {
     const packet = client.fetch(id), work = works.get(id);
     const [route] = publisherPdfs(packet);
     assert.equal(publisherPdfs(packet).length, 1);
     assert.equal(work.publisher_pdf_url, url);
     assert.deepEqual(route, {
       provider:'Publisher',kind:'publisher_version_of_record_pdf',url,doi:work.doi,
-      version:'version_of_record',version_context:work.provenance.version_of_record,license:work.provenance.license,
+      version:'version_of_record',version_context:work.provenance.version_of_record,license:work.provenance[notice],
       ...(licenseUrl ? {license_url:licenseUrl} : {}),
       source_fields:['work.publisher_pdf_url','work.provenance.' + field,'work.provenance.doi_url',
-        'work.provenance.version_of_record','work.provenance.license',
-        ...(licenseUrl ? ['work.provenance.license_url'] : [])],
+        'work.provenance.version_of_record','work.provenance.' + notice,
+        ...(licenseUrl ? ['work.provenance.' + notice + '_url'] : [])],
       availability:'not_checked',
     });
     const routes = packet.primary_sources.reading_routes;
@@ -631,6 +666,9 @@ async function run() {
   fixtureWorks.get(jmaId).provenance.doi_url = works.get(ijbId).doi_url;
   fixtureWorks.get(ijbId).publisher_pdf_url = works.get(rpeId).publisher_pdf_url;
   delete fixtureWorks.get(rpeId).publisher_pdf_url;
+  assert.equal(cvia.provenance.license_url,'https://creativecommons.org/licenses/by/4.0/');
+  assert.match(publisherPdfs(client.fetch(s2Id))[0].license,/NonCommercial/);
+  delete fixtureWorks.get(cviaId).provenance.publisher_pdf_license_url;
   const publisherFixtureClient = createClient(publisherFixture, loaded.search);
   for (const [id] of publisherPdfCases) {
     const primary = publisherFixtureClient.fetch(id).primary_sources;

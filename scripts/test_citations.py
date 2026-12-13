@@ -197,6 +197,7 @@ PRIORITY_FIELDS = {
     "10.15212/cvia.2024.0023": {
         "publication_date": "2024-04-13", "volume": "9", "issue": "1",
         "article_number": "e956",
+        "publisher_pdf_url": "https://www.scienceopen.com/document_file/3a9f8227-43e7-4923-ad30-2636c91cca88/ScienceOpen/CVIA.2024.0023.pdf",
     },
     "10.1056/nejmc2518964": {
         "publication_date": "2026-03-05", "journal_abbrev": "N Engl J Med",

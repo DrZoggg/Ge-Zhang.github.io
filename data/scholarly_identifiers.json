@@ -6,9 +6,11 @@
       "publisher_url": "https://link.springer.com/10.1007/s11426-026-3629-x",
       "verified_sources": [
         "https://api.openalex.org/works/https://doi.org/10.1007%2Fs11426-026-3629-x",
-        "https://api.crossref.org/works/10.1007%2Fs11426-026-3629-x"
+        "https://api.crossref.org/works/10.1007%2Fs11426-026-3629-x",
+        "https://www.semanticscholar.org/paper/42bc125c78d62c1f5be8e6babaff796c9844c57b"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "42bc125c78d62c1f5be8e6babaff796c9844c57b"
     },
     "10.3389/fcvm.2025.1724572": {
       "pmid": "41561117",
@@ -29,9 +31,11 @@
       "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1002/mdr2.70052",
       "verified_sources": [
         "https://api.openalex.org/works/https://doi.org/10.1002%2Fmdr2.70052",
-        "https://api.crossref.org/works/10.1002%2Fmdr2.70052"
+        "https://api.crossref.org/works/10.1002%2Fmdr2.70052",
+        "https://www.semanticscholar.org/paper/b27a66572e17c9b96dd2ce477fcfb0bac97cd02f"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "b27a66572e17c9b96dd2ce477fcfb0bac97cd02f"
     },
     "10.1002/ggn2.202500053": {
       "pmid": "42016906",
@@ -41,18 +45,22 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1002%2Fggn2.202500053%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1002%2Fggn2.202500053",
-        "https://api.crossref.org/works/10.1002%2Fggn2.202500053"
+        "https://api.crossref.org/works/10.1002%2Fggn2.202500053",
+        "https://www.semanticscholar.org/paper/a56c102e4af48f086238ecc38e3202ac6ba758cc"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "a56c102e4af48f086238ecc38e3202ac6ba758cc"
     },
     "10.1038/s41698-026-01699-1": {
       "openalex_id": "https://openalex.org/W7213428234",
       "publisher_url": "https://www.nature.com/articles/s41698-026-01699-1",
       "verified_sources": [
         "https://api.openalex.org/works/https://doi.org/10.1038%2Fs41698-026-01699-1",
-        "https://api.crossref.org/works/10.1038%2Fs41698-026-01699-1"
+        "https://api.crossref.org/works/10.1038%2Fs41698-026-01699-1",
+        "https://www.semanticscholar.org/paper/600e2aa933f76cd2de198d0da17f58b26fed39f7"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "600e2aa933f76cd2de198d0da17f58b26fed39f7"
     },
     "10.1172/jci194175": {
       "pmid": "41609725",
@@ -73,9 +81,11 @@
       "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S1570164625000542",
       "verified_sources": [
         "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.curpro.2025.100054",
-        "https://api.crossref.org/works/10.1016%2Fj.curpro.2025.100054"
+        "https://api.crossref.org/works/10.1016%2Fj.curpro.2025.100054",
+        "https://www.semanticscholar.org/paper/174accff17f77f69d7de5fb807d9e031583a2af7"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "174accff17f77f69d7de5fb807d9e031583a2af7"
     },
     "10.3389/fpubh.2025.1521372": {
       "pmid": "40206179",
@@ -85,9 +95,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.3389%2Ffpubh.2025.1521372%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.3389%2Ffpubh.2025.1521372",
-        "https://api.crossref.org/works/10.3389%2Ffpubh.2025.1521372"
+        "https://api.crossref.org/works/10.3389%2Ffpubh.2025.1521372",
+        "https://www.semanticscholar.org/paper/4802e419a8aa3545c6d8833c1ecf62878db3fc02"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "4802e419a8aa3545c6d8833c1ecf62878db3fc02"
     },
     "10.1111/jcmm.70725": {
       "pmid": "40770945",
@@ -97,9 +109,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1111%2Fjcmm.70725%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1111%2Fjcmm.70725",
-        "https://api.crossref.org/works/10.1111%2Fjcmm.70725"
+        "https://api.crossref.org/works/10.1111%2Fjcmm.70725",
+        "https://www.semanticscholar.org/paper/08125812a96eda40b87fe6fc653a5b1efcbb913b"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "08125812a96eda40b87fe6fc653a5b1efcbb913b"
     },
     "10.1016/j.joim.2025.06.003": {
       "pmid": "40581550",
@@ -108,9 +122,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fj.joim.2025.06.003%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.joim.2025.06.003",
-        "https://api.crossref.org/works/10.1016%2Fj.joim.2025.06.003"
+        "https://api.crossref.org/works/10.1016%2Fj.joim.2025.06.003",
+        "https://www.semanticscholar.org/paper/cf80b9c5e537a39255269f29b31b8aee9d3dfff1"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "cf80b9c5e537a39255269f29b31b8aee9d3dfff1"
     },
     "10.1186/s12915-025-02400-x": {
       "pmid": "41013440",
@@ -120,27 +136,33 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1186%2Fs12915-025-02400-x%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1186%2Fs12915-025-02400-x",
-        "https://api.crossref.org/works/10.1186%2Fs12915-025-02400-x"
+        "https://api.crossref.org/works/10.1186%2Fs12915-025-02400-x",
+        "https://www.semanticscholar.org/paper/cffa61400e0a430767bdcf9eef455cac2ae2058f"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "cffa61400e0a430767bdcf9eef455cac2ae2058f"
     },
     "10.71321/fy14v342": {
       "openalex_id": "https://openalex.org/W4413040871",
       "publisher_url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/view/fy14v342",
       "verified_sources": [
         "https://api.openalex.org/works/https://doi.org/10.71321%2Ffy14v342",
-        "https://api.crossref.org/works/10.71321%2Ffy14v342"
+        "https://api.crossref.org/works/10.71321%2Ffy14v342",
+        "https://www.semanticscholar.org/paper/30009c1d023d24f592bbdc1d11019f0e41a0df16"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "30009c1d023d24f592bbdc1d11019f0e41a0df16"
     },
     "10.1002/mdr2.70004": {
       "openalex_id": "https://openalex.org/W4409920743",
       "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1002/mdr2.70004",
       "verified_sources": [
         "https://api.openalex.org/works/https://doi.org/10.1002%2Fmdr2.70004",
-        "https://api.crossref.org/works/10.1002%2Fmdr2.70004"
+        "https://api.crossref.org/works/10.1002%2Fmdr2.70004",
+        "https://www.semanticscholar.org/paper/1f4aabd0e7e0382a8b8f1207c5591222e0257817"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "1f4aabd0e7e0382a8b8f1207c5591222e0257817"
     },
     "10.2147/ijn.s522157": {
       "pmid": "40755464",
@@ -150,9 +172,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.2147%2Fijn.s522157%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.2147%2Fijn.s522157",
-        "https://api.crossref.org/works/10.2147%2Fijn.s522157"
+        "https://api.crossref.org/works/10.2147%2Fijn.s522157",
+        "https://www.semanticscholar.org/paper/98f7f45bf2cd21ada0c081c8313ee60b0af7dbcd"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "98f7f45bf2cd21ada0c081c8313ee60b0af7dbcd"
     },
     "10.1136/jitc-2024-010127": {
       "pmid": "39773567",
@@ -175,9 +199,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1093%2Feurheartj%2Fehaf523%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1093%2Feurheartj%2Fehaf523",
-        "https://api.crossref.org/works/10.1093%2Feurheartj%2Fehaf523"
+        "https://api.crossref.org/works/10.1093%2Feurheartj%2Fehaf523",
+        "https://www.semanticscholar.org/paper/3b62ef41dfd86eac226465c65332178dbfc2a1b7"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "3b62ef41dfd86eac226465c65332178dbfc2a1b7"
     },
     "10.1038/s41467-024-50415-9": {
       "pmid": "39117613",
@@ -187,9 +213,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038%2Fs41467-024-50415-9%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1038%2Fs41467-024-50415-9",
-        "https://api.crossref.org/works/10.1038%2Fs41467-024-50415-9"
+        "https://api.crossref.org/works/10.1038%2Fs41467-024-50415-9",
+        "https://www.semanticscholar.org/paper/5468b5bd714ffd5cd07bf9fd5d3cf0b243c7421f"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "5468b5bd714ffd5cd07bf9fd5d3cf0b243c7421f"
     },
     "10.18632/aging.205564": {
       "pmid": "38372705",
@@ -199,9 +227,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.18632%2Faging.205564%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.18632%2Faging.205564",
-        "https://api.crossref.org/works/10.18632%2Faging.205564"
+        "https://api.crossref.org/works/10.18632%2Faging.205564",
+        "https://www.semanticscholar.org/paper/cbc27a7e1fc8552124aa48144e6eaadd57421d36"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "cbc27a7e1fc8552124aa48144e6eaadd57421d36"
     },
     "10.1200/po.24.00089": {
       "pmid": "39432882",
@@ -210,9 +240,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1200%2Fpo.24.00089%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1200%2Fpo.24.00089",
-        "https://api.crossref.org/works/10.1200%2Fpo.24.00089"
+        "https://api.crossref.org/works/10.1200%2Fpo.24.00089",
+        "https://www.semanticscholar.org/paper/bea384d7ea17727c0cf5572e1a00a5c7aab19321"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "bea384d7ea17727c0cf5572e1a00a5c7aab19321"
     },
     "10.1111/jcmm.70258": {
       "pmid": "39719688",
@@ -222,9 +254,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1111%2Fjcmm.70258%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1111%2Fjcmm.70258",
-        "https://api.crossref.org/works/10.1111%2Fjcmm.70258"
+        "https://api.crossref.org/works/10.1111%2Fjcmm.70258",
+        "https://www.semanticscholar.org/paper/5938755ff9c5adbb0435ba2e4552f3836bedea2d"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "5938755ff9c5adbb0435ba2e4552f3836bedea2d"
     },
     "10.1038/s41598-024-65236-5": {
       "pmid": "38898215",
@@ -234,9 +268,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038%2Fs41598-024-65236-5%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1038%2Fs41598-024-65236-5",
-        "https://api.crossref.org/works/10.1038%2Fs41598-024-65236-5"
+        "https://api.crossref.org/works/10.1038%2Fs41598-024-65236-5",
+        "https://www.semanticscholar.org/paper/efe73a6540563c7f75947c8b7705d434aa8919c2"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "efe73a6540563c7f75947c8b7705d434aa8919c2"
     },
     "10.1021/acs.jproteome.4c00522": {
       "pmid": "39129220",
@@ -246,9 +282,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1021%2Facs.jproteome.4c00522%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1021%2Facs.jproteome.4c00522",
-        "https://api.crossref.org/works/10.1021%2Facs.jproteome.4c00522"
+        "https://api.crossref.org/works/10.1021%2Facs.jproteome.4c00522",
+        "https://www.semanticscholar.org/paper/182ed98ce9434ba46a49c5b58d152d841daa874c"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "182ed98ce9434ba46a49c5b58d152d841daa874c"
     },
     "10.1016/j.isci.2023.107587": {
       "pmid": "37664595",
@@ -258,9 +296,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fj.isci.2023.107587%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.isci.2023.107587",
-        "https://api.crossref.org/works/10.1016%2Fj.isci.2023.107587"
+        "https://api.crossref.org/works/10.1016%2Fj.isci.2023.107587",
+        "https://www.semanticscholar.org/paper/5fcf09e2c9e3514d85fd2d825e4a3f33afa20ce8"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "5fcf09e2c9e3514d85fd2d825e4a3f33afa20ce8"
     },
     "10.1111/jcmm.17789": {
       "pmid": "37243441",
@@ -270,9 +310,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1111%2Fjcmm.17789%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1111%2Fjcmm.17789",
-        "https://api.crossref.org/works/10.1111%2Fjcmm.17789"
+        "https://api.crossref.org/works/10.1111%2Fjcmm.17789",
+        "https://www.semanticscholar.org/paper/e29edc9273c2624a07d62398a1c900a719e757a3"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "e29edc9273c2624a07d62398a1c900a719e757a3"
     },
     "10.1016/j.ejphar.2023.175569": {
       "pmid": "36740037",
@@ -281,9 +323,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016%2Fj.ejphar.2023.175569%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.ejphar.2023.175569",
-        "https://api.crossref.org/works/10.1016%2Fj.ejphar.2023.175569"
+        "https://api.crossref.org/works/10.1016%2Fj.ejphar.2023.175569",
+        "https://www.semanticscholar.org/paper/193c7f2ba9753eb534ff6efc5c732c3cdc4b2fc3"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "193c7f2ba9753eb534ff6efc5c732c3cdc4b2fc3"
     },
     "10.1186/s12967-022-03795-9": {
       "pmid": "36474294",
@@ -293,9 +337,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1186%2Fs12967-022-03795-9%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1186%2Fs12967-022-03795-9",
-        "https://api.crossref.org/works/10.1186%2Fs12967-022-03795-9"
+        "https://api.crossref.org/works/10.1186%2Fs12967-022-03795-9",
+        "https://www.semanticscholar.org/paper/734de0cb2706da685dfa07659f4776137348ddb3"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "734de0cb2706da685dfa07659f4776137348ddb3"
     },
     "10.1002/ehf2.14003": {
       "pmid": "35727093",
@@ -305,9 +351,11 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1002%2Fehf2.14003%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.1002%2Fehf2.14003",
-        "https://api.crossref.org/works/10.1002%2Fehf2.14003"
+        "https://api.crossref.org/works/10.1002%2Fehf2.14003",
+        "https://www.semanticscholar.org/paper/4e2033e212528215bd429323287b98f822269abe"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "4e2033e212528215bd429323287b98f822269abe"
     },
     "10.3389/fonc.2021.659217": {
       "pmid": "34012920",
@@ -324,26 +372,30 @@
       "verified_sources": [
         "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.3389%2Ffonc.2021.659217%22&format=json&pageSize=10&resultType=core",
         "https://api.openalex.org/works/https://doi.org/10.3389%2Ffonc.2021.659217",
-        "https://api.crossref.org/works/10.3389%2Ffonc.2021.659217"
+        "https://api.crossref.org/works/10.3389%2Ffonc.2021.659217",
+        "https://www.semanticscholar.org/paper/9071f33026ea0a8c9dcf03938df765b3f4f944b4"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "9071f33026ea0a8c9dcf03938df765b3f4f944b4"
     },
     "10.1007/s10238-026-02130-6": {
       "openalex_id": "https://openalex.org/W7151618557",
       "verified_sources": [
         "https://api.openalex.org/works/W7151618557",
-        "https://europepmc.org/article/MED/41945162"
+        "https://europepmc.org/article/MED/41945162",
+        "https://www.semanticscholar.org/paper/4baa752e7a4920c4566cee491fc78959d9c87380"
       ],
       "pmid": "41945162",
       "pmcid": "PMC13342204",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "4baa752e7a4920c4566cee491fc78959d9c87380"
     },
     "10.1056/nejmc2518964": {
-      "openalex_id": "https://openalex.org/W7133488087",
+      "pmid": "41780015",
       "verified_sources": [
-        "https://api.openalex.org/works/W7133488087"
+        "https://pubmed.ncbi.nlm.nih.gov/41780015/"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-13"
     },
     "10.15212/bioi-2026-0017": {
       "publisher_url": "https://journal.hep.com.cn/bioi/EN/10.15212/bioi-2026-0017",
@@ -352,58 +404,70 @@
         "https://api.openalex.org/works/W7164867760",
         "https://journal.hep.com.cn/bioi/EN/10.15212/bioi-2026-0017",
         "https://journal.hep.com.cn/bioi/EN/PDF/10.15212/bioi-2026-0017",
-        "https://api.crossref.org/works/10.15212/bioi-2026-0017"
+        "https://api.crossref.org/works/10.15212/bioi-2026-0017",
+        "https://www.semanticscholar.org/paper/ee5e1a6213f2c4cf668b567badb72860a0af8cb3"
       ],
-      "verified_at": "2026-11-18"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "ee5e1a6213f2c4cf668b567badb72860a0af8cb3"
     },
     "10.1155/humu/5591097": {
       "openalex_id": "https://openalex.org/W7154461818",
       "verified_sources": [
         "https://api.openalex.org/works/W7154461818",
-        "https://europepmc.org/article/MED/41993134"
+        "https://europepmc.org/article/MED/41993134",
+        "https://www.semanticscholar.org/paper/b95c88165fce4ab75a8b57c841076a5b7c274271"
       ],
       "pmid": "41993134",
       "pmcid": "PMC13080692",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "b95c88165fce4ab75a8b57c841076a5b7c274271"
     },
     "10.1371/journal.pone.0346326": {
       "openalex_id": "https://openalex.org/W7148844109",
       "verified_sources": [
         "https://api.openalex.org/works/W7148844109",
-        "https://europepmc.org/article/MED/41931483"
+        "https://europepmc.org/article/MED/41931483",
+        "https://www.semanticscholar.org/paper/20e52221df03a5e1444e97dab8a14f764dd08ebf"
       ],
       "pmid": "41931483",
       "pmcid": "PMC13048407",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "20e52221df03a5e1444e97dab8a14f764dd08ebf"
     },
     "10.1002/mdr2.70073": {
       "openalex_id": "https://openalex.org/W7163366492",
       "publisher_url": "https://onlinelibrary.wiley.com/doi/full/10.1002/mdr2.70073",
       "verified_sources": [
         "https://api.openalex.org/works/W7163366492",
-        "https://onlinelibrary.wiley.com/doi/full/10.1002/mdr2.70073"
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/mdr2.70073",
+        "https://www.semanticscholar.org/paper/4fee277da4e1ec1b8f6f5f02c1f85b883134aa52"
       ],
-      "verified_at": "2026-11-06"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "4fee277da4e1ec1b8f6f5f02c1f85b883134aa52"
     },
     "10.1111/jcmm.70475": {
       "openalex_id": "https://openalex.org/W4408377359",
       "verified_sources": [
         "https://api.openalex.org/works/W4408377359",
-        "https://europepmc.org/article/MED/40070032"
+        "https://europepmc.org/article/MED/40070032",
+        "https://www.semanticscholar.org/paper/2ea901a49ef114fa72a7cb53aec492ed370cf934"
       ],
       "pmid": "40070032",
       "pmcid": "PMC11897062",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "2ea901a49ef114fa72a7cb53aec492ed370cf934"
     },
     "10.1016/j.isci.2025.114320": {
       "openalex_id": "https://openalex.org/W4416971849",
       "verified_sources": [
         "https://api.openalex.org/works/W4416971849",
-        "https://europepmc.org/article/MED/41602910"
+        "https://europepmc.org/article/MED/41602910",
+        "https://www.semanticscholar.org/paper/e8b94af45b32226dd08750f23e957b86e76e5dfb"
       ],
       "pmid": "41602910",
       "pmcid": "PMC12834111",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "e8b94af45b32226dd08750f23e957b86e76e5dfb"
     },
     "10.2139/ssrn.5292589": {
       "openalex_id": "https://openalex.org/W4411401198",
@@ -416,11 +480,13 @@
       "openalex_id": "https://openalex.org/W4414439421",
       "verified_sources": [
         "https://api.openalex.org/works/W4414439421",
-        "https://europepmc.org/article/MED/41064288"
+        "https://europepmc.org/article/MED/41064288",
+        "https://www.semanticscholar.org/paper/f3d963378588dad5f8313af778c7c5ab4fe1e527"
       ],
       "pmid": "41064288",
       "pmcid": "PMC12501789",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "f3d963378588dad5f8313af778c7c5ab4fe1e527"
     },
     "10.32604/or.2025.059290": {
       "openalex_id": "https://openalex.org/W4407614715",
@@ -428,210 +494,256 @@
       "verified_sources": [
         "https://api.openalex.org/works/W4407614715",
         "https://europepmc.org/article/MED/40486880",
-        "https://www.techscience.com/or/v33n6/61340/html"
+        "https://www.techscience.com/or/v33n6/61340/html",
+        "https://www.semanticscholar.org/paper/f93f485753ec837f96f046f5e8d7955517dbb652"
       ],
       "pmid": "40486880",
       "pmcid": "PMC12144630",
-      "verified_at": "2026-11-06"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "f93f485753ec837f96f046f5e8d7955517dbb652"
     },
     "10.2147/cia.s493841": {
       "openalex_id": "https://openalex.org/W4416776237",
       "verified_sources": [
         "https://api.openalex.org/works/W4416776237",
-        "https://europepmc.org/article/MED/41347210"
+        "https://europepmc.org/article/MED/41347210",
+        "https://www.semanticscholar.org/paper/adcb8ecc376a6b7e9807458d58fddfe5a54fd0ed"
       ],
       "pmid": "41347210",
       "pmcid": "PMC12673264",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "adcb8ecc376a6b7e9807458d58fddfe5a54fd0ed"
     },
     "10.1038/s41598-025-98859-3": {
       "openalex_id": "https://openalex.org/W4410166236",
       "verified_sources": [
         "https://api.openalex.org/works/W4410166236",
-        "https://europepmc.org/article/MED/40335605"
+        "https://europepmc.org/article/MED/40335605",
+        "https://www.semanticscholar.org/paper/96db1a7e9e53373907ef7adfd8f92961e74c7bdb"
       ],
       "pmid": "40335605",
       "pmcid": "PMC12059082",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "96db1a7e9e53373907ef7adfd8f92961e74c7bdb"
     },
     "10.2147/jir.s495784": {
       "openalex_id": "https://openalex.org/W4407810609",
       "verified_sources": [
         "https://api.openalex.org/works/W4407810609",
-        "https://europepmc.org/article/MED/40013238"
+        "https://europepmc.org/article/MED/40013238",
+        "https://www.semanticscholar.org/paper/0b9ffee56f10d2e127481e78133a92533d415cc8"
       ],
       "pmid": "40013238",
       "pmcid": "PMC11863793",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "0b9ffee56f10d2e127481e78133a92533d415cc8"
     },
     "10.1016/j.cbi.2025.111421": {
       "openalex_id": "https://openalex.org/W4407731417",
       "verified_sources": [
         "https://api.openalex.org/works/W4407731417",
-        "https://europepmc.org/article/MED/39984109"
+        "https://europepmc.org/article/MED/39984109",
+        "https://www.semanticscholar.org/paper/91bed1dfc23536800116f5ffba15b9cb332d67a8"
       ],
       "pmid": "39984109",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "91bed1dfc23536800116f5ffba15b9cb332d67a8"
     },
     "10.1136/jitc-2024-010787": {
       "openalex_id": "https://openalex.org/W4407984543",
       "verified_sources": [
         "https://api.openalex.org/works/W4407984543",
-        "https://europepmc.org/article/MED/40010763"
+        "https://europepmc.org/article/MED/40010763",
+        "https://www.semanticscholar.org/paper/2acd4d3e51dff57806754cd27bfc0e36ae7d7393"
       ],
       "pmid": "40010763",
       "pmcid": "PMC11865799",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "2acd4d3e51dff57806754cd27bfc0e36ae7d7393"
     },
     "10.1200/po-24-00875": {
       "openalex_id": "https://openalex.org/W4406202665",
       "verified_sources": [
         "https://api.openalex.org/works/W4406202665",
-        "https://europepmc.org/article/MED/39787464"
+        "https://europepmc.org/article/MED/39787464",
+        "https://www.semanticscholar.org/paper/267d2943d70d313c2b008e80490af816e2131583"
       ],
       "pmid": "39787464",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "267d2943d70d313c2b008e80490af816e2131583"
     },
     "10.3389/fonc.2025.1538574": {
       "openalex_id": "https://openalex.org/W4413303258",
       "verified_sources": [
         "https://api.openalex.org/works/W4413303258",
-        "https://europepmc.org/article/MED/40904511"
+        "https://europepmc.org/article/MED/40904511",
+        "https://www.semanticscholar.org/paper/125312e82f26c9a44c81f1fdf19e7985af609a32"
       ],
       "pmid": "40904511",
       "pmcid": "PMC12401915",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "125312e82f26c9a44c81f1fdf19e7985af609a32"
     },
     "10.1111/odi.70054": {
       "openalex_id": "https://openalex.org/W4413270071",
       "verified_sources": [
         "https://api.openalex.org/works/W4413270071",
-        "https://europepmc.org/article/MED/40818111"
+        "https://europepmc.org/article/MED/40818111",
+        "https://www.semanticscholar.org/paper/c5d4caed2cca0676d1c83586bcf4a23e797e8aa2"
       ],
       "pmid": "40818111",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "c5d4caed2cca0676d1c83586bcf4a23e797e8aa2"
     },
     "10.1002/tox.24284": {
       "openalex_id": "https://openalex.org/W4394621029",
       "verified_sources": [
         "https://api.openalex.org/works/W4394621029",
-        "https://europepmc.org/article/MED/38591820"
+        "https://europepmc.org/article/MED/38591820",
+        "https://www.semanticscholar.org/paper/adb9de6d5b40bb38175765c3f8212aeefaa91a6e"
       ],
       "pmid": "38591820",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "adb9de6d5b40bb38175765c3f8212aeefaa91a6e"
     },
     "10.1186/s10020-024-00963-z": {
       "openalex_id": "https://openalex.org/W4403785027",
       "verified_sources": [
         "https://api.openalex.org/works/W4403785027",
-        "https://europepmc.org/article/MED/39462326"
+        "https://europepmc.org/article/MED/39462326",
+        "https://www.semanticscholar.org/paper/7aaf4c1d6e9e514bcbb6be9b6e9797f5bc0f7dc1"
       ],
       "pmid": "39462326",
       "pmcid": "PMC11513636",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "7aaf4c1d6e9e514bcbb6be9b6e9797f5bc0f7dc1"
     },
     "10.1002/clc.70019": {
       "openalex_id": "https://openalex.org/W4402780523",
       "verified_sources": [
         "https://api.openalex.org/works/W4402780523",
-        "https://europepmc.org/article/MED/39314085"
+        "https://europepmc.org/article/MED/39314085",
+        "https://www.semanticscholar.org/paper/b059a749f15ee9967c8c41593e117a0c389ed075"
       ],
       "pmid": "39314085",
       "pmcid": "PMC11420513",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "b059a749f15ee9967c8c41593e117a0c389ed075"
     },
     "10.1016/j.jtemb.2024.127543": {
       "openalex_id": "https://openalex.org/W4403267871",
       "verified_sources": [
         "https://api.openalex.org/works/W4403267871",
-        "https://europepmc.org/article/MED/39406123"
+        "https://europepmc.org/article/MED/39406123",
+        "https://www.semanticscholar.org/paper/fad7ea979929b47a83efed09620a2e87cb0494f8"
       ],
       "pmid": "39406123",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "fad7ea979929b47a83efed09620a2e87cb0494f8"
     },
     "10.15212/cvia.2024.0023": {
       "openalex_id": "https://openalex.org/W4394787832",
       "verified_sources": [
-        "https://api.openalex.org/works/W4394787832"
+        "https://api.openalex.org/works/W4394787832",
+        "https://www.semanticscholar.org/paper/6048b64d39131b59b78315c0d39227fcdb0c445d",
+        "https://www.scienceopen.com/hosted-document?doi=10.15212/CVIA.2024.0023"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-13",
+      "semantic_scholar_id": "6048b64d39131b59b78315c0d39227fcdb0c445d",
+      "publisher_url": "https://www.scienceopen.com/hosted-document?doi=10.15212/CVIA.2024.0023"
     },
     "10.1111/jcmm.18408": {
       "openalex_id": "https://openalex.org/W4399330698",
       "verified_sources": [
         "https://api.openalex.org/works/W4399330698",
-        "https://europepmc.org/article/MED/38837585"
+        "https://europepmc.org/article/MED/38837585",
+        "https://www.semanticscholar.org/paper/8c3756f0983a5dcc0840ed14df4feae934f0d517"
       ],
       "pmid": "38837585",
       "pmcid": "PMC11149493",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "8c3756f0983a5dcc0840ed14df4feae934f0d517"
     },
     "10.1007/s10238-024-01439-4": {
       "openalex_id": "https://openalex.org/W4400980865",
       "verified_sources": [
         "https://api.openalex.org/works/W4400980865",
-        "https://europepmc.org/article/MED/39052154"
+        "https://europepmc.org/article/MED/39052154",
+        "https://www.semanticscholar.org/paper/84fcd788e3f61f09bb904c7c155b5d17884e8d60"
       ],
       "pmid": "39052154",
       "pmcid": "PMC11272744",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "84fcd788e3f61f09bb904c7c155b5d17884e8d60"
     },
     "10.1186/s12943-024-02047-2": {
       "openalex_id": "https://openalex.org/W4400057543",
       "verified_sources": [
         "https://api.openalex.org/works/W4400057543",
-        "https://europepmc.org/article/MED/38918817"
+        "https://europepmc.org/article/MED/38918817",
+        "https://www.semanticscholar.org/paper/65ef25fe7aea98e6c411ef8acff16e5305282d18"
       ],
       "pmid": "38918817",
       "pmcid": "PMC11201788",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "65ef25fe7aea98e6c411ef8acff16e5305282d18"
     },
     "10.1016/j.canlet.2024.217079": {
       "openalex_id": "https://openalex.org/W4399998575",
       "verified_sources": [
         "https://api.openalex.org/works/W4399998575",
-        "https://europepmc.org/article/MED/38936505"
+        "https://europepmc.org/article/MED/38936505",
+        "https://www.semanticscholar.org/paper/c091b79f7b7ece524c32d291fcf764387fbb1a27"
       ],
       "pmid": "38936505",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "c091b79f7b7ece524c32d291fcf764387fbb1a27"
     },
     "10.1186/s12931-024-02978-w": {
       "openalex_id": "https://openalex.org/W4403276445",
       "verified_sources": [
         "https://api.openalex.org/works/W4403276445",
-        "https://europepmc.org/article/MED/39385167"
+        "https://europepmc.org/article/MED/39385167",
+        "https://www.semanticscholar.org/paper/067e9022a3e54b27a623b5e7c66b0d8901ac42fe"
       ],
       "pmid": "39385167",
       "pmcid": "PMC11465917",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "067e9022a3e54b27a623b5e7c66b0d8901ac42fe"
     },
     "10.1016/j.intimp.2024.112574": {
       "openalex_id": "https://openalex.org/W4400381768",
       "verified_sources": [
         "https://api.openalex.org/works/W4400381768",
-        "https://europepmc.org/article/MED/38971104"
+        "https://europepmc.org/article/MED/38971104",
+        "https://www.semanticscholar.org/paper/197bdffff7b003499d8e011d1744bafd053e5b53"
       ],
       "pmid": "38971104",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "197bdffff7b003499d8e011d1744bafd053e5b53"
     },
     "10.3389/fonc.2024.1425895": {
       "openalex_id": "https://openalex.org/W4402658033",
       "verified_sources": [
         "https://api.openalex.org/works/W4402658033",
-        "https://europepmc.org/article/MED/39364312"
+        "https://europepmc.org/article/MED/39364312",
+        "https://www.semanticscholar.org/paper/9fcf7182aaf824250c6680c74b43988b97f660e3"
       ],
       "pmid": "39364312",
       "pmcid": "PMC11446723",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "9fcf7182aaf824250c6680c74b43988b97f660e3"
     },
     "10.1093/hmg/ddae189": {
       "openalex_id": "https://openalex.org/W4405558741",
       "verified_sources": [
         "https://api.openalex.org/works/W4405558741",
-        "https://europepmc.org/article/MED/39690817"
+        "https://europepmc.org/article/MED/39690817",
+        "https://www.semanticscholar.org/paper/a8b30690f6ff60270b4f3fec2bb3c3cbb33ea259"
       ],
       "pmid": "39690817",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "a8b30690f6ff60270b4f3fec2bb3c3cbb33ea259"
     },
     "10.1016/j.cmpbup.2024.100164": {
       "openalex_id": "https://openalex.org/W4402525843",
@@ -639,67 +751,81 @@
       "verified_sources": [
         "https://api.openalex.org/works/W4402525843",
         "https://api.crossref.org/works/10.1016/j.cmpbup.2024.100164",
-        "https://doaj.org/api/articles/4ca30abd2a9847c2bef0f1e7a9afbd7d"
+        "https://doaj.org/api/articles/4ca30abd2a9847c2bef0f1e7a9afbd7d",
+        "https://www.semanticscholar.org/paper/6d7ad8534b59a911733611dae7e28f9a20b87282"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "6d7ad8534b59a911733611dae7e28f9a20b87282"
     },
     "10.1038/s41598-024-80885-2": {
       "openalex_id": "https://openalex.org/W4405842054",
       "verified_sources": [
         "https://api.openalex.org/works/W4405842054",
-        "https://europepmc.org/article/MED/39730571"
+        "https://europepmc.org/article/MED/39730571",
+        "https://www.semanticscholar.org/paper/58298413af06d6f86ec53b8b21790082eabb165b"
       ],
       "pmid": "39730571",
       "pmcid": "PMC11680768",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "58298413af06d6f86ec53b8b21790082eabb165b"
     },
     "10.1007/s13402-023-00912-8": {
       "openalex_id": "https://openalex.org/W4391403718",
       "verified_sources": [
         "https://api.openalex.org/works/W4391403718",
-        "https://europepmc.org/article/MED/38294647"
+        "https://europepmc.org/article/MED/38294647",
+        "https://www.semanticscholar.org/paper/c5180798d3b5b5010d869596c8a1beb4e1bfdc22"
       ],
       "pmid": "38294647",
       "pmcid": "PMC12974067",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "c5180798d3b5b5010d869596c8a1beb4e1bfdc22"
     },
     "10.1016/j.ejso.2024.108527": {
       "openalex_id": "https://openalex.org/W4400190725",
       "verified_sources": [
         "https://api.openalex.org/works/W4400190725",
-        "https://europepmc.org/article/MED/38968857"
+        "https://europepmc.org/article/MED/38968857",
+        "https://www.semanticscholar.org/paper/00905ca223699742dce9eb3e15e1afba1ad552e0"
       ],
       "pmid": "38968857",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "00905ca223699742dce9eb3e15e1afba1ad552e0"
     },
     "10.1016/j.csbj.2024.04.044": {
       "openalex_id": "https://openalex.org/W4394989780",
       "verified_sources": [
         "https://api.openalex.org/works/W4394989780",
-        "https://europepmc.org/article/MED/38689716"
+        "https://europepmc.org/article/MED/38689716",
+        "https://www.semanticscholar.org/paper/28a774f3f642a7efe46af250f114288b18e0d465"
       ],
       "pmid": "38689716",
       "pmcid": "PMC11058087",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "28a774f3f642a7efe46af250f114288b18e0d465"
     },
     "10.14283/jpad.2024.161": {
       "openalex_id": "https://openalex.org/W4401955037",
       "verified_sources": [
         "https://api.openalex.org/works/W4401955037",
-        "https://europepmc.org/article/MED/39559883"
+        "https://europepmc.org/article/MED/39559883",
+        "https://www.semanticscholar.org/paper/0ce875c5fd02bd24765c1acb84bbc99d635f0aaf"
       ],
       "pmid": "39559883",
       "pmcid": "PMC11573866",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "0ce875c5fd02bd24765c1acb84bbc99d635f0aaf"
     },
     "10.1016/j.canlet.2024.217083": {
       "openalex_id": "https://openalex.org/W4399986411",
       "verified_sources": [
         "https://api.openalex.org/works/W4399986411",
-        "https://europepmc.org/article/MED/38925363"
+        "https://europepmc.org/article/MED/38925363",
+        "https://www.semanticscholar.org/paper/89f1e4b4f122e3def400c42882c2fae7b1296847"
       ],
       "pmid": "38925363",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "89f1e4b4f122e3def400c42882c2fae7b1296847"
     },
     "10.2139/ssrn.4857099": {
       "openalex_id": "https://openalex.org/W4399480127",
@@ -712,11 +838,13 @@
       "openalex_id": "https://openalex.org/W4396222788",
       "verified_sources": [
         "https://api.openalex.org/works/W4396222788",
-        "https://europepmc.org/article/MED/38706634"
+        "https://europepmc.org/article/MED/38706634",
+        "https://www.semanticscholar.org/paper/e2241c4a7f8a27b85f6c0ae388bf9f0e6062ce74"
       ],
       "pmid": "38706634",
       "pmcid": "PMC11068055",
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "e2241c4a7f8a27b85f6c0ae388bf9f0e6062ce74"
     },
     "10.2139/ssrn.4391582": {
       "openalex_id": "https://openalex.org/W4328007711",
@@ -728,9 +856,13 @@
     "10.1016/j.jma.2023.05.007": {
       "openalex_id": "https://openalex.org/W4382243369",
       "verified_sources": [
-        "https://api.openalex.org/works/W4382243369"
+        "https://api.openalex.org/works/W4382243369",
+        "https://www.semanticscholar.org/paper/5c8d900e44c2d47ed99ac7f3bbdd421002b4752f",
+        "https://www.sciopen.com/article/10.1016/j.jma.2023.05.007"
       ],
-      "verified_at": "2026-09-30"
+      "verified_at": "2026-12-13",
+      "semantic_scholar_id": "5c8d900e44c2d47ed99ac7f3bbdd421002b4752f",
+      "publisher_url": "https://www.sciopen.com/article/10.1016/j.jma.2023.05.007"
     },
     "10.18063/ijb.740": {
       "openalex_id": "https://openalex.org/W4380872576",
@@ -738,11 +870,13 @@
       "verified_sources": [
         "https://api.openalex.org/works/W4380872576",
         "https://europepmc.org/article/MED/37323481",
-        "https://accscience.com/journal/IJB/9/4/10.18063/ijb.740"
+        "https://accscience.com/journal/IJB/9/4/10.18063/ijb.740",
+        "https://www.semanticscholar.org/paper/45ce3a63b8cc7371e59e7fabd9682526f6ef71fc"
       ],
       "pmid": "37323481",
       "pmcid": "PMC10261152",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-04",
+      "semantic_scholar_id": "45ce3a63b8cc7371e59e7fabd9682526f6ef71fc"
     },
     "10.3980/j.issn.1672-5123.2020.12.13": {
       "openalex_id": "https://openalex.org/W4399062302",
@@ -759,10 +893,12 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/42821669/",
         "https://spj.science.org/doi/abs/10.1126/science.aek9583?af=R",
-        "https://api.openalex.org/works/https://doi.org/10.1126%2Fscience.aek9583"
+        "https://api.openalex.org/works/https://doi.org/10.1126%2Fscience.aek9583",
+        "https://www.semanticscholar.org/paper/e0ccbae1427f55dd05fde50883e6164e887c4ee5"
       ],
-      "verified_at": "2026-12-01",
-      "openalex_id": "https://openalex.org/W7215087718"
+      "verified_at": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7215087718",
+      "semantic_scholar_id": "e0ccbae1427f55dd05fde50883e6164e887c4ee5"
     },
     "10.1016/j.medd.2026.100004": {
       "publisher_url": "https://www.sciencedirect.com/science/article/pii/S3117928226000044",
@@ -770,10 +906,12 @@
         "https://api.crossref.org/works/10.1016/j.medd.2026.100004",
         "https://www.keaipublishing.com/en/journals/medicine-discovery/most-downloaded-articles/",
         "https://www.keaipublishing.com/en/journals/medicine-discovery/recent-articles/",
-        "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.medd.2026.100004"
+        "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.medd.2026.100004",
+        "https://www.semanticscholar.org/paper/16b29410793b0e059e0f7d0577242ebe65e8765d"
       ],
-      "verified_at": "2026-12-01",
-      "openalex_id": "https://openalex.org/W7214008260"
+      "verified_at": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7214008260",
+      "semantic_scholar_id": "16b29410793b0e059e0f7d0577242ebe65e8765d"
     },
     "10.1111/jdi.70462": {
       "pmid": "42852842",
@@ -782,20 +920,24 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.1111/jdi.70462",
         "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13651581/fullTextXML",
-        "https://api.openalex.org/works/https://doi.org/10.1111%2Fjdi.70462"
+        "https://api.openalex.org/works/https://doi.org/10.1111%2Fjdi.70462",
+        "https://www.semanticscholar.org/paper/756419de4a4333a57f1f643eb54e3577d9f57eb7"
       ],
-      "verified_at": "2026-12-01",
-      "openalex_id": "https://openalex.org/W7221118418"
+      "verified_at": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7221118418",
+      "semantic_scholar_id": "756419de4a4333a57f1f643eb54e3577d9f57eb7"
     },
     "10.1097/re9.0000000000000037": {
       "publisher_url": "https://www.ovid.com/jnls/cares/fulltext/10.1097/re9.0000000000000037~multimodal-artificial-intelligence-for-microbiome-informed",
       "verified_sources": [
         "https://www.ovid.com/jnls/cares/fulltext/10.1097/re9.0000000000000037~multimodal-artificial-intelligence-for-microbiome-informed",
         "https://api.crossref.org/works/10.1097/re9.0000000000000037",
-        "https://api.openalex.org/works/W7225256893"
+        "https://api.openalex.org/works/W7225256893",
+        "https://www.semanticscholar.org/paper/20d6b79b2c01e9ce75e2d4174893e9a9676776a4"
       ],
-      "verified_at": "2026-11-07",
-      "openalex_id": "https://openalex.org/W7225256893"
+      "verified_at": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7225256893",
+      "semantic_scholar_id": "20d6b79b2c01e9ce75e2d4174893e9a9676776a4"
     },
     "10.1002/ctm2.70900": {
       "pmid": "43034282",
@@ -803,35 +945,45 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/43034282/",
         "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13770209&retmode=xml",
-        "https://api.openalex.org/works/https://doi.org/10.1002%2Fctm2.70900"
+        "https://api.openalex.org/works/https://doi.org/10.1002%2Fctm2.70900",
+        "https://www.semanticscholar.org/paper/8baf64d3308490be90857323187ca7925362740e"
       ],
-      "verified_at": "2026-12-01",
-      "openalex_id": "https://openalex.org/W7233559361"
+      "verified_at": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7233559361",
+      "semantic_scholar_id": "8baf64d3308490be90857323187ca7925362740e"
     },
     "10.1016/j.gendis.2026.102480": {
       "openalex_id": "https://openalex.org/W7213554484",
       "verified_sources": [
         "https://api.openalex.org/works/W7213554484?select=id,doi,display_name,locations,authorships",
-        "https://api.crossref.org/works/10.1016/j.gendis.2026.102480"
+        "https://api.crossref.org/works/10.1016/j.gendis.2026.102480",
+        "https://www.semanticscholar.org/paper/d9c210a42eef77430c3c1b0d17521b0cc5c72a09",
+        "https://www.sciencedirect.com/science/article/pii/S2352304226004526"
       ],
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-13",
+      "semantic_scholar_id": "d9c210a42eef77430c3c1b0d17521b0cc5c72a09",
+      "publisher_url": "https://www.sciencedirect.com/science/article/pii/S2352304226004526"
     },
     "10.1177/00368504261499186": {
       "publisher_url": "https://journals.sagepub.com/doi/10.1177/00368504261499186",
       "verified_sources": [
         "https://journals.sagepub.com/doi/10.1177/00368504261499186",
         "https://pubmed.ncbi.nlm.nih.gov/42893432/",
-        "https://api.openalex.org/works/https://doi.org/10.1177%2F00368504261499186"
+        "https://api.openalex.org/works/https://doi.org/10.1177%2F00368504261499186",
+        "https://www.semanticscholar.org/paper/c4d84d1a27ae8ee377751e320086543a8f09f464"
       ],
-      "verified_at": "2026-12-01",
-      "openalex_id": "https://openalex.org/W7222897652"
+      "verified_at": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7222897652",
+      "semantic_scholar_id": "c4d84d1a27ae8ee377751e320086543a8f09f464"
     },
     "10.1016/j.colsurfb.2026.116261": {
       "verified_sources": [
-        "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.colsurfb.2026.116261"
+        "https://api.openalex.org/works/https://doi.org/10.1016%2Fj.colsurfb.2026.116261",
+        "https://www.semanticscholar.org/paper/efefd86929115fea8e097bd5105b57b6463a0f5d"
       ],
-      "verified_at": "2026-12-01",
-      "openalex_id": "https://openalex.org/W7221946203"
+      "verified_at": "2026-12-04",
+      "openalex_id": "https://openalex.org/W7221946203",
+      "semantic_scholar_id": "efefd86929115fea8e097bd5105b57b6463a0f5d"
     }
   }
 }
