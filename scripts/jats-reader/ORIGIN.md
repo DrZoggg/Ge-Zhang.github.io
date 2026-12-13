@@ -21,12 +21,24 @@ remain available for consumers maintaining a separate pinned upstream checkout.
 The complete upstream MIT notice, Copyright (c) 2025 K-Dense Inc., is retained in
 [LICENSE.kdense.md](LICENSE.kdense.md). `_common.py` is unchanged. The bundled
 reader also includes the optional attachment and exact table-ID flags below,
-plus PMC OAI-PMH GetRecord input support.
+plus PMC OAI-PMH GetRecord input support and ordered citation markers.
+
+With `--include-cited-references`, each citation context has an ordered
+`citation_segments` list. Text segments alternate with or surround marker
+records. A marker retains the displayed label, literal target IDs and XML
+locator. Match the target IDs to the same paragraph's resolved references.
+An empty ID list or an unresolved ID requires checking the original.
+Use range expansions separately. The intermediate labels in a range have
+no literal marker of their own. Whitespace is normalized within runs.
+The preserved positions show where the author cited a source. Check the
+original study before using it to support the statement. This extension is
+specific to the bundled reader and leaves the pinned upstream patch unchanged.
+
 Shipped SHA-256:
 
 | File | SHA-256 |
 | --- | --- |
-| `jats_to_text.py` | `22b22f3d8877c6bd75a2639938b05889f6ef942aea0c1bcb0b0be8603c071108` |
+| `jats_to_text.py` | `fae601ac9c64e9eff70881195a4c4a2e47ac04bd87b636e87394666e363f5d62` |
 | `_common.py` | `4c6962ddbcb8cb89adc6c6ac02199835310f04b2ab93ffab9855adef38efd369` |
 | `LICENSE.kdense.md` | `09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1` |
 

@@ -442,6 +442,38 @@ def citation_ids(paragraph: ET.Element, records: list[dict[str, Any]]) -> tuple[
     return list(dict.fromkeys(ids)), ranges
 
 
+def citation_segments(paragraph: ET.Element, paths: dict[ET.Element, str]) -> list[dict[str, Any]]:
+    """Preserve literal marker placement without assigning support to a claim."""
+    segments: list[dict[str, Any]] = []
+    parts: list[str] = []
+
+    def flush() -> None:
+        text = collapse_ws("".join(parts))
+        if text:
+            segments.append({"text": text})
+        parts.clear()
+
+    def walk(node: ET.Element) -> None:
+        parts.append(node.text or "")
+        for child in node:
+            if child.tag == "xref" and child.get("ref-type") == "bibr":
+                flush()
+                segments.append({"marker": collapse_ws("".join(child.itertext())),
+                                 "reference_ids": (child.get("rid") or "").split(),
+                                 "xref_locator": paths[child]})
+            elif child.tag not in SKIP_TAGS:
+                if child.tag in BLOCK_TAGS:
+                    parts.append(" ")
+                walk(child)
+                if child.tag in BLOCK_TAGS:
+                    parts.append(" ")
+            parts.append(child.tail or "")
+
+    walk(paragraph)
+    flush()
+    return segments
+
+
 def collect_citation_contexts(article: ET.Element, body: ET.Element, wanted: list[str]) -> list[dict[str, Any]]:
     """Keep source-relative citation groups, not assertions of original reading/use."""
     records = bibliography(article)
@@ -468,6 +500,7 @@ def collect_citation_contexts(article: ET.Element, body: ET.Element, wanted: lis
             cited = [dict(refs[rid]) for rid in ref_ids if rid in refs and refs[rid]["citation_available"]]
             context = {"section_id": block.get("id"), "section_title": section_title(block),
                 "paragraph_index": index, "text": element_text(paragraph), "reference_ids": ref_ids,
+                "citation_segments": citation_segments(paragraph, paths),
                 "references": cited, "unresolved_reference_ids": unresolved,
                 "attribution": "co-cited group; individual subclaim support requires reading each cited study",
                 "source_article": source, "section_locator": paths[block],
