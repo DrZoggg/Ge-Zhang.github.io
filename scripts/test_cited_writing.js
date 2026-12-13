@@ -33,6 +33,27 @@ async function test() {
     {identifiers:{doi:'10.9999/unknown'}}]) {
     assert.throws(()=>w.resolveReference({...article,...change}));
   }
+  const vascular = {title:'Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges',
+    identifiers:{doi:'10.18063/ijb.740',pmid:'37323481',pmcid:'PMC10261152'}};
+  for (const hyphen of ['\u2010','\u2011']) {
+    const row = {...vascular,title:vascular.title.replace('-',hyphen)};
+    const match = w.resolveReference(row);
+    assert.equal(match.publication.title,vascular.title);
+    const linkedRow = await w.deliver({ids:[match.work_id+'#KF2'],references:[row]});
+    assert.equal(linkedRow.claims[0].external_reference.title,row.title);
+    assert.equal(linkedRow.bibliography[0].csl.DOI,vascular.identifiers.doi);
+  }
+  for (const issue of [{reference_id_status:'ambiguous_duplicate'},
+      {identifier_conflicts:{doi:{status:'unresolved',candidates:[vascular.identifiers.doi,'10.9999/other']}}}]) {
+    assert.throws(()=>w.resolveReference({identifiers:{pmid:vascular.identifiers.pmid},...issue}));
+  }
+  for (const title_lookup_status of ['unverified_pubmed_record','ambiguous_pubmed_record']) {
+    assert.throws(()=>w.resolveReference({...vascular,title:null,title_lookup_status}));
+  }
+  for (const separator of ['',' ', '\u2212','\u2013']) {
+    assert.throws(()=>w.resolveReference({...vascular,title:vascular.title.replace('-',separator)}));
+  }
+  assert.throws(()=>w.resolveReference({...vascular,identifiers:{...vascular.identifiers,pmid:'39117613'}}));
   const selected = [id,signed+'--qa-1','aihflevel#KF4'];
   const linked = await w.deliver({ids:selected,references:[article,letter,article]});
   assert.deepEqual(linked.claims.map(c=>c.external_reference.reference_id),['B18','B21','B18']);

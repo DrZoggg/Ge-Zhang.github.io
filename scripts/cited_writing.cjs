@@ -85,6 +85,8 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
   function resolveReference(row) {
     const ids = row?.identifiers;
     if (!ids || typeof ids !== 'object' || Array.isArray(ids) ||
+        row.identifier_conflicts !== undefined || row.reference_id_status !== undefined ||
+        row.title_lookup_status !== undefined ||
         (row.identifier_issues !== undefined && !equal(row.identifier_issues, [])) ||
         row.citation_available === false || !Object.keys(ids).length ||
         ['doi','DOI','pmid','pmcid'].some(k => Object.hasOwn(row,k)) ||
@@ -107,7 +109,10 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
     if (packet.publication.type !== 'Article' && !Object.hasOwn(ids,'pmid')) {
       throw Error('Verify the signed item using its own PMID');
     }
-    const titleKey = t => t.normalize('NFC').trim().replace(/\s+/g,' ').replace(/\.$/,'').toLowerCase();
+    // Typeset and nonbreaking hyphens between letters represent the same
+    // word boundary. Leave minus signs, ranges and other punctuation intact.
+    const titleKey = t => t.normalize('NFC').trim().replace(/\s+/g,' ')
+      .replace(/(\p{L})[\u2010\u2011](?=\p{L})/gu,'$1-').replace(/\.$/,'').toLowerCase();
     if (row.title != null && (typeof row.title !== 'string' ||
         titleKey(row.title) !== titleKey(packet.publication.title))) throw Error('Review conflicting reference title');
     return packet;
