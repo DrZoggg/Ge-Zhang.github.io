@@ -355,6 +355,33 @@ retention cover the returned Markdown. A downstream renderer needs its own
 visible-output check. Keep outside studies with their own sources in the
 caller's bibliography. This adapter handles the selected local corpus only.
 
+### Send the checked selection to Pandoc
+
+For writing tools that use [Pandoc citeproc](https://pandoc.org/MANUAL.html#citations),
+use `await writer.pandoc(request)` or the optional `--pandoc` flag with the
+same selection as above. This runs the delivery checks first. The default CLI
+continues to return JSON. No Pandoc installation is needed by the client.
+
+```sh
+node scripts/cited_writing.cjs --pandoc < selection.json > draft.md
+pandoc -f markdown-smart --citeproc draft.md -o discussion.docx
+pandoc -f markdown-smart --citeproc -s draft.md -o discussion.html
+```
+
+The Markdown contains one inline citation key per selected claim and a YAML
+`references` list with the corresponding CSL records, without abstracts.
+This lets citeproc choose the order and build the bibliography. Feeding the
+individual record object to `--bibliography` can fail because Pandoc expects
+a collection. The format `markdown-smart` disables typographic substitutions.
+Add your usual `--csl` style if needed. Empty selections produce no output.
+
+Keep the default JSON delivery alongside the draft for source locations and
+reading provenance. The optional `exported` input checks the original numbered
+Markdown only. Check the final document separately for visible citations,
+matching reference destinations and DOI links, since style and output format
+can change them. When combining with a manuscript, merge by citation key and
+verify identities. Preserve other authors’ sources in the host bibliography.
+
 ### Carry a selected bibliography row into writing
 
 After reading a review paragraph, keep its actual JATS reference row from
