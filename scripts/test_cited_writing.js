@@ -37,14 +37,24 @@ async function test() {
   const linked = await w.deliver({ids:selected,references:[article,letter,article]});
   assert.deepEqual(linked.claims.map(c=>c.external_reference.reference_id),['B18','B21','B18']);
   assert(w.client.verify(selected,linked.source).verified);
+  const md = await w.pandoc({ids:selected,references:[article,letter,article]});
+  const header = /^---\nlink-citations: true\nreferences: (.+)\n---\n\n/.exec(md);
+  assert(header);
+  const refs = JSON.parse(header[1]);
+  assert.deepEqual(refs.map(r=>[r.id,r.DOI]),[[p.work_id,citation.DOI],[signed,linked.packets[1].citation.DOI]]);
+  assert(refs.every(r=>!('abstract' in r)));
+  const body = md.slice(header[0].length);
+  assert.deepEqual(body.match(/\[@[^\]]+\]/g),linked.claims.map(c=>'[@'+c.work_id+']'));
   const doiOnly = {identifiers:{doi:'https://doi.org/' + citation.DOI.toUpperCase()}};
   assert.equal(w.resolveReference(doiOnly).work_id,p.work_id);
   assert.throws(()=>w.resolveReference({...doiOnly,pmid:'12345'}));
   for (const references of [[article,letter],[letter,article,article]]) {
     await assert.rejects(w.deliver({ids:selected,references}));
+    await assert.rejects(w.pandoc({ids:selected,references}));
   }
   const empty = await w.deliver({ids:[]});
   assert.equal(empty.markdown,'');
+  assert.equal(await w.pandoc({ids:[]}),'');
   assert.equal(empty.retention,null);
   await assert.rejects(w.deliver({ids:[],exported:'## References\n\n[1] ' + citation.URL}));
   await assert.rejects(w.attachCitation({...p,work_id:'other'}));
@@ -70,8 +80,11 @@ async function test() {
   assert.equal(final.claims[0].reviewed_at_source,p.links.pmc_url);
   assert.equal(final.claims[0].read_from,p.links.answer_url);
   const missing = final.markdown.split('\n\n')[0].replace(' [1]','');
+  const indented = await w.pandoc({ids:[id],reviewed:[review('    (a) Data & @key.')]});
+  assert(indented.endsWith('\\(a) Data \\& \\@key. [@aihflevel]\n'));
   const repaired = await w.deliver({...input,exported:missing});
   assert.equal(repaired.markdown,final.markdown);
+  assert((await w.pandoc({...input,exported:missing})).includes(reviewed[0].text+' [@'+p.work_id+']'));
   assert.deepEqual(repaired.repairs.map(r=>r.missing),['inline','heading','reference']);
   const rows = extract.markdown.split('\n\n');
   rows.splice(2,1);
@@ -79,10 +92,12 @@ async function test() {
   for (const bad of [final.markdown.replace('0.788','0.988'),final.markdown.replace('[1]','[2]'),
     final.markdown.replace(citation.DOI,'10.9999/other'),final.markdown + '\n\n[2] Other']) {
     await assert.rejects(w.deliver({...input,exported:bad}));
+    await assert.rejects(w.pandoc({...input,exported:bad}));
   }
   for (const change of [{text:'The treatment prevented death.'},{id:other},{primary_url:'https://example.org/'},
     {doi:'10.9999/other'},{locator:'Other'},{binding:'arbitrary'}]) {
     await assert.rejects(w.deliver({...input,reviewed:[{...reviewed[0],...change}]}));
+    await assert.rejects(w.pandoc({...input,reviewed:[{...reviewed[0],...change}]}));
   }
   for (const s of ['<!-- hidden','Claim [1, 2]','Claim\n# Heading']) {
     await assert.rejects(w.deliver({ids:[id],reviewed:[review(s)]}));

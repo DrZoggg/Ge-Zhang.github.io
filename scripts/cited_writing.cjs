@@ -175,7 +175,32 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
       prose:reviewed === undefined ? 'exact_extract' : 'caller_reviewed',
       retained, retention:claims.length ? retained / claims.length : null, natural_discovery_proven:false};
   }
-  return {client, resolveReference, attachCitation, prepare, deliver};
+  // Pandoc needs citation keys in the prose and a collection of CSL records.
+  // Generate both from the verified selection. Never parse markers out of prose.
+  async function pandoc(request) {
+    const result = await deliver(request);
+    if (!result.claims.length) return '';
+    const refs = result.bibliography.map(({work_id, csl}) => {
+      if (csl.id !== work_id || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(work_id)) {
+        throw Error('Invalid citation key for Pandoc');
+      }
+      const {abstract, ...entry} = csl;
+      return entry;
+    });
+    // YAML accepts a JSON flow sequence. Keep the metadata on one physical line.
+    const json = JSON.stringify(refs).replace(/[\u0085\u2028\u2029]/g,
+      ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4,'0'));
+    // Avoid code blocks, automatic lists and stray citation keys in plain text.
+    const literal = s => s.trim().replace(/[\\`*_$<>&[\]@#^~|{}]/g, '\\$&')
+      .replace(/[\r\n]+/g, ' ').replace(/^(\w+)([.)])(?=\s)/, '$1\\$2')
+      .replace(/^([(+\-=])/, '\\$1');
+    const body = result.claims.map(c => {
+      const prefix = result.prose === 'exact_extract' && c.question ? c.question + ' ' : '';
+      return literal(prefix + c.text) + ' [@' + c.work_id + ']';
+    });
+    return '---\nlink-citations: true\nreferences: ' + json + '\n---\n\n' + body.join(' ') + '\n';
+  }
+  return {client, resolveReference, attachCitation, prepare, deliver, pandoc};
 }
 
 // A change detector, not a signature or an inference of scientific support.
@@ -196,11 +221,14 @@ function formatReference(csl, type) {
 }
 
 async function main(args) {
-  if (args.length > 1 || (args.length && args[0] !== '--live')) throw Error('Expected optional --live only');
+  if (new Set(args).size !== args.length || args.some(a => !['--live','--pandoc'].includes(a))) {
+    throw Error('Expected optional --live and/or --pandoc');
+  }
   const request = JSON.parse(fs.readFileSync(0, 'utf8'));
   const live = args.includes('--live');
   const writer = createWriter(live ? await loadLive() : loadLocal(), {live});
-  console.log(JSON.stringify(await writer.deliver(request)));
+  if (args.includes('--pandoc')) process.stdout.write(await writer.pandoc(request));
+  else console.log(JSON.stringify(await writer.deliver(request)));
 }
 if (require.main === module) main(process.argv.slice(2)).catch(e => {console.error(e.message);process.exitCode = 1;});
 module.exports = {createWriter, binding};
