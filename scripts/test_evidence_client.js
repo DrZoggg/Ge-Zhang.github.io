@@ -598,6 +598,12 @@ async function run() {
     for (const key of [
       ...(s2 ? [s2, 'https://www.semanticscholar.org/paper/' + s2, 'http://www.semanticscholar.org/paper/' + s2] : []),
       ...(oa ? [oa, oa.split('/').pop()] : []),
+      ...(work.pmid ? ['pmid:' + work.pmid, 'https://pubmed.ncbi.nlm.nih.gov/' + work.pmid,
+        'https://pubmed.ncbi.nlm.nih.gov/' + work.pmid + '/'] : []),
+      ...(work.pmcid ? ['pmcid:' + work.pmcid, work.pmcid,
+        'https://pmc.ncbi.nlm.nih.gov/articles/' + work.pmcid,
+        'https://pmc.ncbi.nlm.nih.gov/articles/' + work.pmcid + '/',
+        'https://www.ncbi.nlm.nih.gov/pmc/articles/' + work.pmcid.slice(3)] : []),
     ]) {
       const packet = client.fetch(key);
       assert.equal(packet.work_id, work.id);
@@ -623,6 +629,34 @@ async function run() {
   assert.equal(mixed.fetch(cviaId).publication.doi, cvia.doi);
   assert.equal(routeFixture({semantic_scholar_id:'bad'}).primary_sources.metadata_issues[0].field,
     'work.semantic_scholar_id');
+  assert.deepEqual(client.fetch('pmcid:PMC11310499'), client.fetch('aihflevel'));
+  assert.equal(client.fetch('pmid:41780015').publication.doi, '10.1056/nejmc2518964');
+  for (const key of ['pmid:41780014', 'https://pubmed.ncbi.nlm.nih.gov/41780014',
+    'pmid:41780016', 'pmid:41780017', '39117613', 'pmid:039117613', 'pmid:39117613 ',
+    'pmcid:11310499', 'pmcid:PMC11310499.1', 'pmid:PMC11310499', 'pmcid:PMC011310499',
+    'https://pubmed.ncbi.nlm.nih.gov/39117613/?x=1',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC11310499/#ref',
+    'https://pmc.ncbi.nlm.nih.gov.example.org/articles/PMC11310499/']) {
+    assert.throws(() => client.fetch(key), /Unknown stable/);
+  }
+  // An identifier disagreement affects only the disputed namespace.
+  const contested = structuredClone(catalog);
+  const disputed = contested.works.find(w => w.id === 'aihflevel');
+  disputed.provenance = {pmid:'9999999999'};
+  const conflictingPmid = createClient(contested,loaded.search);
+  for (const key of ['pmid:39117613','pmid:9999999999']) {
+    assert.throws(() => conflictingPmid.fetch(key), /Unknown stable/);
+  }
+  assert.equal(conflictingPmid.fetch('PMC11310499').work_id, disputed.id);
+  disputed.provenance = null;
+  const duplicate = contested.works.find(w => w.id === cviaId);
+  Object.assign(duplicate,{pmid:disputed.pmid,pmcid:disputed.pmcid,provenance:null});
+  const collision = createClient(contested,loaded.search);
+  for (const key of ['pmid:39117613','pmcid:PMC11310499','https://pubmed.ncbi.nlm.nih.gov/39117613',
+    'https://www.ncbi.nlm.nih.gov/pmc/articles/11310499']) {
+    assert.throws(() => collision.fetch(key), /Unknown stable/);
+  }
+  assert.equal(collision.fetch(disputed.id).work_id, disputed.id);
   const publisherPdfCases = [
     ['doi-10-1016-j-jma-2023-05-007',
       'https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf',

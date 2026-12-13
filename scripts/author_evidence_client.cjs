@@ -209,6 +209,19 @@ function graphKeys(work) {
   if (validS2(s2)) keys.push(s2, 'https://www.semanticscholar.org/paper/' + s2,
     'http://www.semanticscholar.org/paper/' + s2);
   if (validOpenAlex(oa)) keys.push(oa, oa.split('/').pop());
+  // Use explicit work IDs consistent with any valid provenance fields.
+  // Firecrawl and OpenAlex use different representations.
+  const {identifiers} = primarySources(work);
+  const {pmid, pmcid} = identifiers;
+  if (pmid && work.pmid === pmid) {
+    const base = 'https://pubmed.ncbi.nlm.nih.gov/' + pmid;
+    keys.push('pmid:' + pmid, base, base + '/');
+  }
+  if (pmcid && work.pmcid === pmcid) {
+    const base = 'https://pmc.ncbi.nlm.nih.gov/articles/' + pmcid;
+    keys.push('pmcid:' + pmcid, pmcid, base, base + '/',
+      'https://www.ncbi.nlm.nih.gov/pmc/articles/' + pmcid.slice(3));
+  }
   return keys;
 }
 
