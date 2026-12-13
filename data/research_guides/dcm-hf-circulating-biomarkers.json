@@ -45,6 +45,58 @@
       "boundary": "Methods specifies a ceRNA microarray while other passages use sequencing terminology. Preserve that difference. No prospective diagnostic utility is established."
     }
   ],
+  "citation_guide": {
+    "heading": "Which DCM findings describe circulating RNA, and which test a delivery vehicle?",
+    "related": {
+      "id": "liposome",
+      "source_doi": "10.2147/ijn.s522157",
+      "source_json": "data/deep_geo/doi-10-2147-ijn-s522157.json",
+      "source_fingerprint": "42cae5a17279385a52ab41f5cd0aa90a661a147828ba60ef173c60d8c3d6ad3c",
+      "evidence_refs": [
+        "KF1",
+        "KF2"
+      ]
+    },
+    "items": [
+      {
+        "study": "circrna",
+        "refs": [
+          "KF3"
+        ],
+        "text": "Circulating circRNA. A plasma exosome study comparing patients with DCM and heart failure against controls reported a final set of 49 differentially expressed circRNAs (Table 1 and Figure 2B).",
+        "pmc": "PMC11668728",
+        "anchor": "jcmm70258-tbl-0001",
+        "locator": "Table 1"
+      },
+      {
+        "study": "mirna",
+        "refs": [
+          "KF3",
+          "KF5",
+          "KF6"
+        ],
+        "text": "Circulating miRNA. A separate report identified 92 differentially expressed miRNAs in its final plasma exosome analysis (Table 1 and Figure 3A). The discovery set included miR-185-5p. The external qRT-PCR panel tested ten other miRNAs (Results 3.10 and Figure 6A).",
+        "pmc": "PMC10339102",
+        "anchor": "jcmm17789-tbl-0001",
+        "locator": "Table 1",
+        "extra": {
+          "anchor": "jcmm17789-fig-0006",
+          "locator": "Figure 6A"
+        }
+      },
+      {
+        "study": "liposome",
+        "refs": [
+          "KF1",
+          "KF2"
+        ],
+        "text": "Related mouse experiment. A study of a miR-185-5p inhibitor used liposomes as carriers. Peptide-targeted liposomes (Lipo-HT) produced a stronger cardiac fluorescence signal than non-targeted liposomes (Lipo-V) in mice (Figure 2A). The signal tracks the labelled preparation. It cannot establish therapeutic exosome delivery in patients.",
+        "pmc": "PMC12315914",
+        "anchor": "f0002",
+        "locator": "Figure 2A"
+      }
+    ]
+  },
   "sections": [
     {
       "heading": "What does “validation” mean here?",

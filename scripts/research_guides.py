@@ -21,7 +21,7 @@ import search_metadata
 SLUG = 'dcm-hf-circulating-biomarkers'
 URL = 'https://drgezhang.com/research/' + SLUG + '.html'
 DATA = 'data/research_guides/' + SLUG + '.json'
-CONTRACT_SHA256 = '7cc2c31ef8cc2bcabc270954f3fc1d03e083caa774cc7c78d57abec9250d46dd'
+CONTRACT_SHA256 = '895db90b230927a4bfdf041b03d8ef4246b9ea5d9e6e25ca416b6dcb378c5278'
 SCOPE_STYLE = ' style="padding:4px 20px;border-left:4px solid var(--strong-line,#52738b);background:var(--soft,#eef3f6)"'
 GUIDE_READING_STYLE = '<style>body{font:17px/1.65 system-ui,sans-serif;color:#172b3a;background:#fafcfd;margin:0}main{max-width:1120px;margin:auto;padding:24px;overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{margin-top:2rem}a{color:#075d93}aside{padding:4px 20px;border-left:4px solid #52738b;background:#eef3f6}.eyebrow{color:#486275}.comparison{max-width:100%;overflow-x:auto;margin:2rem 0}table{border-collapse:collapse;min-width:900px;width:100%;font-size:15px}caption{text-align:left;font-weight:bold;padding:12px}th,td{border:1px solid #bdcdd8;padding:14px;vertical-align:top;text-align:left}thead{background:#e7eff5}th[scope=row]{min-width:170px}td{min-width:150px}article{margin:2rem 0}li{margin:.4rem 0}@media(max-width:480px){main{padding:16px}}</style>'
 FIELDS = [('discovery', 'Material / discovery'), ('follow_up', 'Follow-up'),
@@ -49,7 +49,10 @@ def resolve(data, root=ROOT, master=None):
                     for p in master), 'Guide must not enter publication master')
     public = {p.get('doi', '').lower(): p for p in master if not is_withdrawn(p)}
     sources = {}
-    for row in data['studies']:
+    guide = data['citation_guide']
+    source_rows = data['studies'] + [guide['related']]
+    for row in source_rows:
+        require(row['id'] not in sources, 'Duplicate guide study')
         doi = row['source_doi']
         require(doi in public, 'Missing public source DOI: ' + doi)
         path = root / row['source_json']
@@ -64,7 +67,13 @@ def resolve(data, root=ROOT, master=None):
         for ref in row['evidence_refs']:
             require(ref in findings and findings[ref].get('source_locator'), 'Missing source KF/locator: ' + ref)
             require('id="' + ref.lower() + '"' in page, 'Missing canonical KF anchor: ' + ref)
-        sources[row['id']] = {'title': p['title'], 'doi': doi, 'url': url, 'slug': p['slug'], 'findings': findings}
+        sources[row['id']] = {'title': p['title'], 'doi': doi, 'url': url, 'slug': p['slug'],
+                              'findings': findings, 'pmc_url': c['provenance'].get('pmc_url')}
+    for item in guide['items']:
+        row = next((x for x in source_rows if x['id'] == item['study']), None)
+        require(row and set(item['refs']) <= set(row['evidence_refs']), 'Unknown evidence for citation guide')
+        require(sources[item['study']]['pmc_url'] == 'https://pmc.ncbi.nlm.nih.gov/articles/' + item['pmc'] + '/',
+                'Citation guide PMCID mismatch')
     for section in data['sections'] + data['qa']:
         for key, refs in section['refs'].items():
             require(key in sources, 'Unknown source reference')
@@ -183,18 +192,41 @@ def supporting_locator(text, doi, markdown=False, file_fallback=False):
     return rendered
 
 
+def citation_guide(guide, sources):
+    # Keep the related experiment outside the human comparison and its counts.
+    esc = html.escape
+    body = ['<section id="rna-evidence"><h2>' + esc(guide['heading']) + '</h2>']
+    md = ['## ' + guide['heading']]
+    for item in guide['items']:
+        refs = {item['study']: item['refs']}
+        links = [references(refs, sources)]
+        md_links = [references(refs, sources, True)]
+        for target in [item] + ([item['extra']] if 'extra' in item else []):
+            href = 'https://pmc.ncbi.nlm.nih.gov/articles/' + item['pmc'] + '/#' + target['anchor']
+            label = 'Original ' + target['locator']
+            links.append('<a href="' + esc(href, quote=True) + '">' + esc(label) + '</a>')
+            md_links.append('[' + label + '](' + href + ')')
+        body.append('<p>' + esc(item['text']) + ' ' + ' · '.join(links) + '</p>')
+        md.append(item['text'] + ' ' + ' · '.join(md_links))
+    return body + ['</section>'], md
+
+
 def render(data, sources):
     esc = html.escape
     body = ['<nav><a href="../publications.html">Publications</a> · <a href="' + SLUG + '.md">Markdown version</a></nav>',
             '<p class="eyebrow">Selected evidence guide · not a research article</p>',
             '<h1>' + esc(data['title']) + '</h1>', '<h2>Primary question</h2><p>' + esc(data['question']) + '</p>',
             '<div id="scope"' + SCOPE_STYLE + '><h2>Scope</h2><p>' + esc(data['scope']) + '</p></div>',
-            '<p>' + esc(data['answer']) + '</p>', '<div class="comparison" role="region" aria-label="Study comparison" tabindex="0">',
+            '<p>' + esc(data['answer']) + '</p>']
+    note, note_md = citation_guide(data['citation_guide'], sources)
+    body.extend(note)
+    body += ['<div class="comparison" role="region" aria-label="Study comparison" tabindex="0">',
             '<table><caption>Three selected studies — different analytes and evaluation units</caption><thead><tr>'
             '<th scope="col">Study / source</th><th scope="col">Material / discovery</th><th scope="col">Follow-up / additional evaluation</th>'
             '<th scope="col">Appropriate use</th><th scope="col">Boundary</th></tr></thead><tbody>']
     md = ['# ' + data['title'], '**Selected evidence guide — not a research article**',
-          '[Canonical guide](' + URL + ')', '## Primary question', data['question'], '## Scope', data['scope'], data['answer'], '## Three selected studies']
+          '[Canonical guide](' + URL + ')', '## Primary question', data['question'], '## Scope', data['scope'], data['answer'], *note_md, '## Three selected studies']
+
     for row in data['studies']:
         s = sources[row['id']]
         ref = {row['id']: row['evidence_refs']}
@@ -323,6 +355,10 @@ def search_documents(root, start):
     for i, section in enumerate(data['sections']+data['qa']):
         add('Question', section['heading'], 'question-'+str(i+1))
         add('Comparison' if i<3 else 'Q&A', section['text'], 'question-'+str(i+1), i in (1,2,4,5))
+    guide = data['citation_guide']
+    add('Question', guide['heading'], 'rna-evidence')
+    for item in guide['items']:
+        add('Comparison', item['text'], 'rna-evidence')
     return docs
 
 

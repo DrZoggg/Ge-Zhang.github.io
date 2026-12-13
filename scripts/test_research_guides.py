@@ -32,6 +32,24 @@ class GuideTests(unittest.TestCase):
                 if key in row: self.assertIn(row[key], md)
         self.assertEqual(g.render(self.data, sources), (page, md))
 
+    def test_rna_citation_guide(self):
+        sources = g.resolve(self.data)
+        page, md = g.render(self.data, sources)
+        self.assertEqual(len(self.data['studies']), 3)
+        self.assertNotIn('liposome', [s['id'] for s in self.data['studies']])
+        section = page.split('id="rna-evidence"', 1)[1].split('</section>', 1)[0]
+        for item in self.data['citation_guide']['items']:
+            original = 'https://pmc.ncbi.nlm.nih.gov/articles/' + item['pmc'] + '/#'
+            doi = 'https://doi.org/' + sources[item['study']]['doi']
+            for text in [section, md.split('## Three selected studies')[0]]:
+                self.assertIn(item['text'], text)
+                self.assertIn(doi, text)
+                self.assertIn(original + item['anchor'], text)
+                if 'extra' in item:
+                    self.assertIn(original + item['extra']['anchor'], text)
+        self.rejected(lambda d: d['citation_guide']['items'][0].update(pmc='PMC12315914'))
+        self.rejected(lambda d: d['citation_guide']['related'].update(source_fingerprint='0'*64))
+
     def test_nonexistent_doi(self):
         self.rejected(lambda d: d['studies'][0].update(source_doi='10.9999/missing'))
 
