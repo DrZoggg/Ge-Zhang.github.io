@@ -10,6 +10,29 @@ assert(search('GPX4').some(x => x.doi === '10.1016/j.ejphar.2023.175569'));
 assert(search('MCC950').some(x => x.doi === '10.1136/jitc-2024-010127'));
 assert.equal(search(' HTTPS://DOI.ORG/10.1002/MDR2.70052 ')[0].doi, '10.1002/mdr2.70052');
 assert.equal(search('10.1002/mdr2.999999').length, 0);
+// Preserve exact matches and resolve only unique typographic variants.
+const hyphenPapers = corpus.documents.filter(d => d.result_kind === 'paper'
+  && d.category === 'Title' && d.doi && d.doi.includes('-'));
+assert(hyphenPapers.length);
+for (const paper of hyphenPapers) {
+  const query = 'doi: ' + paper.doi.replace(/-/gu, '\u2010');
+  const [hit] = search(query);
+  assert.equal(hit.doi, paper.doi);
+  assert.equal(hit.category, 'DOI hyphen variant');
+  assert.equal(hit.doiMatch.input, query);
+  assert.equal(hit.doiMatch.requires_identity_check, true);
+  assert.equal(search(paper.doi)[0].category, 'Exact DOI');
+}
+const variantPaper = hyphenPapers[0];
+const variant = variantPaper.doi.replace('-', '\u2010');
+const collision = {...variantPaper, id:99999999, url:'https://example.org/other'};
+const minimal = documents => createEngine(MiniSearch, {documents});
+assert.equal(minimal([variantPaper, collision])(variant).length, 0);
+assert.equal(minimal([variantPaper, {...collision, doi:variant}])(variant)[0].url, collision.url);
+assert.equal(search('10.1234/unrelated\u2010paper').length, 0);
+assert.equal(search(variant + '/another').length, 0);
+assert.equal(search(variantPaper.doi.replace('-', '\u2013')).length, 0);
+
 assert(search('ＣＬＯＣＫ').length > 0);
 assert(search(corpus.documents.find(x => x.category === 'Title').text).some(x => x.category === 'Title'));
 assert(search('Nature Communications').some(x => x.category === 'Journal'));
