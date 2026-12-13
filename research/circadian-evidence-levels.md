@@ -6,9 +6,19 @@
 
 ## What do these circadian studies measure, how are they evaluated, and which clinical claims do they not establish?
 
-A selective comparison of three works in this author-maintained collection, using unchanged reviewed study profiles, answers and evidence boundaries. This is not a systematic review, a new study, a pooled effect estimate or a clinical dosing recommendation.
+The three main profiles compare expression studies and clinical timing. A separate table compares survival findings across three cancers. The colorectal study appears in both sections. This selective guide is not a systematic review or a pooled analysis.
 
 Compare the research tasks and validation units, not the sizes of unrelated metrics. Do not add cells, tissue samples, repeated expression samples or bibliography entries into a combined participant total. A publication and its author evidence page represent the same work, not independent evidence.
+
+## Do circadian expression patterns predict survival across cancers?
+
+These studies link tumor gene expression to survival within individual cancers. The comparisons below use different scores and subtypes. They do not establish a common effect after joint adjustment for stage and treatment or show that changing treatment timing improves survival.
+
+| Evidence role | Reviewed contribution | Scope | Direct source answers |
+| --- | --- | --- | --- |
+| Colorectal cancer | In GSE17537 (55 patients), higher ClockProCRC scores were associated with poorer overall survival (Fig. 3B). | The Article in Press reports different log-rank P values in the Results and Fig. 3B. The direction agrees. | [Was ClockProCRC associated with colorectal-cancer progression and survival?](https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#qa-3); DOI: [10.1038/s41698-026-01699-1](https://doi.org/10.1038/s41698-026-01699-1) |
+| Hepatocellular carcinoma | CS-H had poorer overall survival than CS-L and CS-M in TCGA-LIHC (Fig. 4D). The external survival analysis used four cohorts (Fig. 5B). | The cohorts used to assign subtypes in Fig. 5A only partly overlap those in Fig. 5B. Figure numbers refer to the author-deposited manuscript. | [Which HCC subtypes were associated with clinical outcomes?](https://drgezhang.com/papers/doi-10-1016-j-joim-2025-06-003.html#qa-3); [Were external classification and survival analyses performed in identical cohorts?](https://drgezhang.com/papers/doi-10-1016-j-joim-2025-06-003.html#qa-4); DOI: [10.1016/j.joim.2025.06.003](https://doi.org/10.1016/j.joim.2025.06.003) |
+| Lung adenocarcinoma | Survival was generally more favorable for C2 and less favorable for C1 (published PDF, pp. 4–5 and 8). | The C1 and C3 curves cross in GSE42127 (p. 8, panel D). The clusters describe associations within the cohorts. | [What survival pattern was reported for C1, C2 and C3?](https://drgezhang.com/papers/doi-10-71321-fy14v342.html#qa-3); DOI: [10.71321/fy14v342](https://doi.org/10.71321/fy14v342) |
 
 ## Related primary evidence in continuing care
 
@@ -257,7 +267,7 @@ No. ClockProCRC has multicohort analytical and retrospective association evidenc
 
 - [KF2](https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#kf2) — Results: ClockProCRC score detection and quantification of endogenous circadian disorder states, Fig. 2B-I and Supplementary Fig. 3A; Methods: Development of ClockProCRC scoring system; Detection of the biological clock rhythm of the ClockProCRC score; Assessment of Cross-species Rhythmic Module Concordance
 
-- [KF3](https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#kf3) — Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores
+- [KF3](https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#kf3) — Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores. Article in Press, GSE17537 survival analysis. The Results text (p. 5) reports log-rank P<0.01, while Fig. 3B (p. 6, legend on p. 7) shows P=0.03472. Both indicate poorer overall survival in the higher-score group. The exact P value remains unresolved.
 
 - [KF5](https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#kf5) — Results: Key circadian and night regulatory genes screening and their effects on circadian rhythm disorder in colorectal cancer, Fig. 5A-G and Supplementary Figs. 3F, 4A-E, 5F-G; Methods: Construction of the circadian rhythm gene regulation network (GRN)
 

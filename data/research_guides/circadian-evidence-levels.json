@@ -3,7 +3,7 @@
   "slug": "circadian-evidence-levels",
   "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
   "question": "What do these circadian studies measure, how are they evaluated, and which clinical claims do they not establish?",
-  "scope": "A selective comparison of three works in this author-maintained collection, using unchanged reviewed study profiles, answers and evidence boundaries. This is not a systematic review, a new study, a pooled effect estimate or a clinical dosing recommendation.",
+  "scope": "The three main profiles compare expression studies and clinical timing. A separate table compares survival findings across three cancers. The colorectal study appears in both sections. This selective guide is not a systematic review or a pooled analysis.",
   "reading_rule": "Compare the research tasks and validation units, not the sizes of unrelated metrics. Do not add cells, tissue samples, repeated expression samples or bibliography entries into a combined participant total. A publication and its author evidence page represent the same work, not independent evidence.",
   "related_primary_source": {
     "title": "Bedtime vs Morning Antihypertensive Medications in Frail Older Adults: The BedMed-Frail Randomized Clinical Trial",
@@ -29,7 +29,7 @@
       "task": "Colorectal expression scoring and cell perturbation",
       "source_doi": "10.1038/s41698-026-01699-1",
       "source_json": "data/deep_geo/doi-10-1038-s41698-026-01699-1.json",
-      "source_fingerprint": "aabc6c9c1266af778dd03701d6d613e4726a05177719ac3690a7b6cd796d0cf7",
+      "source_fingerprint": "04ebf4b5b5800c7cbc8f9cf0ee64f6c9b2379957dc4746e835b32049e48fc88e",
       "qa_indices": [
         1,
         7,
@@ -48,5 +48,76 @@
         10
       ]
     }
-  ]
+  ],
+  "evidence_navigation": {
+    "title": "Do circadian expression patterns predict survival across cancers?",
+    "intro": "These studies link tumor gene expression to survival within individual cancers. The comparisons below use different scores and subtypes. They do not establish a common effect after joint adjustment for stage and treatment or show that changing treatment timing improves survival.",
+    "rows": [
+      {
+        "role": "Colorectal cancer",
+        "observation": "In GSE17537 (55 patients), higher ClockProCRC scores were associated with poorer overall survival (Fig. 3B).",
+        "boundary": "The Article in Press reports different log-rank P values in the Results and Fig. 3B. The direction agrees.",
+        "refs": {
+          "doi-10-1038-s41698-026-01699-1": [
+            3
+          ]
+        }
+      },
+      {
+        "role": "Hepatocellular carcinoma",
+        "observation": "CS-H had poorer overall survival than CS-L and CS-M in TCGA-LIHC (Fig. 4D). The external survival analysis used four cohorts (Fig. 5B).",
+        "boundary": "The cohorts used to assign subtypes in Fig. 5A only partly overlap those in Fig. 5B. Figure numbers refer to the author-deposited manuscript.",
+        "refs": {
+          "doi-10-1016-j-joim-2025-06-003": [
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "role": "Lung adenocarcinoma",
+        "observation": "Survival was generally more favorable for C2 and less favorable for C1 (published PDF, pp. 4–5 and 8).",
+        "boundary": "The C1 and C3 curves cross in GSE42127 (p. 8, panel D). The clusters describe associations within the cohorts.",
+        "refs": {
+          "doi-10-71321-fy14v342": [
+            3
+          ]
+        }
+      }
+    ],
+    "id": "cancer-survival",
+    "sources": [
+      {
+        "id": "doi-10-1038-s41698-026-01699-1",
+        "task": "Colorectal cancer survival association",
+        "source_doi": "10.1038/s41698-026-01699-1",
+        "source_json": "data/deep_geo/doi-10-1038-s41698-026-01699-1.json",
+        "source_fingerprint": "04ebf4b5b5800c7cbc8f9cf0ee64f6c9b2379957dc4746e835b32049e48fc88e",
+        "qa_indices": [
+          3
+        ]
+      },
+      {
+        "id": "doi-10-1016-j-joim-2025-06-003",
+        "task": "Hepatocellular carcinoma survival association",
+        "source_doi": "10.1016/j.joim.2025.06.003",
+        "source_json": "data/deep_geo/doi-10-1016-j-joim-2025-06-003.json",
+        "source_fingerprint": "6109d8274d5789232bea9c49f1b559e27ecb2be5ded6abaa9dd5e26adb70d27d",
+        "qa_indices": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "doi-10-71321-fy14v342",
+        "task": "Lung adenocarcinoma survival association",
+        "source_doi": "10.71321/fy14v342",
+        "source_json": "data/deep_geo/doi-10-71321-fy14v342.json",
+        "source_fingerprint": "294340f1199aa7611931faac3cadaf30653a913d3ad76b6a157401b21e2937df",
+        "qa_indices": [
+          3
+        ]
+      }
+    ]
+  }
 }

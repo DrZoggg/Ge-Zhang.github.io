@@ -3,7 +3,7 @@
   "kind": "selective_author_evidence_comparison",
   "title": "Circadian evidence: expression scores, cell perturbation and clinical timing",
   "question": "What do these circadian studies measure, how are they evaluated, and which clinical claims do they not establish?",
-  "scope": "A selective comparison of three works in this author-maintained collection, using unchanged reviewed study profiles, answers and evidence boundaries. This is not a systematic review, a new study, a pooled effect estimate or a clinical dosing recommendation.",
+  "scope": "The three main profiles compare expression studies and clinical timing. A separate table compares survival findings across three cancers. The colorectal study appears in both sections. This selective guide is not a systematic review or a pooled analysis.",
   "reading_rule": "Compare the research tasks and validation units, not the sizes of unrelated metrics. Do not add cells, tissue samples, repeated expression samples or bibliography entries into a combined participant total. A publication and its author evidence page represent the same work, not independent evidence.",
   "canonical_url": "https://drgezhang.com/research/circadian-evidence-levels.html",
   "studies": [
@@ -246,7 +246,7 @@
       "paper_url": "https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html",
       "doi_url": "https://doi.org/10.1038/s41698-026-01699-1",
       "source_json": "data/deep_geo/doi-10-1038-s41698-026-01699-1.json",
-      "source_fingerprint": "aabc6c9c1266af778dd03701d6d613e4726a05177719ac3690a7b6cd796d0cf7",
+      "source_fingerprint": "04ebf4b5b5800c7cbc8f9cf0ee64f6c9b2379957dc4746e835b32049e48fc88e",
       "study_profile": {
         "profile_type": "multicohort_omics",
         "study_design": "Multicohort systems-biology study integrating public bulk transcriptomics, microarrays, single-cell RNA sequencing, cross-species circadian perturbation datasets, gene-regulatory-network analysis, and in-vitro CRC-cell perturbation experiments",
@@ -553,7 +553,7 @@
                   "value": ">1,400 CRC samples across 10 independent cohorts"
                 }
               ],
-              "source_locator": "Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores"
+              "source_locator": "Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores. Article in Press, GSE17537 survival analysis. The Results text (p. 5) reports log-rank P<0.01, while Fig. 3B (p. 6, legend on p. 7) shows P=0.03472. Both indicate poorer overall survival in the higher-score group. The exact P value remains unresolved."
             },
             {
               "id": "KF5",
@@ -864,6 +864,102 @@
       ]
     }
   ],
+  "evidence_navigation": {
+    "id": "cancer-survival",
+    "title": "Do circadian expression patterns predict survival across cancers?",
+    "intro": "These studies link tumor gene expression to survival within individual cancers. The comparisons below use different scores and subtypes. They do not establish a common effect after joint adjustment for stage and treatment or show that changing treatment timing improves survival.",
+    "rows": [
+      {
+        "role": "Colorectal cancer",
+        "observation": "In GSE17537 (55 patients), higher ClockProCRC scores were associated with poorer overall survival (Fig. 3B).",
+        "boundary": "The Article in Press reports different log-rank P values in the Results and Fig. 3B. The direction agrees.",
+        "links": [
+          {
+            "work_id": "doi-10-1038-s41698-026-01699-1",
+            "title": "System biology analysis reveals circadian rhythm disorder associated with development and progression in colorectal cancer",
+            "doi": "10.1038/s41698-026-01699-1",
+            "doi_url": "https://doi.org/10.1038/s41698-026-01699-1",
+            "question": "Was ClockProCRC associated with colorectal-cancer progression and survival?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#qa-3",
+            "source_pointer": "data/deep_geo/doi-10-1038-s41698-026-01699-1.json#/qa/2",
+            "source_fingerprint": "04ebf4b5b5800c7cbc8f9cf0ee64f6c9b2379957dc4746e835b32049e48fc88e",
+            "supporting_evidence": [
+              {
+                "id": "KF3",
+                "source_locator": "Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores. Article in Press, GSE17537 survival analysis. The Results text (p. 5) reports log-rank P<0.01, while Fig. 3B (p. 6, legend on p. 7) shows P=0.03472. Both indicate poorer overall survival in the higher-score group. The exact P value remains unresolved.",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1038-s41698-026-01699-1.html#kf3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "Hepatocellular carcinoma",
+        "observation": "CS-H had poorer overall survival than CS-L and CS-M in TCGA-LIHC (Fig. 4D). The external survival analysis used four cohorts (Fig. 5B).",
+        "boundary": "The cohorts used to assign subtypes in Fig. 5A only partly overlap those in Fig. 5B. Figure numbers refer to the author-deposited manuscript.",
+        "links": [
+          {
+            "work_id": "doi-10-1016-j-joim-2025-06-003",
+            "title": "Integrated-omics analysis defines subtypes of hepatocellular carcinoma based on circadian rhythm",
+            "doi": "10.1016/j.joim.2025.06.003",
+            "doi_url": "https://doi.org/10.1016/j.joim.2025.06.003",
+            "question": "Which HCC subtypes were associated with clinical outcomes?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1016-j-joim-2025-06-003.html#qa-3",
+            "source_pointer": "data/deep_geo/doi-10-1016-j-joim-2025-06-003.json#/qa/2",
+            "source_fingerprint": "6109d8274d5789232bea9c49f1b559e27ecb2be5ded6abaa9dd5e26adb70d27d",
+            "supporting_evidence": [
+              {
+                "id": "KF3",
+                "source_locator": "Author-deposited full text: Results 3.3-3.4; Fig. 4",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1016-j-joim-2025-06-003.html#kf3"
+              }
+            ]
+          },
+          {
+            "work_id": "doi-10-1016-j-joim-2025-06-003",
+            "title": "Integrated-omics analysis defines subtypes of hepatocellular carcinoma based on circadian rhythm",
+            "doi": "10.1016/j.joim.2025.06.003",
+            "doi_url": "https://doi.org/10.1016/j.joim.2025.06.003",
+            "question": "Were external classification and survival analyses performed in identical cohorts?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-1016-j-joim-2025-06-003.html#qa-4",
+            "source_pointer": "data/deep_geo/doi-10-1016-j-joim-2025-06-003.json#/qa/3",
+            "source_fingerprint": "6109d8274d5789232bea9c49f1b559e27ecb2be5ded6abaa9dd5e26adb70d27d",
+            "supporting_evidence": [
+              {
+                "id": "KF4",
+                "source_locator": "Author-deposited full text: Results 3.5; Fig. 5 legend",
+                "finding_url": "https://drgezhang.com/papers/doi-10-1016-j-joim-2025-06-003.html#kf4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "role": "Lung adenocarcinoma",
+        "observation": "Survival was generally more favorable for C2 and less favorable for C1 (published PDF, pp. 4–5 and 8).",
+        "boundary": "The C1 and C3 curves cross in GSE42127 (p. 8, panel D). The clusters describe associations within the cohorts.",
+        "links": [
+          {
+            "work_id": "doi-10-71321-fy14v342",
+            "title": "Mapping heterogeneous molecular subtypes of circadian misalignment underlying lung adenocarcinoma risk",
+            "doi": "10.71321/fy14v342",
+            "doi_url": "https://doi.org/10.71321/fy14v342",
+            "question": "What survival pattern was reported for C1, C2 and C3?",
+            "answer_url": "https://drgezhang.com/papers/doi-10-71321-fy14v342.html#qa-3",
+            "source_pointer": "data/deep_geo/doi-10-71321-fy14v342.json#/qa/2",
+            "source_fingerprint": "294340f1199aa7611931faac3cadaf30653a913d3ad76b6a157401b21e2937df",
+            "supporting_evidence": [
+              {
+                "id": "KF2",
+                "source_locator": "PDF p. 4 / print p. 17, Identification and Validation Results; PDF p. 5 / print p. 18, actual TCGA Kaplan-Meier panel C; PDF p. 8 / print p. 21, actual proportions and survival panels A-F, despite the Figure 3 functional-enrichment caption; official Supplementary Fig. S2A (GSE50081).",
+                "finding_url": "https://drgezhang.com/papers/doi-10-71321-fy14v342.html#kf2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "related_primary_source": {
     "title": "Bedtime vs Morning Antihypertensive Medications in Frail Older Adults: The BedMed-Frail Randomized Clinical Trial",
     "doi": "10.1001/jamanetworkopen.2025.13812",

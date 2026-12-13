@@ -13,6 +13,18 @@ PILOT_DOIS = frozenset(('10.1021/acs.jproteome.4c00522', '10.1111/jcmm.17789',
                         '10.1186/s12967-022-03795-9', '10.1136/jitc-2024-010127'))
 STYLESHEET = '<link rel="stylesheet" href="../assets/evidence-presentation.css">'
 PAPER_GUIDE_LINKS = {
+    ('10.1038/s41698-026-01699-1', 'circadian-evidence-levels'): {
+        'anchor': 'cancer-survival',
+        'label': 'Compare circadian expression and survival in colorectal, liver and lung cancers',
+    },
+    ('10.1016/j.joim.2025.06.003', 'circadian-evidence-levels'): {
+        'anchor': 'cancer-survival',
+        'label': 'Compare circadian expression and survival in colorectal, liver and lung cancers',
+    },
+    ('10.71321/fy14v342', 'circadian-evidence-levels'): {
+        'anchor': 'cancer-survival',
+        'label': 'Compare circadian expression and survival in colorectal, liver and lung cancers',
+    },
     ('10.1038/s41598-025-98859-3', 'gist-resection-evidence'): {
         'anchor': 'resection-evidence-task-workspace',
         'label': 'Check patient overlap between junctional and gastric GIST reports',
@@ -75,6 +87,9 @@ def guide_navigation(doi, markdown=False):
             continue
         sources = {row['source_doi'].lower() for row in guide['studies']}
         sources.update(row['doi'].lower() for row in guide.get('research_use', {}).get('sources', []))
+        navigation = guide.get('evidence_navigation')
+        if scoped and navigation and scoped['anchor'] == navigation['id']:
+            sources.update(row['source_doi'].lower() for row in navigation['sources'])
         if key not in sources:
             continue
         url = research_guides.comparison_url(guide)
