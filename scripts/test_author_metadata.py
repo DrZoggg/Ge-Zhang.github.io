@@ -40,7 +40,7 @@ def assert_identity_schema(authors, expected, config):
 
 
 def assert_identity_csl(csl, expected):
-    assert [a['literal'] for a in csl['author']] == expected['authors']
+    assert [a['given'] + ' ' + a['family'] for a in csl['author']] == expected['authors']
     assert csl['issued'] == {'date-parts': [expected['date_parts']]}
     assert (csl.get('volume'), csl.get('issue'), csl.get('number')) == (expected['volume'], expected['issue'], expected['number'])
     assert 'article-number' not in csl and 'page' not in csl
@@ -99,7 +99,8 @@ def run_verified_identity_tests():
         ris = (citations / (slug + '.ris')).read_text(encoding='utf-8')
         csl = json.loads((citations / (slug + '.csl.json')).read_text(encoding='utf-8'))
         assert bibtex_author_names(bib) == expected['authors']
-        assert [line[6:] for line in ris.splitlines() if line.startswith('AU  - ')] == expected['authors']
+        assert [line[6:] for line in ris.splitlines() if line.startswith('AU  - ')] == [
+            a['family'] + ', ' + a['given'] for a in csl['author']]
         assert f"year = {{{expected['year']}}}" in bib and f"PY  - {expected['year']}" in ris
         assert f"number = {{{expected['issue']}}}" in bib and f"eid = {{{expected['number']}}}" in bib
         assert f"IS  - {expected['issue']}" in ris and f"C7  - {expected['number']}" in ris
@@ -160,8 +161,10 @@ def run_luad_affiliation_marker_test():
     ris = (citation_dir / f"{slug}.ris").read_text(encoding="utf-8")
     csl = json.loads((citation_dir / f"{slug}.csl.json").read_text(encoding="utf-8"))
     assert bibtex_author_names(bib) == expected
-    assert [line[6:] for line in ris.splitlines() if line.startswith("AU  - ")] == expected
-    assert [author["literal"] for author in csl["author"]] == expected
+    assert [line[6:] for line in ris.splitlines() if line.startswith("AU  - ")] == [
+        a["family"] + ", " + a["given"] for a in csl["author"]]
+    assert csl["author"][1] == {"family": "Kadier", "given": "Kaisaierjiang"}
+    assert [a["given"] + " " + a["family"] for a in csl["author"]] == expected
     assert csl["DOI"] == doi
     print("LUAD NAME FIXTURE PASS: 14 positions preserved; site Person remains at 14; stale incoming marker rejected without external sync")
 

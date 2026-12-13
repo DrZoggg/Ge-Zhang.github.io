@@ -4,94 +4,124 @@
   "title": "Trustworthy AI for disease pathogenesis and precision medicine: A disease-agnostic framework from data to deployment",
   "author": [
     {
-      "literal": "Hao Chi"
+      "given": "Hao",
+      "family": "Chi"
     },
     {
-      "literal": "Xin Liu"
+      "given": "Xin",
+      "family": "Liu"
     },
     {
-      "literal": "Yalan Yan"
+      "given": "Yalan",
+      "family": "Yan"
     },
     {
-      "literal": "Lexin Wang"
+      "given": "Lexin",
+      "family": "Wang"
     },
     {
-      "literal": "Peng Luo"
+      "given": "Peng",
+      "family": "Luo"
     },
     {
-      "literal": "Lanqian Su"
+      "given": "Lanqian",
+      "family": "Su"
     },
     {
-      "literal": "Lai Jiang"
+      "given": "Lai",
+      "family": "Jiang"
     },
     {
-      "literal": "Xuancheng Zhou"
+      "given": "Xuancheng",
+      "family": "Zhou"
     },
     {
-      "literal": "Gang Huang"
+      "given": "Gang",
+      "family": "Huang"
     },
     {
-      "literal": "Yuxuan Jiang"
+      "given": "Yuxuan",
+      "family": "Jiang"
     },
     {
-      "literal": "Shiyang Yin"
+      "given": "Shiyang",
+      "family": "Yin"
     },
     {
-      "literal": "Ke Su"
+      "given": "Ke",
+      "family": "Su"
     },
     {
-      "literal": "Haiqing Chen"
+      "given": "Haiqing",
+      "family": "Chen"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Pengpeng Zhang"
+      "given": "Pengpeng",
+      "family": "Zhang"
     },
     {
-      "literal": "Hao Zhang"
+      "given": "Hao",
+      "family": "Zhang"
     },
     {
-      "literal": "Bicheng Ye"
+      "given": "Bicheng",
+      "family": "Ye"
     },
     {
-      "literal": "Qiang Cao"
+      "given": "Qiang",
+      "family": "Cao"
     },
     {
-      "literal": "Jie Liu"
+      "given": "Jie",
+      "family": "Liu"
     },
     {
-      "literal": "Vedbar Khadka"
+      "given": "Vedbar",
+      "family": "Khadka"
     },
     {
-      "literal": "Hua Yang"
+      "given": "Hua",
+      "family": "Yang"
     },
     {
-      "literal": "Guanhu Yang"
+      "given": "Guanhu",
+      "family": "Yang"
     },
     {
-      "literal": "Jiayu Xu"
+      "given": "Jiayu",
+      "family": "Xu"
     },
     {
-      "literal": "Peng Wang"
+      "given": "Peng",
+      "family": "Wang"
     },
     {
-      "literal": "Xuelian Wang"
+      "given": "Xuelian",
+      "family": "Wang"
     },
     {
-      "literal": "Zhijia Xia"
+      "given": "Zhijia",
+      "family": "Xia"
     },
     {
-      "literal": "Xiaosong Li"
+      "given": "Xiaosong",
+      "family": "Li"
     },
     {
-      "literal": "Youping Deng"
+      "given": "Youping",
+      "family": "Deng"
     },
     {
-      "literal": "Zhenjiang Li"
+      "given": "Zhenjiang",
+      "family": "Li"
     },
     {
-      "literal": "Ke Xu"
+      "given": "Ke",
+      "family": "Xu"
     }
   ],
   "container-title": "Genes & Diseases",

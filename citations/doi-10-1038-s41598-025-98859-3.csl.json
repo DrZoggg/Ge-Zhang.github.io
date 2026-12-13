@@ -4,49 +4,64 @@
   "title": "Endoscopic versus laparoscopic resection of gastrointestinal stromal tumors at the esophagogastric junction using propensity score matching analysis",
   "author": [
     {
-      "literal": "Shanshan Zhu"
+      "family": "Zhu",
+      "given": "Shanshan"
     },
     {
-      "literal": "Zhen Liu"
+      "family": "Liu",
+      "given": "Zhen"
     },
     {
-      "literal": "Jingwen Zhang"
+      "family": "Zhang",
+      "given": "Jingwen"
     },
     {
-      "literal": "Nan Dai"
+      "family": "Dai",
+      "given": "Nan"
     },
     {
-      "literal": "Saif Ullah"
+      "family": "Ullah",
+      "given": "Saif"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Shengang Zhang"
+      "family": "Zhang",
+      "given": "Shengang"
     },
     {
-      "literal": "Ping Liu"
+      "family": "Liu",
+      "given": "Ping"
     },
     {
-      "literal": "Yang Fu"
+      "family": "Fu",
+      "given": "Yang"
     },
     {
-      "literal": "Shimeng Zheng"
+      "family": "Zheng",
+      "given": "Shimeng"
     },
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Le Chang"
+      "family": "Chang",
+      "given": "Le"
     },
     {
-      "literal": "Changqing Guo"
+      "family": "Guo",
+      "given": "Changqing"
     },
     {
-      "literal": "Xinguang Cao"
+      "family": "Cao",
+      "given": "Xinguang"
     }
   ],
   "container-title": "Scientific Reports",

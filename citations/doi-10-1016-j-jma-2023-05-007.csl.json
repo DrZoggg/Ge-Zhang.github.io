@@ -4,34 +4,44 @@
   "title": "Biodegradable Mg alloy modified with bioactive exosomes for cardiovascular stent application",
   "author": [
     {
-      "literal": "Ya-chen Hou"
+      "given": "Ya-chen",
+      "family": "Hou"
     },
     {
-      "literal": "Jing-an Li"
+      "given": "Jing-an",
+      "family": "Li"
     },
     {
-      "literal": "Chang Cao"
+      "given": "Chang",
+      "family": "Cao"
     },
     {
-      "literal": "Chang Su"
+      "given": "Chang",
+      "family": "Su"
     },
     {
-      "literal": "Zhen Qin"
+      "given": "Zhen",
+      "family": "Qin"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Jia-cheng Guo"
+      "given": "Jia-cheng",
+      "family": "Guo"
     },
     {
-      "literal": "Jun-nan Tang"
+      "given": "Jun-nan",
+      "family": "Tang"
     },
     {
-      "literal": "Jin-ying Zhang"
+      "given": "Jin-ying",
+      "family": "Zhang"
     },
     {
-      "literal": "Shao-kang Guan"
+      "given": "Shao-kang",
+      "family": "Guan"
     }
   ],
   "container-title": "Journal of Magnesium and Alloys",

@@ -4,22 +4,28 @@
   "title": "What one patient can teach the next",
   "author": [
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Mingxuan Duan"
+      "family": "Duan",
+      "given": "Mingxuan"
     },
     {
-      "literal": "Tianshu Gu"
+      "family": "Gu",
+      "given": "Tianshu"
     },
     {
-      "literal": "Qian Guo"
+      "family": "Guo",
+      "given": "Qian"
     },
     {
-      "literal": "Yahui Han"
+      "family": "Han",
+      "given": "Yahui"
     },
     {
-      "literal": "Teng Li"
+      "family": "Li",
+      "given": "Teng"
     }
   ],
   "container-title": "Clinical and Translational Medicine",

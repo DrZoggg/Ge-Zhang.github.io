@@ -11,6 +11,21 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/39406123/",
         "https://api.crossref.org/works/10.1016/j.jtemb.2024.127543"
+      ],
+      "ris_authors": [
+        {"family": "Cai", "given": "Zongao"},
+        {"family": "She", "given": "Jiachen"},
+        {"family": "Liu", "given": "Xiaozhu"},
+        {"family": "Li", "given": "Ruihui"},
+        {"family": "Guo", "given": "Shuang"},
+        {"family": "Han", "given": "Zeyang"},
+        {"family": "Zhou", "given": "Jiyang"},
+        {"family": "Zhang", "given": "Hairong"},
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Guo", "given": "Xueli"},
+        {"family": "Wu", "given": "Shiyong"}
       ]
     },
     "10.1371/journal.pone.0346326": {
@@ -30,6 +45,18 @@
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326",
         "https://pubmed.ncbi.nlm.nih.gov/41931483/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13048407/"
+      ],
+      "ris_authors": [
+        {"family": "Shan", "given": "Meirong"},
+        {"family": "Guo", "given": "Qian"},
+        {"family": "Li", "given": "Ruofei"},
+        {"family": "Li", "given": "Ni"},
+        {"family": "Fu", "given": "Yanhua"},
+        {"family": "Qi", "given": "Huanyu"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Wang", "given": "Qian"},
+        {"family": "Xu", "given": "Xingli"},
+        {"family": "Lai", "given": "Jinchuan"}
       ]
     },
     "10.1136/jitc-2024-010787": {
@@ -39,6 +66,15 @@
       "ris_article_locator": "e010787",
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/40010763/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Pengpeng"},
+        {"family": "Wang", "given": "Dingli"},
+        {"family": "Zhou", "given": "Guangyao"},
+        {"family": "Jiang", "given": "Shuai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Lianmin"},
+        {"family": "Zhang", "given": "Zhenfa"}
       ]
     },
     "10.1056/nejmc2518964": {
@@ -56,6 +92,11 @@
         "https://pubmed.ncbi.nlm.nih.gov/41780015/",
         "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41780015&retmode=xml",
         "https://api.crossref.org/works/10.1056/NEJMc2518964"
+      ],
+      "ris_authors": [
+        {"family": "Li", "given": "Mengyao"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Liu", "given": "Xiaozhu"}
       ]
     },
     "10.1038/s41467-024-50415-9": {
@@ -115,7 +156,25 @@
         "https://www.nature.com/articles/s41698-026-01699-1",
         "https://www.nature.com/articles/s41698-026-01699-1_reference.pdf",
         "https://hdl.handle.net/2437/415261",
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://api.crossref.org/works/10.1038/s41698-026-01699-1"
+      ],
+      "ris_authors": [
+        {"given": "Shiqian", "family": "Zhang"},
+        {"given": "Shanshan", "family": "Cai"},
+        {"given": "Naijing", "family": "Hou"},
+        {"given": "Qian", "family": "Guo"},
+        {"given": "Pengpeng", "family": "Zhang"},
+        {"given": "Zhijie", "family": "Zhao"},
+        {"given": "Song-Bin", "family": "Guo"},
+        {"given": "Xufeng", "family": "Huang"},
+        {"given": "Huaqing", "family": "Wang"},
+        {"given": "Haonan", "family": "Zhang"},
+        {"given": "Chaoyang", "family": "Yu"},
+        {"given": "Ruhao", "family": "Wu"},
+        {"given": "Chunze", "family": "Zhang"},
+        {"given": "Shing Yau", "family": "Tam"},
+        {"given": "Ge", "family": "Zhang"}
       ]
     },
     "10.1016/j.isci.2025.114320": {
@@ -142,7 +201,17 @@
       "article_number": "114320",
       "ris_article_locator": "114320",
       "online_publication_date": "2025-12-03",
-      "publication_date": "2026-01-16"
+      "publication_date": "2026-01-16",
+      "ris_authors": [
+        {"family": "Li", "given": "Qiang"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zheng", "given": "Honglin"},
+        {"family": "Zhao", "given": "Taiqi"},
+        {"family": "Zhang", "given": "Hang"},
+        {"family": "Zhang", "given": "Yaochong"},
+        {"family": "Luo", "given": "Haiyang"},
+        {"family": "Xu", "given": "Yuming"}
+      ]
     },
     "10.1016/j.isci.2023.107587": {
       "publication_date": "2023-08-09",
@@ -161,6 +230,21 @@
         "https://doi.org/10.1016/j.isci.2023.107587",
         "https://pubmed.ncbi.nlm.nih.gov/37664595/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10470306/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Cui", "given": "Xiaolin"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Wang", "given": "Zeyu"},
+        {"family": "Lu", "given": "Yongzheng"},
+        {"family": "Xu", "given": "Yanyan"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Tang", "given": "Laiyi"},
+        {"family": "Zhang", "given": "Li"},
+        {"family": "Liu", "given": "Gangqiong"},
+        {"family": "Wang", "given": "Xiaofang"},
+        {"family": "Zhang", "given": "Jinying"},
+        {"family": "Tang", "given": "Junnan"}
       ]
     },
     "10.1186/s12967-022-03795-9": {
@@ -181,6 +265,26 @@
         "https://doi.org/10.1186/s12967-022-03795-9",
         "https://pubmed.ncbi.nlm.nih.gov/36474294/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC9724432/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Liu", "given": "Zaoqu"},
+        {"family": "Deng", "given": "Jinhai"},
+        {"family": "Liu", "given": "Long"},
+        {"family": "Li", "given": "Yu"},
+        {"family": "Weng", "given": "Siyuan"},
+        {"family": "Guo", "given": "Chunguang"},
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Zhang", "given": "Li"},
+        {"family": "Wang", "given": "Xiaofang"},
+        {"family": "Liu", "given": "Gangqiong"},
+        {"family": "Guo", "given": "Jiacheng"},
+        {"family": "Bai", "given": "Jing"},
+        {"family": "Wang", "given": "Yunzhe"},
+        {"family": "Du", "given": "Youyou"},
+        {"family": "Li", "given": "Tao-Sheng"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Zhang", "given": "Jinying"}
       ]
     },
     "10.1002/ehf2.14003": {
@@ -197,6 +301,19 @@
         "https://doi.org/10.1002/ehf2.14003",
         "https://pubmed.ncbi.nlm.nih.gov/35727093/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC9349450/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Cui", "given": "Xiaolin"},
+        {"family": "Zhang", "given": "Li"},
+        {"family": "Liu", "given": "Gangqiong"},
+        {"family": "Zhu", "given": "Xiaodan"},
+        {"family": "Shangguan", "given": "Jiahong"},
+        {"family": "Zhang", "given": "Wenjing"},
+        {"family": "Zheng", "given": "Yingying"},
+        {"family": "Zhang", "given": "Hui"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Zhang", "given": "Jinying"}
       ]
     },
     "10.1021/acs.jproteome.4c00522": {
@@ -226,6 +343,18 @@
         "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.pdf",
         "https://pmc-oa-opendata.s3.amazonaws.com/PMC11385702.1/PMC11385702.1.xml",
         "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      ],
+      "ris_authors": [
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Jiang", "given": "Hezi"},
+        {"family": "Jiang", "given": "Yufeng"},
+        {"family": "Wang", "given": "Xiangyu"},
+        {"family": "Song", "given": "Yahui"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Zhou", "given": "Yafeng"}
       ]
     },
     "10.1093/eurheartj/ehaf523": {
@@ -241,6 +370,33 @@
       "verified_sources": [
         "https://doi.org/10.1093/eurheartj/ehaf523",
         "https://pubmed.ncbi.nlm.nih.gov/40709729/"
+      ],
+      "ris_authors": [
+        {"family": "Xu", "given": "Yitong"},
+        {"family": "Chen", "given": "Jingxuan"},
+        {"family": "Liu", "given": "Yiran"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Miao", "given": "Guolin"},
+        {"family": "Wu", "given": "Jingdong"},
+        {"family": "Lu", "given": "Kaikai"},
+        {"family": "Zhao", "given": "Yinqi"},
+        {"family": "Zhang", "given": "Wenxi"},
+        {"family": "Zheng", "given": "Liwen"},
+        {"family": "Zhang", "given": "Lianxin"},
+        {"family": "Chen", "given": "Jinxuan"},
+        {"family": "Zhou", "given": "Zihao"},
+        {"family": "Han", "given": "Yufei"},
+        {"family": "Lai", "given": "Pingping"},
+        {"family": "Guo", "given": "Jiabao"},
+        {"family": "Wu", "given": "Donghui"},
+        {"family": "Mei", "given": "Si"},
+        {"family": "Zhang", "given": "Ling"},
+        {"family": "Zhao", "given": "Yang"},
+        {"family": "Huang", "given": "Wei"},
+        {"family": "Wang", "given": "Yuhui"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Zhao", "given": "Dongyu"},
+        {"family": "Xian", "given": "Xunde"}
       ]
     },
     "10.1172/jci194175": {
@@ -263,6 +419,28 @@
         "https://www.jci.org/articles/view/194175",
         "https://pubmed.ncbi.nlm.nih.gov/41609725/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12987658/"
+      ],
+      "ris_authors": [
+        {"family": "Miao", "given": "Guolin"},
+        {"family": "Han", "given": "Yufei"},
+        {"family": "Chen", "given": "Jingxuan"},
+        {"family": "Liu", "given": "Yiran"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Pei", "given": "Shaotong"},
+        {"family": "Zhao", "given": "Yinqi"},
+        {"family": "Xu", "given": "Yitong"},
+        {"family": "Zheng", "given": "Liwen"},
+        {"family": "Li", "given": "Zhaoling"},
+        {"family": "Liu", "given": "Xiangru"},
+        {"family": "Shi", "given": "Sijing"},
+        {"family": "Kang", "given": "Xuya"},
+        {"family": "Liu", "given": "Yahan"},
+        {"family": "Zhang", "given": "Ling"},
+        {"family": "Huang", "given": "Wei"},
+        {"family": "Wang", "given": "Yuhui"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Dong", "given": "Erdan"},
+        {"family": "Xian", "given": "Xunde"}
       ]
     },
     "10.1002/mdr2.70052": {
@@ -276,7 +454,33 @@
       "publisher": "Wiley",
       "verified_sources": [
         "https://doi.org/10.1002/mdr2.70052",
-        "https://onlinelibrary.wiley.com/doi/full/10.1002/mdr2.70052"
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/mdr2.70052",
+        "https://api.crossref.org/works/10.1002/mdr2.70052"
+      ],
+      "ris_authors": [
+        {"given": "Tian", "family": "Zhang"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Tian-Ding", "family": "Liu"},
+        {"given": "Tianshu", "family": "Gu"},
+        {"given": "Fengyi", "family": "Yu"},
+        {"given": "Pengyuan", "family": "Xu"},
+        {"given": "Wunan", "family": "Mi"},
+        {"given": "Xuanjiang", "family": "Zhao"},
+        {"given": "Qian", "family": "Guo"},
+        {"given": "Honglin", "family": "Zheng"},
+        {"given": "Taiqi", "family": "Zhao"},
+        {"given": "Qiang", "family": "Li"},
+        {"given": "Di", "family": "Lu"},
+        {"given": "Mingxuan", "family": "Duan"},
+        {"given": "Chaoyang", "family": "Yu"},
+        {"given": "Ruhao", "family": "Wu"},
+        {"given": "Shiqian", "family": "Zhang"},
+        {"given": "Haonan", "family": "Zhang"},
+        {"given": "Zeyu", "family": "Wang"},
+        {"given": "Youyang", "family": "Zheng"},
+        {"given": "Yan", "family": "Xiao"},
+        {"given": "Zenglei", "family": "Zhang"},
+        {"given": "Ge", "family": "Zhang"}
       ]
     },
     "10.1200/po.24.00089": {
@@ -330,6 +534,25 @@
         "https://link.springer.com/article/10.1186/s12915-025-02400-x",
         "https://pubmed.ncbi.nlm.nih.gov/41013440/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465141/"
+      ],
+      "ris_authors": [
+        {"family": "Li", "given": "Demin"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Du", "given": "Pengchong"},
+        {"family": "Cao", "given": "Chang"},
+        {"family": "He", "given": "Xuyu"},
+        {"family": "Lv", "given": "Yan"},
+        {"family": "Yuan", "given": "Peiyu"},
+        {"family": "Wang", "given": "Yujia"},
+        {"family": "Wu", "given": "Ruhao"},
+        {"family": "Cao", "given": "Yifan"},
+        {"family": "Yang", "given": "Yu"},
+        {"family": "Gao", "given": "Jiamin"},
+        {"family": "Lan", "given": "Bo"},
+        {"family": "Shi", "given": "Guo-Ping"},
+        {"family": "Cui", "given": "Xiaolin"},
+        {"family": "Zhang", "given": "Jinying"},
+        {"family": "Tang", "given": "Junnan"}
       ]
     },
     "10.1136/jitc-2024-010127": {
@@ -350,6 +573,23 @@
         "https://jitc.bmj.com/content/13/1/e010127",
         "https://pubmed.ncbi.nlm.nih.gov/39773567/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11749606/"
+      ],
+      "ris_authors": [
+        {"family": "Lu", "given": "Yang"},
+        {"family": "Gao", "given": "Jiamin"},
+        {"family": "Hou", "given": "Yachen"},
+        {"family": "Yang", "given": "Han"},
+        {"family": "Wang", "given": "Dashuai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Du", "given": "Pengchong"},
+        {"family": "Wang", "given": "Zhenwei"},
+        {"family": "Wang", "given": "Yunzhe"},
+        {"family": "Chen", "given": "Quanzhou"},
+        {"family": "Sun", "given": "Zhaowei"},
+        {"family": "Li", "given": "Ping"},
+        {"family": "Zhang", "given": "Jinying"},
+        {"family": "Tang", "given": "Junnan"}
       ]
     },
     "10.1111/jcmm.17789": {
@@ -368,6 +608,19 @@
         "https://onlinelibrary.wiley.com/doi/full/10.1111/jcmm.17789",
         "https://pubmed.ncbi.nlm.nih.gov/37243441/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10339102/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Li"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Lu", "given": "Yongzheng"},
+        {"family": "Gao", "given": "Jiamin"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Wang", "given": "Zeyu"},
+        {"family": "Xu", "given": "Yanyan"},
+        {"family": "Yang", "given": "Yu"},
+        {"family": "Zhang", "given": "Jinying"},
+        {"family": "Tang", "given": "Junnan"}
       ]
     },
     "10.1111/jcmm.70258": {
@@ -390,6 +643,25 @@
         "https://onlinelibrary.wiley.com/doi/full/10.1111/jcmm.70258",
         "https://pubmed.ncbi.nlm.nih.gov/39719688/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11668728/"
+      ],
+      "ris_authors": [
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Gao", "given": "Jiamin"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Yu", "given": "Fengyi"},
+        {"family": "Ma", "given": "Bin"},
+        {"family": "Zhang", "given": "Ting"},
+        {"family": "Jiang", "given": "Hezi"},
+        {"family": "Li", "given": "Xian"},
+        {"family": "Wang", "given": "Xiangyu"},
+        {"family": "Fan", "given": "Jili"},
+        {"family": "Bo", "given": "Xiaohong"},
+        {"family": "Zhou", "given": "Yafeng"},
+        {"family": "Tang", "given": "Junnan"}
       ]
     },
     "10.1111/jcmm.70725": {
@@ -454,6 +726,24 @@
         "https://www.tandfonline.com/doi/abs/10.2147/IJN.S522157",
         "https://pubmed.ncbi.nlm.nih.gov/40755464/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12315914/"
+      ],
+      "ris_authors": [
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Xu", "given": "Anchen"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Yu", "given": "Fengyi"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Song", "given": "Yahui"},
+        {"family": "Jiang", "given": "Yufeng"},
+        {"family": "Wang", "given": "Xiangyu"},
+        {"family": "Zhang", "given": "Duoduo"},
+        {"family": "Nong", "given": "Yuxin"},
+        {"family": "Lian", "given": "Dede"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Zhou", "given": "Yafeng"}
       ]
     },
     "10.1038/s41598-024-65236-5": {
@@ -474,6 +764,24 @@
         "https://www.nature.com/articles/s41598-024-65236-5",
         "https://pubmed.ncbi.nlm.nih.gov/38898215/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11187219/"
+      ],
+      "ris_authors": [
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Wang", "given": "Zhan"},
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Qin", "given": "Hongzhuo"},
+        {"family": "Zhang", "given": "Haonan"},
+        {"family": "Zhang", "given": "Pengpeng"},
+        {"family": "Li", "given": "Zhengrui"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Yu", "given": "Fengyi"},
+        {"family": "Zhu", "given": "Shanshan"},
+        {"family": "Chang", "given": "Le"},
+        {"family": "Zheng", "given": "Youyang"},
+        {"family": "Han", "given": "Xinwei"}
       ]
     },
     "10.1016/j.joim.2025.06.003": {
@@ -485,7 +793,21 @@
       "pmid": "40581550",
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/40581550/",
-        "https://www.sciencedirect.com/science/article/abs/pii/S2095496425000834"
+        "https://www.sciencedirect.com/science/article/abs/pii/S2095496425000834",
+        "https://api.crossref.org/works/10.1016/j.joim.2025.06.003"
+      ],
+      "ris_authors": [
+        {"given": "Xiao-jie", "family": "Li"},
+        {"given": "Le", "family": "Chang"},
+        {"given": "Yang", "family": "Mi"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Shan-shan", "family": "Zhu"},
+        {"given": "Yue-xiao", "family": "Zhang"},
+        {"given": "Hao-yu", "family": "Wang"},
+        {"given": "Yi-shuang", "family": "Lu"},
+        {"given": "Ye-xuan", "family": "Ping"},
+        {"given": "Peng-yuan", "family": "Zheng"},
+        {"given": "Xia", "family": "Xue"}
       ]
     },
     "10.1002/mdr2.70004": {
@@ -500,7 +822,31 @@
       "verified_sources": [
         "https://onlinelibrary.wiley.com/doi/full/10.1002/mdr2.70004",
         "https://onlinelibrary.wiley.com/doi/pdf/10.1002/mdr2.70004",
-        "https://doaj.org/toc/2998-4971"
+        "https://doaj.org/toc/2998-4971",
+        "https://api.crossref.org/works/10.1002/mdr2.70004"
+      ],
+      "ris_authors": [
+        {"given": "Haonan", "family": "Zhang"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Pengyuan", "family": "Xu"},
+        {"given": "Fengyi", "family": "Yu"},
+        {"given": "Liwen", "family": "Li"},
+        {"given": "Runzhi", "family": "Huang"},
+        {"given": "Pengpeng", "family": "Zhang"},
+        {"given": "Kaisaierjiang", "family": "Kadier"},
+        {"given": "Yuanyuan", "family": "Wang"},
+        {"given": "Qiqi", "family": "Gu"},
+        {"given": "Yalei", "family": "Ding"},
+        {"given": "Tianshu", "family": "Gu"},
+        {"given": "Hao", "family": "Chi"},
+        {"given": "Shiqian", "family": "Zhang"},
+        {"given": "Ruhao", "family": "Wu"},
+        {"given": "Yudi", "family": "Xu"},
+        {"given": "Shanshan", "family": "Zhu"},
+        {"given": "Honglin", "family": "Zheng"},
+        {"given": "Taiqi", "family": "Zhao"},
+        {"given": "Qi", "family": "He"},
+        {"given": "Xinguang", "family": "Qiu"}
       ]
     },
     "10.3389/fcvm.2025.1724572": {
@@ -518,6 +864,22 @@
         "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2025.1724572/full",
         "https://pubmed.ncbi.nlm.nih.gov/41561117/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12813168/"
+      ],
+      "ris_authors": [
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Yu", "given": "Chaoyang"},
+        {"family": "Wu", "given": "Ruhao"},
+        {"family": "Li", "given": "Zhengrui"},
+        {"family": "Li", "given": "Teng"},
+        {"family": "Cui", "given": "Xinyue"},
+        {"family": "Huang", "given": "Xufeng"},
+        {"family": "Zhou", "given": "Shujing"},
+        {"family": "Han", "given": "Yahui"},
+        {"family": "Zhang", "given": "Haonan"},
+        {"family": "Zhang", "given": "Shiqian"},
+        {"family": "Jiang", "given": "Yufeng"}
       ]
     },
     "10.3389/fpubh.2025.1521372": {
@@ -535,6 +897,15 @@
         "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1521372/full",
         "https://pubmed.ncbi.nlm.nih.gov/40206179/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11979105/"
+      ],
+      "ris_authors": [
+        {"family": "Dai", "given": "Yuanhui"},
+        {"family": "Sun", "given": "Xiangyu"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Cui", "given": "Chunying"},
+        {"family": "Wu", "given": "Xiaoli"},
+        {"family": "Aizezi", "given": "Yierzhati"},
+        {"family": "Kadier", "given": "Kaisaierjiang"}
       ]
     },
     "10.3389/fonc.2021.659217": {
@@ -552,6 +923,13 @@
         "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2021.659217/full",
         "https://pubmed.ncbi.nlm.nih.gov/34012920/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8126718/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Gong", "given": "Shuai"},
+        {"family": "Pang", "given": "Lina"},
+        {"family": "Hou", "given": "Lixia"},
+        {"family": "He", "given": "Wei"}
       ]
     },
     "10.18632/aging.205564": {
@@ -567,6 +945,21 @@
         "https://www.aging-us.com/article/205564/text",
         "https://pubmed.ncbi.nlm.nih.gov/38372705/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10929837/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Shiqian"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Wang", "given": "Wenxiu"},
+        {"family": "Guo", "given": "Song-Bin"},
+        {"family": "Zhang", "given": "Pengpeng"},
+        {"family": "Wang", "given": "Fuqi"},
+        {"family": "Zhou", "given": "Quanbo"},
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Wang", "given": "Yujia"},
+        {"family": "Sun", "given": "Haifeng"},
+        {"family": "Cui", "given": "Wenming"},
+        {"family": "Yang", "given": "Shuaixi"},
+        {"family": "Yuan", "given": "Weitang"}
       ]
     },
     "10.32604/or.2025.059290": {
@@ -580,7 +973,19 @@
       "verified_sources": [
         "https://www.techscience.com/or/v33n6/61340/html",
         "https://pubmed.ncbi.nlm.nih.gov/40486880/",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12144630/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12144630/",
+        "https://api.crossref.org/works/10.32604/or.2025.059290"
+      ],
+      "ris_authors": [
+        {"given": "CHUCHU", "family": "ZHANG"},
+        {"given": "YING", "family": "LIU"},
+        {"given": "ZEHUI", "family": "CHEN"},
+        {"given": "YI", "family": "LIU"},
+        {"given": "QIYUAN", "family": "MAO"},
+        {"given": "GE", "family": "ZHANG"},
+        {"given": "HONGSHENG", "family": "LIN"},
+        {"given": "JIABIN", "family": "ZHENG"},
+        {"given": "HAIYAN", "family": "LI"}
       ]
     },
     "10.1016/j.ejphar.2023.175569": {
@@ -592,12 +997,43 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/36740037/",
         "https://www.sciencedirect.com/science/article/pii/S0014299923000808"
+      ],
+      "ris_authors": [
+        {"family": "Li", "given": "Demin"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Wang", "given": "Zeyu"},
+        {"family": "Guo", "given": "Jiacheng"},
+        {"family": "Liu", "given": "Yu"},
+        {"family": "Lu", "given": "Yongzheng"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Xu", "given": "Yanyan"},
+        {"family": "Cao", "given": "Chang"},
+        {"family": "Wang", "given": "Bo"},
+        {"family": "Guo", "given": "Qianqian"},
+        {"family": "Wang", "given": "Yunzhe"},
+        {"family": "Liu", "given": "Guozhen"},
+        {"family": "Cui", "given": "Xiaolin"},
+        {"family": "Zhang", "given": "Jinying"},
+        {"family": "Tang", "given": "Junnan"}
       ]
     },
     "10.1007/s11426-026-3629-x": {
       "publication_date": "2026-09-15",
       "verified_sources": [
-        "https://link.springer.com/article/10.1007/s11426-026-3629-x"
+        "https://link.springer.com/article/10.1007/s11426-026-3629-x",
+        "https://api.crossref.org/works/10.1007/s11426-026-3629-x"
+      ],
+      "ris_authors": [
+        {"given": "Aiping", "family": "Chen"},
+        {"given": "Ning", "family": "Zhang"},
+        {"given": "Fangkun", "family": "Yang"},
+        {"given": "Rui", "family": "Chen"},
+        {"given": "Jinhui", "family": "Shang"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Xiaoqi", "family": "Shao"},
+        {"given": "Yuan", "family": "Ma"},
+        {"given": "Guosheng", "family": "Song"},
+        {"given": "Wenming", "family": "He"}
       ]
     },
     "10.1002/ggn2.202500053": {
@@ -617,6 +1053,18 @@
         "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/ggn2.202500053",
         "https://pubmed.ncbi.nlm.nih.gov/42016906/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13093795/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Haonan"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Yu", "given": "Chaoyang"},
+        {"family": "Wu", "given": "Ruhao"},
+        {"family": "Zhang", "given": "Shiqian"},
+        {"family": "Huang", "given": "Xufeng"},
+        {"family": "Yuan", "given": "Yingxue"},
+        {"family": "Chen", "given": "Yaxin"},
+        {"family": "Pei", "given": "Shaotong"},
+        {"family": "Zhang", "given": "Ge"}
       ]
     },
     "10.1016/j.curpro.2025.100054": {
@@ -626,7 +1074,18 @@
       "ris_article_locator": "100054",
       "verified_sources": [
         "https://www.sciencedirect.com/science/article/pii/S1570164625000542",
-        "https://www.keaipublishing.com/en/journals/current-proteomics/most-downloaded-articles/"
+        "https://www.keaipublishing.com/en/journals/current-proteomics/most-downloaded-articles/",
+        "https://api.crossref.org/works/10.1016/j.curpro.2025.100054"
+      ],
+      "ris_authors": [
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Jiashen", "family": "Xu"},
+        {"given": "Zenglei", "family": "Zhang"},
+        {"given": "Chaoyang", "family": "Yu"},
+        {"given": "Kaisaierjiang", "family": "Kadier"},
+        {"given": "Di", "family": "Lu"},
+        {"given": "Mingxuan", "family": "Duan"},
+        {"given": "Ge", "family": "Zhang"}
       ]
     },
     "10.1126/science.aek9583": {
@@ -641,6 +1100,13 @@
         "https://pubmed.ncbi.nlm.nih.gov/42821669/",
         "https://spj.science.org/doi/abs/10.1126/science.aek9583?af=R",
         "https://api.crossref.org/works/10.1126/science.aek9583"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zheng", "given": "Honglin"},
+        {"family": "Li", "given": "Qiang"},
+        {"family": "Zhao", "given": "Taiqi"},
+        {"family": "Li", "given": "Teng"}
       ]
     },
     "10.3980/j.issn.1672-5123.2020.12.13": {
@@ -683,7 +1149,25 @@
         "scope": "Article wording, table cells, captions and references; figure artwork and complete affiliation overlays were not captured."
       },
       "volume": "1",
-      "issue": "1"
+      "issue": "1",
+      "ris_authors": [
+        {"given": "Yahui", "family": "Han"},
+        {"given": "Qiang", "family": "Li"},
+        {"given": "Taiqi", "family": "Zhao"},
+        {"given": "Shanshan", "family": "Cai"},
+        {"given": "Biyun", "family": "Li"},
+        {"given": "Kaisaierjiang", "family": "Kadier"},
+        {"given": "Tianshu", "family": "Gu"},
+        {"given": "Zhonghua", "family": "Sun"},
+        {"given": "Pengyuan", "family": "Xu"},
+        {"given": "Dezhi", "family": "Liu"},
+        {"given": "Moyan", "family": "Li"},
+        {"given": "Xufeng", "family": "Huang"},
+        {"given": "Qian", "family": "Guo"},
+        {"given": "Yuan", "family": "Cheng"},
+        {"given": "Honglin", "family": "Zheng"},
+        {"given": "Ge", "family": "Zhang"}
+      ]
     },
     "10.1016/j.colsurfb.2026.116261": {
       "online_publication_date": "2026-10-15",
@@ -696,6 +1180,21 @@
         "https://pubmed.ncbi.nlm.nih.gov/42896257/",
         "https://api.crossref.org/works/10.1016/j.colsurfb.2026.116261",
         "https://orcid.org/0000-0002-3116-3246"
+      ],
+      "ris_authors": [
+        {"family": "Li", "given": "Demin"},
+        {"family": "Hou", "given": "Yachen"},
+        {"family": "Lu", "given": "Yang"},
+        {"family": "Du", "given": "Pengchong"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Lv", "given": "Yan"},
+        {"family": "Hu", "given": "Ke"},
+        {"family": "Su", "given": "Rilige"},
+        {"family": "Jiao", "given": "Bolin"},
+        {"family": "Wu", "given": "Yangyang"},
+        {"family": "Wang", "given": "Yujia"},
+        {"family": "Zhang", "given": "Jinying"},
+        {"family": "Tang", "given": "Junnan"}
       ]
     },
     "10.1177/00368504261499186": {
@@ -722,7 +1221,16 @@
         "https://orcid.org/0000-0002-3116-3246"
       ],
       "issue": "4",
-      "publication_date": "2026-10-18"
+      "publication_date": "2026-10-18",
+      "ris_authors": [
+        {"family": "Abudesimu", "given": "Asiya"},
+        {"family": "Sun", "given": "Zhonghua"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Sun", "given": "Xiangyu"},
+        {"family": "Peng", "given": "Xinliang"},
+        {"family": "Siti", "given": "Dilixiati"},
+        {"family": "Ma", "given": "Xiang"}
+      ]
     },
     "10.1016/j.gendis.2026.102480": {
       "online_publication_date": "2026-09-18",
@@ -732,6 +1240,38 @@
         "https://api.crossref.org/works/10.1016/j.gendis.2026.102480",
         "https://www.sciencedirect.com/science/article/pii/S2352304226004526",
         "https://orca.cardiff.ac.uk/id/eprint/189812/"
+      ],
+      "ris_authors": [
+        {"given": "Hao", "family": "Chi"},
+        {"given": "Xin", "family": "Liu"},
+        {"given": "Yalan", "family": "Yan"},
+        {"given": "Lexin", "family": "Wang"},
+        {"given": "Peng", "family": "Luo"},
+        {"given": "Lanqian", "family": "Su"},
+        {"given": "Lai", "family": "Jiang"},
+        {"given": "Xuancheng", "family": "Zhou"},
+        {"given": "Gang", "family": "Huang"},
+        {"given": "Yuxuan", "family": "Jiang"},
+        {"given": "Shiyang", "family": "Yin"},
+        {"given": "Ke", "family": "Su"},
+        {"given": "Haiqing", "family": "Chen"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Pengpeng", "family": "Zhang"},
+        {"given": "Hao", "family": "Zhang"},
+        {"given": "Bicheng", "family": "Ye"},
+        {"given": "Qiang", "family": "Cao"},
+        {"given": "Jie", "family": "Liu"},
+        {"given": "Vedbar", "family": "Khadka"},
+        {"given": "Hua", "family": "Yang"},
+        {"given": "Guanhu", "family": "Yang"},
+        {"given": "Jiayu", "family": "Xu"},
+        {"given": "Peng", "family": "Wang"},
+        {"given": "Xuelian", "family": "Wang"},
+        {"given": "Zhijia", "family": "Xia"},
+        {"given": "Xiaosong", "family": "Li"},
+        {"given": "Youping", "family": "Deng"},
+        {"given": "Zhenjiang", "family": "Li"},
+        {"given": "Ke", "family": "Xu"}
       ]
     },
     "10.14283/jpad.2024.161": {
@@ -742,6 +1282,26 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/39559883/",
         "https://api.crossref.org/works/10.14283/jpad.2024.161"
+      ],
+      "ris_authors": [
+        {"given": "Y.", "family": "Xu"},
+        {"given": "G.", "family": "Zhang"},
+        {"given": "L.", "family": "Yang"},
+        {"given": "H.", "family": "Qin"},
+        {"given": "Z.", "family": "Zhou"},
+        {"given": "Q.", "family": "Li"},
+        {"given": "H.", "family": "Liu"},
+        {"given": "R.", "family": "Wang"},
+        {"given": "Z.", "family": "Cai"},
+        {"given": "L.", "family": "Jing"},
+        {"given": "Y.", "family": "Li"},
+        {"given": "Y.", "family": "Yao"},
+        {"given": "Z.", "family": "Gong"},
+        {"given": "P.", "family": "Yuan"},
+        {"given": "T.", "family": "Fu"},
+        {"given": "X.", "family": "Zhao"},
+        {"given": "Tao", "family": "Peng"},
+        {"given": "Yanjie", "family": "Jia"}
       ]
     },
     "10.1016/j.intimp.2024.112574": {
@@ -751,6 +1311,26 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/38971104/",
         "https://api.crossref.org/works/10.1016/j.intimp.2024.112574"
+      ],
+      "ris_authors": [
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Yu", "given": "Fengyi"},
+        {"family": "Jiang", "given": "Hezi"},
+        {"family": "Xu", "given": "Hui"},
+        {"family": "Li", "given": "Xian"},
+        {"family": "Wang", "given": "Xiangyu"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Ma", "given": "Bin"},
+        {"family": "Zhang", "given": "Ting"},
+        {"family": "Fan", "given": "Jili"},
+        {"family": "Bo", "given": "Xiaohong"},
+        {"family": "Kang", "given": "Pinfang"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Zhou", "given": "Yafeng"}
       ]
     },
     "10.1097/re9.0000000000000037": {
@@ -895,6 +1475,14 @@
         "https://api.crossref.org/works/10.1002/ctm2.70900",
         "https://drgezhang.com/assets/fulltext/ctm2-70900.pdf",
         "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Duan", "given": "Mingxuan"},
+        {"family": "Gu", "given": "Tianshu"},
+        {"family": "Guo", "given": "Qian"},
+        {"family": "Han", "given": "Yahui"},
+        {"family": "Li", "given": "Teng"}
       ]
     },
     "10.1002/mdr2.70073": {
@@ -906,6 +1494,41 @@
       "verified_sources": [
         "https://onlinelibrary.wiley.com/doi/10.1002/mdr2.70073",
         "https://api.crossref.org/works/10.1002/mdr2.70073"
+      ],
+      "ris_authors": [
+        {"given": "Pengyuan", "family": "Xu"},
+        {"given": "Guang", "family": "Yang"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Yafang", "family": "Zhao"},
+        {"given": "Pu", "family": "Wan"},
+        {"given": "Guiyun", "family": "Zhou"},
+        {"given": "Mengjie", "family": "Jiang"},
+        {"given": "Yixin", "family": "Zhang"},
+        {"given": "Zhaoyang", "family": "Wang"},
+        {"given": "Yichen", "family": "Dai"},
+        {"given": "Xiqing", "family": "Zhao"},
+        {"given": "Ziliang", "family": "Fu"},
+        {"given": "Ziyu", "family": "Zheng"},
+        {"given": "Ziyun", "family": "Xu"},
+        {"given": "Ruisi", "family": "Dong"},
+        {"given": "Xiaojie", "family": "Xia"},
+        {"given": "Duo", "family": "Zhang"},
+        {"given": "Yisheng", "family": "He"},
+        {"given": "Michael", "family": "Moran"},
+        {"given": "Qiguang", "family": "Wang"},
+        {"given": "Tim", "family": "Woodfield"},
+        {"given": "Khoon", "family": "Lim"},
+        {"given": "Tiantian", "family": "Kong"},
+        {"given": "Junnan", "family": "Tang"},
+        {"given": "Kang", "family": "Tian"},
+        {"given": "Kai", "family": "Zhou"},
+        {"given": "Hao", "family": "Chi"},
+        {"given": "Pengpeng", "family": "Zhang"},
+        {"given": "Jianhua", "family": "Yang"},
+        {"given": "Mingliang", "family": "Zhang"},
+        {"given": "Moyan", "family": "Li"},
+        {"given": "Yuan", "family": "Cheng"},
+        {"given": "Xiaolin", "family": "Cui"}
       ]
     },
     "10.1186/s12931-024-02978-w": {
@@ -920,7 +1543,24 @@
       "verified_sources": [
         "https://link.springer.com/article/10.1186/s12931-024-02978-w",
         "https://citation-needed.springer.com/v2/references/10.1186/s12931-024-02978-w?format=refman&flavour=citation",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465917/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465917/",
+        "https://pubmed.ncbi.nlm.nih.gov/39385167/"
+      ],
+      "ris_authors": [
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Zhang", "given": "Ningning"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Bian", "given": "Fenlan"},
+        {"family": "Tang", "given": "Bi"},
+        {"family": "Wang", "given": "Hongju"},
+        {"family": "Fan", "given": "Jili"},
+        {"family": "Bo", "given": "Xiaohong"},
+        {"family": "Fu", "given": "Yangjun"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Zhou", "given": "Yafeng"},
+        {"family": "Kang", "given": "Pinfang"}
       ]
     },
     "10.1155/humu/5591097": {
@@ -934,6 +1574,23 @@
       "verified_sources": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13080692/",
         "https://pubmed.ncbi.nlm.nih.gov/41993134/"
+      ],
+      "ris_authors": [
+        {"family": "Wang", "given": "Gang"},
+        {"family": "Guo", "given": "Zilu"},
+        {"family": "Ren", "given": "Jing"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Tao", "given": "Hanlin"},
+        {"family": "Liu", "given": "Yihan"},
+        {"family": "Zheng", "given": "Siming"},
+        {"family": "Zhang", "given": "Xuan"},
+        {"family": "Wang", "given": "Di"},
+        {"family": "Zhao", "given": "Rumeng"},
+        {"family": "Cui", "given": "Huiling"},
+        {"family": "Zhu", "given": "Shichao"},
+        {"family": "Xu", "given": "Hongen"},
+        {"family": "Duan", "given": "Shichao"},
+        {"family": "Li", "given": "Haijun"}
       ]
     },
     "10.1016/j.canlet.2024.217079": {
@@ -946,6 +1603,18 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/38936505/",
         "https://www.sciencedirect.com/science/article/pii/S0304383524004749"
+      ],
+      "ris_authors": [
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Mai", "given": "Yumiao"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Wang", "given": "Yingjie"},
+        {"family": "Sun", "given": "Pan"},
+        {"family": "Jing", "given": "Zhaohe"},
+        {"family": "Li", "given": "Zhengrui"},
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Han", "given": "Bo"},
+        {"family": "Liu", "given": "Jian"}
       ]
     },
     "10.1038/s41598-025-98859-3": {
@@ -965,6 +1634,23 @@
         "https://pubmed.ncbi.nlm.nih.gov/40335605/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12059082/",
         "https://www.nature.com/articles/s41598-025-98859-3"
+      ],
+      "ris_authors": [
+        {"family": "Zhu", "given": "Shanshan"},
+        {"family": "Liu", "given": "Zhen"},
+        {"family": "Zhang", "given": "Jingwen"},
+        {"family": "Dai", "given": "Nan"},
+        {"family": "Ullah", "given": "Saif"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Shengang"},
+        {"family": "Liu", "given": "Ping"},
+        {"family": "Fu", "given": "Yang"},
+        {"family": "Zheng", "given": "Shimeng"},
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Chang", "given": "Le"},
+        {"family": "Guo", "given": "Changqing"},
+        {"family": "Cao", "given": "Xinguang"}
       ]
     },
     "10.1016/j.csbj.2024.04.044": {
@@ -976,6 +1662,21 @@
       "verified_sources": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11058087/",
         "https://pubmed.ncbi.nlm.nih.gov/38689716/"
+      ],
+      "ris_authors": [
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Zhang", "given": "Ruiqi"},
+        {"family": "Zhou", "given": "Aoyang"},
+        {"family": "Lv", "given": "Jinxiang"},
+        {"family": "Chen", "given": "Shuang"},
+        {"family": "Zou", "given": "Haijiao"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Lin", "given": "Ting"},
+        {"family": "Wang", "given": "Zhan"},
+        {"family": "Zhang", "given": "Yuyuan"},
+        {"family": "Weng", "given": "Siyuan"},
+        {"family": "Han", "given": "Xinwei"},
+        {"family": "Liu", "given": "Zaoqu"}
       ]
     },
     "10.2147/jir.s495784": {
@@ -988,6 +1689,22 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11863793/",
         "https://pubmed.ncbi.nlm.nih.gov/40013238/",
         "https://api.crossref.org/works/10.2147/JIR.S495784"
+      ],
+      "ris_authors": [
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Wang", "given": "Xiangyu"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Xu", "given": "Anchen"},
+        {"family": "Jiang", "given": "Yufeng"},
+        {"family": "Jiang", "given": "Hezi"},
+        {"family": "Song", "given": "Yahui"},
+        {"family": "Fan", "given": "Jili"},
+        {"family": "Fu", "given": "Yangjun"},
+        {"family": "Bo", "given": "Xiaohong"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Zhou", "given": "Yafeng"}
       ]
     },
     "10.15212/cvia.2024.0023": {
@@ -1005,7 +1722,16 @@
         "https://api.crossref.org/works/10.15212/cvia.2024.0023",
         "https://www.scienceopen.com/document_file/3a9f8227-43e7-4923-ad30-2636c91cca88/ScienceOpen/CVIA.2024.0023.pdf"
       ],
-      "publisher_pdf_url": "https://www.scienceopen.com/document_file/3a9f8227-43e7-4923-ad30-2636c91cca88/ScienceOpen/CVIA.2024.0023.pdf"
+      "publisher_pdf_url": "https://www.scienceopen.com/document_file/3a9f8227-43e7-4923-ad30-2636c91cca88/ScienceOpen/CVIA.2024.0023.pdf",
+      "ris_authors": [
+        {"given": "Yan", "family": "Lv"},
+        {"given": "Dexin", "family": "Shen"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Bo", "family": "Wang"},
+        {"given": "Haiyu", "family": "Wang"},
+        {"given": "Jinying", "family": "Zhang"},
+        {"given": "Junnan", "family": "Tang"}
+      ]
     },
     "10.1016/j.jma.2023.05.007": {
       "publication_date": "2024-12",
@@ -1031,7 +1757,19 @@
         "sha256": "f541b21e480317ac3076eacbb9edac6bfe57ef74d50578d393bffd278131c5cd",
         "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
         "version": "version_of_record"
-      }
+      },
+      "ris_authors": [
+        {"given": "Ya-chen", "family": "Hou"},
+        {"given": "Jing-an", "family": "Li"},
+        {"given": "Chang", "family": "Cao"},
+        {"given": "Chang", "family": "Su"},
+        {"given": "Zhen", "family": "Qin"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Jia-cheng", "family": "Guo"},
+        {"given": "Jun-nan", "family": "Tang"},
+        {"given": "Jin-ying", "family": "Zhang"},
+        {"given": "Shao-kang", "family": "Guan"}
+      ]
     },
     "10.18063/ijb.740": {
       "publisher_pdf_url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
@@ -1054,7 +1792,17 @@
       "volume": "9",
       "issue": "4",
       "article_number": "740",
-      "ris_article_locator": "740"
+      "ris_article_locator": "740",
+      "ris_authors": [
+        {"family": "Hou", "given": "Ya-Chen"},
+        {"family": "Cui", "given": "Xiaolin"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Su", "given": "Chang"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Tang", "given": "Jun-Nan"},
+        {"family": "Li", "given": "Jing-An"},
+        {"family": "Zhang", "given": "Jin-Ying"}
+      ]
     },
     "10.1111/odi.70054": {
       "publication_date": "2026-01",
@@ -1066,6 +1814,19 @@
       "verified_sources": [
         "https://onlinelibrary.wiley.com/doi/10.1111/odi.70054",
         "https://pubmed.ncbi.nlm.nih.gov/40818111/"
+      ],
+      "ris_authors": [
+        {"family": "Huang", "given": "Xufeng"},
+        {"family": "Li", "given": "Zhengrui"},
+        {"family": "Wang", "given": "Qi"},
+        {"family": "Liu", "given": "Ji'an"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Chen", "given": "Runzhi"},
+        {"family": "Bu", "given": "Xuefan"},
+        {"family": "Wang", "given": "Yixi"},
+        {"family": "Luo", "given": "Peng"},
+        {"family": "Zhang", "given": "Ling"},
+        {"family": "Hajdu", "given": "Andras"}
       ]
     },
     "10.1093/hmg/ddae189": {
@@ -1077,7 +1838,20 @@
       "last_page": "391",
       "verified_sources": [
         "https://doi.org/10.1093/hmg/ddae189",
-        "https://academic.oup.com/hmg/issue/34/5"
+        "https://academic.oup.com/hmg/issue/34/5",
+        "https://pubmed.ncbi.nlm.nih.gov/39690817/"
+      ],
+      "ris_authors": [
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Liu", "given": "Shutong"},
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Qin", "given": "Hongzhuo"},
+        {"family": "Zhang", "given": "Yuyuan"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Ma", "given": "Hongxuan"},
+        {"family": "Han", "given": "Xinwei"},
+        {"family": "Liu", "given": "Huimin"},
+        {"family": "Liu", "given": "Zaoqu"}
       ]
     },
     "10.1002/tox.24284": {
@@ -1090,6 +1864,14 @@
       "verified_sources": [
         "https://onlinelibrary.wiley.com/doi/10.1002/tox.24284",
         "https://pubmed.ncbi.nlm.nih.gov/38591820/"
+      ],
+      "ris_authors": [
+        {"family": "Li", "given": "Zhongyan"},
+        {"family": "Pei", "given": "Shengbin"},
+        {"family": "Wang", "given": "Yanjuan"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Lin", "given": "Haoran"},
+        {"family": "Dong", "given": "Shiyang"}
       ]
     },
     "10.1007/s13402-023-00912-8": {
@@ -1100,6 +1882,19 @@
       "verified_sources": [
         "https://link.springer.com/article/10.1007/s13402-023-00912-8",
         "https://pubmed.ncbi.nlm.nih.gov/38294647/"
+      ],
+      "ris_authors": [
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Lin", "given": "Ting"},
+        {"family": "Chen", "given": "Shuang"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Zou", "given": "Haijiao"},
+        {"family": "Zhou", "given": "Aoyang"},
+        {"family": "Zhang", "given": "Yuyuan"},
+        {"family": "Weng", "given": "Siyuan"},
+        {"family": "Han", "given": "Xinwei"},
+        {"family": "Liu", "given": "Zaoqu"}
       ]
     },
     "10.1007/s10238-024-01439-4": {
@@ -1114,6 +1909,15 @@
       "verified_sources": [
         "https://link.springer.com/article/10.1007/s10238-024-01439-4",
         "https://pubmed.ncbi.nlm.nih.gov/39052154/"
+      ],
+      "ris_authors": [
+        {"family": "Wen", "given": "Bing"},
+        {"family": "Zhang", "given": "Pengpeng"},
+        {"family": "Xie", "given": "Jiping"},
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Lianmin"},
+        {"family": "Zhang", "given": "Zhenfa"}
       ]
     },
     "10.1186/s12943-024-02047-2": {
@@ -1128,6 +1932,18 @@
       "verified_sources": [
         "https://link.springer.com/article/10.1186/s12943-024-02047-2",
         "https://pubmed.ncbi.nlm.nih.gov/38918817/"
+      ],
+      "ris_authors": [
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Wang", "given": "Jiahui"},
+        {"family": "Wang", "given": "Jiaojiao"},
+        {"family": "Yang", "given": "Shuai"},
+        {"family": "Wang", "given": "Ruizhi"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Li", "given": "Zhengrui"},
+        {"family": "Shi", "given": "Run"},
+        {"family": "Wang", "given": "Zhan"},
+        {"family": "Lu", "given": "Qiong"}
       ]
     },
     "10.1016/j.cmpbup.2024.100164": {
@@ -1141,6 +1957,20 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.1016/j.cmpbup.2024.100164",
         "https://www.sciencedirect.com/science/article/pii/S2666990024000314"
+      ],
+      "ris_authors": [
+        {"given": "Teng", "family": "Li"},
+        {"given": "Xueke", "family": "Li"},
+        {"given": "Haoran", "family": "XU"},
+        {"given": "Yanyan", "family": "Wang"},
+        {"given": "Jingyu", "family": "Ren"},
+        {"given": "Shixiang", "family": "Jing"},
+        {"given": "Zichen", "family": "Jin"},
+        {"given": "Gang", "family": "chen"},
+        {"given": "Youyou", "family": "Zhai"},
+        {"given": "Zeyu", "family": "Wu"},
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Yuying", "family": "Wang"}
       ]
     },
     "10.1002/clc.70019": {
@@ -1159,6 +1989,24 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/39314085/",
         "https://api.crossref.org/works/10.1002/clc.70019"
+      ],
+      "ris_authors": [
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Ning", "given": "Wenjing"},
+        {"family": "Zhang", "given": "Yuyuan"},
+        {"family": "Ba", "given": "Yuhao"},
+        {"family": "Liu", "given": "Huimin"},
+        {"family": "Liu", "given": "Long"},
+        {"family": "Wang", "given": "Libo"},
+        {"family": "Guo", "given": "Chunguang"},
+        {"family": "Xu", "given": "Hui"},
+        {"family": "Weng", "given": "Siyuan"},
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Cai", "given": "Zongao"},
+        {"family": "Ma", "given": "Hongxuan"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Jia", "given": "Yanjie"},
+        {"family": "Han", "given": "Xinwei"}
       ]
     },
     "10.2147/cia.s493841": {
@@ -1171,6 +2019,17 @@
       "verified_sources": [
         "https://pubmed.ncbi.nlm.nih.gov/41347210/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12673264/"
+      ],
+      "ris_authors": [
+        {"family": "Yu", "given": "Fengyi"},
+        {"family": "Shen", "given": "Dexin"},
+        {"family": "Lv", "given": "Yan"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Yuan", "given": "Peiyu"},
+        {"family": "Cao", "given": "Chenxi"},
+        {"family": "Yang", "given": "Yu"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Zhang", "given": "Jinying"}
       ]
     },
     "10.1111/jcmm.70475": {
@@ -1190,6 +2049,19 @@
         "https://pubmed.ncbi.nlm.nih.gov/40070032/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897062/",
         "https://onlinelibrary.wiley.com/doi/10.1111/jcmm.70475"
+      ],
+      "ris_authors": [
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Yu", "given": "Fengyi"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Fan", "given": "Jili"},
+        {"family": "Bo", "given": "Xiaohong"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Zhou", "given": "Yafeng"}
       ]
     },
     "10.1038/s41598-024-80885-2": {
@@ -1204,6 +2076,15 @@
       "verified_sources": [
         "https://www.nature.com/articles/s41598-024-80885-2",
         "https://pubmed.ncbi.nlm.nih.gov/39730571/"
+      ],
+      "ris_authors": [
+        {"family": "Wang", "given": "Fuqi"},
+        {"family": "Zhang", "given": "Shiqian"},
+        {"family": "Chen", "given": "Zhuang"},
+        {"family": "Gu", "given": "Xiaoming"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Hairong"},
+        {"family": "Yuan", "given": "Weitang"}
       ]
     },
     "10.71321/fy14v342": {
@@ -1222,12 +2103,29 @@
         "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download",
         "https://api.crossref.org/works/10.71321/fy14v342",
         "https://creativecommons.org/licenses/by/4.0/",
-        "https://www.lifeconflux.com/10.71321/fy14v342/"
+        "https://www.lifeconflux.com/10.71321/fy14v342/",
+        "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/citationstylelanguage/download/ris?submissionId=137&publicationId=137&issueId=8"
       ],
       "volume": "1",
       "issue": "3",
       "article_number": "e137",
-      "ris_article_locator": "e137"
+      "ris_article_locator": "e137",
+      "ris_authors": [
+        {"family": "Wu", "given": "Ruhao"},
+        {"family": "Kadier", "given": "Kaisaierjiang"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Yuan", "given": "Peiyu"},
+        {"family": "Yang", "given": "Yu"},
+        {"family": "Xu", "given": "Pengyuan"},
+        {"family": "Huang", "given": "Xufeng"},
+        {"family": "Zhou", "given": "Shujing"},
+        {"family": "Guo", "given": "Song-Bin"},
+        {"family": "Zhang", "given": "Haonan"},
+        {"family": "Zhang", "given": "Shiqian"},
+        {"family": "Yu", "given": "Chaoyang"},
+        {"family": "Li", "given": "Teng"},
+        {"family": "Zhang", "given": "Ge"}
+      ]
     },
     "10.15212/bioi-2026-0017": {
       "fulltext_pdf": {
@@ -1251,7 +2149,19 @@
       "volume": "7",
       "issue": "1",
       "article_number": "27",
-      "ris_article_locator": "27"
+      "ris_article_locator": "27",
+      "ris_authors": [
+        {"given": "Ge", "family": "Zhang"},
+        {"given": "Tianshu", "family": "Gu"},
+        {"given": "Kaisaierjiang", "family": "Kadier"},
+        {"given": "Zhijie", "family": "Zhao"},
+        {"given": "Qian", "family": "Guo"},
+        {"given": "Shanshan", "family": "Cai"},
+        {"given": "Wenming", "family": "He"},
+        {"given": "Fangkun", "family": "Yang"},
+        {"given": "Bo", "family": "Yang"},
+        {"given": "Chaoyang", "family": "Yu"}
+      ]
     },
     "10.1007/s10238-026-02130-6": {
       "volume": "26",
@@ -1262,6 +2172,17 @@
         "https://api.crossref.org/works/10.1007/s10238-026-02130-6",
         "https://pubmed.ncbi.nlm.nih.gov/41945162/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13342204/"
+      ],
+      "ris_authors": [
+        {"family": "Zheng", "given": "Youyang"},
+        {"family": "Wan", "given": "Fangfang"},
+        {"family": "Ma", "given": "Shulun"},
+        {"family": "Chen", "given": "Haijie"},
+        {"family": "Wang", "given": "Leqi"},
+        {"family": "Deng", "given": "Yuanrui"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Song", "given": "Lei"},
+        {"family": "Zhang", "given": "Mo"}
       ]
     },
     "10.3389/fnut.2025.1658286": {
@@ -1271,6 +2192,16 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.3389/fnut.2025.1658286",
         "https://pubmed.ncbi.nlm.nih.gov/41064288/"
+      ],
+      "ris_authors": [
+        {"family": "Liu", "given": "Pengfei"},
+        {"family": "Kadier", "given": "Kaisaierjiang"},
+        {"family": "Wu", "given": "Xiaoli"},
+        {"family": "Sun", "given": "Xiangyu"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Liu", "given": "Xiaozhu"},
+        {"family": "Song", "given": "Daqing"},
+        {"family": "Cui", "given": "Chunying"}
       ]
     },
     "10.1016/j.cbi.2025.111421": {
@@ -1280,6 +2211,22 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.1016/j.cbi.2025.111421",
         "https://pubmed.ncbi.nlm.nih.gov/39984109/"
+      ],
+      "ris_authors": [
+        {"family": "Wang", "given": "Xiangyu"},
+        {"family": "Tan", "given": "Xin"},
+        {"family": "Zhang", "given": "Ting"},
+        {"family": "Xu", "given": "Shuai"},
+        {"family": "Zeng", "given": "Yiyao"},
+        {"family": "Xu", "given": "Anchen"},
+        {"family": "Li", "given": "Xian"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Jiang", "given": "Yufeng"},
+        {"family": "Jiang", "given": "Hezi"},
+        {"family": "Fan", "given": "Jili"},
+        {"family": "Bo", "given": "Xiaohong"},
+        {"family": "Fan", "given": "Huimin"},
+        {"family": "Zhou", "given": "Yafeng"}
       ]
     },
     "10.1200/po-24-00875": {
@@ -1289,6 +2236,13 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.1200/po-24-00875",
         "https://pubmed.ncbi.nlm.nih.gov/39787464/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Shiqian"},
+        {"family": "Zhang", "given": "Haonan"},
+        {"family": "Wu", "given": "Ruhao"},
+        {"family": "Zheng", "given": "Haoze"}
       ]
     },
     "10.3389/fonc.2025.1538574": {
@@ -1298,6 +2252,18 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.3389/fonc.2025.1538574",
         "https://pubmed.ncbi.nlm.nih.gov/40904511/"
+      ],
+      "ris_authors": [
+        {"family": "Sun", "given": "Shihao"},
+        {"family": "Chen", "given": "Shuang"},
+        {"family": "Li", "given": "Kaiyuan"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Wang", "given": "Nan"},
+        {"family": "Xu", "given": "Yijia"},
+        {"family": "Wang", "given": "Xinxing"},
+        {"family": "Chi", "given": "Jiangrui"},
+        {"family": "Li", "given": "Lin"},
+        {"family": "Sun", "given": "Yi"}
       ]
     },
     "10.1186/s10020-024-00963-z": {
@@ -1309,6 +2275,20 @@
         "https://api.crossref.org/works/10.1186/s10020-024-00963-z",
         "https://pubmed.ncbi.nlm.nih.gov/39462326/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11513636/"
+      ],
+      "ris_authors": [
+        {"family": "Wu", "given": "Ruhao"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Guo", "given": "Mingzhou"},
+        {"family": "Li", "given": "Yue"},
+        {"family": "Qin", "given": "Lu"},
+        {"family": "Jiang", "given": "Tianci"},
+        {"family": "Li", "given": "Pengfei"},
+        {"family": "Wang", "given": "Yu"},
+        {"family": "Wang", "given": "Ke"},
+        {"family": "Liu", "given": "Yize"},
+        {"family": "He", "given": "Zhiqiu"},
+        {"family": "Cheng", "given": "Zhe"}
       ]
     },
     "10.1111/jcmm.18408": {
@@ -1320,6 +2300,15 @@
         "https://api.crossref.org/works/10.1111/jcmm.18408",
         "https://pubmed.ncbi.nlm.nih.gov/38837585/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149493/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Pengpeng"},
+        {"family": "Yang", "given": "Zijun"},
+        {"family": "Liu", "given": "Zuo"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Lianmin"},
+        {"family": "Zhang", "given": "Zhenfa"},
+        {"family": "Fan", "given": "Jun"}
       ]
     },
     "10.3389/fonc.2024.1425895": {
@@ -1329,6 +2318,19 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.3389/fonc.2024.1425895",
         "https://pubmed.ncbi.nlm.nih.gov/39364312/"
+      ],
+      "ris_authors": [
+        {"family": "Zhang", "given": "Chuchu"},
+        {"family": "Liu", "given": "Ying"},
+        {"family": "Lu", "given": "Yingdong"},
+        {"family": "Chen", "given": "Zehui"},
+        {"family": "Liu", "given": "Yi"},
+        {"family": "Mao", "given": "Qiyuan"},
+        {"family": "Bao", "given": "Shengchuan"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Ying"},
+        {"family": "Lin", "given": "Hongsheng"},
+        {"family": "Li", "given": "Haiyan"}
       ]
     },
     "10.1016/j.ejso.2024.108527": {
@@ -1339,6 +2341,19 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.1016/j.ejso.2024.108527",
         "https://pubmed.ncbi.nlm.nih.gov/38968857/"
+      ],
+      "ris_authors": [
+        {"family": "Zhu", "given": "Shanshan"},
+        {"family": "Guo", "given": "Changqing"},
+        {"family": "Zhang", "given": "Jingwen"},
+        {"family": "Dai", "given": "Nan"},
+        {"family": "Ullah", "given": "Saif"},
+        {"family": "Liu", "given": "Ping"},
+        {"family": "Fu", "given": "Yang"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Zhang", "given": "Fangbin"},
+        {"family": "Zhang", "given": "Shengang"},
+        {"family": "Cao", "given": "Xinguang"}
       ]
     },
     "10.1016/j.canlet.2024.217083": {
@@ -1348,6 +2363,16 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.1016/j.canlet.2024.217083",
         "https://pubmed.ncbi.nlm.nih.gov/38925363/"
+      ],
+      "ris_authors": [
+        {"family": "Zhou", "given": "Zhaokai"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Xu", "given": "Yudi"},
+        {"family": "Yang", "given": "Shuai"},
+        {"family": "Wang", "given": "Jiaojiao"},
+        {"family": "Li", "given": "Zhengrui"},
+        {"family": "Peng", "given": "Fu"},
+        {"family": "Lu", "given": "Qiong"}
       ]
     },
     "10.2147/cia.s462542": {
@@ -1357,6 +2382,37 @@
       "verified_sources": [
         "https://api.crossref.org/works/10.2147/cia.s462542",
         "https://pubmed.ncbi.nlm.nih.gov/38706634/"
+      ],
+      "ris_authors": [
+        {"family": "Su", "given": "Chang"},
+        {"family": "Wang", "given": "Zeyu"},
+        {"family": "Qin", "given": "Zhen"},
+        {"family": "Lv", "given": "Yan"},
+        {"family": "Hou", "given": "Yachen"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Cheng", "given": "Mengdie"},
+        {"family": "Cui", "given": "Xinyue"},
+        {"family": "Liu", "given": "Zhiyu"},
+        {"family": "Du", "given": "Pengchong"},
+        {"family": "Liu", "given": "Tianding"},
+        {"family": "Yuan", "given": "Peiyu"},
+        {"family": "Tang", "given": "Junnan"},
+        {"family": "Zhang", "given": "Jinying"}
+      ]
+    },
+    "10.1111/jdi.70462": {
+      "verified_sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/42852842/"
+      ],
+      "ris_authors": [
+        {"family": "Sun", "given": "Zhonghua"},
+        {"family": "Ainiwaer", "given": "Aikeliyaer"},
+        {"family": "Xu", "given": "Yameng"},
+        {"family": "Zhang", "given": "Ge"},
+        {"family": "Sun", "given": "Xiangyu"},
+        {"family": "Peng", "given": "Xinliang"},
+        {"family": "Dai", "given": "Yuanhui"},
+        {"family": "Kadier", "given": "Kaisaierjiang"}
       ]
     }
   }

@@ -4,34 +4,44 @@
   "title": "Combining Insulin Resistance and Renal Function to Predict Cardiovascular Events: A Multicenter Cohort Study",
   "author": [
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Tianshu Gu"
+      "given": "Tianshu",
+      "family": "Gu"
     },
     {
-      "literal": "Kaisaierjiang Kadier"
+      "given": "Kaisaierjiang",
+      "family": "Kadier"
     },
     {
-      "literal": "Zhijie Zhao"
+      "given": "Zhijie",
+      "family": "Zhao"
     },
     {
-      "literal": "Qian Guo"
+      "given": "Qian",
+      "family": "Guo"
     },
     {
-      "literal": "Shanshan Cai"
+      "given": "Shanshan",
+      "family": "Cai"
     },
     {
-      "literal": "Wenming He"
+      "given": "Wenming",
+      "family": "He"
     },
     {
-      "literal": "Fangkun Yang"
+      "given": "Fangkun",
+      "family": "Yang"
     },
     {
-      "literal": "Bo Yang"
+      "given": "Bo",
+      "family": "Yang"
     },
     {
-      "literal": "Chaoyang Yu"
+      "given": "Chaoyang",
+      "family": "Yu"
     }
   ],
   "container-title": "BIO Integration",

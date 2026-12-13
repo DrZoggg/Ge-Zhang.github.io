@@ -4,19 +4,24 @@
   "title": "Recording results from single-patient trials",
   "author": [
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Honglin Zheng"
+      "family": "Zheng",
+      "given": "Honglin"
     },
     {
-      "literal": "Qiang Li"
+      "family": "Li",
+      "given": "Qiang"
     },
     {
-      "literal": "Taiqi Zhao"
+      "family": "Zhao",
+      "given": "Taiqi"
     },
     {
-      "literal": "Teng Li"
+      "family": "Li",
+      "given": "Teng"
     }
   ],
   "container-title": "Science",

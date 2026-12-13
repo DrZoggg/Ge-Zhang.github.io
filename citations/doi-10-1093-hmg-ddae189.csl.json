@@ -4,34 +4,44 @@
   "title": "Integrated multi-omics analysis revealed the molecular networks and potential targets of cellular senescence in Alzheimer’s disease",
   "author": [
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Shutong Liu"
+      "family": "Liu",
+      "given": "Shutong"
     },
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Hongzhuo Qin"
+      "family": "Qin",
+      "given": "Hongzhuo"
     },
     {
-      "literal": "Yuyuan Zhang"
+      "family": "Zhang",
+      "given": "Yuyuan"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Hongxuan Ma"
+      "family": "Ma",
+      "given": "Hongxuan"
     },
     {
-      "literal": "Xinwei Han"
+      "family": "Han",
+      "given": "Xinwei"
     },
     {
-      "literal": "Huimin Liu"
+      "family": "Liu",
+      "given": "Huimin"
     },
     {
-      "literal": "Zaoqu Liu"
+      "family": "Liu",
+      "given": "Zaoqu"
     }
   ],
   "container-title": "Human Molecular Genetics",

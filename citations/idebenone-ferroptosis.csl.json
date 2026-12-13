@@ -4,52 +4,68 @@
   "title": "Idebenone attenuates ferroptosis by inhibiting excessive autophagy via the ROS-AMPK-mTOR pathway to preserve cardiac function after myocardial infarction",
   "author": [
     {
-      "literal": "Demin Li"
+      "family": "Li",
+      "given": "Demin"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Zeyu Wang"
+      "family": "Wang",
+      "given": "Zeyu"
     },
     {
-      "literal": "Jiacheng Guo"
+      "family": "Guo",
+      "given": "Jiacheng"
     },
     {
-      "literal": "Yu Liu"
+      "family": "Liu",
+      "given": "Yu"
     },
     {
-      "literal": "Yongzheng Lu"
+      "family": "Lu",
+      "given": "Yongzheng"
     },
     {
-      "literal": "Zhen Qin"
+      "family": "Qin",
+      "given": "Zhen"
     },
     {
-      "literal": "Yanyan Xu"
+      "family": "Xu",
+      "given": "Yanyan"
     },
     {
-      "literal": "Chang Cao"
+      "family": "Cao",
+      "given": "Chang"
     },
     {
-      "literal": "Bo Wang"
+      "family": "Wang",
+      "given": "Bo"
     },
     {
-      "literal": "Qianqian Guo"
+      "family": "Guo",
+      "given": "Qianqian"
     },
     {
-      "literal": "Yunzhe Wang"
+      "family": "Wang",
+      "given": "Yunzhe"
     },
     {
-      "literal": "Guozhen Liu"
+      "family": "Liu",
+      "given": "Guozhen"
     },
     {
-      "literal": "Xiaolin Cui"
+      "family": "Cui",
+      "given": "Xiaolin"
     },
     {
-      "literal": "Jinying Zhang"
+      "family": "Zhang",
+      "given": "Jinying"
     },
     {
-      "literal": "Junnan Tang"
+      "family": "Tang",
+      "given": "Junnan"
     }
   ],
   "container-title": "European Journal of Pharmacology",

@@ -4,37 +4,48 @@
   "title": "Omics-based molecular classifications empowering in precision oncology",
   "author": [
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Ting Lin"
+      "family": "Lin",
+      "given": "Ting"
     },
     {
-      "literal": "Shuang Chen"
+      "family": "Chen",
+      "given": "Shuang"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Haijiao Zou"
+      "family": "Zou",
+      "given": "Haijiao"
     },
     {
-      "literal": "Aoyang Zhou"
+      "family": "Zhou",
+      "given": "Aoyang"
     },
     {
-      "literal": "Yuyuan Zhang"
+      "family": "Zhang",
+      "given": "Yuyuan"
     },
     {
-      "literal": "Siyuan Weng"
+      "family": "Weng",
+      "given": "Siyuan"
     },
     {
-      "literal": "Xinwei Han"
+      "family": "Han",
+      "given": "Xinwei"
     },
     {
-      "literal": "Zaoqu Liu"
+      "family": "Liu",
+      "given": "Zaoqu"
     }
   ],
   "container-title": "Cellular Oncology",

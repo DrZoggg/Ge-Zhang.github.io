@@ -4,58 +4,76 @@
   "title": "Quantifying Personalized Shift-Work Molecular Portraits Underlying Alzheimer's Disease through Computational Biology",
   "author": [
     {
-      "literal": "Y. Xu"
+      "given": "Y.",
+      "family": "Xu"
     },
     {
-      "literal": "G. Zhang"
+      "given": "G.",
+      "family": "Zhang"
     },
     {
-      "literal": "L. Yang"
+      "given": "L.",
+      "family": "Yang"
     },
     {
-      "literal": "H. Qin"
+      "given": "H.",
+      "family": "Qin"
     },
     {
-      "literal": "Z. Zhou"
+      "given": "Z.",
+      "family": "Zhou"
     },
     {
-      "literal": "Q. Li"
+      "given": "Q.",
+      "family": "Li"
     },
     {
-      "literal": "H. Liu"
+      "given": "H.",
+      "family": "Liu"
     },
     {
-      "literal": "R. Wang"
+      "given": "R.",
+      "family": "Wang"
     },
     {
-      "literal": "Z. Cai"
+      "given": "Z.",
+      "family": "Cai"
     },
     {
-      "literal": "L. Jing"
+      "given": "L.",
+      "family": "Jing"
     },
     {
-      "literal": "Y. Li"
+      "given": "Y.",
+      "family": "Li"
     },
     {
-      "literal": "Y. Yao"
+      "given": "Y.",
+      "family": "Yao"
     },
     {
-      "literal": "Z. Gong"
+      "given": "Z.",
+      "family": "Gong"
     },
     {
-      "literal": "P. Yuan"
+      "given": "P.",
+      "family": "Yuan"
     },
     {
-      "literal": "T. Fu"
+      "given": "T.",
+      "family": "Fu"
     },
     {
-      "literal": "X. Zhao"
+      "given": "X.",
+      "family": "Zhao"
     },
     {
-      "literal": "Tao Peng"
+      "given": "Tao",
+      "family": "Peng"
     },
     {
-      "literal": "Yanjie Jia"
+      "given": "Yanjie",
+      "family": "Jia"
     }
   ],
   "container-title": "The Journal of Prevention of Alzheimer's Disease",

@@ -4,34 +4,44 @@
   "title": "Deciphering the tumor immune microenvironment from a multidimensional omics perspective: insight into next-generation CAR-T cell immunotherapy and beyond",
   "author": [
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Jiahui Wang"
+      "family": "Wang",
+      "given": "Jiahui"
     },
     {
-      "literal": "Jiaojiao Wang"
+      "family": "Wang",
+      "given": "Jiaojiao"
     },
     {
-      "literal": "Shuai Yang"
+      "family": "Yang",
+      "given": "Shuai"
     },
     {
-      "literal": "Ruizhi Wang"
+      "family": "Wang",
+      "given": "Ruizhi"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Zhengrui Li"
+      "family": "Li",
+      "given": "Zhengrui"
     },
     {
-      "literal": "Run Shi"
+      "family": "Shi",
+      "given": "Run"
     },
     {
-      "literal": "Zhan Wang"
+      "family": "Wang",
+      "given": "Zhan"
     },
     {
-      "literal": "Qiong Lu"
+      "family": "Lu",
+      "given": "Qiong"
     }
   ],
   "container-title": "Molecular Cancer",

@@ -4,49 +4,64 @@
   "title": "Targeting the NLRP3 inflammasome abrogates cardiotoxicity of immune checkpoint blockers",
   "author": [
     {
-      "literal": "Yang Lu"
+      "family": "Lu",
+      "given": "Yang"
     },
     {
-      "literal": "Jiamin Gao"
+      "family": "Gao",
+      "given": "Jiamin"
     },
     {
-      "literal": "Yachen Hou"
+      "family": "Hou",
+      "given": "Yachen"
     },
     {
-      "literal": "Han Yang"
+      "family": "Yang",
+      "given": "Han"
     },
     {
-      "literal": "Dashuai Wang"
+      "family": "Wang",
+      "given": "Dashuai"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Zhen Qin"
+      "family": "Qin",
+      "given": "Zhen"
     },
     {
-      "literal": "Pengchong Du"
+      "family": "Du",
+      "given": "Pengchong"
     },
     {
-      "literal": "Zhenwei Wang"
+      "family": "Wang",
+      "given": "Zhenwei"
     },
     {
-      "literal": "Yunzhe Wang"
+      "family": "Wang",
+      "given": "Yunzhe"
     },
     {
-      "literal": "Quanzhou Chen"
+      "family": "Chen",
+      "given": "Quanzhou"
     },
     {
-      "literal": "Zhaowei Sun"
+      "family": "Sun",
+      "given": "Zhaowei"
     },
     {
-      "literal": "Ping Li"
+      "family": "Li",
+      "given": "Ping"
     },
     {
-      "literal": "Jinying Zhang"
+      "family": "Zhang",
+      "given": "Jinying"
     },
     {
-      "literal": "Junnan Tang"
+      "family": "Tang",
+      "given": "Junnan"
     }
   ],
   "container-title": "Journal for ImmunoTherapy of Cancer",

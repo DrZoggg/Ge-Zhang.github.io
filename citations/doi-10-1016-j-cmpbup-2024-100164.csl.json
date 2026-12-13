@@ -4,40 +4,52 @@
   "title": "Machine Learning Approaches for Predicting Frailty Base on Multimorbidities in US Adults Using NHANES Data (1999-2018)",
   "author": [
     {
-      "literal": "Teng Li"
+      "given": "Teng",
+      "family": "Li"
     },
     {
-      "literal": "Xueke Li"
+      "given": "Xueke",
+      "family": "Li"
     },
     {
-      "literal": "Haoran XU"
+      "given": "Haoran",
+      "family": "XU"
     },
     {
-      "literal": "Yanyan Wang"
+      "given": "Yanyan",
+      "family": "Wang"
     },
     {
-      "literal": "Jingyu Ren"
+      "given": "Jingyu",
+      "family": "Ren"
     },
     {
-      "literal": "Shixiang Jing"
+      "given": "Shixiang",
+      "family": "Jing"
     },
     {
-      "literal": "Zichen Jin"
+      "given": "Zichen",
+      "family": "Jin"
     },
     {
-      "literal": "Gang chen"
+      "given": "Gang",
+      "family": "chen"
     },
     {
-      "literal": "Youyou Zhai"
+      "given": "Youyou",
+      "family": "Zhai"
     },
     {
-      "literal": "Zeyu Wu"
+      "given": "Zeyu",
+      "family": "Wu"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Yuying Wang"
+      "given": "Yuying",
+      "family": "Wang"
     }
   ],
   "container-title": "Computer Methods and Programs in Biomedicine Update",

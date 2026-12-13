@@ -4,28 +4,36 @@
   "title": "ABCA1 acts as a protective modulator in amyotrophic lateral sclerosis",
   "author": [
     {
-      "literal": "Qiang Li"
+      "family": "Li",
+      "given": "Qiang"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Honglin Zheng"
+      "family": "Zheng",
+      "given": "Honglin"
     },
     {
-      "literal": "Taiqi Zhao"
+      "family": "Zhao",
+      "given": "Taiqi"
     },
     {
-      "literal": "Hang Zhang"
+      "family": "Zhang",
+      "given": "Hang"
     },
     {
-      "literal": "Yaochong Zhang"
+      "family": "Zhang",
+      "given": "Yaochong"
     },
     {
-      "literal": "Haiyang Luo"
+      "family": "Luo",
+      "given": "Haiyang"
     },
     {
-      "literal": "Yuming Xu"
+      "family": "Xu",
+      "given": "Yuming"
     }
   ],
   "container-title": "iScience",

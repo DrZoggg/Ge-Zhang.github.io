@@ -4,13 +4,16 @@
   "title": "Aspirin after PCI in Acute Coronary Syndromes",
   "author": [
     {
-      "literal": "Mengyao Li"
+      "family": "Li",
+      "given": "Mengyao"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Xiaozhu Liu"
+      "family": "Liu",
+      "given": "Xiaozhu"
     }
   ],
   "container-title": "New England Journal of Medicine",

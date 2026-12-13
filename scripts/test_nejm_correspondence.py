@@ -60,10 +60,12 @@ def run_tests():
     assert bib.startswith("@article{") and "pages = {1035--1036}" in bib
     assert " and ".join(AUTHORS) in bib
     assert ris.startswith("TY  - JOUR")
-    assert [line[6:] for line in ris.splitlines() if line.startswith("AU  - ")] == AUTHORS
+    assert [line[6:] for line in ris.splitlines() if line.startswith("AU  - ")] == [
+        "Li, Mengyao", "Zhang, Ge", "Liu, Xiaozhu"]
     assert "EP  - 1036" in ris and "EP  - 1037" not in ris
     assert csl["type"] == "article-journal" and csl["page"] == "1035-1036"
-    assert [author["literal"] for author in csl["author"]] == AUTHORS
+    assert [author["given"] + " " + author["family"] for author in csl["author"]] == AUTHORS
+    assert [author["family"] for author in csl["author"]] == ["Li", "Zhang", "Liu"]
     assert csl["issued"]["date-parts"] == [[2026, 3, 5]]
     # Incomplete letters remain ineligible and preprints retain their existing format.
     incomplete = copy.deepcopy(target)

@@ -4,31 +4,40 @@
   "title": "Current status, hotspots, and trends in cancer prevention, screening, diagnosis, treatment, and rehabilitation: A bibliometric analysis",
   "author": [
     {
-      "literal": "CHUCHU ZHANG"
+      "given": "CHUCHU",
+      "family": "ZHANG"
     },
     {
-      "literal": "YING LIU"
+      "given": "YING",
+      "family": "LIU"
     },
     {
-      "literal": "ZEHUI CHEN"
+      "given": "ZEHUI",
+      "family": "CHEN"
     },
     {
-      "literal": "YI LIU"
+      "given": "YI",
+      "family": "LIU"
     },
     {
-      "literal": "QIYUAN MAO"
+      "given": "QIYUAN",
+      "family": "MAO"
     },
     {
-      "literal": "GE ZHANG"
+      "given": "GE",
+      "family": "ZHANG"
     },
     {
-      "literal": "HONGSHENG LIN"
+      "given": "HONGSHENG",
+      "family": "LIN"
     },
     {
-      "literal": "JIABIN ZHENG"
+      "given": "JIABIN",
+      "family": "ZHENG"
     },
     {
-      "literal": "HAIYAN LI"
+      "given": "HAIYAN",
+      "family": "LI"
     }
   ],
   "container-title": "Oncology Research",

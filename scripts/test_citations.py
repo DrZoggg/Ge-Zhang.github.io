@@ -413,9 +413,10 @@ def run_tests():
     test_existing_abstract_source_exports(public, enhancements, config, official_abstracts)
     # These source handoffs have their own abstract/PDF contracts below.
     assert set(enhancements) == set(PRIORITY_FIELDS) | {
-        "10.1097/re9.0000000000000037", "10.1002/ctm2.70900",
+        "10.1097/re9.0000000000000037", "10.1002/ctm2.70900", "10.1111/jdi.70462",
     }
     by_doi = {norm_doi(item.get("doi")): item for item in public if item.get("doi")}
+    export_ids = load_identifiers(public, enhancements)
     for doi, expected in PRIORITY_FIELDS.items():
         enrichment = enhancements[doi]
         assert {key: value for key, value in enrichment.items()
@@ -456,6 +457,7 @@ def run_tests():
             assert csl_data["author"] == parts
             assert ris_names == [f"{name['family']}, {name['given']}" for name in parts]
             unstructured = {k: v for k, v in priority.items() if k != "ris_authors"}
+            unstructured = citation_export_record(unstructured, export_ids)
             other_lines = [line for line in ris_text.splitlines() if not line.startswith("AU  - ")]
             original_lines = [line for line in render_ris(unstructured).splitlines()
                               if not line.startswith("AU  - ")]
@@ -539,13 +541,15 @@ def run_tests():
     assert f"DO  - {CIRCADIAN_DOI}" in ris
     assert csl["DOI"] == CIRCADIAN_DOI
     assert csl["title"] == record["title"]
-    assert [author["literal"] for author in csl["author"]] == record["authors"]
+    assert csl["author"] == record["ris_authors"]
+    assert [a["given"] + " " + a["family"] for a in csl["author"]] == record["authors"]
     author_line = next(line.strip() for line in bib.splitlines()
                        if line.strip().startswith("author = {"))
     author_value = author_line.removeprefix("author = {").removesuffix("},")
     assert re.sub(r"\{([^{}]*)\}", r"\1", author_value) == " and ".join(record["authors"])
     assert [line.removeprefix("AU  - ") for line in ris.splitlines()
-            if line.startswith("AU  - ")] == record["authors"]
+            if line.startswith("AU  - ")] == [
+                a["family"] + ", " + a["given"] for a in csl["author"]]
     for publication in public:
         if publication.get("type") != "Preprint":
             continue
@@ -561,6 +565,13 @@ def run_tests():
             assert all(not (CITATIONS_DIR / name).exists()
                        for name in (f"{item['slug']}.bib", f"{item['slug']}.ris",
                                     f"{item['slug']}.csl.json"))
+    # Preserve the sole unresolved byline verbatim, including repeated display names.
+    assert {doi for doi, data in enhancements.items() if "ris_authors" not in data} == {
+        "10.3980/j.issn.1672-5123.2020.12.13"
+    }
+    assert enhancements["10.1016/j.jtemb.2024.127543"]["ris_authors"][0] == {
+        "family": "Cai", "given": "Zongao"
+    }
     valid = enhancements[CIRCADIAN_DOI]
     for bad in (
         {"title": "overridden"}, {"publication_date": "2025-01-05"},

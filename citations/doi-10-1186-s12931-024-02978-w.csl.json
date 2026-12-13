@@ -4,46 +4,60 @@
   "title": "Exploring the diagnostic and immune infiltration roles of disulfidptosis related genes in pulmonary hypertension",
   "author": [
     {
-      "literal": "Xin Tan"
+      "family": "Tan",
+      "given": "Xin"
     },
     {
-      "literal": "Ningning Zhang"
+      "family": "Zhang",
+      "given": "Ningning"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Shuai Xu"
+      "family": "Xu",
+      "given": "Shuai"
     },
     {
-      "literal": "Yiyao Zeng"
+      "family": "Zeng",
+      "given": "Yiyao"
     },
     {
-      "literal": "Fenlan Bian"
+      "family": "Bian",
+      "given": "Fenlan"
     },
     {
-      "literal": "Bi Tang"
+      "family": "Tang",
+      "given": "Bi"
     },
     {
-      "literal": "Hongju Wang"
+      "family": "Wang",
+      "given": "Hongju"
     },
     {
-      "literal": "Jili Fan"
+      "family": "Fan",
+      "given": "Jili"
     },
     {
-      "literal": "Xiaohong Bo"
+      "family": "Bo",
+      "given": "Xiaohong"
     },
     {
-      "literal": "Yangjun Fu"
+      "family": "Fu",
+      "given": "Yangjun"
     },
     {
-      "literal": "Huimin Fan"
+      "family": "Fan",
+      "given": "Huimin"
     },
     {
-      "literal": "Yafeng Zhou"
+      "family": "Zhou",
+      "given": "Yafeng"
     },
     {
-      "literal": "Pinfang Kang"
+      "family": "Kang",
+      "given": "Pinfang"
     }
   ],
   "container-title": "Respiratory Research",

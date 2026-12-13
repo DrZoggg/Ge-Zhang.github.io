@@ -4,37 +4,48 @@
   "title": "Optimal Management Options for Esophageal Gastrointestinal Stromal Tumors (E-GIST)",
   "author": [
     {
-      "literal": "Shanshan Zhu"
+      "family": "Zhu",
+      "given": "Shanshan"
     },
     {
-      "literal": "Changqing Guo"
+      "family": "Guo",
+      "given": "Changqing"
     },
     {
-      "literal": "Jingwen Zhang"
+      "family": "Zhang",
+      "given": "Jingwen"
     },
     {
-      "literal": "Nan Dai"
+      "family": "Dai",
+      "given": "Nan"
     },
     {
-      "literal": "Saif Ullah"
+      "family": "Ullah",
+      "given": "Saif"
     },
     {
-      "literal": "Ping Liu"
+      "family": "Liu",
+      "given": "Ping"
     },
     {
-      "literal": "Yang Fu"
+      "family": "Fu",
+      "given": "Yang"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Fangbin Zhang"
+      "family": "Zhang",
+      "given": "Fangbin"
     },
     {
-      "literal": "Shengang Zhang"
+      "family": "Zhang",
+      "given": "Shengang"
     },
     {
-      "literal": "Xinguang Cao"
+      "family": "Cao",
+      "given": "Xinguang"
     }
   ],
   "container-title": "European Journal of Surgical Oncology",
