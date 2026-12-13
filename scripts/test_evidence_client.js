@@ -11,6 +11,68 @@ async function run() {
   globalThis.fetch=(...args)=>{networkCalls.push(args);throw Error('Unexpected network request in local client');};
   const loaded = loadLocal(), catalog = loaded.questions;
   const client = createClient(catalog, loaded.search, loaded.retrieval);
+  const selected = [];
+  for (const work of catalog.works) {
+    for (const f of work.key_findings) selected.push(work.id + '#' + f.id);
+  }
+  for (const qa of catalog.all_questions) {
+    selected.push(qa.id);
+    if (qa.source_locator) {
+      const [claim] = client.compose([qa.id]).claims;
+      assert.deepEqual(claim.locations[0], {kind:'answer', id:qa.id,
+        locator:qa.source_locator, evidence_url:qa.answer_url});
+      assert.equal(claim.locations.length, qa.evidence_refs.length + 1);
+    }
+  }
+  const missing = structuredClone(catalog);
+  const unbound = missing.all_questions.find(q => !q.evidence_refs.length);
+  if (unbound) {
+    unbound.source_locator = ' ';
+    const incomplete = createClient(missing, loaded.search, loaded.retrieval);
+    assert.throws(() => incomplete.compose([unbound.id]), /locator/);
+  }
+  const written = client.compose(selected);
+  assert.equal(written.claims.length, selected.length);
+  assert.equal(written.references.length, catalog.works.filter(w => w.evidence_status === 'reviewed_v2').length);
+  assert.equal(client.verify(selected, written).retention, 1);
+  assert.equal(client.verify([], client.compose([])).retention, null);
+  for (const c of written.claims) {
+    const ref = written.references[c.reference - 1];
+    assert.equal(ref.doi, c.doi);
+    assert(ref.text.includes('https://doi.org/' + c.doi));
+    assert(written.markdown.includes(c.text + ' [' + ref.number + ']'));
+    assert(c.locations.length && c.locations.every(f => f.locator && f.evidence_url));
+  }
+  for (const ref of written.references) {
+    const csl = JSON.parse(fs.readFileSync(path.join(__dirname,'..','citations',ref.work_id + '.csl.json'),'utf8'));
+    assert.equal(csl.DOI.toLowerCase(), ref.doi);
+    assert.equal(csl.PMID || null, ref.pmid);
+    assert.equal(csl.PMCID || null, ref.pmcid);
+    assert(ref.text.includes(csl.title));
+  }
+  const both = [selected[0], selected.at(-1), selected[0]];
+  const draft = client.compose(both);
+  assert.equal(draft.references.length, 2);
+  assert.equal(client.verify(both, draft).retained, 3);
+  assert.throws(() => client.verify(both, client.compose(both.slice(1))), /differs/);
+  assert.deepEqual(draft.claims.map(c => c.reference), [1,2,1]);
+  for (const mutate of [
+    d => { d.markdown = d.markdown.replace(' [1]', ''); },
+    d => { d.markdown = d.markdown.replace(' [1]', ' [2]'); },
+    d => { d.claims[0].doi = d.references[1].doi; },
+    d => { d.claims[0].locations = []; },
+    d => { d.references[0].pmid = '0'; },
+    d => { d.references.pop(); },
+    d => { d.claims.shift(); },
+    d => { d.markdown += ' This extrapolation was not reviewed.'; }
+  ]) {
+    const changed = structuredClone(draft);
+    mutate(changed);
+    assert.throws(() => client.verify(both, changed), /differs/);
+  }
+  assert.throws(() => client.compose(['missing#KF1']), /reviewed/);
+  assert.throws(() => client.compose([selected[0].split('#')[0] + '#KF999999']), /finding/);
+  console.log('CITATION INTEGRITY PASS', written.claims.length, written.references.length);
   const works = new Map(catalog.works.map(work => [work.id,work]));
   function assertXmlRoute(packet) {
     const primary=packet.primary_sources, routes=primary.reading_routes;

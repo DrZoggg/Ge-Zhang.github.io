@@ -226,6 +226,37 @@ wants the author's evidence explanation. Pass the returned JSON alongside the
 literature manifest as a **supplementary evidence sidecar**. Do not insert it as
 a second independent paper or automatically set a human-verification flag.
 
+### Keep citations with selected evidence
+
+After a research agent has assessed relevance, it can pass its selected answer
+IDs or work IDs with a `#KF` number directly to `client.compose(ids)`. The
+returned Markdown pairs reviewed text with numbered citations and a bibliography.
+The companion `claims` array keeps the author-page links and original source
+locators. References include formal identifiers and links to the existing CSL
+records. Repeated use of a paper reuses its number. No citation is added for a
+search hit, a fetch, or an unselected source.
+
+For a shell integration the input is JSON of the form `{"ids":["<answer-id>"]}`.
+This example shows the data flow after selection.
+
+```sh
+node scripts/author_evidence_client.cjs compose < selection.json > delivery.json
+node scripts/author_evidence_client.cjs verify < delivery.json
+```
+
+For an independent check retain the selection in the calling task and run
+`client.verify(originalIds, delivery.output)` against the same export. The CLI
+checks consistency with the IDs in its input. It cannot detect replacement of
+both the selection and the output. Verification requires an exact match and
+rejects edits, lost references and changed locators. An empty selection produces
+no text and a null retention rate. A direct answer locator stays distinct from a
+finding locator. Answers lacking both kinds fail explicitly.
+
+This creates an extract of author-maintained evidence. Keep peer studies in
+the caller's bibliography, check the original publications, and reassess any
+rewritten synthesis against the relevant sections or figures. The check does
+not judge the scientific fit of a claim or establish independent adoption.
+
 ### PubMed discovery for question-led writing
 
 Choose the API sort explicitly: question relevance and a newest-literature scan

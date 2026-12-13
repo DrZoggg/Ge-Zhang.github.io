@@ -625,7 +625,83 @@ function createClient(questions, searchCorpus, retrieval = {}) {
       content_version:retrieval,
       context_requirement:'Use fetch with a returned stable ID or a study-level evidence CSV URL to retrieve the formal paper, scope and source locators. Cite the original paper.'});
   }
-  return {search:searchRecords, fetch:fetchRecord};
+  // Only the calling research task selects evidence. Neither search nor fetch
+  // creates an adoption event. Rebuild citations from the same verified export.
+  function compose(ids) {
+    if (!Array.isArray(ids) || !ids.every(id => typeof id === 'string' && id.trim())) {
+      throw Error('Expected an array of selected answer or finding IDs');
+    }
+    const references = [], byDoi = new Map();
+    const claims = ids.map(id => {
+      const [key, finding, ...extra] = id.split('#');
+      const qa = qas.get(key);
+      if (extra.length || (qa ? finding !== undefined : !/^KF[1-9]\d*$/.test(finding || ''))) {
+        throw Error('Select an answer ID or a work ID with #KF number');
+      }
+      const work = works.get(qa ? qa.work_id : key);
+      if (!work || work.evidence_status !== 'reviewed_v2' || !work.doi ||
+          work.doi_url !== 'https://doi.org/' + work.doi || !work.authors?.length ||
+          !work.title || !work.journal || !work.year) throw Error('Missing formal paper or reviewed evidence');
+      const keys = qa ? qa.evidence_refs : [finding];
+      const direct = typeof qa?.source_locator === 'string' && qa.source_locator.trim();
+      if (!keys.length && !direct) throw Error('Missing reviewed source locator for ' + id);
+      const evidence = keys.map(k => {
+        const matches = work.key_findings.filter(f => f.id === k);
+        const f = matches[0];
+        if (matches.length !== 1 || !f.source_locator?.trim() || !f.claim.trim() ||
+            f.evidence_url !== work.paper_url + '#' + k.toLowerCase()) {
+          throw Error('Unresolved or mismatched finding for ' + id);
+        }
+        return f;
+      });
+      const doi = work.doi.toLowerCase();
+      let entry = byDoi.get(doi);
+      if (entry && entry.work_id !== work.id) throw Error('Ambiguous signed unit for DOI');
+      if (!entry) {
+        const names = work.authors.slice(0, 3).join(', ') + (work.authors.length > 3 ? ', et al.' : '.');
+        const pmid = work.pmid ? ' PMID ' + work.pmid + '.' : '';
+        entry = {number:references.length + 1, work_id:work.id, doi, pmid:work.pmid || null,
+          pmcid:work.pmcid || null, type:work.type, csl_json:work.citation_csl_json_url,
+          text:names + ' ' + work.title + ' [' + work.type + ']. ' + work.journal + '. ' +
+            work.year + '.' + pmid + ' ' + work.doi_url};
+        references.push(entry);
+        byDoi.set(doi, entry);
+      }
+      const text = qa ? qa.answer : [evidence[0].claim, evidence[0].context].filter(Boolean).join(' ');
+      const locations = evidence.map(f => ({kind:'finding', id:f.id, locator:f.source_locator,
+        evidence_url:f.evidence_url}));
+      // Some answers cite a primary passage directly, with no matching finding.
+      // Keep that locator distinct. Never infer a finding or a PMC fragment.
+      if (direct) locations.unshift({kind:'answer', id:qa.id, locator:qa.source_locator,
+        evidence_url:qa.answer_url});
+      return {id, doi, reference:entry.number, text, question:qa?.question || null,
+        read_from:qa ? qa.answer_url : evidence[0].evidence_url, locations};
+    });
+    const body = claims.map(c => (c.question ? c.question + '\n\n' : '') + c.text + ' [' + c.reference + ']');
+    const bibliography = references.map(r => '[' + r.number + '] ' + r.text);
+    return {source_kind:SOURCE_KIND, original_full_text_read:false, natural_discovery_proven:false,
+      claims, references,
+      markdown:claims.length ? [...body, '## References', ...bibliography].join('\n\n') : ''};
+  }
+
+  function verify(ids, output) {
+    const expected = compose(ids);
+    if (!require('node:util').isDeepStrictEqual(output, expected)) {
+      throw Error('Evidence, locator, inline citation or reference differs from the selected records');
+    }
+    // Count covered selections, including repeated use of the same paper.
+    // This measures citation retention in the exact extract, never retrieval.
+    const retained = output.claims.filter((c, i) => {
+      const ref = output.references[c.reference - 1];
+      return c.id === ids[i] && c.locations.length && ref?.doi === c.doi &&
+        output.markdown.includes(c.text + ' [' + c.reference + ']') &&
+        output.markdown.includes('[' + c.reference + '] ' + ref.text);
+    }).length;
+    if (retained !== ids.length) throw Error('Incomplete claim-to-reference link');
+    return {verified:true, claims:ids.length, references:output.references.length,
+      retained, retention:ids.length ? retained / ids.length : null};
+  }
+  return {search:searchRecords, fetch:fetchRecord, compose, verify};
 }
 
 async function main(argv = process.argv.slice(2)) {
@@ -635,14 +711,28 @@ async function main(argv = process.argv.slice(2)) {
     console.log('Read-only author evidence client (explicit opt-in; not natural AI adoption)\n'
       + '  node scripts/author_evidence_client.cjs search "question, concept or DOI" [--live]\n'
       + '  node scripts/author_evidence_client.cjs fetch <stable-id-or-evidence-csv-url> [--live]\n'
+      + '  node scripts/author_evidence_client.cjs compose [--live] < selection.json\n'
+      + '  node scripts/author_evidence_client.cjs verify [--live] < delivery.json\n'
       + 'Default: current repository JSON snapshot. --live: two fixed public HTTPS JSON exports, no query upload.');
     return;
   }
-  if (!['search','fetch'].includes(args[0]) || args.length !== 2 || args.some(arg => arg.startsWith('--'))) {
-    throw Error('Expected search <query> or fetch <stable-id-or-evidence-csv-url>, with optional --live');
+  const writing = ['compose', 'verify'].includes(args[0]);
+  if (writing ? args.length !== 1 : (!['search','fetch'].includes(args[0]) || args.length !== 2 || args.some(arg => arg.startsWith('--')))) {
+    throw Error('Expected search <query>, fetch <id-or-csv-url>, compose or verify, with optional --live');
   }
   const loaded = live ? await loadLive() : loadLocal();
   const client = createClient(loaded.questions, loaded.search, loaded.retrieval);
+  if (writing) {
+    const input = JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
+    if (args[0] === 'verify') {
+      console.log(JSON.stringify(client.verify(input.ids, input.output)));
+    } else {
+      const output = client.compose(input.ids);
+      client.verify(input.ids, output);
+      console.log(JSON.stringify({ids:input.ids, output}, null, 2));
+    }
+    return;
+  }
   console.log(JSON.stringify(args[0] === 'search' ? client.search(args[1]) : client.fetch(args[1]), null, 2));
 }
 
