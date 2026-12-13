@@ -358,7 +358,9 @@ claim. Do not derive the approved records from the export under test. The check
 restores missing numeric markers, the references heading and missing rows in
 this Markdown format. The same text with an unmarked References heading and
 one terminal LF or CRLF is accepted. Statistical asterisks in extracts are
-escaped for Markdown. The checker accepts their exact literal plain-text
+escaped for Markdown. Reviewed sentences also preserve comparison signs
+such as `P < 0.001` and `P<0.001` as literal text. Markup is not supported.
+The checker accepts their exact literal plain-text
 counterparts and rejects missing asterisks, changed values and conflicting
 references. Claim text remains literal. Offsets and retention cover the
 returned Markdown, including escape characters. A downstream renderer needs its own

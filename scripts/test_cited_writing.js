@@ -153,7 +153,20 @@ async function test() {
     await assert.rejects(w.deliver({...input,reviewed:[{...reviewed[0],...change}]}));
     await assert.rejects(w.pandoc({...input,reviewed:[{...reviewed[0],...change}]}));
   }
-  for (const s of ['<!-- hidden','Claim [1, 2]','Claim\n# Heading']) {
+  const stats = 'A group with 0.10 < FI < 0.25, P<0.001, ratio >= 1 and (**) P < 0.01.';
+  const numeric = {ids:[id],reviewed:[review(stats)],exported:stats};
+  const quantitative = await w.deliver(numeric);
+  const qClaim = quantitative.claims[0];
+  assert.equal(qClaim.text,stats);
+  assert.equal(quantitative.markdown.slice(qClaim.start,qClaim.marker_start-1),
+    stats.replace(/[<>*]/g,'\\$&'));
+  assert.equal(quantitative.markdown.slice(qClaim.marker_start,qClaim.marker_start+3),'[1]');
+  assert.equal((await w.deliver({...numeric,exported:quantitative.markdown})).repairs.length,0);
+  assert((await w.pandoc(numeric)).includes('P\\<0.001'));
+  for (const changed of ['P>0.001','P<0.01','P≤0.001']) {
+    await assert.rejects(w.deliver({...numeric,exported:stats.replace('P<0.001',changed)}));
+  }
+  for (const s of ['<em>hidden</em>', '<ref>', '> quote', '* bullet', '<!-- hidden','Claim [1, 2]','Claim\n# Heading']) {
     await assert.rejects(w.deliver({ids:[id],reviewed:[review(s)]}));
   }
   const calls = [];
