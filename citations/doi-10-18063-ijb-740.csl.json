@@ -4,28 +4,36 @@
   "title": "Three-dimensional bioprinting of artificial blood vessel: Process, bioinks, and challenges",
   "author": [
     {
-      "literal": "Ya-Chen Hou"
+      "family": "Hou",
+      "given": "Ya-Chen"
     },
     {
-      "literal": "Xiaolin Cui"
+      "family": "Cui",
+      "given": "Xiaolin"
     },
     {
-      "literal": "Zhen Qin"
+      "family": "Qin",
+      "given": "Zhen"
     },
     {
-      "literal": "Chang Su"
+      "family": "Su",
+      "given": "Chang"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Jun-Nan Tang"
+      "family": "Tang",
+      "given": "Jun-Nan"
     },
     {
-      "literal": "Jing-An Li"
+      "family": "Li",
+      "given": "Jing-An"
     },
     {
-      "literal": "Jin-Ying Zhang"
+      "family": "Zhang",
+      "given": "Jin-Ying"
     }
   ],
   "container-title": "International Journal of Bioprinting",

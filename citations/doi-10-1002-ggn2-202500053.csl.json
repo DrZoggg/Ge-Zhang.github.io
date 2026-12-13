@@ -4,34 +4,44 @@
   "title": "From Disease-Specific Models to Broad Clinical Utility: A Perspective on AI Hybrid Ensemble Frameworks",
   "author": [
     {
-      "literal": "Haonan Zhang"
+      "family": "Zhang",
+      "given": "Haonan"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Chaoyang Yu"
+      "family": "Yu",
+      "given": "Chaoyang"
     },
     {
-      "literal": "Ruhao Wu"
+      "family": "Wu",
+      "given": "Ruhao"
     },
     {
-      "literal": "Shiqian Zhang"
+      "family": "Zhang",
+      "given": "Shiqian"
     },
     {
-      "literal": "Xufeng Huang"
+      "family": "Huang",
+      "given": "Xufeng"
     },
     {
-      "literal": "Yingxue Yuan"
+      "family": "Yuan",
+      "given": "Yingxue"
     },
     {
-      "literal": "Yaxin Chen"
+      "family": "Chen",
+      "given": "Yaxin"
     },
     {
-      "literal": "Shaotong Pei"
+      "family": "Pei",
+      "given": "Shaotong"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     }
   ],
   "container-title": "Advanced Genetics",

@@ -4,28 +4,36 @@
   "title": "A Multimodal artificial intelligence framework for mechanistic discovery and digital twin construction in cardiovascular medicine",
   "author": [
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Jiashen Xu"
+      "given": "Jiashen",
+      "family": "Xu"
     },
     {
-      "literal": "Zenglei Zhang"
+      "given": "Zenglei",
+      "family": "Zhang"
     },
     {
-      "literal": "Chaoyang Yu"
+      "given": "Chaoyang",
+      "family": "Yu"
     },
     {
-      "literal": "Kaisaierjiang Kadier"
+      "given": "Kaisaierjiang",
+      "family": "Kadier"
     },
     {
-      "literal": "Di Lu"
+      "given": "Di",
+      "family": "Lu"
     },
     {
-      "literal": "Mingxuan Duan"
+      "given": "Mingxuan",
+      "family": "Duan"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     }
   ],
   "container-title": "Current Proteomics",

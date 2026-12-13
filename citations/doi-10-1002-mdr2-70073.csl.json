@@ -4,103 +4,136 @@
   "title": "Transforming Musculoskeletal Disorder Management With Multimodal AI Platform for Early Diagnosis, Self-Screening, and Personalized Care",
   "author": [
     {
-      "literal": "Pengyuan Xu"
+      "given": "Pengyuan",
+      "family": "Xu"
     },
     {
-      "literal": "Guang Yang"
+      "given": "Guang",
+      "family": "Yang"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Yafang Zhao"
+      "given": "Yafang",
+      "family": "Zhao"
     },
     {
-      "literal": "Pu Wan"
+      "given": "Pu",
+      "family": "Wan"
     },
     {
-      "literal": "Guiyun Zhou"
+      "given": "Guiyun",
+      "family": "Zhou"
     },
     {
-      "literal": "Mengjie Jiang"
+      "given": "Mengjie",
+      "family": "Jiang"
     },
     {
-      "literal": "Yixin Zhang"
+      "given": "Yixin",
+      "family": "Zhang"
     },
     {
-      "literal": "Zhaoyang Wang"
+      "given": "Zhaoyang",
+      "family": "Wang"
     },
     {
-      "literal": "Yichen Dai"
+      "given": "Yichen",
+      "family": "Dai"
     },
     {
-      "literal": "Xiqing Zhao"
+      "given": "Xiqing",
+      "family": "Zhao"
     },
     {
-      "literal": "Ziliang Fu"
+      "given": "Ziliang",
+      "family": "Fu"
     },
     {
-      "literal": "Ziyu Zheng"
+      "given": "Ziyu",
+      "family": "Zheng"
     },
     {
-      "literal": "Ziyun Xu"
+      "given": "Ziyun",
+      "family": "Xu"
     },
     {
-      "literal": "Ruisi Dong"
+      "given": "Ruisi",
+      "family": "Dong"
     },
     {
-      "literal": "Xiaojie Xia"
+      "given": "Xiaojie",
+      "family": "Xia"
     },
     {
-      "literal": "Duo Zhang"
+      "given": "Duo",
+      "family": "Zhang"
     },
     {
-      "literal": "Yisheng He"
+      "given": "Yisheng",
+      "family": "He"
     },
     {
-      "literal": "Michael Moran"
+      "given": "Michael",
+      "family": "Moran"
     },
     {
-      "literal": "Qiguang Wang"
+      "given": "Qiguang",
+      "family": "Wang"
     },
     {
-      "literal": "Tim Woodfield"
+      "given": "Tim",
+      "family": "Woodfield"
     },
     {
-      "literal": "Khoon Lim"
+      "given": "Khoon",
+      "family": "Lim"
     },
     {
-      "literal": "Tiantian Kong"
+      "given": "Tiantian",
+      "family": "Kong"
     },
     {
-      "literal": "Junnan Tang"
+      "given": "Junnan",
+      "family": "Tang"
     },
     {
-      "literal": "Kang Tian"
+      "given": "Kang",
+      "family": "Tian"
     },
     {
-      "literal": "Kai Zhou"
+      "given": "Kai",
+      "family": "Zhou"
     },
     {
-      "literal": "Hao Chi"
+      "given": "Hao",
+      "family": "Chi"
     },
     {
-      "literal": "Pengpeng Zhang"
+      "given": "Pengpeng",
+      "family": "Zhang"
     },
     {
-      "literal": "Jianhua Yang"
+      "given": "Jianhua",
+      "family": "Yang"
     },
     {
-      "literal": "Mingliang Zhang"
+      "given": "Mingliang",
+      "family": "Zhang"
     },
     {
-      "literal": "Moyan Li"
+      "given": "Moyan",
+      "family": "Li"
     },
     {
-      "literal": "Yuan Cheng"
+      "given": "Yuan",
+      "family": "Cheng"
     },
     {
-      "literal": "Xiaolin Cui"
+      "given": "Xiaolin",
+      "family": "Cui"
     }
   ],
   "container-title": "Med Research",

@@ -4,25 +4,32 @@
   "title": "Deciphering lung adenocarcinoma evolution: Integrative single-cell genomics identifies the prognostic lung progression associated signature",
   "author": [
     {
-      "literal": "Pengpeng Zhang"
+      "family": "Zhang",
+      "given": "Pengpeng"
     },
     {
-      "literal": "Zijun Yang"
+      "family": "Yang",
+      "given": "Zijun"
     },
     {
-      "literal": "Zuo Liu"
+      "family": "Liu",
+      "given": "Zuo"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Lianmin Zhang"
+      "family": "Zhang",
+      "given": "Lianmin"
     },
     {
-      "literal": "Zhenfa Zhang"
+      "family": "Zhang",
+      "given": "Zhenfa"
     },
     {
-      "literal": "Jun Fan"
+      "family": "Fan",
+      "given": "Jun"
     }
   ],
   "container-title": "Journal of Cellular and Molecular Medicine",

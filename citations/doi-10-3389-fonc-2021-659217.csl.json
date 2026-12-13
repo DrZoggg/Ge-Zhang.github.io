@@ -4,19 +4,24 @@
   "title": "Efficacy and Safety of Apatinib Treatment for Advanced Cholangiocarcinoma After Failed Gemcitabine-Based Chemotherapy: An Open-Label Phase II Prospective Study",
   "author": [
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Shuai Gong"
+      "family": "Gong",
+      "given": "Shuai"
     },
     {
-      "literal": "Lina Pang"
+      "family": "Pang",
+      "given": "Lina"
     },
     {
-      "literal": "Lixia Hou"
+      "family": "Hou",
+      "given": "Lixia"
     },
     {
-      "literal": "Wei He"
+      "family": "He",
+      "given": "Wei"
     }
   ],
   "container-title": "Frontiers in Oncology",

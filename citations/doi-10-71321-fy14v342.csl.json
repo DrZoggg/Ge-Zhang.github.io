@@ -4,46 +4,60 @@
   "title": "Mapping heterogeneous molecular subtypes of circadian misalignment underlying lung adenocarcinoma risk",
   "author": [
     {
-      "literal": "Ruhao Wu"
+      "family": "Wu",
+      "given": "Ruhao"
     },
     {
-      "literal": "Kaisaierjiang Kadier"
+      "family": "Kadier",
+      "given": "Kaisaierjiang"
     },
     {
-      "literal": "Shuai Xu"
+      "family": "Xu",
+      "given": "Shuai"
     },
     {
-      "literal": "Peiyu Yuan"
+      "family": "Yuan",
+      "given": "Peiyu"
     },
     {
-      "literal": "Yu Yang"
+      "family": "Yang",
+      "given": "Yu"
     },
     {
-      "literal": "Pengyuan Xu"
+      "family": "Xu",
+      "given": "Pengyuan"
     },
     {
-      "literal": "Xufeng Huang"
+      "family": "Huang",
+      "given": "Xufeng"
     },
     {
-      "literal": "Shujing Zhou"
+      "family": "Zhou",
+      "given": "Shujing"
     },
     {
-      "literal": "Song-Bin Guo"
+      "family": "Guo",
+      "given": "Song-Bin"
     },
     {
-      "literal": "Haonan Zhang"
+      "family": "Zhang",
+      "given": "Haonan"
     },
     {
-      "literal": "Shiqian Zhang"
+      "family": "Zhang",
+      "given": "Shiqian"
     },
     {
-      "literal": "Chaoyang Yu"
+      "family": "Yu",
+      "given": "Chaoyang"
     },
     {
-      "literal": "Teng Li"
+      "family": "Li",
+      "given": "Teng"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     }
   ],
   "container-title": "Life Conflux",

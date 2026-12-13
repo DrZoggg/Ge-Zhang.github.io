@@ -4,31 +4,40 @@
   "title": "A gene interaction network-based molecular taxonomy of dilated cardiomyopathy highlighting immune and inflammatory heterogeneity",
   "author": [
     {
-      "literal": "Youyang Zheng"
+      "family": "Zheng",
+      "given": "Youyang"
     },
     {
-      "literal": "Fangfang Wan"
+      "family": "Wan",
+      "given": "Fangfang"
     },
     {
-      "literal": "Shulun Ma"
+      "family": "Ma",
+      "given": "Shulun"
     },
     {
-      "literal": "Haijie Chen"
+      "family": "Chen",
+      "given": "Haijie"
     },
     {
-      "literal": "Leqi Wang"
+      "family": "Wang",
+      "given": "Leqi"
     },
     {
-      "literal": "Yuanrui Deng"
+      "family": "Deng",
+      "given": "Yuanrui"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Lei Song"
+      "family": "Song",
+      "given": "Lei"
     },
     {
-      "literal": "Mo Zhang"
+      "family": "Zhang",
+      "given": "Mo"
     }
   ],
   "container-title": "Clinical and Experimental Medicine",

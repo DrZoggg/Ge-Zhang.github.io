@@ -4,52 +4,68 @@
   "title": "Molecular subtypes of ischemic heart disease based on circadian rhythm",
   "author": [
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Zhan Wang"
+      "family": "Wang",
+      "given": "Zhan"
     },
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Hongzhuo Qin"
+      "family": "Qin",
+      "given": "Hongzhuo"
     },
     {
-      "literal": "Haonan Zhang"
+      "family": "Zhang",
+      "given": "Haonan"
     },
     {
-      "literal": "Pengpeng Zhang"
+      "family": "Zhang",
+      "given": "Pengpeng"
     },
     {
-      "literal": "Zhengrui Li"
+      "family": "Li",
+      "given": "Zhengrui"
     },
     {
-      "literal": "Shuai Xu"
+      "family": "Xu",
+      "given": "Shuai"
     },
     {
-      "literal": "Xin Tan"
+      "family": "Tan",
+      "given": "Xin"
     },
     {
-      "literal": "Yiyao Zeng"
+      "family": "Zeng",
+      "given": "Yiyao"
     },
     {
-      "literal": "Fengyi Yu"
+      "family": "Yu",
+      "given": "Fengyi"
     },
     {
-      "literal": "Shanshan Zhu"
+      "family": "Zhu",
+      "given": "Shanshan"
     },
     {
-      "literal": "Le Chang"
+      "family": "Chang",
+      "given": "Le"
     },
     {
-      "literal": "Youyang Zheng"
+      "family": "Zheng",
+      "given": "Youyang"
     },
     {
-      "literal": "Xinwei Han"
+      "family": "Han",
+      "given": "Xinwei"
     }
   ],
   "container-title": "Scientific Reports",

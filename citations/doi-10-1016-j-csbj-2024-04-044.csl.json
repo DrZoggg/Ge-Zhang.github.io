@@ -4,43 +4,56 @@
   "title": "Proteomics appending a complementary dimension to precision oncotherapy",
   "author": [
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Ruiqi Zhang"
+      "family": "Zhang",
+      "given": "Ruiqi"
     },
     {
-      "literal": "Aoyang Zhou"
+      "family": "Zhou",
+      "given": "Aoyang"
     },
     {
-      "literal": "Jinxiang Lv"
+      "family": "Lv",
+      "given": "Jinxiang"
     },
     {
-      "literal": "Shuang Chen"
+      "family": "Chen",
+      "given": "Shuang"
     },
     {
-      "literal": "Haijiao Zou"
+      "family": "Zou",
+      "given": "Haijiao"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Ting Lin"
+      "family": "Lin",
+      "given": "Ting"
     },
     {
-      "literal": "Zhan Wang"
+      "family": "Wang",
+      "given": "Zhan"
     },
     {
-      "literal": "Yuyuan Zhang"
+      "family": "Zhang",
+      "given": "Yuyuan"
     },
     {
-      "literal": "Siyuan Weng"
+      "family": "Weng",
+      "given": "Siyuan"
     },
     {
-      "literal": "Xinwei Han"
+      "family": "Han",
+      "given": "Xinwei"
     },
     {
-      "literal": "Zaoqu Liu"
+      "family": "Liu",
+      "given": "Zaoqu"
     }
   ],
   "container-title": "Computational and Structural Biotechnology Journal",

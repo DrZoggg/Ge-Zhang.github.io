@@ -4,37 +4,48 @@
   "title": "Uncovering the Genetic Links of SARS-CoV-2 Infections on Heart Failure Co-Morbidity by a Systems Biology Approach",
   "author": [
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Xiaolin Cui"
+      "family": "Cui",
+      "given": "Xiaolin"
     },
     {
-      "literal": "Li Zhang"
+      "family": "Zhang",
+      "given": "Li"
     },
     {
-      "literal": "Gangqiong Liu"
+      "family": "Liu",
+      "given": "Gangqiong"
     },
     {
-      "literal": "Xiaodan Zhu"
+      "family": "Zhu",
+      "given": "Xiaodan"
     },
     {
-      "literal": "Jiahong Shangguan"
+      "family": "Shangguan",
+      "given": "Jiahong"
     },
     {
-      "literal": "Wenjing Zhang"
+      "family": "Zhang",
+      "given": "Wenjing"
     },
     {
-      "literal": "Yingying Zheng"
+      "family": "Zheng",
+      "given": "Yingying"
     },
     {
-      "literal": "Hui Zhang"
+      "family": "Zhang",
+      "given": "Hui"
     },
     {
-      "literal": "Junnan Tang"
+      "family": "Tang",
+      "given": "Junnan"
     },
     {
-      "literal": "Jinying Zhang"
+      "family": "Zhang",
+      "given": "Jinying"
     }
   ],
   "container-title": "ESC Heart Failure",

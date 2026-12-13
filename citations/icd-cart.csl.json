@@ -4,34 +4,44 @@
   "title": "Emerging role of immunogenic cell death in cancer immunotherapy: Advancing next-generation CAR-T cell immunotherapy by combination",
   "author": [
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Yumiao Mai"
+      "family": "Mai",
+      "given": "Yumiao"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Yingjie Wang"
+      "family": "Wang",
+      "given": "Yingjie"
     },
     {
-      "literal": "Pan Sun"
+      "family": "Sun",
+      "given": "Pan"
     },
     {
-      "literal": "Zhaohe Jing"
+      "family": "Jing",
+      "given": "Zhaohe"
     },
     {
-      "literal": "Zhengrui Li"
+      "family": "Li",
+      "given": "Zhengrui"
     },
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Bo Han"
+      "family": "Han",
+      "given": "Bo"
     },
     {
-      "literal": "Jian Liu"
+      "family": "Liu",
+      "given": "Jian"
     }
   ],
   "container-title": "Cancer Letters",

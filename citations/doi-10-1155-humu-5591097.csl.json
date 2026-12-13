@@ -4,49 +4,64 @@
   "title": "PAPPA2 c.392G>C Heterozygous Mutation Associates Primary Open-Angle Glaucoma in a Chinese Family",
   "author": [
     {
-      "literal": "Gang Wang"
+      "family": "Wang",
+      "given": "Gang"
     },
     {
-      "literal": "Zilu Guo"
+      "family": "Guo",
+      "given": "Zilu"
     },
     {
-      "literal": "Jing Ren"
+      "family": "Ren",
+      "given": "Jing"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Hanlin Tao"
+      "family": "Tao",
+      "given": "Hanlin"
     },
     {
-      "literal": "Yihan Liu"
+      "family": "Liu",
+      "given": "Yihan"
     },
     {
-      "literal": "Siming Zheng"
+      "family": "Zheng",
+      "given": "Siming"
     },
     {
-      "literal": "Xuan Zhang"
+      "family": "Zhang",
+      "given": "Xuan"
     },
     {
-      "literal": "Di Wang"
+      "family": "Wang",
+      "given": "Di"
     },
     {
-      "literal": "Rumeng Zhao"
+      "family": "Zhao",
+      "given": "Rumeng"
     },
     {
-      "literal": "Huiling Cui"
+      "family": "Cui",
+      "given": "Huiling"
     },
     {
-      "literal": "Shichao Zhu"
+      "family": "Zhu",
+      "given": "Shichao"
     },
     {
-      "literal": "Hongen Xu"
+      "family": "Xu",
+      "given": "Hongen"
     },
     {
-      "literal": "Shichao Duan"
+      "family": "Duan",
+      "given": "Shichao"
     },
     {
-      "literal": "Haijun Li"
+      "family": "Li",
+      "given": "Haijun"
     }
   ],
   "container-title": "Human Mutation",

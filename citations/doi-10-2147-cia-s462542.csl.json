@@ -4,46 +4,60 @@
   "title": "TYG Index as a Novel Predictor of Clinical Outcomes in Advanced Chronic Heart Failure with Renal Dysfunction Patients",
   "author": [
     {
-      "literal": "Chang Su"
+      "family": "Su",
+      "given": "Chang"
     },
     {
-      "literal": "Zeyu Wang"
+      "family": "Wang",
+      "given": "Zeyu"
     },
     {
-      "literal": "Zhen Qin"
+      "family": "Qin",
+      "given": "Zhen"
     },
     {
-      "literal": "Yan Lv"
+      "family": "Lv",
+      "given": "Yan"
     },
     {
-      "literal": "Yachen Hou"
+      "family": "Hou",
+      "given": "Yachen"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Mengdie Cheng"
+      "family": "Cheng",
+      "given": "Mengdie"
     },
     {
-      "literal": "Xinyue Cui"
+      "family": "Cui",
+      "given": "Xinyue"
     },
     {
-      "literal": "Zhiyu Liu"
+      "family": "Liu",
+      "given": "Zhiyu"
     },
     {
-      "literal": "Pengchong Du"
+      "family": "Du",
+      "given": "Pengchong"
     },
     {
-      "literal": "Tianding Liu"
+      "family": "Liu",
+      "given": "Tianding"
     },
     {
-      "literal": "Peiyu Yuan"
+      "family": "Yuan",
+      "given": "Peiyu"
     },
     {
-      "literal": "Junnan Tang"
+      "family": "Tang",
+      "given": "Junnan"
     },
     {
-      "literal": "Jinying Zhang"
+      "family": "Zhang",
+      "given": "Jinying"
     }
   ],
   "container-title": "Clinical Interventions in Aging",

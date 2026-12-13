@@ -4,34 +4,44 @@
   "title": "Resolving tumor microenvironment heterogeneity to forecast immunotherapy response in triple-negative breast cancer through multi-scale analysis",
   "author": [
     {
-      "literal": "Shihao Sun"
+      "family": "Sun",
+      "given": "Shihao"
     },
     {
-      "literal": "Shuang Chen"
+      "family": "Chen",
+      "given": "Shuang"
     },
     {
-      "literal": "Kaiyuan Li"
+      "family": "Li",
+      "given": "Kaiyuan"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Nan Wang"
+      "family": "Wang",
+      "given": "Nan"
     },
     {
-      "literal": "Yijia Xu"
+      "family": "Xu",
+      "given": "Yijia"
     },
     {
-      "literal": "Xinxing Wang"
+      "family": "Wang",
+      "given": "Xinxing"
     },
     {
-      "literal": "Jiangrui Chi"
+      "family": "Chi",
+      "given": "Jiangrui"
     },
     {
-      "literal": "Lin Li"
+      "family": "Li",
+      "given": "Lin"
     },
     {
-      "literal": "Yi Sun"
+      "family": "Sun",
+      "given": "Yi"
     }
   ],
   "container-title": "Frontiers in Oncology",

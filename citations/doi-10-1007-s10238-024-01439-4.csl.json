@@ -4,25 +4,32 @@
   "title": "Deciphering the prognostic role of endoplasmic reticulum stress in lung adenocarcinoma: integrating prognostic prediction and immunotherapy strategies",
   "author": [
     {
-      "literal": "Bing Wen"
+      "family": "Wen",
+      "given": "Bing"
     },
     {
-      "literal": "Pengpeng Zhang"
+      "family": "Zhang",
+      "given": "Pengpeng"
     },
     {
-      "literal": "Jiping Xie"
+      "family": "Xie",
+      "given": "Jiping"
     },
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Lianmin Zhang"
+      "family": "Zhang",
+      "given": "Lianmin"
     },
     {
-      "literal": "Zhenfa Zhang"
+      "family": "Zhang",
+      "given": "Zhenfa"
     }
   ],
   "container-title": "Clinical and Experimental Medicine",

@@ -4,25 +4,32 @@
   "title": "Association between sleep duration, sleep trouble and all-cause mortality in individuals with hyperuricemia in the United States",
   "author": [
     {
-      "literal": "Yuanhui Dai"
+      "family": "Dai",
+      "given": "Yuanhui"
     },
     {
-      "literal": "Xiangyu Sun"
+      "family": "Sun",
+      "given": "Xiangyu"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Chunying Cui"
+      "family": "Cui",
+      "given": "Chunying"
     },
     {
-      "literal": "Xiaoli Wu"
+      "family": "Wu",
+      "given": "Xiaoli"
     },
     {
-      "literal": "Yierzhati Aizezi"
+      "family": "Aizezi",
+      "given": "Yierzhati"
     },
     {
-      "literal": "Kaisaierjiang Kadier"
+      "family": "Kadier",
+      "given": "Kaisaierjiang"
     }
   ],
   "container-title": "Frontiers in Public Health",

@@ -4,43 +4,56 @@
   "title": "An assessment system for clinical and biological interpretability in ulcerative colitis",
   "author": [
     {
-      "literal": "Shiqian Zhang"
+      "family": "Zhang",
+      "given": "Shiqian"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Wenxiu Wang"
+      "family": "Wang",
+      "given": "Wenxiu"
     },
     {
-      "literal": "Song-Bin Guo"
+      "family": "Guo",
+      "given": "Song-Bin"
     },
     {
-      "literal": "Pengpeng Zhang"
+      "family": "Zhang",
+      "given": "Pengpeng"
     },
     {
-      "literal": "Fuqi Wang"
+      "family": "Wang",
+      "given": "Fuqi"
     },
     {
-      "literal": "Quanbo Zhou"
+      "family": "Zhou",
+      "given": "Quanbo"
     },
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Yujia Wang"
+      "family": "Wang",
+      "given": "Yujia"
     },
     {
-      "literal": "Haifeng Sun"
+      "family": "Sun",
+      "given": "Haifeng"
     },
     {
-      "literal": "Wenming Cui"
+      "family": "Cui",
+      "given": "Wenming"
     },
     {
-      "literal": "Shuaixi Yang"
+      "family": "Yang",
+      "given": "Shuaixi"
     },
     {
-      "literal": "Weitang Yuan"
+      "family": "Yuan",
+      "given": "Weitang"
     }
   ],
   "container-title": "Aging",

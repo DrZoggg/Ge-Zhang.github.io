@@ -4,49 +4,64 @@
   "title": "System biology analysis reveals circadian rhythm disorder associated with development and progression in colorectal cancer",
   "author": [
     {
-      "literal": "Shiqian Zhang"
+      "given": "Shiqian",
+      "family": "Zhang"
     },
     {
-      "literal": "Shanshan Cai"
+      "given": "Shanshan",
+      "family": "Cai"
     },
     {
-      "literal": "Naijing Hou"
+      "given": "Naijing",
+      "family": "Hou"
     },
     {
-      "literal": "Qian Guo"
+      "given": "Qian",
+      "family": "Guo"
     },
     {
-      "literal": "Pengpeng Zhang"
+      "given": "Pengpeng",
+      "family": "Zhang"
     },
     {
-      "literal": "Zhijie Zhao"
+      "given": "Zhijie",
+      "family": "Zhao"
     },
     {
-      "literal": "Song-Bin Guo"
+      "given": "Song-Bin",
+      "family": "Guo"
     },
     {
-      "literal": "Xufeng Huang"
+      "given": "Xufeng",
+      "family": "Huang"
     },
     {
-      "literal": "Huaqing Wang"
+      "given": "Huaqing",
+      "family": "Wang"
     },
     {
-      "literal": "Haonan Zhang"
+      "given": "Haonan",
+      "family": "Zhang"
     },
     {
-      "literal": "Chaoyang Yu"
+      "given": "Chaoyang",
+      "family": "Yu"
     },
     {
-      "literal": "Ruhao Wu"
+      "given": "Ruhao",
+      "family": "Wu"
     },
     {
-      "literal": "Chunze Zhang"
+      "given": "Chunze",
+      "family": "Zhang"
     },
     {
-      "literal": "Shing Yau Tam"
+      "given": "Shing Yau",
+      "family": "Tam"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     }
   ],
   "container-title": "npj Precision Oncology",

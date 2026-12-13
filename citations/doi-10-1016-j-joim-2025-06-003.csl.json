@@ -4,37 +4,48 @@
   "title": "Integrated-omics analysis defines subtypes of hepatocellular carcinoma based on circadian rhythm",
   "author": [
     {
-      "literal": "Xiao-jie Li"
+      "given": "Xiao-jie",
+      "family": "Li"
     },
     {
-      "literal": "Le Chang"
+      "given": "Le",
+      "family": "Chang"
     },
     {
-      "literal": "Yang Mi"
+      "given": "Yang",
+      "family": "Mi"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Shan-shan Zhu"
+      "given": "Shan-shan",
+      "family": "Zhu"
     },
     {
-      "literal": "Yue-xiao Zhang"
+      "given": "Yue-xiao",
+      "family": "Zhang"
     },
     {
-      "literal": "Hao-yu Wang"
+      "given": "Hao-yu",
+      "family": "Wang"
     },
     {
-      "literal": "Yi-shuang Lu"
+      "given": "Yi-shuang",
+      "family": "Lu"
     },
     {
-      "literal": "Ye-xuan Ping"
+      "given": "Ye-xuan",
+      "family": "Ping"
     },
     {
-      "literal": "Peng-yuan Zheng"
+      "given": "Peng-yuan",
+      "family": "Zheng"
     },
     {
-      "literal": "Xia Xue"
+      "given": "Xia",
+      "family": "Xue"
     }
   ],
   "container-title": "Journal of Integrative Medicine",

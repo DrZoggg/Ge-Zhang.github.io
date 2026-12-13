@@ -4,55 +4,72 @@
   "title": "Differential Expression Spectrum of circRNA in Plasma Exosomes in Dilated Cardiomyopathy With Heart Failure",
   "author": [
     {
-      "literal": "Shuai Xu"
+      "family": "Xu",
+      "given": "Shuai"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Xin Tan"
+      "family": "Tan",
+      "given": "Xin"
     },
     {
-      "literal": "Yiyao Zeng"
+      "family": "Zeng",
+      "given": "Yiyao"
     },
     {
-      "literal": "Huimin Fan"
+      "family": "Fan",
+      "given": "Huimin"
     },
     {
-      "literal": "Jiamin Gao"
+      "family": "Gao",
+      "given": "Jiamin"
     },
     {
-      "literal": "Zhen Qin"
+      "family": "Qin",
+      "given": "Zhen"
     },
     {
-      "literal": "Fengyi Yu"
+      "family": "Yu",
+      "given": "Fengyi"
     },
     {
-      "literal": "Bin Ma"
+      "family": "Ma",
+      "given": "Bin"
     },
     {
-      "literal": "Ting Zhang"
+      "family": "Zhang",
+      "given": "Ting"
     },
     {
-      "literal": "Hezi Jiang"
+      "family": "Jiang",
+      "given": "Hezi"
     },
     {
-      "literal": "Xian Li"
+      "family": "Li",
+      "given": "Xian"
     },
     {
-      "literal": "Xiangyu Wang"
+      "family": "Wang",
+      "given": "Xiangyu"
     },
     {
-      "literal": "Jili Fan"
+      "family": "Fan",
+      "given": "Jili"
     },
     {
-      "literal": "Xiaohong Bo"
+      "family": "Bo",
+      "given": "Xiaohong"
     },
     {
-      "literal": "Yafeng Zhou"
+      "family": "Zhou",
+      "given": "Yafeng"
     },
     {
-      "literal": "Junnan Tang"
+      "family": "Tang",
+      "given": "Junnan"
     }
   ],
   "container-title": "Journal of Cellular and Molecular Medicine",

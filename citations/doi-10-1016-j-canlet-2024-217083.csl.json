@@ -4,28 +4,36 @@
   "title": "The underlying mechanism of chimeric antigen receptor (CAR)-T cell therapy triggering secondary T-cell cancers: Mystery of the Sphinx?",
   "author": [
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Shuai Yang"
+      "family": "Yang",
+      "given": "Shuai"
     },
     {
-      "literal": "Jiaojiao Wang"
+      "family": "Wang",
+      "given": "Jiaojiao"
     },
     {
-      "literal": "Zhengrui Li"
+      "family": "Li",
+      "given": "Zhengrui"
     },
     {
-      "literal": "Fu Peng"
+      "family": "Peng",
+      "given": "Fu"
     },
     {
-      "literal": "Qiong Lu"
+      "family": "Lu",
+      "given": "Qiong"
     }
   ],
   "container-title": "Cancer Letters",

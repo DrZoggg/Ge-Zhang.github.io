@@ -4,52 +4,68 @@
   "title": "Multimodal AI for cardiovascular care must learn when not to predict",
   "author": [
     {
-      "literal": "Yahui Han"
+      "given": "Yahui",
+      "family": "Han"
     },
     {
-      "literal": "Qiang Li"
+      "given": "Qiang",
+      "family": "Li"
     },
     {
-      "literal": "Taiqi Zhao"
+      "given": "Taiqi",
+      "family": "Zhao"
     },
     {
-      "literal": "Shanshan Cai"
+      "given": "Shanshan",
+      "family": "Cai"
     },
     {
-      "literal": "Biyun Li"
+      "given": "Biyun",
+      "family": "Li"
     },
     {
-      "literal": "Kaisaierjiang Kadier"
+      "given": "Kaisaierjiang",
+      "family": "Kadier"
     },
     {
-      "literal": "Tianshu Gu"
+      "given": "Tianshu",
+      "family": "Gu"
     },
     {
-      "literal": "Zhonghua Sun"
+      "given": "Zhonghua",
+      "family": "Sun"
     },
     {
-      "literal": "Pengyuan Xu"
+      "given": "Pengyuan",
+      "family": "Xu"
     },
     {
-      "literal": "Dezhi Liu"
+      "given": "Dezhi",
+      "family": "Liu"
     },
     {
-      "literal": "Moyan Li"
+      "given": "Moyan",
+      "family": "Li"
     },
     {
-      "literal": "Xufeng Huang"
+      "given": "Xufeng",
+      "family": "Huang"
     },
     {
-      "literal": "Qian Guo"
+      "given": "Qian",
+      "family": "Guo"
     },
     {
-      "literal": "Yuan Cheng"
+      "given": "Yuan",
+      "family": "Cheng"
     },
     {
-      "literal": "Honglin Zheng"
+      "given": "Honglin",
+      "family": "Zheng"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     }
   ],
   "container-title": "Medicine Discovery",

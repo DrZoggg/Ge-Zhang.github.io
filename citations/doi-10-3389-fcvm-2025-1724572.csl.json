@@ -4,46 +4,60 @@
   "title": "Allostatic load-cardiovascular disease associations and the mediating effect of inflammatory factors: a prospective cohort study",
   "author": [
     {
-      "literal": "Shuai Xu"
+      "family": "Xu",
+      "given": "Shuai"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Chaoyang Yu"
+      "family": "Yu",
+      "given": "Chaoyang"
     },
     {
-      "literal": "Ruhao Wu"
+      "family": "Wu",
+      "given": "Ruhao"
     },
     {
-      "literal": "Zhengrui Li"
+      "family": "Li",
+      "given": "Zhengrui"
     },
     {
-      "literal": "Teng Li"
+      "family": "Li",
+      "given": "Teng"
     },
     {
-      "literal": "Xinyue Cui"
+      "family": "Cui",
+      "given": "Xinyue"
     },
     {
-      "literal": "Xufeng Huang"
+      "family": "Huang",
+      "given": "Xufeng"
     },
     {
-      "literal": "Shujing Zhou"
+      "family": "Zhou",
+      "given": "Shujing"
     },
     {
-      "literal": "Yahui Han"
+      "family": "Han",
+      "given": "Yahui"
     },
     {
-      "literal": "Haonan Zhang"
+      "family": "Zhang",
+      "given": "Haonan"
     },
     {
-      "literal": "Shiqian Zhang"
+      "family": "Zhang",
+      "given": "Shiqian"
     },
     {
-      "literal": "Yufeng Jiang"
+      "family": "Jiang",
+      "given": "Yufeng"
     }
   ],
   "container-title": "Frontiers in Cardiovascular Medicine",

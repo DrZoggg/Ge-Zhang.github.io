@@ -4,25 +4,32 @@
   "title": "N7-methyladenosine-induced SLC7A7 serves as a prognostic biomarker in pan-cancer and promotes CRC progression in colorectal cancer",
   "author": [
     {
-      "literal": "Fuqi Wang"
+      "family": "Wang",
+      "given": "Fuqi"
     },
     {
-      "literal": "Shiqian Zhang"
+      "family": "Zhang",
+      "given": "Shiqian"
     },
     {
-      "literal": "Zhuang Chen"
+      "family": "Chen",
+      "given": "Zhuang"
     },
     {
-      "literal": "Xiaoming Gu"
+      "family": "Gu",
+      "given": "Xiaoming"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Hairong Zhang"
+      "family": "Zhang",
+      "given": "Hairong"
     },
     {
-      "literal": "Weitang Yuan"
+      "family": "Yuan",
+      "given": "Weitang"
     }
   ],
   "container-title": "Scientific Reports",

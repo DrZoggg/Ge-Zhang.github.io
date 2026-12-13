@@ -4,22 +4,28 @@
   "title": "Advancing predictive markers in lung adenocarcinoma: A machine learning-based immunotherapy prognostic prediction signature",
   "author": [
     {
-      "literal": "Zhongyan Li"
+      "family": "Li",
+      "given": "Zhongyan"
     },
     {
-      "literal": "Shengbin Pei"
+      "family": "Pei",
+      "given": "Shengbin"
     },
     {
-      "literal": "Yanjuan Wang"
+      "family": "Wang",
+      "given": "Yanjuan"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Haoran Lin"
+      "family": "Lin",
+      "given": "Haoran"
     },
     {
-      "literal": "Shiyang Dong"
+      "family": "Dong",
+      "given": "Shiyang"
     }
   ],
   "container-title": "Environmental Toxicology",

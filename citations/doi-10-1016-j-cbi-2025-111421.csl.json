@@ -4,46 +4,60 @@
   "title": "Modeling Diabetic Cardiomyopathy Using Human Cardiac Organoids: Effects of High Glucose and Lipid Conditions",
   "author": [
     {
-      "literal": "Xiangyu Wang"
+      "family": "Wang",
+      "given": "Xiangyu"
     },
     {
-      "literal": "Xin Tan"
+      "family": "Tan",
+      "given": "Xin"
     },
     {
-      "literal": "Ting Zhang"
+      "family": "Zhang",
+      "given": "Ting"
     },
     {
-      "literal": "Shuai Xu"
+      "family": "Xu",
+      "given": "Shuai"
     },
     {
-      "literal": "Yiyao Zeng"
+      "family": "Zeng",
+      "given": "Yiyao"
     },
     {
-      "literal": "Anchen Xu"
+      "family": "Xu",
+      "given": "Anchen"
     },
     {
-      "literal": "Xian Li"
+      "family": "Li",
+      "given": "Xian"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Yufeng Jiang"
+      "family": "Jiang",
+      "given": "Yufeng"
     },
     {
-      "literal": "Hezi Jiang"
+      "family": "Jiang",
+      "given": "Hezi"
     },
     {
-      "literal": "Jili Fan"
+      "family": "Fan",
+      "given": "Jili"
     },
     {
-      "literal": "Xiaohong Bo"
+      "family": "Bo",
+      "given": "Xiaohong"
     },
     {
-      "literal": "Huimin Fan"
+      "family": "Fan",
+      "given": "Huimin"
     },
     {
-      "literal": "Yafeng Zhou"
+      "family": "Zhou",
+      "given": "Yafeng"
     }
   ],
   "container-title": "Chemico-Biological Interactions",

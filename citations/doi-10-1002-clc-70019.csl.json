@@ -4,52 +4,68 @@
   "title": "Associations Between Cardiovascular Health (Life's Essential 8) and Mental Disorders",
   "author": [
     {
-      "literal": "Yudi Xu"
+      "family": "Xu",
+      "given": "Yudi"
     },
     {
-      "literal": "Wenjing Ning"
+      "family": "Ning",
+      "given": "Wenjing"
     },
     {
-      "literal": "Yuyuan Zhang"
+      "family": "Zhang",
+      "given": "Yuyuan"
     },
     {
-      "literal": "Yuhao Ba"
+      "family": "Ba",
+      "given": "Yuhao"
     },
     {
-      "literal": "Huimin Liu"
+      "family": "Liu",
+      "given": "Huimin"
     },
     {
-      "literal": "Long Liu"
+      "family": "Liu",
+      "given": "Long"
     },
     {
-      "literal": "Libo Wang"
+      "family": "Wang",
+      "given": "Libo"
     },
     {
-      "literal": "Chunguang Guo"
+      "family": "Guo",
+      "given": "Chunguang"
     },
     {
-      "literal": "Hui Xu"
+      "family": "Xu",
+      "given": "Hui"
     },
     {
-      "literal": "Siyuan Weng"
+      "family": "Weng",
+      "given": "Siyuan"
     },
     {
-      "literal": "Zhaokai Zhou"
+      "family": "Zhou",
+      "given": "Zhaokai"
     },
     {
-      "literal": "Zongao Cai"
+      "family": "Cai",
+      "given": "Zongao"
     },
     {
-      "literal": "Hongxuan Ma"
+      "family": "Ma",
+      "given": "Hongxuan"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Yanjie Jia"
+      "family": "Jia",
+      "given": "Yanjie"
     },
     {
-      "literal": "Xinwei Han"
+      "family": "Han",
+      "given": "Xinwei"
     }
   ],
   "container-title": "Clinical Cardiology",

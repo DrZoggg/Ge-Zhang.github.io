@@ -4,25 +4,32 @@
   "title": "Novel post-translational modification learning signature reveals B4GALT2 as an immune exclusion regulator in lung adenocarcinoma",
   "author": [
     {
-      "literal": "Pengpeng Zhang"
+      "family": "Zhang",
+      "given": "Pengpeng"
     },
     {
-      "literal": "Dingli Wang"
+      "family": "Wang",
+      "given": "Dingli"
     },
     {
-      "literal": "Guangyao Zhou"
+      "family": "Zhou",
+      "given": "Guangyao"
     },
     {
-      "literal": "Shuai Jiang"
+      "family": "Jiang",
+      "given": "Shuai"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Lianmin Zhang"
+      "family": "Zhang",
+      "given": "Lianmin"
     },
     {
-      "literal": "Zhenfa Zhang"
+      "family": "Zhang",
+      "given": "Zhenfa"
     }
   ],
   "container-title": "Journal for ImmunoTherapy of Cancer",

@@ -4,34 +4,44 @@
   "title": "A redox-responsive reversible photoacoustic molecular probe for visualizing atherosclerotic plaque redox status in vivo",
   "author": [
     {
-      "literal": "Aiping Chen"
+      "given": "Aiping",
+      "family": "Chen"
     },
     {
-      "literal": "Ning Zhang"
+      "given": "Ning",
+      "family": "Zhang"
     },
     {
-      "literal": "Fangkun Yang"
+      "given": "Fangkun",
+      "family": "Yang"
     },
     {
-      "literal": "Rui Chen"
+      "given": "Rui",
+      "family": "Chen"
     },
     {
-      "literal": "Jinhui Shang"
+      "given": "Jinhui",
+      "family": "Shang"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Xiaoqi Shao"
+      "given": "Xiaoqi",
+      "family": "Shao"
     },
     {
-      "literal": "Yuan Ma"
+      "given": "Yuan",
+      "family": "Ma"
     },
     {
-      "literal": "Guosheng Song"
+      "given": "Guosheng",
+      "family": "Song"
     },
     {
-      "literal": "Wenming He"
+      "given": "Wenming",
+      "family": "He"
     }
   ],
   "container-title": "Science China Chemistry",

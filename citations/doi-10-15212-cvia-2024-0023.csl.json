@@ -4,25 +4,32 @@
   "title": "Causal Associations Between the Gut Microbiome and Aortic Aneurysm: A Mendelian Randomization Study",
   "author": [
     {
-      "literal": "Yan Lv"
+      "given": "Yan",
+      "family": "Lv"
     },
     {
-      "literal": "Dexin Shen"
+      "given": "Dexin",
+      "family": "Shen"
     },
     {
-      "literal": "Ge Zhang"
+      "given": "Ge",
+      "family": "Zhang"
     },
     {
-      "literal": "Bo Wang"
+      "given": "Bo",
+      "family": "Wang"
     },
     {
-      "literal": "Haiyu Wang"
+      "given": "Haiyu",
+      "family": "Wang"
     },
     {
-      "literal": "Jinying Zhang"
+      "given": "Jinying",
+      "family": "Zhang"
     },
     {
-      "literal": "Junnan Tang"
+      "given": "Junnan",
+      "family": "Tang"
     }
   ],
   "container-title": "Cardiovascular Innovations and Applications",

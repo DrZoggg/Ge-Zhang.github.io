@@ -4,55 +4,72 @@
   "title": "Machine learning combined with omics-based approaches reveals T-lymphocyte cellular fate imbalance in abdominal aortic aneurysm",
   "author": [
     {
-      "literal": "Demin Li"
+      "family": "Li",
+      "given": "Demin"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Pengchong Du"
+      "family": "Du",
+      "given": "Pengchong"
     },
     {
-      "literal": "Chang Cao"
+      "family": "Cao",
+      "given": "Chang"
     },
     {
-      "literal": "Xuyu He"
+      "family": "He",
+      "given": "Xuyu"
     },
     {
-      "literal": "Yan Lv"
+      "family": "Lv",
+      "given": "Yan"
     },
     {
-      "literal": "Peiyu Yuan"
+      "family": "Yuan",
+      "given": "Peiyu"
     },
     {
-      "literal": "Yujia Wang"
+      "family": "Wang",
+      "given": "Yujia"
     },
     {
-      "literal": "Ruhao Wu"
+      "family": "Wu",
+      "given": "Ruhao"
     },
     {
-      "literal": "Yifan Cao"
+      "family": "Cao",
+      "given": "Yifan"
     },
     {
-      "literal": "Yu Yang"
+      "family": "Yang",
+      "given": "Yu"
     },
     {
-      "literal": "Jiamin Gao"
+      "family": "Gao",
+      "given": "Jiamin"
     },
     {
-      "literal": "Bo Lan"
+      "family": "Lan",
+      "given": "Bo"
     },
     {
-      "literal": "Guo-Ping Shi"
+      "family": "Shi",
+      "given": "Guo-Ping"
     },
     {
-      "literal": "Xiaolin Cui"
+      "family": "Cui",
+      "given": "Xiaolin"
     },
     {
-      "literal": "Jinying Zhang"
+      "family": "Zhang",
+      "given": "Jinying"
     },
     {
-      "literal": "Junnan Tang"
+      "family": "Tang",
+      "given": "Junnan"
     }
   ],
   "container-title": "BMC Biology",

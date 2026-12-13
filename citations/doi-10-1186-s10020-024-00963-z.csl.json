@@ -4,40 +4,52 @@
   "title": "Assessing personalized molecular portraits underlying endothelial-to-mesenchymal transition within pulmonary arterial hypertension",
   "author": [
     {
-      "literal": "Ruhao Wu"
+      "family": "Wu",
+      "given": "Ruhao"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Mingzhou Guo"
+      "family": "Guo",
+      "given": "Mingzhou"
     },
     {
-      "literal": "Yue Li"
+      "family": "Li",
+      "given": "Yue"
     },
     {
-      "literal": "Lu Qin"
+      "family": "Qin",
+      "given": "Lu"
     },
     {
-      "literal": "Tianci Jiang"
+      "family": "Jiang",
+      "given": "Tianci"
     },
     {
-      "literal": "Pengfei Li"
+      "family": "Li",
+      "given": "Pengfei"
     },
     {
-      "literal": "Yu Wang"
+      "family": "Wang",
+      "given": "Yu"
     },
     {
-      "literal": "Ke Wang"
+      "family": "Wang",
+      "given": "Ke"
     },
     {
-      "literal": "Yize Liu"
+      "family": "Liu",
+      "given": "Yize"
     },
     {
-      "literal": "Zhiqiu He"
+      "family": "He",
+      "given": "Zhiqiu"
     },
     {
-      "literal": "Zhe Cheng"
+      "family": "Cheng",
+      "given": "Zhe"
     }
   ],
   "container-title": "Molecular Medicine",

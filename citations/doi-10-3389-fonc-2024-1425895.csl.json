@@ -4,37 +4,48 @@
   "title": "Identification of potential biomarkers for lung adenocarcinoma: a study based on bioinformatics analysis combined with validation experiments",
   "author": [
     {
-      "literal": "Chuchu Zhang"
+      "family": "Zhang",
+      "given": "Chuchu"
     },
     {
-      "literal": "Ying Liu"
+      "family": "Liu",
+      "given": "Ying"
     },
     {
-      "literal": "Yingdong Lu"
+      "family": "Lu",
+      "given": "Yingdong"
     },
     {
-      "literal": "Zehui Chen"
+      "family": "Chen",
+      "given": "Zehui"
     },
     {
-      "literal": "Yi Liu"
+      "family": "Liu",
+      "given": "Yi"
     },
     {
-      "literal": "Qiyuan Mao"
+      "family": "Mao",
+      "given": "Qiyuan"
     },
     {
-      "literal": "Shengchuan Bao"
+      "family": "Bao",
+      "given": "Shengchuan"
     },
     {
-      "literal": "Ge Zhang"
+      "family": "Zhang",
+      "given": "Ge"
     },
     {
-      "literal": "Ying Zhang"
+      "family": "Zhang",
+      "given": "Ying"
     },
     {
-      "literal": "Hongsheng Lin"
+      "family": "Lin",
+      "given": "Hongsheng"
     },
     {
-      "literal": "Haiyan Li"
+      "family": "Li",
+      "given": "Haiyan"
     }
   ],
   "container-title": "Frontiers in Oncology",
