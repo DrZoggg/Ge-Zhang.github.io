@@ -216,6 +216,23 @@ class QuestionTests(unittest.TestCase):
         self.assertTrue(fresh['url'].endswith('/PMC4646826/#F3'))
         self.assertIn('Retained support', bath['index_label'])
 
+    def test_als_index_distinguishes_shared_series_from_original_sampling(self):
+        payload = json.loads((ROOT/'research/questions.json').read_text(encoding='utf-8'))
+        query = next(q for i in payload['intents'] for q in i['focused_queries']
+                     if q['id'] == 'als-molecular-biomarkers-1')
+        paper, = query['work_refs']
+        peer, original = query['related_sources']
+        page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
+        entry = page.split('data-early-focused-query="als-molecular-biomarkers-1">', 1)[1].split('</li>', 1)[0]
+        self.assertIn('GSE112676 development → GSE112680 evaluation', paper['index_label'])
+        self.assertIn('Fig. 5K', paper['index_label'])
+        self.assertIn(f"{paper['index_label']} · 10.1016/j.isci.2025.114320</a>", entry)
+        self.assertIn('same two series', peer['index_label'])
+        self.assertIn('GSE112681', original['index_label'])
+        for src, doi in [(peer, '10.1007/s12021-026-09780-7'), (original, '10.1371/journal.pone.0198874')]:
+            self.assertEqual(src['doi'], doi)
+            self.assertIn(f"""href="{src['url']}">{src['index_label']}</a>""", entry)
+
     def test_question_directory_keeps_short_original_routes(self):
         page = (ROOT/'research/questions.html').read_text(encoding='utf-8')
         first = page.split('id="focused-evidence-guides"', 1)[0]

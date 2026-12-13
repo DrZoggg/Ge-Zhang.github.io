@@ -205,6 +205,7 @@
     },
     {
       "id": "als-classifier-cohort-comparison-2026",
+      "index_label": "LASSO, same two series (Tables 1–2, Fig. 6)",
       "title": "Unveiling an ALS Blood Transcriptomic Signature: A Machine Learning Classifier Distinct from Neurodegenerative Controls",
       "doi": "10.1007/s12021-026-09780-7",
       "url": "https://link.springer.com/article/10.1007/s12021-026-09780-7",
@@ -213,6 +214,7 @@
     },
     {
       "id": "als-whole-blood-original-cohorts-2018",
+      "index_label": "Original whole-blood data, GSE112681 (Data Availability)",
       "title": "Whole blood transcriptome analysis in amyotrophic lateral sclerosis: A biomarker study",
       "doi": "10.1371/journal.pone.0198874",
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0198874",
@@ -1305,7 +1307,8 @@
               "question_ids": [
                 "doi-10-1016-j-isci-2025-114320--qa-1"
               ],
-              "preview_question_id": "doi-10-1016-j-isci-2025-114320--qa-1"
+              "preview_question_id": "doi-10-1016-j-isci-2025-114320--qa-1",
+              "index_label": "Random forest, GSE112676 development → GSE112680 evaluation (Methods, Fig. 5K)"
             }
           ]
         },
