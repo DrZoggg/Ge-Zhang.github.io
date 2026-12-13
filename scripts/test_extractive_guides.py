@@ -60,6 +60,28 @@ class ExtractiveGuideTests(unittest.TestCase):
                     self.assertNotIn(url, g.supporting_locator(locator, '10.1000/unrelated'))
                     self.assertNotIn(url, g.supporting_locator('Fig. 4', doi))
 
+    def test_cancer_survival_routes_and_conflicting_source_statistics(self):
+        from evidence_presentation import guide_navigation
+        guide = next(d for d in g.load_comparisons() if d['slug'] == 'circadian-evidence-levels')
+        packet = g.comparison_packet(guide)
+        page, md, _ = g.render_comparison(packet)
+        nav = packet['evidence_navigation']
+        self.assertIn('stage and treatment', nav['intro'])
+        self.assertEqual([row['role'] for row in nav['rows']],
+                         ['Colorectal cancer', 'Hepatocellular carcinoma', 'Lung adenocarcinoma'])
+        for row, doi in zip(nav['rows'], ('10.1038/s41698-026-01699-1',
+                                         '10.1016/j.joim.2025.06.003', '10.71321/fy14v342')):
+            self.assertEqual({link['doi'] for link in row['links']}, {doi})
+            self.assertIn('https://doi.org/' + doi, md[:6000])
+            self.assertIn(packet['canonical_url'] + '#' + nav['id'], guide_navigation(doi))
+            for link in row['links']:
+                self.assertIn(link['answer_url'], page)
+                self.assertTrue(link['supporting_evidence'])
+        crc = nav['rows'][0]['links'][0]
+        locator = crc['supporting_evidence'][0]['source_locator']
+        for fact in ('Fig. 3B', 'P<0.01', 'P=0.03472'):
+            self.assertIn(fact, locator)
+
     def test_changed_selection_cannot_silently_publish(self):
         changed = copy.deepcopy(self.data)
         changed['studies'][0]['qa_indices'] = [1]

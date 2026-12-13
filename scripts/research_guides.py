@@ -329,7 +329,7 @@ def search_documents(root, start):
 # Extractive comparisons reuse this guide pipeline. The original frozen guide
 # and its contract above remain unchanged; each new selection is reviewed alone.
 COMPARISONS = {
-    'circadian-evidence-levels': 'e5e65deee24ae5d58b2458cba4ace8f3f0f7a7b15c260371f3c1772966f71c8a',
+    'circadian-evidence-levels': 'aefbfd3666e325988b9ff9d1208bdac3175f97f192b5c1763225ca6376981524',
     'cardiovascular-prediction-evidence': '9750808684f4107d5ccf8b91eb0b1cee761818b302f55d809a439cca0aec9602',
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
     'cancer-omics-validation': '4179009ea40f13b8f96f83370d8b5a11116a74032ec47a5817fcb7968da28062',

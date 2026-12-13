@@ -208,7 +208,7 @@
           "value": ">1,400 CRC samples across 10 independent cohorts"
         }
       ],
-      "source_locator": "Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores"
+      "source_locator": "Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores. Article in Press, GSE17537 survival analysis. The Results text (p. 5) reports log-rank P<0.01, while Fig. 3B (p. 6, legend on p. 7) shows P=0.03472. Both indicate poorer overall survival in the higher-score group. The exact P value remains unresolved."
     },
     {
       "id": "KF4",
@@ -369,7 +369,8 @@
       "answer": "Yes, within the analyzed retrospective/public datasets. ClockProCRC increased across progression-related states from normal mucosa through adenoma/dysplasia and CRC to colorectal liver metastasis, and higher scores were associated with worse overall survival in GSE17537 (n=55; log-rank P<0.01). This is association evidence rather than prospective clinical validation.",
       "evidence_refs": [
         "KF3"
-      ]
+      ],
+      "source_locator": "Article in Press, GSE17537 survival analysis. The Results text (p. 5) reports log-rank P<0.01, while Fig. 3B (p. 6, legend on p. 7) shows P=0.03472. Both indicate poorer overall survival in the higher-score group. The exact P value remains unresolved."
     },
     {
       "question": "What did the single-cell analysis show about circadian misalignment and the CRC tumor microenvironment?",
@@ -605,7 +606,7 @@
         "finding": "Higher ClockProCRC values were associated with CRC progression-related states and poorer survival in the analyzed retrospective/public cohorts. survival cohort: GSE17537, n=55; survival association: higher ClockProCRC associated with lower overall-survival probability; log-rank P<0.01; RCS reference: ClockProCRC 0.0197 corresponded to ln(HR)=0 / HR=1 in the displayed spline model; progression trajectory: scores increased across normal mucosa → adenoma/polyp → high/severe dysplasia → CRC → colorectal liver metastasis; GSE68468 progression comparison: P<0.0001; multi-cohort robustness: >1,400 CRC samples across 10 independent cohorts.",
         "evidence_level": "Retrospective/public cohort association",
         "scope": "Association is not prospective clinical utility.",
-        "source_locator": "Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores",
+        "source_locator": "Results: Analysis of clinical significance of ClockProCRC score, Fig. 3A-I; Methods: Analysis of the evaluation and clinical correlation of circadian rhythm disorder scores. Article in Press, GSE17537 survival analysis. The Results text (p. 5) reports log-rank P<0.01, while Fig. 3B (p. 6, legend on p. 7) shows P=0.03472. Both indicate poorer overall survival in the higher-score group. The exact P value remains unresolved.",
         "evidence_refs": [
           "KF3"
         ]
