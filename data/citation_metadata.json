@@ -133,8 +133,16 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12834111/",
         "https://pmc-oa-opendata.s3.amazonaws.com/PMC12834111.1/PMC12834111.1.pdf",
         "https://pmc-oa-opendata.s3.amazonaws.com/PMC12834111.1/PMC12834111.1.xml",
-        "https://creativecommons.org/licenses/by/4.0/"
-      ]
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://api.crossref.org/works/10.1016/j.isci.2025.114320",
+        "https://pubmed.ncbi.nlm.nih.gov/41602910/"
+      ],
+      "volume": "29",
+      "issue": "1",
+      "article_number": "114320",
+      "ris_article_locator": "114320",
+      "online_publication_date": "2025-12-03",
+      "publication_date": "2026-01-16"
     },
     "10.1016/j.isci.2023.107587": {
       "publication_date": "2023-08-09",
@@ -673,7 +681,9 @@
         "sha256": "df920374d7dc4636fa138020ab7ccb14658af8e61abafc1c3fd0c242aceb2771",
         "captured_at": "2026-10-26T08:48:14Z",
         "scope": "Article wording, table cells, captions and references; figure artwork and complete affiliation overlays were not captured."
-      }
+      },
+      "volume": "1",
+      "issue": "1"
     },
     "10.1016/j.colsurfb.2026.116261": {
       "online_publication_date": "2026-10-15",
@@ -1029,7 +1039,10 @@
         "https://accscience.com/journal/IJB/9/4/10.18063/ijb.740",
         "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
         "https://doi.org/10.18063/ijb.740",
-        "https://creativecommons.org/licenses/by/4.0/"
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://api.crossref.org/works/10.18063/ijb.740",
+        "https://pubmed.ncbi.nlm.nih.gov/37323481/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10261152/"
       ],
       "fulltext_pdf": {
         "url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
@@ -1037,7 +1050,11 @@
         "sha256": "b06250e4389b8fa3a7697a95c96b65c9dd6c42df53bb792b14896beb155883d3",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "version": "version_of_record"
-      }
+      },
+      "volume": "9",
+      "issue": "4",
+      "article_number": "740",
+      "ris_article_locator": "740"
     },
     "10.1111/odi.70054": {
       "publication_date": "2026-01",
@@ -1204,8 +1221,13 @@
         "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/view/fy14v342",
         "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download",
         "https://api.crossref.org/works/10.71321/fy14v342",
-        "https://creativecommons.org/licenses/by/4.0/"
-      ]
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://www.lifeconflux.com/10.71321/fy14v342/"
+      ],
+      "volume": "1",
+      "issue": "3",
+      "article_number": "e137",
+      "ris_article_locator": "e137"
     },
     "10.15212/bioi-2026-0017": {
       "fulltext_pdf": {
@@ -1221,10 +1243,121 @@
         "https://journal.hep.com.cn/bioi/EN/PDF/10.15212/bioi-2026-0017",
         "https://drgezhang.com/assets/fulltext/bioi-2026-0017.pdf",
         "https://creativecommons.org/licenses/by/4.0/",
-        "https://journal.hep.com.cn/bioi/EN/PDF/10.15212/bioi-2026-0017#page=2"
+        "https://journal.hep.com.cn/bioi/EN/PDF/10.15212/bioi-2026-0017#page=2",
+        "https://api.crossref.org/works/10.15212/bioi-2026-0017"
       ],
       "publication_date": "2026-06-15",
-      "online_publication_date": "2026-06-15"
+      "online_publication_date": "2026-06-15",
+      "volume": "7",
+      "issue": "1",
+      "article_number": "27",
+      "ris_article_locator": "27"
+    },
+    "10.1007/s10238-026-02130-6": {
+      "volume": "26",
+      "issue": "1",
+      "article_number": "255",
+      "ris_article_locator": "255",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1007/s10238-026-02130-6",
+        "https://pubmed.ncbi.nlm.nih.gov/41945162/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13342204/"
+      ]
+    },
+    "10.3389/fnut.2025.1658286": {
+      "volume": "12",
+      "article_number": "1658286",
+      "ris_article_locator": "1658286",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.3389/fnut.2025.1658286",
+        "https://pubmed.ncbi.nlm.nih.gov/41064288/"
+      ]
+    },
+    "10.1016/j.cbi.2025.111421": {
+      "volume": "411",
+      "article_number": "111421",
+      "ris_article_locator": "111421",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1016/j.cbi.2025.111421",
+        "https://pubmed.ncbi.nlm.nih.gov/39984109/"
+      ]
+    },
+    "10.1200/po-24-00875": {
+      "volume": "9",
+      "article_number": "e2400875",
+      "ris_article_locator": "e2400875",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1200/po-24-00875",
+        "https://pubmed.ncbi.nlm.nih.gov/39787464/"
+      ]
+    },
+    "10.3389/fonc.2025.1538574": {
+      "volume": "15",
+      "article_number": "1538574",
+      "ris_article_locator": "1538574",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.3389/fonc.2025.1538574",
+        "https://pubmed.ncbi.nlm.nih.gov/40904511/"
+      ]
+    },
+    "10.1186/s10020-024-00963-z": {
+      "volume": "30",
+      "issue": "1",
+      "article_number": "189",
+      "ris_article_locator": "189",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1186/s10020-024-00963-z",
+        "https://pubmed.ncbi.nlm.nih.gov/39462326/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11513636/"
+      ]
+    },
+    "10.1111/jcmm.18408": {
+      "volume": "28",
+      "issue": "11",
+      "article_number": "e18408",
+      "ris_article_locator": "e18408",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1111/jcmm.18408",
+        "https://pubmed.ncbi.nlm.nih.gov/38837585/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149493/"
+      ]
+    },
+    "10.3389/fonc.2024.1425895": {
+      "volume": "14",
+      "article_number": "1425895",
+      "ris_article_locator": "1425895",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.3389/fonc.2024.1425895",
+        "https://pubmed.ncbi.nlm.nih.gov/39364312/"
+      ]
+    },
+    "10.1016/j.ejso.2024.108527": {
+      "volume": "50",
+      "issue": "9",
+      "article_number": "108527",
+      "ris_article_locator": "108527",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1016/j.ejso.2024.108527",
+        "https://pubmed.ncbi.nlm.nih.gov/38968857/"
+      ]
+    },
+    "10.1016/j.canlet.2024.217083": {
+      "volume": "597",
+      "article_number": "217083",
+      "ris_article_locator": "217083",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1016/j.canlet.2024.217083",
+        "https://pubmed.ncbi.nlm.nih.gov/38925363/"
+      ]
+    },
+    "10.2147/cia.s462542": {
+      "volume": "19",
+      "first_page": "639",
+      "last_page": "654",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.2147/cia.s462542",
+        "https://pubmed.ncbi.nlm.nih.gov/38706634/"
+      ]
     }
   }
 }
