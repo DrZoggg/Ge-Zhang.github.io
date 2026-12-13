@@ -34,11 +34,21 @@ The preserved positions show where the author cited a source. Check the
 original study before using it to support the statement. This extension is
 specific to the bundled reader and leaves the pinned upstream patch unchanged.
 
+When screening cited papers, use the tagged `title` first. If it is empty,
+`citation_text` can provide the wording of the first readable
+`mixed-citation` and `citation_text_locator` its XML location. This is a
+bibliographic string that may include authors, journal and year. It is not a
+verified title. The reader normalizes whitespace and omits tagged publication
+IDs from the string. Bare identifier renderings are skipped. The `title` field
+excludes text after the closing title tag, such as the journal name. Resolve
+identities from the separate identifier fields.
+These optional fields appear only with `--include-cited-references`.
+
 Shipped SHA-256:
 
 | File | SHA-256 |
 | --- | --- |
-| `jats_to_text.py` | `fae601ac9c64e9eff70881195a4c4a2e47ac04bd87b636e87394666e363f5d62` |
+| `jats_to_text.py` | `c8288a9f6a3cdc8a7ff38cece8907902755830c7b65a3ed7e961a8702432beaf` |
 | `_common.py` | `4c6962ddbcb8cb89adc6c6ac02199835310f04b2ab93ffab9855adef38efd369` |
 | `LICENSE.kdense.md` | `09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1` |
 
