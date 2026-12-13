@@ -197,6 +197,21 @@ async function loadLive(fetchImpl = globalThis.fetch) {
   return {...data, retrieval:{mode:'public_https', retrieved_at:new Date().toISOString(), datasets}};
 }
 
+// Resolve exact native graph keys locally. Never open caller-supplied URLs.
+function validS2(id) {
+  return typeof id === 'string' && /^[0-9a-f]{40}$/.test(id);
+}
+function validOpenAlex(url) {
+  return typeof url === 'string' && /^https:\/\/openalex\.org\/W[1-9][0-9]*$/.test(url);
+}
+function graphKeys(work) {
+  const keys = [], s2 = work.semantic_scholar_id, oa = work.openalex_id;
+  if (validS2(s2)) keys.push(s2, 'https://www.semanticscholar.org/paper/' + s2,
+    'http://www.semanticscholar.org/paper/' + s2);
+  if (validOpenAlex(oa)) keys.push(oa, oa.split('/').pop());
+  return keys;
+}
+
 function primarySources(work) {
   const issues = [], routes = [];
   const present = value => value !== null && value !== undefined && value !== '';
@@ -283,24 +298,29 @@ function primarySources(work) {
       .find(field => source?.[field] === work.publisher_pdf_url);
     const doi = typeof work.doi === 'string' && /^10\.\d{4,9}\/\S+$/.test(work.doi)
       ? 'https://doi.org/' + work.doi.toLowerCase() : null;
-    const licenseUrl = https(source?.license_url);
+    // A PDF can carry a different notice from the publisher's HTML page.
+    const pdfNotice = source && (Object.hasOwn(source, 'publisher_pdf_license')
+      || Object.hasOwn(source, 'publisher_pdf_license_url'));
+    const licenseField = pdfNotice ? 'publisher_pdf_license' : 'license';
+    const license = source?.[licenseField];
+    const licenseUrl = https(source?.[licenseField + '_url']);
     if (work.evidence_status !== 'reviewed_v2'
         || !['Article', 'Letter', 'Correspondence'].includes(work.type)
         || !url || url.hostname === new URL(ORIGIN).hostname || url.port || url.search || url.hash
         || !key || !doi || https(work.doi_url)?.href.toLowerCase() !== doi
         || https(source.doi_url)?.href.toLowerCase() !== doi
         || typeof source.version_of_record !== 'string' || !source.version_of_record.trim()
-        || typeof source.license !== 'string' || !source.license.trim()
-        || (present(source.license_url) && !licenseUrl)) {
+        || typeof license !== 'string' || !license.trim()
+        || ((pdfNotice || present(source.license_url)) && !licenseUrl)) {
       issue('work.publisher_pdf_url', 'invalid_same_work_publisher_pdf_route');
     } else if (!routes.some(route => route.url === url.href)) {
       routes.push({
         provider:'Publisher',kind:'publisher_version_of_record_pdf',url:url.href,
-        doi:work.doi,version:'version_of_record',version_context:source.version_of_record,license:source.license,
+        doi:work.doi,version:'version_of_record',version_context:source.version_of_record,license,
         ...(licenseUrl ? {license_url:licenseUrl.href} : {}),
         source_fields:['work.publisher_pdf_url','work.provenance.' + key,'work.provenance.doi_url',
-          'work.provenance.version_of_record','work.provenance.license',
-          ...(licenseUrl ? ['work.provenance.license_url'] : [])],
+          'work.provenance.version_of_record','work.provenance.' + licenseField,
+          ...(licenseUrl ? ['work.provenance.' + licenseField + '_url'] : [])],
         availability:'not_checked',
       });
     }
@@ -446,12 +466,15 @@ function primarySources(work) {
   const identifiers = {pmid:pmid.value,pmcid:pmcid.value};
   const openAlexId = work.openalex_id;
   if (openAlexId !== null && openAlexId !== undefined) {
-    if (typeof openAlexId === 'string' && openAlexId === openAlexId.trim()
-        && /^https:\/\/openalex\.org\/W[1-9][0-9]*$/.test(openAlexId)) {
+    if (validOpenAlex(openAlexId)) {
       identifiers.openalex_id = openAlexId;
     } else {
       issue('work.openalex_id','invalid_identifier');
     }
+  }
+  if (work.semantic_scholar_id != null) {
+    if (validS2(work.semantic_scholar_id)) identifiers.semantic_scholar_id = work.semantic_scholar_id;
+    else issue('work.semantic_scholar_id','invalid_identifier');
   }
   return {identifiers,reading_routes:routes,metadata_issues:issues,
     links:{pubmed_url:pubmed,pmc_url:pmc,publisher_url:publisher ? publisher.url : null}};
@@ -463,7 +486,7 @@ function createClient(questions, searchCorpus, retrieval = {}) {
     throw Error('Unsupported public discovery contract');
   }
   const works = new Map(), qas = new Map(), workByUrl = new Map(), qaByUrl = new Map();
-  const workByEvidenceCsv = new Map();
+  const workByEvidenceCsv = new Map(), workByGraphKey = new Map();
   for (const work of questions.works) {
     if (!work.id || works.has(work.id) || typeof work.title !== 'string' || !Array.isArray(work.limitations)
         || !Array.isArray(work.key_findings)) throw Error('Invalid or duplicate work identity');
@@ -481,6 +504,9 @@ function createClient(questions, searchCorpus, retrieval = {}) {
     }
     if (!work.paper_url || workByUrl.has(work.paper_url)) throw Error('Invalid or duplicate canonical work URL');
     works.set(work.id, work); workByUrl.set(work.paper_url, work);
+    for (const key of graphKeys(work)) {
+      workByGraphKey.set(key, workByGraphKey.has(key) ? null : work);
+    }
   }
   for (const qa of questions.all_questions) {
     const work = works.get(qa.work_id);
@@ -553,7 +579,7 @@ function createClient(questions, searchCorpus, retrieval = {}) {
   }
   function fetchRecord(id) {
     const qa = qas.get(id) || null;
-    const work = qa ? works.get(qa.work_id) : works.get(id) || workByEvidenceCsv.get(id);
+    const work = qa ? works.get(qa.work_id) : works.get(id) || workByEvidenceCsv.get(id) || workByGraphKey.get(id);
     if (!work) throw Error('Unknown stable evidence ID: ' + id);
     const supporting = qa ? qa.evidence_refs.map(id => work.key_findings.find(ref => ref.id === id)) : [];
     const primary = primarySources(work);
@@ -711,7 +737,7 @@ async function main(argv = process.argv.slice(2)) {
   if (!args.length || args[0] === '--help' || args[0] === '-h') {
     console.log('Read-only author evidence client (explicit opt-in; not natural AI adoption)\n'
       + '  node scripts/author_evidence_client.cjs search "question, concept or DOI" [--live]\n'
-      + '  node scripts/author_evidence_client.cjs fetch <stable-id-or-evidence-csv-url> [--live]\n'
+      + '  node scripts/author_evidence_client.cjs fetch <stable-id-or-graph-key-or-evidence-csv-url> [--live]\n'
       + '  node scripts/author_evidence_client.cjs compose [--live] < selection.json\n'
       + '  node scripts/author_evidence_client.cjs verify [--live] < delivery.json\n'
       + 'Default: current repository JSON snapshot. --live: two fixed public HTTPS JSON exports, no query upload.');
@@ -719,7 +745,7 @@ async function main(argv = process.argv.slice(2)) {
   }
   const writing = ['compose', 'verify'].includes(args[0]);
   if (writing ? args.length !== 1 : (!['search','fetch'].includes(args[0]) || args.length !== 2 || args.some(arg => arg.startsWith('--')))) {
-    throw Error('Expected search <query>, fetch <id-or-csv-url>, compose or verify, with optional --live');
+    throw Error('Expected search <query>, fetch <id-or-graph-key-or-csv-url>, compose or verify, with optional --live');
   }
   const loaded = live ? await loadLive() : loadLocal();
   const client = createClient(loaded.questions, loaded.search, loaded.retrieval);

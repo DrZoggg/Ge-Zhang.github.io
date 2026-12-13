@@ -213,7 +213,10 @@
     "supporting_material_url": "https://cvia-journal.org/wp-content/uploads/2024/03/Supplementary_tables_1_5.xlsx",
     "supporting_material_note": "Official spreadsheet download returned HTTP 406; equation and figure asset requests returned HTTP 403. No access control bypass and no independent supplement-based sensitivity verification.",
     "source_conflict_note": "TAA definition and 196-versus-195 taxon counts remain unresolved. Results also use imprecise lower-level wording for some OR<1 taxa; this page quotes Table 1 estimates on their genetic-proxy scale without asserting an intervention direction.",
-    "source_sha256": "1b912092865c5c1951364009a4890ba8b5559d1008db299ad3712e0dbec1ff13"
+    "source_sha256": "1b912092865c5c1951364009a4890ba8b5559d1008db299ad3712e0dbec1ff13",
+    "publisher_pdf_url": "https://www.scienceopen.com/document_file/3a9f8227-43e7-4923-ad30-2636c91cca88/ScienceOpen/CVIA.2024.0023.pdf",
+    "publisher_pdf_license": "Creative Commons Attribution-NonCommercial 4.0 International, as printed on the publisher PDF.",
+    "publisher_pdf_license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
   },
   "discovery_layer": {
     "field_entry": [

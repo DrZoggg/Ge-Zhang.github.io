@@ -2199,8 +2199,9 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
             str(x).strip() for x in deep_content["keywords"] if str(x).strip()
         ]
     notice_html = ""
-    if not is_v2:
-        if publication.get("researcher_author_positions") == []:
+    unmapped_author_identity = publication.get("researcher_author_positions") == []
+    if not is_v2 or unmapped_author_identity:
+        if unmapped_author_identity:
             notice_html = (
                 f'<section><div class="notice"><strong>Site maintainer: '
                 f'{html.escape(config["researcher_name"])} '
@@ -2347,7 +2348,7 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
                 "",
             ]
         )
-    if not is_v2:
+    if not is_v2 or unmapped_author_identity:
         about = unmapped_author_record_provenance(config) if unmapped_author_identity else (
             f"This is an author-controlled publication record in the {config['researcher_name']} "
             "Academic Hub. "

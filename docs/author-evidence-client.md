@@ -62,6 +62,24 @@ other consumers. The local snapshot mode remains available without a network.
    Retain relevant works for background, methods or discussion even when they
    address only part of the brief, keeping their study type and scope visible.
 
+A bibliography may return only a Semantic Scholar paper ID or an OpenAlex
+work ID. Pass that exact value to the same local or live client.
+
+```sh
+node scripts/author_evidence_client.cjs fetch 6048b64d39131b59b78315c0d39227fcdb0c445d
+node scripts/author_evidence_client.cjs fetch https://openalex.org/W4394787832
+```
+
+The lookup accepts a 40-character lowercase paper ID or its exact
+www.semanticscholar.org/paper/ URL (including the HTTP form returned by Asta),
+and a W-number or its https://openalex.org/ URL. It compares these strings
+locally against the work index. Unknown or ambiguous keys do not resolve.
+Keep the original candidate order and compare the returned title and signed
+authors with the publication. The list position can differ from the printed
+reference number. Use the returned work ID and a supported finding for writing.
+When a PDF carries its own license notice, its route retains the PDF terms
+separately from those of the article page.
+
 If a search result leads directly to a study-level evidence CSV, pass its URL
 to `fetch` to get the paper's citation, source locators and original reading routes.
 For example, the IJB evidence table resolves to the existing work packet.

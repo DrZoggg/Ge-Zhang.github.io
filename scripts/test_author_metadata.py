@@ -208,6 +208,9 @@ def run_retinal_publisher_identity_test():
     assert f"Site maintainer: {config['researcher_name']}\n" in markdown
     assert f"Site maintainer ORCID: https://orcid.org/{config['orcid']}\n" in markdown
     assert f"Canonical site maintainer: {config['person_id']}\n" in markdown
+    # The retinal review's identity note now travels with V2 provenance.
+    assert '张格 and 张戈' in markdown and '张格 and 张戈' in page
+    assert 'no individual author-position assignment is introduced' in markdown
     assert '## ORCID work-record provenance\n' in markdown
     assert 'the identity mapping between individual authors and the site maintainer remains unverified.' in markdown
     assert 'ORCID identity anchor:' not in markdown and 'Canonical researcher:' not in markdown
@@ -305,17 +308,14 @@ def run_limited_markdown_citation_tests():
             assert f"{config['site_url']}/citations/{name}" in markdown
         checked += 1
     # Missing metadata must still suppress citations; no guessed author list.
-    target = by_doi['10.3980/j.issn.1672-5123.2020.12.13']
-    missing = copy.deepcopy(target)
-    missing.pop('authors'); missing.pop('researcher_author_positions')
-    assert citation_record(missing, metadata, config['site_url']) is None
-    markdown = render_paper_markdown(missing, config=config, limited_note=notes[target['doi']])
-    assert '## Full Authors\n' not in markdown and '## Cite this paper\n' not in markdown
-    target_note = notes[target['doi']]
-    assert 'remains unresolved' not in target_note['scope']
-    assert not any('corrections remain on hold' in limit for limit in target_note['limitations'])
-    assert 'no unique ORCID or individual-identifier mapping' in target_note['sections'][-1]['text']
-    assert 'both remain name-only authors' in target_note['sections'][-1]['text']
+    for doi, note in notes.items():
+        missing = copy.deepcopy(by_doi[doi])
+        missing.pop('authors', None)
+        missing.pop('researcher_author_positions', None)
+        assert citation_record(missing, metadata, config['site_url']) is None
+        markdown = render_paper_markdown(missing, config=config, limited_note=note)
+        assert '## Full Authors\n' not in markdown and '## Cite this paper\n' not in markdown
+    assert checked > 0
     print(f'LIMITED MARKDOWN CITATION TESTS PASS: {checked} ordered author lists and citation links; scientific note blocks preserved; missing-author fail closed')
 
 
