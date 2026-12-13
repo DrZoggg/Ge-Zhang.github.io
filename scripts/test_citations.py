@@ -32,6 +32,20 @@ from validate_site import json_ld_object, meta_contents, validate_citations
 
 CIRCADIAN_DOI = "10.1002/mdr2.70052"
 VERIFIED_RIS_LOCATORS = {
+    "10.1007/s10238-026-02130-6": "255",
+    "10.15212/bioi-2026-0017": "27",
+    "10.1016/j.isci.2025.114320": "114320",
+    "10.3389/fnut.2025.1658286": "1658286",
+    "10.71321/fy14v342": "e137",
+    "10.1016/j.cbi.2025.111421": "111421",
+    "10.1200/po-24-00875": "e2400875",
+    "10.3389/fonc.2025.1538574": "1538574",
+    "10.1186/s10020-024-00963-z": "189",
+    "10.1111/jcmm.18408": "e18408",
+    "10.3389/fonc.2024.1425895": "1425895",
+    "10.1016/j.ejso.2024.108527": "108527",
+    "10.1016/j.canlet.2024.217083": "217083",
+    "10.18063/ijb.740": "740",
     "10.1002/clc.70019": "e70019",
     "10.1016/j.jtemb.2024.127543": "127543",
     "10.1136/jitc-2024-010787": "e010787",
@@ -69,6 +83,53 @@ VERIFIED_RIS_LOCATORS = {
     "10.1016/j.gendis.2026.102480": "102480",
 }
 PRIORITY_FIELDS = {
+    "10.1007/s10238-026-02130-6": {
+        "volume": "26", "issue": "1", "article_number": "255",
+    },
+    "10.15212/bioi-2026-0017": {
+        "publication_date": "2026-06-15", "online_publication_date": "2026-06-15", "volume": "7",
+        "issue": "1", "article_number": "27",
+    },
+    "10.1016/j.isci.2025.114320": {
+        "pmcid": "PMC12834111", "include_pdf_in_citation_metadata": False, "volume": "29", "issue": "1",
+        "article_number": "114320", "online_publication_date": "2025-12-03",
+        "publication_date": "2026-01-16",
+    },
+    "10.3389/fnut.2025.1658286": {
+        "volume": "12", "article_number": "1658286",
+    },
+    "10.71321/fy14v342": {
+        "publisher_pdf_url": "https://ojs.lifeconfluxpress.com/index.php/lifeconflux/article/download/fy14v342/Download",
+        "include_pdf_in_citation_metadata": False, "volume": "1", "issue": "3",
+        "article_number": "e137",
+    },
+    "10.1016/j.cbi.2025.111421": {
+        "volume": "411", "article_number": "111421",
+    },
+    "10.1200/po-24-00875": {
+        "volume": "9", "article_number": "e2400875",
+    },
+    "10.3389/fonc.2025.1538574": {
+        "volume": "15", "article_number": "1538574",
+    },
+    "10.1186/s10020-024-00963-z": {
+        "volume": "30", "issue": "1", "article_number": "189",
+    },
+    "10.1111/jcmm.18408": {
+        "volume": "28", "issue": "11", "article_number": "e18408",
+    },
+    "10.3389/fonc.2024.1425895": {
+        "volume": "14", "article_number": "1425895",
+    },
+    "10.1016/j.ejso.2024.108527": {
+        "volume": "50", "issue": "9", "article_number": "108527",
+    },
+    "10.1016/j.canlet.2024.217083": {
+        "volume": "597", "article_number": "217083",
+    },
+    "10.2147/cia.s462542": {
+        "volume": "19", "first_page": "639", "last_page": "654",
+    },
     "10.1016/j.csbj.2024.04.044": {
         "publication_date": "2024-12", "online_publication_date": "2024-04-20",
         "volume": "23", "first_page": "1725", "last_page": "1739",
@@ -129,6 +190,7 @@ PRIORITY_FIELDS = {
         "first_page": "460", "last_page": "472",
     },
     "10.1016/j.medd.2026.100004": {
+        "volume": "1", "issue": "1",
         "publication_date": "2026-09-22", "article_number": "100004",
         "issn": "3117-9282", "publisher": "Elsevier BV",
     },
@@ -150,6 +212,7 @@ PRIORITY_FIELDS = {
         "publisher_pdf_url": "https://wqketang.cn-beijing.oss.aliyuncs.com/office/journal_prod/2025-12-23/53fd6da7-88bb-49ac-b1f6-23e9feb00d85.pdf",
     },
     "10.18063/ijb.740": {
+        "volume": "9", "issue": "4", "article_number": "740",
         "publisher_pdf_url": "https://article.accscience.com/journal/IJB/9/4/ijb_740/ijb_740.pdf",
     },
     "10.1111/odi.70054": {
@@ -350,8 +413,7 @@ def run_tests():
     test_existing_abstract_source_exports(public, enhancements, config, official_abstracts)
     # These source handoffs have their own abstract/PDF contracts below.
     assert set(enhancements) == set(PRIORITY_FIELDS) | {
-        "10.1097/re9.0000000000000037", "10.1002/ctm2.70900", "10.15212/bioi-2026-0017",
-        "10.71321/fy14v342", "10.1016/j.isci.2025.114320",
+        "10.1097/re9.0000000000000037", "10.1002/ctm2.70900",
     }
     by_doi = {norm_doi(item.get("doi")): item for item in public if item.get("doi")}
     for doi, expected in PRIORITY_FIELDS.items():
@@ -417,6 +479,7 @@ def run_tests():
         else:
             assert "number" not in csl_data
         assert "article-number" not in csl_data
+        assert csl_data.get("volume") == expected.get("volume")
         assert csl_data.get("issue") == expected.get("issue")
         if "first_page" in expected:
             pages = f"{expected['first_page']}--{expected['last_page']}"
