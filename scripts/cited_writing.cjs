@@ -19,24 +19,33 @@ function verifyRecord(work, record) {
   }
 }
 
+// Keep statistical significance symbols literal in numeric Markdown too.
+const literalStars = text => text.replace(/[\\*]/g, '\\$&');
+
 // Only restore omissions. Do not replace an unexpected marker, claim, ordering
 // or reference (even one with the same DOI). Never generate text from references.
 function checkExport(body, rows, exported) {
-  const expected = body.map(b => b.prefix + b.text + b.marker).join('');
+  const expected = body.map(b => b.prefix + b.markdownText + b.marker).join('');
   const markdown = body.length ? [expected, '## References', ...rows].join('\n\n') : '';
   if (exported === undefined || exported === markdown) return {markdown, repairs:[]};
   if (typeof exported !== 'string') throw Error('Invalid export');
-  const repairs = [], [line, ...rest] = exported.replace(/\r\n/g, '\n').split('\n\n');
+  // A plain-text export can lose heading markup and add one final newline.
+  // Keep every character of the reviewed claims, markers and entries exact.
+  const normalized = exported.replace(/\r\n/g, '\n').replace(/\n$/, '');
+  const repairs = [], [line, ...rest] = normalized.split('\n\n');
   let pos = 0;
   for (const [i,b] of body.entries()) {
-    const exact = b.prefix + b.text;
-    if (!line.startsWith(exact, pos)) throw Error('Review changed claim or citation');
-    pos += exact.length;
+    if (!line.startsWith(b.prefix, pos)) throw Error('Review changed claim or citation');
+    pos += b.prefix.length;
+    // Compare against known forms only. Never strip symbols from the input.
+    if (line.startsWith(b.markdownText, pos)) pos += b.markdownText.length;
+    else if (line.startsWith(b.text, pos)) pos += b.text.length;
+    else throw Error('Review changed claim or citation');
     if (line.startsWith(b.marker, pos)) pos += b.marker.length;
     else repairs.push({missing:'inline', claim:i+1});
   }
   if (pos !== line.length) throw Error('Unexpected body or citation');
-  if (rest[0] === '## References' && rows.length) rest.shift();
+  if (rows.length && (rest[0] === '## References' || rest[0] === 'References')) rest.shift();
   else if (rows.length) repairs.push({missing:'heading'});
   for (const [i,row] of rows.entries()) {
     if (rest[0] === row) rest.shift();
@@ -152,22 +161,22 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
           (item.primary_url === p.links.pmc_url ? 'PMC' : 'publisher'),
         reviewed_locator:item.locator, binding:item.binding};
     });
-    const body = claims.map((c,i) => ({
-      prefix:(i ? ' ' : '') + (reviewed === undefined && c.question ? c.question + ' ' : ''),
-      text:c.text, marker:' [' + c.reference + ']'
-    }));
+    const body = claims.map((c,i) => {
+      const text = (reviewed === undefined && c.question ? c.question + ' ' : '') + c.text;
+      return {prefix:i ? ' ' : '', text, markdownText:literalStars(text), marker:' [' + c.reference + ']'};
+    });
     const rows = bibliography.map(r => '[' + r.number + '] ' + r.text);
     const visible = checkExport(body, rows, exported);
     let cursor = 0, retained = 0;
     for (const [i,c] of claims.entries()) {
-      cursor += body[i].prefix.length;
-      c.start = cursor;
-      cursor += c.text.length;
+      cursor += body[i].prefix.length + body[i].markdownText.length;
+      const written = literalStars(c.text);
+      c.start = cursor - written.length;
       c.marker_start = cursor + 1;
       cursor += body[i].marker.length;
       const ref = bibliography[c.reference-1];
       if (ref?.doi !== c.doi || ref.work_id !== c.work_id ||
-          visible.markdown.slice(c.start, cursor) !== c.text + body[i].marker ||
+          visible.markdown.slice(c.start, cursor) !== written + body[i].marker ||
           !visible.markdown.includes('\n\n' + rows[c.reference-1])) throw Error('Citation lost in output');
       retained++;
     }
