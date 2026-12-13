@@ -159,23 +159,28 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
       if (!item || item.id !== claim.id || item.doi !== claim.doi ||
           !routes.includes(item.primary_url) || !item.locator?.trim() ||
           typeof item.text !== 'string' || !item.text.trim() ||
-          /[\x00-\x1f<>\[\]\\`*_~]|^\s*(?:#|[-+]|\d+[.)]\s)|10\.\d{4,9}\/|https?:/i.test(item.text) ||
+          /[\x00-\x1f\[\]\\`_~]|^\s*(?:[*>]\s|#|[-+]|\d+[.)]\s)|10\.\d{4,9}\/|https?:/i.test(item.text) ||
+          /<(?![ =+\d.−-])/.test(item.text) ||
           item.binding !== binding(claim, p, item)) throw Error('Review claim, source and version again');
       return {...result, text:item.text, reviewed_at_source:item.primary_url,
         reviewed_basis:item.primary_url === claim.read_from ? p.source_kind :
           (item.primary_url === p.links.pmc_url ? 'PMC' : 'publisher'),
         reviewed_locator:item.locator, binding:item.binding};
     });
+    // Preserve exact-extract formatting. In reviewed prose, comparison signs
+    // can also occur at the start of a line or next to a number.
+    const asMarkdown = reviewed === undefined ? literalStars
+      : text => literalStars(text).replace(/[<>]/g, '\\$&');
     const body = claims.map((c,i) => {
       const text = (reviewed === undefined && c.question ? c.question + ' ' : '') + c.text;
-      return {prefix:i ? ' ' : '', text, markdownText:literalStars(text), marker:' [' + c.reference + ']'};
+      return {prefix:i ? ' ' : '', text, markdownText:asMarkdown(text), marker:' [' + c.reference + ']'};
     });
     const rows = bibliography.map(r => '[' + r.number + '] ' + r.text);
     const visible = checkExport(body, rows, exported);
     let cursor = 0, retained = 0;
     for (const [i,c] of claims.entries()) {
       cursor += body[i].prefix.length + body[i].markdownText.length;
-      const written = literalStars(c.text);
+      const written = asMarkdown(c.text);
       c.start = cursor - written.length;
       c.marker_start = cursor + 1;
       cursor += body[i].marker.length;
