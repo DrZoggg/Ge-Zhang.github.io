@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 
 READER = Path(__file__).parent / "jats-reader" / "jats_to_text.py"
 
@@ -48,6 +49,49 @@ class MarkerTests(unittest.TestCase):
         self.assertEqual(linked["citation_text"], ref["citation_text"])
         self.assertTrue(linked["citation_text_locator"].endswith("/ref[1]/mixed-citation[1]"))
         self.assertNotIn("citation_text", json.dumps(read(body)))
+
+    def test_offline_screening_uses_pmid_and_checks_other_ids(self):
+        def ref(i, title=""):
+            return (f'<ref id="b{i}"><mixed-citation publication-type="journal">Print {i}.{title}'
+                    f'<pub-id pub-id-type="pmid">{i}</pub-id>'
+                    f'<pub-id pub-id-type="doi">10.1234/test{i}</pub-id></mixed-citation></ref>')
+
+        def record(i, title, suffix):
+            return (f'<PubmedArticle><MedlineCitation><PMID>{i}</PMID><Article>'
+                    f'<ArticleTitle>{title}</ArticleTitle></Article></MedlineCitation>'
+                    f'<PubmedData><ArticleIdList><ArticleId IdType="doi">10.1234/{suffix}</ArticleId>'
+                    '</ArticleIdList></PubmedData></PubmedArticle>')
+
+        refs = ref(1) + ref(2) + ref(3) + ref(4, "<article-title>Original</article-title>") + ref(5)
+        xml = ('<article><body><p>See <xref ref-type="bibr" rid="b1">1</xref>.</p></body>'
+               f'<back><ref-list>{refs}</ref-list></back></article>')
+
+        def run(*args):
+            return json.loads(subprocess.check_output(
+                [sys.executable, "-B", str(READER), "-", "--include-cited-references", *args],
+                input=xml.encode()))
+
+        before = run()
+        with TemporaryDirectory(dir=READER.parent) as base:
+            args = []
+            for i, records in enumerate([
+                record(3, "A", "test3") + record(2, "Wrong", "other") + record(4, "New", "test4"),
+                record(1, "An <i>example</i>.", "TEST1") + record(3, "B", "test3"),
+            ]):
+                path = Path(base) / f"{i}.xml"
+                path.write_text(f"<PubmedArticleSet>{records}</PubmedArticleSet>", encoding="utf-8")
+                args.extend(["--pubmed-xml", str(path)])
+            after = run(*args)
+        rows = after["bibliography_references"]
+        self.assertEqual([r["title"] for r in rows], ["An example.", None, None, "Original", None])
+        self.assertEqual(rows[0]["title_source"]["pmid"], "1")
+        self.assertEqual(rows[1]["title_lookup_status"], "unverified_pubmed_record")
+        self.assertEqual(rows[2]["title_lookup_status"], "ambiguous_pubmed_record")
+        self.assertEqual(after["citation_contexts"][0]["references"][0]["title_source"], rows[0]["title_source"])
+        self.assertEqual(before["sections"], after["sections"])
+        for original, revised in zip(before["bibliography_references"], rows):
+            self.assertEqual({k: revised[k] for k in original if k != "title"},
+                             {k: v for k, v in original.items() if k != "title"})
 
     def test_mixed_alternatives_preserve_order_and_tagged_title(self):
         refs = (

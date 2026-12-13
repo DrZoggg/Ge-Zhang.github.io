@@ -123,6 +123,17 @@ unambiguous fields remain available. Numeric citation ranges expand only when th
 explicit label map is unique, complete and consistent. No title, arbitrary URL or
 unlabelled prose is used to guess a DOI.
 
+This bundled CLI optionally accepts local NCBI PubMed efetch XML for
+screening journal references whose JATS entries omit article titles. Run
+`python scripts/jats-reader/jats_to_text.py review.xml --include-cited-references --pubmed-xml pubmed.xml`.
+Repeat `--pubmed-xml` for additional batches. No network request is made.
+The join uses PMID regardless of file order and requires matching DOI and
+PMCID when present on the reference. The added title carries `title_source`.
+An ambiguous or inconsistent match gets `title_lookup_status` for review.
+A missing match stays untitled. Original citation text, order and identifiers
+are preserved. Use the title to screen candidates and read the original
+before citing a finding.
+
 The original body-required behavior remains: metadata-only input emits metadata
 and exits 2 unless the caller explicitly supplies `--allow-metadata-only`.
 `--sections` uses top-level title/sec-type substring filtering, and `--text-only`

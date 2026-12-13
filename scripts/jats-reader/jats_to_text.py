@@ -557,6 +557,58 @@ def bibliography_sidecar(article: ET.Element, body: ET.Element, contexts: list[d
     return records
 
 
+def add_pubmed_titles(payload: dict[str, Any], files: list[str]) -> None:
+    """Fill missing screening titles only. The reference's own IDs are authoritative."""
+    records: dict[str, set[tuple[str, str, str]]] = {}
+    for filename in files:
+        root = parse(read_input(filename))
+        if root.tag != "PubmedArticleSet":
+            raise InputError("expected PubMed efetch XML (PubmedArticleSet)")
+        for article in root.findall("PubmedArticle"):
+            pmid = collapse_ws(article.findtext("MedlineCitation/PMID"))
+            if not re.fullmatch(r"[1-9][0-9]*", pmid):
+                continue
+            ids: dict[str, set[str]] = {"pubmed": {pmid}, "doi": set(), "pmc": set()}
+            for node in article.findall("PubmedData/ArticleIdList/ArticleId"):
+                kind = node.get("IdType")
+                if kind in ids:
+                    ids[kind].add(collapse_ws(node.text).lower())
+            rows = records.setdefault(pmid, set())
+            name = article.find("MedlineCitation/Article/ArticleTitle")
+            if any(len(values) > 1 for values in ids.values()) or name is None:
+                rows.add(("", "", ""))
+                continue
+            rows.add((collapse_ws("".join(name.itertext())),
+                      next(iter(ids["doi"]), ""), next(iter(ids["pmc"]), "")))
+
+    def apply_title(row: dict[str, Any]) -> None:
+        if (row["title"] or row["publication_type"] != "journal" or not row["reference_id"]
+                or row.get("reference_id_status") or row.get("identifier_conflicts")
+                or row["identifier_issues"] or not row["citation_available"]):
+            return
+        ids = row["identifiers"]
+        pmid = ids.get("pmid")
+        if not pmid or pmid not in records:
+            return
+        candidates = records[pmid]
+        if len(candidates) != 1:
+            row["title_lookup_status"] = "ambiguous_pubmed_record"
+            return
+        title, doi, pmc = next(iter(candidates))
+        if not title or ("doi" in ids and ids["doi"].lower() != doi) or (
+                "pmcid" in ids and ids["pmcid"].lower() != pmc):
+            row["title_lookup_status"] = "unverified_pubmed_record"
+            return
+        row.update(title=title, title_source={"database": "PubMed", "pmid": pmid,
+                   "field": "MedlineCitation/Article/ArticleTitle", "use": "screening_only"})
+
+    for record in payload["bibliography_references"]:
+        apply_title(record)
+    for context in payload["citation_contexts"]:
+        for record in context["references"]:
+            apply_title(record)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
@@ -588,6 +640,8 @@ def build_parser() -> argparse.ArgumentParser:
             "explicitly decided metadata is enough -- the default refusal is the point."
         ),
     )
+    parser.add_argument("--pubmed-xml", action="append", metavar="FILE",
+        help="fill missing reference titles from local PubMed efetch XML (repeatable, requires --include-cited-references)")
     parser.add_argument("--include-cited-references", action="store_true",
         help="retain selected-section citation groups and cited-work identity as a separate sidecar")
     parser.add_argument("--include-supplementary-material", action="store_true",
@@ -605,6 +659,8 @@ def matches(section: dict[str, Any], wanted: list[str]) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.pubmed_xml and (not args.include_cited_references or args.text_only or "-" in args.pubmed_xml):
+        parser.error("--pubmed-xml requires local files, --include-cited-references and JSON output")
     if args.table_id and args.text_only:
         parser.error("--table-id requires JSON output")
 
@@ -679,6 +735,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             payload["citation_contexts"] = collect_citation_contexts(article, body, wanted)
             payload["bibliography_references"] = bibliography_sidecar(article, body, payload["citation_contexts"], wanted)
+            if args.pubmed_xml:
+                add_pubmed_titles(payload, args.pubmed_xml)
         except InputError as error:
             fail(str(error))
     if args.include_supplementary_material:
