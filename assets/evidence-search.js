@@ -77,7 +77,20 @@
     return (query) => {
       const value = normalize(query); if (!value) return envelope([], []);
       const doi = doiOf(value);
-      if (/^10\.\d{4,9}\//u.test(doi)) { const exact = data.documents.find(d => normalize(d.doi) === doi); return envelope(exact ? [{...exact, category:'Exact DOI', score:1, matchGroup:'best'}] : [], []); }
+      if (/^10\.\d{4,9}\//u.test(doi)) {
+        const exact = data.documents.find(d => normalize(d.doi) === doi);
+        if (exact) return envelope([{...exact, category:'Exact DOI', score:1, matchGroup:'best'}], []);
+        // Some deposited reference lists use U+2010 in place of ASCII hyphens.
+        // Resolve only a unique known paper. This is a lead for identity checks.
+        if (!doi.includes('\u2010')) return envelope([], []);
+        const candidate = doi.replace(/\u2010/gu, '-');
+        const records = data.documents.filter(d => d.result_kind === 'paper'
+          && d.category === 'Title' && normalize(d.doi) === candidate);
+        if (records.length !== 1) return envelope([], []);
+        return envelope([{...records[0], category:'DOI hyphen variant', score:1, matchGroup:'best',
+          doiMatch:{input:String(query), canonical:records[0].doi, rule:'typographic_hyphen',
+            requires_identity_check:true}}], []);
+      }
       // An unchanged reviewed question must resolve to its own answer before
       // paper-level deduplication can select a different matched section.
       const exactQuestion = exactQuestions.get(value);

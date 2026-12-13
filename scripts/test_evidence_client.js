@@ -204,6 +204,12 @@ async function run() {
     work.author_evidence_note=structuredClone(limitedWorks[0].author_evidence_note);
     assert.throws(()=>createClient(fixture,loaded.search),/source-bound author evidence note/);
   }
+  const hyphenated = catalog.works.find(w => w.doi?.includes('-'));
+  const incoming = 'https://doi.org/' + hyphenated.doi.replace(/-/gu, '\u2010');
+  const [candidate] = client.search(incoming).best_matches;
+  assert.equal(client.fetch(candidate.id).publication.doi, hyphenated.doi);
+  assert.deepEqual(candidate.doi_match, {input:incoming, canonical:hyphenated.doi,
+    rule:'typographic_hyphen', requires_identity_check:true});
   const exact = catalog.all_questions.find(q=>q.work_id==='aihflevel');
   const found=client.search(exact.question);
   assert(found.best_matches.some(hit=>hit.id===exact.id));

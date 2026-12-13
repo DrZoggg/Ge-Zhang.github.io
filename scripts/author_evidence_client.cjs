@@ -608,6 +608,7 @@ function createClient(questions, searchCorpus, retrieval = {}) {
         title:hit.title, doi:hit.doi || null, publication_type:work ? work.type : null,
         evidence_status:work ? work.evidence_status : null, evidence_unit:work ? evidenceUnit(work) : null,
         url:hit.url, matched_section:hit.category, matched_text:hit.text,
+        ...(hit.doiMatch ? {doi_match:clone(hit.doiMatch)} : {}),
         limitation:Boolean(hit.limitation), match_group:hit.matchGroup,
         fetch_context_available:Boolean(work),
         ...(hit.result_kind === 'resource' ? {resource_type:hit.resource_type,
