@@ -114,6 +114,12 @@ The plasma extracellular-vesicle discovery screen compared 3 DCM participants wi
 
 [10.1111/jcmm.70258](https://doi.org/10.1111/jcmm.70258): [KF1](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf1), [KF3](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf3), [KF6](https://drgezhang.com/papers/doi-10-1111-jcmm-70258.html#kf6)
 
+## Which result supports a circulating PLAUR difference in DCM-HF?
+
+In the Olink study’s plasma ELISA comparison, 30 participants with DCM-HF had higher levels of urokinase-type plasminogen activator receptor (uPAR, labeled Plaur in Figure 4E) than 35 age- and sex-matched healthy controls (P < 0.001). Figure 5 reports a separate ROC analysis of cardiac gene expression. When comparing this finding with soluble uPAR (suPAR) studies, check which circulating forms each assay detects.
+
+[10.1021/acs.jproteome.4c00522](https://doi.org/10.1021/acs.jproteome.4c00522): [KF3](https://drgezhang.com/papers/olink-dcm.html#kf3), [KF4](https://drgezhang.com/papers/olink-dcm.html#kf4)
+
 ## Read and reuse the evidence
 
 ### Plasma Olink Proteomics Reveals Novel Biomarkers for Prediction and Diagnosis in Dilated Cardiomyopathy with Heart Failure

@@ -21,7 +21,7 @@ import search_metadata
 SLUG = 'dcm-hf-circulating-biomarkers'
 URL = 'https://drgezhang.com/research/' + SLUG + '.html'
 DATA = 'data/research_guides/' + SLUG + '.json'
-CONTRACT_SHA256 = '895db90b230927a4bfdf041b03d8ef4246b9ea5d9e6e25ca416b6dcb378c5278'
+CONTRACT_SHA256 = 'ef5950d9b06a5518ee72fceb733ff164e468a91eb975394e09b53ccf7e0cbf77'
 SCOPE_STYLE = ' style="padding:4px 20px;border-left:4px solid var(--strong-line,#52738b);background:var(--soft,#eef3f6)"'
 GUIDE_READING_STYLE = '<style>body{font:17px/1.65 system-ui,sans-serif;color:#172b3a;background:#fafcfd;margin:0}main{max-width:1120px;margin:auto;padding:24px;overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{margin-top:2rem}a{color:#075d93}aside{padding:4px 20px;border-left:4px solid #52738b;background:#eef3f6}.eyebrow{color:#486275}.comparison{max-width:100%;overflow-x:auto;margin:2rem 0}table{border-collapse:collapse;min-width:900px;width:100%;font-size:15px}caption{text-align:left;font-weight:bold;padding:12px}th,td{border:1px solid #bdcdd8;padding:14px;vertical-align:top;text-align:left}thead{background:#e7eff5}th[scope=row]{min-width:170px}td{min-width:150px}article{margin:2rem 0}li{margin:.4rem 0}@media(max-width:480px){main{padding:16px}}</style>'
 FIELDS = [('discovery', 'Material / discovery'), ('follow_up', 'Follow-up'),
