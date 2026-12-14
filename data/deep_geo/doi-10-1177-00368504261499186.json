@@ -256,7 +256,7 @@
     {
       "id": "KF7",
       "claim": "The authors report positive associations in several sensitivity analyses, including after additional lifestyle and renal adjustment.",
-      "context": "Sensitivity results reported in the article’s main text.",
+      "context": "Survey-weighted sensitivity analyses of the same NHANES cohort. Table S5 adds categorized eGFR to Model 2. The analysis shares creatinine between the exposure and the renal covariate.",
       "evidence": [
         {
           "label": "Early deaths/imputation",
@@ -287,7 +287,7 @@
           "value": "For those same stages, the main text gives HRs of 2.48 (95% CI 1.23–4.97), 1.29 (1.05–1.58) and 1.00 (0.75–1.34), respectively. Interaction P = 0.068."
         }
       ],
-      "source_locator": "Methods 2.5 (sensitivity analysis). Results 3.4. Discussion (renal, stage and lifestyle paragraphs)."
+      "source_locator": "Methods 2.5 and Results 3.4. Publisher supplement, Table S5, PDF p. 5 (eGFR-adjusted Model 3); Tables S2–S4 and S6–S7; Figure S1 caption, p. 8."
     }
   ],
   "what_this_adds": [
@@ -299,7 +299,7 @@
     "supports": [
       "Observed adjusted associations of baseline EASIX with linked all-cause and cardiovascular deaths in the selected NHANES cohort.",
       "The reported spline shape, descriptive marker-discrimination comparisons and stage-specific estimates with their interaction/precision limits.",
-      "Main-text sensitivity summaries under additional adjustment, missing-data and age/competing-event analyses."
+      "Sensitivity analyses under additional adjustment, imputation and age restriction, with estimates traceable to publisher Tables S2–S7 and the competing-event definition to the Figure S1 caption."
     ],
     "does_not_establish": [
       "A specific endothelial mechanism or a causal effect of EASIX.",
@@ -403,7 +403,7 @@
     "EASIX is a single baseline measurement combining LDH, creatinine and platelets. Residual confounding, including physical activity, and shared creatinine in EASIX and renal staging limit a specific endothelial interpretation.",
     "The primary analysis excluded 1,037 otherwise eligible participants for missing covariates. Misclassification is possible for survey-derived CKM stages, self-reported clinical disease and cause-of-death coding.",
     "Participants aged 80 or older were assigned age 79 for PREVENT. The age-restricted sensitivity analysis does not verify those older individual stage assignments.",
-    "Figure 3 presents descriptive AUC curves without exact point labels. Supplemental Tables S1–S7 and Figure S1 were unavailable for this summary, limiting verification of supplemental covariate distributions, full sensitivity tables and the competing-risk curve."
+    "Figure 3 presents descriptive AUC curves without exact point labels. The Figure S1 caption confirms how competing deaths were defined. Exact cumulative incidence values were not extracted from that curve."
   ],
   "related_papers": [
     {
@@ -419,12 +419,12 @@
     "supporting_information_url": "https://journals.sagepub.com/doi/suppl/10.1177/00368504261499186/suppl_file/sj-pdf-1-sci-10.1177_00368504261499186.pdf",
     "version_of_record": "Science Progress. 2026, 109(4), article 00368504261499186.",
     "license": "The article is distributed under CC BY-NC 4.0.",
-    "evidence_basis": "Publisher version of record, 15 pages. The evidence review covers the main article, Tables 1–2 and Figures 1–4. The PDF is reproduced unchanged under the licence printed on page 1.",
+    "evidence_basis": "Publisher version of record, 15 pages, and the publisher-linked eight-page supplement. The review covers the main article, Tables 1–2 and Figures 1–4, supplemented by Tables S1–S7 and the Figure S1 caption. The article PDF is reproduced unchanged under the licence printed on page 1.",
     "official_pdf_url": "https://drgezhang.com/papers/doi-10-1177-00368504261499186.pdf",
     "source_note_identity": "Article byline: Asiya Abudesimu, Zhonghua Sun, Ge Zhang, Xiangyu Sun, Xinliang Peng, Dilixiati Siti and Xiang Ma.",
     "source_note_tables": "Table 1 reports sample counts and survey-weighted percentages. Table 2 reports survey-weighted hazard ratios.",
     "source_note_figures": "In the published PDF, Figure 1 (p. 3) shows cohort selection, Figures 2–3 (pp. 8–9) show adjusted spline associations and descriptive discrimination, and Figure 4 (p. 10) shows subgroup estimates. Table 2 appears on p. 7.",
-    "supporting_material_scope": "The publisher lists supplemental Tables S1–S7 and Figure S1. These assets were unavailable for this summary. The article’s main Results supplies its reported sensitivity estimates and direction of the competing-risk comparison.",
+    "supporting_material_scope": "The publisher supplement was retrieved and read by a PDF reader. In Table S5 on p. 5, Model 3 adds eGFR as ≥90 versus <90 mL/min/1.73 m² to Model 2. Table S7 on p. 7 is the 30–79-year sensitivity subset. Figure S1 on p. 8 defines noncardiovascular death as a competing event.",
     "source_note_scale_and_models": "Continuous HRs are per one raw EASIX unit. Model 1 uses age below 60 or at least 60 years. Table 2 lists the additional Model 2 covariates.",
     "source_note_stage_interpretation": "Full-cohort CKM-stage interaction P values were 0.062 for all-cause and 0.057 for cardiovascular mortality. The exploratory age-restricted result is reported separately.",
     "data_availability": "The article directs readers to NCHS for the public NHANES survey data and public-use linked mortality files.",
@@ -554,11 +554,11 @@
       {
         "id": "evidence-easix-7",
         "component": "KF7 — The authors report positive associations in several sensitivity analyses, including after additional lifestyle and renal adjustment.",
-        "context": "Sensitivity results reported in the article’s main text.",
+        "context": "Survey-weighted sensitivity analyses of the same NHANES cohort. Table S5 adds categorized eGFR to Model 2. The analysis shares creatinine between the exposure and the renal covariate.",
         "finding": "The authors report positive associations in several sensitivity analyses, including after additional lifestyle and renal adjustment. The main Results reports positive associations after excluding deaths within two years and after multiple imputation of missing covariates, with details cited in Tables S2 and S3. Alcohol, sleep duration and HEI-2015 were added. All models were refitted in the same complete-case subset. HRs were 1.66 (95% CI 1.38–1.99) for all-cause and 1.43 (1.08–1.91) for cardiovascular mortality. The main text gives no subset size. Adding eGFR categorized at 90 mL/min/1.73 m² gave HRs of 1.40 (95% CI 1.23–1.59) for all-cause and 1.24 (1.08–1.43) for cardiovascular mortality. Excluding 549 participants aged at least 80 years left 10,336. Model 2 HRs were 1.41 (95% CI 1.23–1.62) for all-cause and 1.33 (1.14–1.55) for cardiovascular mortality. The article describes Fine–Gray and cumulative incidence analyses treating noncardiovascular death as a competing event. Cumulative cardiovascular death incidence was highest in Q4. For CKM stages 0–1, 2 and 3, the main text gives HRs of 2.10 (95% CI 1.40–3.15), 1.28 (1.05–1.56) and 1.39 (1.23–1.57), respectively. Interaction P = 0.047. For those same stages, the main text gives HRs of 2.48 (95% CI 1.23–4.97), 1.29 (1.05–1.58) and 1.00 (0.75–1.34), respectively. Interaction P = 0.068.",
-        "evidence_level": "Main-text sensitivity results",
-        "scope": "Sensitivity results reported in the article’s main text.",
-        "source_locator": "Methods 2.5 (sensitivity analysis). Results 3.4. Discussion (renal, stage and lifestyle paragraphs).",
+        "evidence_level": "Sensitivity analyses from the main text and original supplement",
+        "scope": "Results from the same survey cohort and its analysis subsets, with raw-unit hazard ratios and published covariate definitions.",
+        "source_locator": "Methods 2.5 and Results 3.4. Publisher supplement, Table S5, PDF p. 5 (eGFR-adjusted Model 3); Tables S2–S4 and S6–S7; Figure S1 caption, p. 8.",
         "evidence_refs": [
           "KF7"
         ]
