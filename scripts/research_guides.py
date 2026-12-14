@@ -134,6 +134,13 @@ def supporting_locator(text, doi, markdown=False, file_fallback=False):
         label = 'Original Section 3.2.1: Pluronic F-127'
         link = f'[{label}]({url})' if markdown else f'<a href="{url}">{label}</a>'
         return rendered + ' (' + link + ')'
+    if ((doi or '').lower() == '10.1177/00368504261499186'
+            and 'Publisher supplement, Table S5, PDF p. 5' in text):
+        url = ('https://journals.sagepub.com/doi/suppl/10.1177/00368504261499186/'
+               'suppl_file/sj-pdf-1-sci-10.1177_00368504261499186.pdf#page=5')
+        label = 'Publisher Table S5, renal adjustment'
+        link = f'[{label}]({url})' if markdown else f'<a href="{url}">{label}</a>'
+        return rendered + ' (' + link + ')'
     if (doi or '').lower() == '10.1016/j.jma.2023.05.007' and text.startswith(
         'Publisher VOR PDF: Methods §2.4 and Results §3.3, Table 1 and adjacent text, PDF p.8'
     ):
@@ -366,7 +373,7 @@ def search_documents(root, start):
 # and its contract above remain unchanged; each new selection is reviewed alone.
 COMPARISONS = {
     'circadian-evidence-levels': 'aefbfd3666e325988b9ff9d1208bdac3175f97f192b5c1763225ca6376981524',
-    'cardiovascular-prediction-evidence': '9750808684f4107d5ccf8b91eb0b1cee761818b302f55d809a439cca0aec9602',
+    'cardiovascular-prediction-evidence': '4dba9c6931fb63858a744cbdc1e4d96f7be8c282a9cbe14ccfb1aa079bdabb61',
     'atherosclerosis-cell-mechanisms': '7070db30f82b6fff541a6eff64f827e9e0de3e48f508f46b2c03ca791c52f327',
     'cancer-omics-validation': '4179009ea40f13b8f96f83370d8b5a11116a74032ec47a5817fcb7968da28062',
     'gist-resection-evidence': 'ed62e919fd50ac2a335796f99e32361644f3e8994f0d8e864ca8c01164d0346f',
@@ -788,7 +795,7 @@ def render_research_use(use, studies, guide_url=None):
     md.append('### Sources and locators')
     for source in use['sources']:
         locator_doi = source['doi'] if (guide_url == 'https://drgezhang.com/research/cardiovascular-prediction-evidence.html'
-                                        and source['id'] == 'aihflevel') else ''
+                                        and source['id'] in ('aihflevel', 'easix-ckm')) else ''
         body.append('<li id="' + sid + '-source-' + source['id'] + '"><a href="' + esc(source['url'], quote=True) + '">'
                     + esc(source['title']) + '</a> · DOI: <a href="https://doi.org/' + esc(source['doi'], quote=True) + '">'
                     + esc(source['doi']) + '</a> — ' + supporting_locator(source['locator'], locator_doi) + '</li>')

@@ -772,7 +772,7 @@
         "title": "Endothelial dysfunction and long-term survival in cardiovascular-kidney-metabolic syndrome stages 0-3: An EASIX-based national cohort study",
         "doi": "10.1177/00368504261499186",
         "url": "https://drgezhang.com/papers/doi-10-1177-00368504261499186.html",
-        "locator": "Abudesimu et al., Science Progress. Results 3.2, Table 2, p. 7: Model 2, EASIX (continuous), all-cause and cardiovascular mortality rows."
+        "locator": "Abudesimu et al., Science Progress. Results 3.2, Table 2, p. 7: Model 2, EASIX (continuous), all-cause and cardiovascular mortality rows. Publisher supplement, Table S5, PDF p. 5: eGFR-adjusted Model 3."
       },
       {
         "id": "han-easix-ckm",
@@ -917,7 +917,7 @@
       },
       {
         "use": "Compare observational CKM mortality studies",
-        "text": "Abudesimu et al. linked NHANES 1999–2018 data for 10,885 adults at cardiovascular–kidney–metabolic stages 0–3 to mortality. In the adjusted survey-weighted analysis, each one-unit increase in baseline EASIX was associated with all-cause mortality (HR 1.41, 95% CI 1.24–1.61) and cardiovascular mortality (HR 1.30, 95% CI 1.13–1.49). Han et al. used NHANES 2005–2010 and 2015–2018 and reported a threshold-based contrast. The survey cycles overlap and the exposure contrasts differ. Use the papers to discuss how cohort selection and exposure scale affect interpretation of marker associations. Assess the performance of a complete risk model in independent data as a separate research task.",
+        "text": "Abudesimu et al. linked NHANES 1999–2018 data for 10,885 adults at cardiovascular–kidney–metabolic stages 0–3 to mortality. In the adjusted survey-weighted analysis, each one-unit increase in baseline EASIX was associated with all-cause mortality (HR 1.41, 95% CI 1.24–1.61) and cardiovascular mortality (HR 1.30, 95% CI 1.13–1.49). In supplementary Table S5, adding eGFR categorized at 90 mL/min/1.73 m² gave corresponding HRs of 1.40 (1.23–1.59) and 1.24 (1.08–1.43). Creatinine enters both EASIX and the eGFR adjustment, so the sensitivity analysis cannot isolate endothelial biology. Han et al. used NHANES 2005–2010 and 2015–2018 and reported a threshold-based contrast. The survey cycles overlap and the exposure contrasts differ. Use the papers to discuss how cohort selection, exposure scale and renal adjustment affect interpretation of marker associations. Assess the performance of a complete risk model in independent data as a separate research task.",
         "source_ids": [
           "easix-ckm",
           "han-easix-ckm",
