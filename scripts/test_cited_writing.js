@@ -27,6 +27,27 @@ async function test() {
     assert.throws(()=>w.resolveReference({...letter,identifiers:{...letter.identifiers,pmid}}));
   }
   assert.throws(()=>w.resolveReference({...letter,identifiers:{doi:letter.identifiers.doi}}));
+  // The publication controller can list correspondence under Article.
+  for (const [workId,pmid] of [
+    ['doi-10-1002-ctm2-70900','43034282'],
+    ['doi-10-1200-po-24-00875','39787464'],
+    ['doi-10-1016-j-curpro-2025-100054',null],
+  ]) {
+    const signedArticle = w.client.fetch(workId);
+    const row = {title:signedArticle.publication.title,identifiers:{doi:signedArticle.publication.doi}};
+    assert.throws(()=>w.resolveReference(row), /own PMID/);
+    if (signedArticle.links.pmc_url) {
+      const pmcid = signedArticle.links.pmc_url.match(/PMC\d+/)[0];
+      assert.throws(()=>w.resolveReference({...row,identifiers:{...row.identifiers,pmcid}}), /own PMID/);
+    }
+    if (pmid) {
+      const exact = {...row,identifiers:{...row.identifiers,pmid}};
+      assert.deepEqual(w.resolveReference(exact),signedArticle);
+      const cited = await w.deliver({ids:[signedArticle.available_questions[0].id],references:[exact]});
+      assert.equal(cited.bibliography[0].csl.DOI, row.identifiers.doi);
+      assert.equal(cited.bibliography[0].csl.PMID, pmid);
+    }
+  }
   for (const change of [{title:letter.title},{identifier_issues:['conflicting DOI']},
     {identifiers:{...article.identifiers,doi:letter.identifiers.doi}},
     {identifiers:{...article.identifiers,pmcid:'PMC12673264'}},

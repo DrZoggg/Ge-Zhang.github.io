@@ -106,7 +106,8 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
       if (!packet || packet.publication.doi?.toLowerCase() !== doi) throw Error('Unresolved or conflicting reference DOI');
     }
     if (!packet || packet.publication.evidence_status !== 'reviewed_v2') throw Error('No reviewed reference match');
-    if (packet.publication.type !== 'Article' && !Object.hasOwn(ids,'pmid')) {
+    if ((packet.publication.type !== 'Article' || packet.study_type.narrative_genre === 'correspondence')
+        && !Object.hasOwn(ids,'pmid')) {
       throw Error('Verify the signed item using its own PMID');
     }
     // Typeset and nonbreaking hyphens between letters represent the same
