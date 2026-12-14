@@ -435,6 +435,14 @@
       "locator": "Main Methods; Results including Table 1 and adjusted FAERS/JADER associations; Discussion/limitations. Original drug- and neurological-endpoint-specific reporting analysis, used for methodological context."
     },
     {
+      "id": "drug-safety-aliskiren-aers-2011",
+      "title": "Pharmacovigilance analysis of adverse event reports for aliskiren hemifumarate, a first-in-class direct renin inhibitor",
+      "doi": "10.2147/tcrm.s23889",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3176166/",
+      "year": 2011,
+      "locator": "Results, Renal dysfunction and Data mining results, and Figure 2. The study grouped 18 preferred terms into renal dysfunction, including acute renal failure and increased blood creatinine. It identified 95 of 1,592 coded reports in that group and reported an EBGM of 3.4 (95% CI 2.6–4.5). Compare the grouping and signal measure with the later FAERS and VigiAccess results. The earlier AERS period falls within the later FAERS period stated in Methods, though the later study gives conflicting dates in Table 1."
+    },
+    {
       "id": "evar-mortality-external-validation-2010",
       "title": "Defining high risk in endovascular aneurysm repair",
       "doi": "10.1016/j.jvs.2009.12.026",
@@ -1799,6 +1807,28 @@
               "preview_question_id": "doi-10-1371-journal-pone-0346326--qa-2",
               "preview_finding_ids": [
                 "KF1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cross-database-drug-safety-2",
+          "question": "How did aliskiren spontaneous-report studies define kidney-related events, and which reporting signals recur across databases?",
+          "question_zh": "阿利吉仑自发报告研究如何定义肾脏相关事件？哪些报告信号在不同数据库中重复出现？",
+          "source_ids": [
+            "drug-safety-aliskiren-aers-2011"
+          ],
+          "work_refs": [
+            {
+              "work_id": "doi-10-1371-journal-pone-0346326",
+              "question_ids": [
+                "doi-10-1371-journal-pone-0346326--qa-3",
+                "doi-10-1371-journal-pone-0346326--qa-4"
+              ],
+              "preview_question_id": "doi-10-1371-journal-pone-0346326--qa-3",
+              "preview_finding_ids": [
+                "KF2",
+                "KF3"
               ]
             }
           ]

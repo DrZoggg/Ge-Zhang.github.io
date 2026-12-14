@@ -134,6 +134,18 @@ def supporting_locator(text, doi, markdown=False, file_fallback=False):
         label = 'Original Section 3.2.1: Pluronic F-127'
         link = f'[{label}]({url})' if markdown else f'<a href="{url}">{label}</a>'
         return rendered + ' (' + link + ')'
+    if (doi or '').lower() == '10.1371/journal.pone.0346326':
+        links = []
+        for locator, tables in (('Tables 3-4, specifically starred renal/urinary', (3, 4)),
+                                ('Table 5 frequency-ranked rows 1-5', (5,))):
+            if locator in text:
+                for table in tables:
+                    url = ('https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326'
+                           f'#pone-0346326-t{table:03d}')
+                    label = f'Publisher Table {table}'
+                    links.append(f'[{label}]({url})' if markdown else f'<a href="{url}">{label}</a>')
+        if links:
+            return rendered + ' (' + ' · '.join(links) + ')'
     if ((doi or '').lower() == '10.1177/00368504261499186'
             and 'Publisher supplement, Table S5, PDF p. 5' in text):
         url = ('https://journals.sagepub.com/doi/suppl/10.1177/00368504261499186/'
