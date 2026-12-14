@@ -117,7 +117,7 @@ Context: Source-specific SOC summaries in FAERS and VigiAccess.
 | Cardiac disorders | FAERS: 1,655 entries, ROR 3.31 (95% CI 3.15-3.48); VigiAccess: 1,102 entries, ROR 2.84 (95% CI 2.67-3.02) |
 | Comparison scope | Agreement in published reporting categories; overlap between databases and unresolved comparison-cell construction preclude treating this as independent clinical-risk validation |
 
-[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption.
+[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. ([Publisher Table 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t003) · [Publisher Table 4](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t004))
 
 <a id="kf3"></a>
 ### KF3: The most frequent reported terms differ from the terms with the largest printed disproportionality estimates.
@@ -131,7 +131,7 @@ Context: PT-level descriptive and signal-strength tables, used to distinguish fr
 | Small-count high-ROR example | FAERS paradoxical pressor response: n=3, printed ROR 775.96 (95% CI 216.46-2781.64) |
 | Interpretation | A large reporting ratio can accompany very few reports and a wide interval; it is not an incidence estimate or a ranking of event severity |
 
-[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
+[DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4. ([Publisher Table 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t005))
 
 <a id="kf4"></a>
 ### KF4: The 2,209 reports with usable onset information had a median reported onset time of 62 days.
@@ -251,7 +251,7 @@ Evidence: [KF4](#kf4), [KF5](#kf5)
 - Finding: The published analyses identify five shared organ-system reporting-signal categories. Shared categories: Investigations; cardiac disorders; renal and urinary disorders; vascular disorders; metabolism and nutrition disorders; FAERS renal/urinary category: 1,217 entries; reported ROR 3.30 (95% CI 3.12-3.50); VigiAccess renal/urinary category: 864 entries; reported ROR 3.27 (95% CI 3.06-3.50); Cardiac disorders: FAERS: 1,655 entries, ROR 3.31 (95% CI 3.15-3.48); VigiAccess: 1,102 entries, ROR 2.84 (95% CI 2.67-3.02); Comparison scope: Agreement in published reporting categories; overlap between databases and unresolved comparison-cell construction preclude treating this as independent clinical-risk validation.
 - Evidence Level: Published disproportionality summaries
 - Scope: Source-specific SOC summaries in FAERS and VigiAccess.
-- Source Locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption.
+- Source Locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. ([Publisher Table 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t003) · [Publisher Table 4](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t004))
 - Evidence refs: [KF2](#kf2)
 
 <a id="evidence-aliskiren-3"></a>
@@ -261,7 +261,7 @@ Evidence: [KF4](#kf4), [KF5](#kf5)
 - Finding: The most frequent reported terms differ from the terms with the largest printed disproportionality estimates. Frequent FAERS terms: Blood pressure increased: 395; dyspnoea: 351; blood creatinine increased: 335; hypertension: 295; dizziness: 287; Frequent VigiAccess terms: Blood pressure increased: 465; drug ineffective: 355; dizziness: 334; hypertension: 314; blood creatinine increased: 287; Small-count high-ROR example: FAERS paradoxical pressor response: n=3, printed ROR 775.96 (95% CI 216.46-2781.64); Interpretation: A large reporting ratio can accompany very few reports and a wide interval; it is not an incidence estimate or a ranking of event severity.
 - Evidence Level: PT frequency and reporting-ratio summaries
 - Scope: PT-level descriptive and signal-strength tables, used to distinguish frequency from signal magnitude.
-- Source Locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
+- Source Locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4. ([Publisher Table 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t005))
 - Evidence refs: [KF3](#kf3)
 
 <a id="evidence-aliskiren-4"></a>
@@ -302,13 +302,13 @@ Evidence: KF1 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/jour
 
 The published tables identify investigations, cardiac, renal/urinary, vascular and metabolism/nutrition disorders as the shared signal categories. For example, the printed renal/urinary RORs are 3.30 (95%CI 3.12-3.50) in FAERS and 3.27 (95%CI 3.06-3.50) in VigiAccess. These are reporting associations, with the comparison-cell and denominator issues retained in provenance.
 
-Evidence: KF2 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption.
+Evidence: KF2 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. ([Publisher Table 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t003) · [Publisher Table 4](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t004))
 
 ### Why should frequency and reporting-ratio rankings be read separately?
 
 Blood pressure increased is frequent in both tables, with 395 FAERS and 465 VigiAccess entries. In contrast, the FAERS paradoxical pressor response estimate is based on 3 reports but has a printed ROR of 775.96 and a wide 95% CI 216.46-2781.64. High disproportionality is not the same as common occurrence or greater clinical severity.
 
-Evidence: KF3 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
+Evidence: KF3 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4. ([Publisher Table 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t005))
 
 ### What does the reported 62-day onset median mean?
 
@@ -326,13 +326,13 @@ Evidence: KF5 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/jour
 
 Methods give FAERS 2004 Q1-2025 Q3, whereas Table 1's caption gives Q4 2023-Q4 2024 and S3 contains annual rows 2005-2025. Table 1's Serious count 1,037 is not reconciled with its Hospitalization count 1,735. S4 uses a 17,094 term-count total; for blood pressure increased it stores ROR 13.005587 at M2, while main Table 5 prints 16.73 with the same n 465. These are recorded separately rather than averaged or silently corrected.
 
-Evidence: KF1, KF2, KF3 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: KF1 — Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2. · KF2 — Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. · KF3 — Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4.
+Evidence: KF1, KF2, KF3 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: KF1 — Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2. · KF2 — Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. ([Publisher Table 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t003) · [Publisher Table 4](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t004)) · KF3 — Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4. ([Publisher Table 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t005))
 
 ### How is this study useful for a safety-research discussion?
 
 It is useful for discussing cross-database signal generation, frequency versus disproportionality, report missingness and the need to preserve the unit and denominator of each safety summary. Suspected signals can motivate further clinical or epidemiologic investigation, while this design itself does not establish drug causation or a prescribing recommendation.
 
-Evidence: KF1, KF2, KF3, KF4, KF5 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: KF1 — Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2. · KF2 — Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. · KF3 — Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4. · KF4 — Results: Analysis of the onset time of aliskiren AEs; Figures 5-6 and Figure 6 caption; S3 Table, TABLE 1 onset-time rows and TABLE 6. · KF5 — Results: Descriptive analysis of AE report characteristics; Table 1 Sex/Age rows and Table 2 Sex/Age rows; S3 Table, TABLE 1.
+Evidence: KF1, KF2, KF3, KF4, KF5 · [DOI 10.1371/journal.pone.0346326](https://doi.org/10.1371/journal.pone.0346326) · Source locator: KF1 — Method: Data sources (sec003), Data standardization (sec004), Statistical analysis (sec005). Results: Descriptive analysis of AE report characteristics (sec007); Tables 1-2. · KF2 — Results: Distribution of AEs at the SOCs level in two databases; Tables 3-4, specifically starred renal/urinary, cardiac, investigations, vascular and metabolism/nutrition rows; Figure 4 caption. ([Publisher Table 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t003) · [Publisher Table 4](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t004)) · KF3 — Results: Detection of AE signals at the PT level; Table 5 frequency-ranked rows 1-5 and Table 6 FAERS row 1; S3 Table, TABLE 3 and TABLE 4. ([Publisher Table 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326#pone-0346326-t005)) · KF4 — Results: Analysis of the onset time of aliskiren AEs; Figures 5-6 and Figure 6 caption; S3 Table, TABLE 1 onset-time rows and TABLE 6. · KF5 — Results: Descriptive analysis of AE report characteristics; Table 1 Sex/Age rows and Table 2 Sex/Age rows; S3 Table, TABLE 1.
 
 ## Concepts & Entities
 
