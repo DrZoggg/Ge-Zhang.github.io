@@ -87,6 +87,17 @@ numeric NCBI article URLs in OpenAlex's `ids.pmcid` field. It matches strings
 locally. Bare numbers, version suffixes, query parameters and fragments are
 not lookup keys.
 
+For an already selected journal article from an external bibliography, pass
+its formal DOI, `doi:<DOI>`, or HTTPS DOI resolver URL to `fetch`. This is an
+exact local lookup. The catalog must have a unique article with a matching DOI
+record and resolver link. Letters, correspondence and duplicate records require
+a verified signed unit or a stable work ID. Use the original title and authors
+from the consumer to verify the returned identity before reading or citing.
+
+```sh
+node scripts/author_evidence_client.cjs fetch https://doi.org/10.1097/RE9.0000000000000037 --live
+```
+
 ```sh
 node scripts/author_evidence_client.cjs fetch pmid:39117613
 node scripts/author_evidence_client.cjs fetch pmcid:PMC11310499 --live
@@ -653,9 +664,9 @@ it is not a complete citation graph or a relevance ranking.
 
 When an already selected paper cannot be read, retain that access result and
 try an exact-DOI supplementary lookup only if this client is explicitly connected.
-Use `search "<selected DOI>" --live`, accept only the same DOI, then `fetch` its
-returned stable ID for the complete evidence context. A catalog miss leaves the
-paper in the reading queue; never substitute a nearby lexical match. An author
+Use `fetch "<selected DOI>" --live` for a uniquely mapped article, or use its
+verified PMID or stable ID for a signed correspondence record. A catalog miss
+leaves the paper in the reading queue. An author
 explanation remains one representation of the same study, not a publisher-body
 read or a second paper. Record the source layer actually read and cite the formal
 paper for claims supported by that evidence, with the explanation locator retained.
