@@ -768,6 +768,12 @@ def validate_deep_v2_content(content, label="Paper GEO 2.0 content"):
         raise ValueError(f"{label} provenance must be a non-empty object.")
     for key, value in provenance.items():
         value = required_text(value, f"{label} provenance.{key}")
+        if key == "publisher_pdf_sha256" and (
+            not re.fullmatch(r"[0-9a-f]{64}", value)
+            or not provenance.get("publisher_pdf_url")
+            or not provenance.get("version_of_record")
+        ):
+            raise ValueError(f"{label} publisher PDF digest requires a verified publisher PDF version.")
         if key.endswith("_url"):
             parsed = urllib.parse.urlparse(value)
             if parsed.scheme != "https" or not parsed.netloc:

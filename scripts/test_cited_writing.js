@@ -119,6 +119,21 @@ async function test() {
     {doi:'10.1111/different'}]) {
     await assert.rejects(w.deliver(abstractReview(overrides)),/Review claim, source and version again/);
   }
+  const rpeId = 'doi-10-3980-j-issn-1672-5123-2020-12-13--qa-5';
+  const {claims:[rpeClaim],packets:[rpePacket]} = await w.prepare([rpeId]);
+  const rpeFile = rpePacket.primary_sources.reading_routes
+    .find(route => route.kind === 'publisher_version_of_record_pdf');
+  const rpeReview = {id:rpeId,doi:rpeClaim.doi,primary_url:rpeFile.url,
+    file_sha256:'e40f91f6583c36edd56bee91eb7a4f81575a05ab6cffa1dd7c7ae5d81923e560',
+    locator:'Section 3.3, journal page 2081 and reference 37',
+    text:'The review distinguishes marker and morphology readouts from cell-line-dependent barrier outcomes in its discussion of endothelial coculture.'};
+  rpeReview.binding = binding(rpeClaim,rpePacket,rpeReview);
+  const rpe = await w.deliver({ids:[rpeId],reviewed:[rpeReview]});
+  assert.equal(rpe.claims[0].reviewed_basis,'publisher_version_of_record_pdf');
+  assert.equal(rpe.claims[0].reviewed_file.file_license_url,undefined);
+  assert.equal(rpe.bibliography[0].csl.DOI,rpeReview.doi);
+  await assert.rejects(w.deliver({ids:[rpeId],reviewed:[{...rpeReview,file_sha256:'0'.repeat(64)}]}),
+    /Reviewed file differs from selected source/);
   // A summary and a checked article extract are two distinct read origins.
   const evidenceId = 'doi-10-1016-j-medd-2026-100004--qa-3';
   const prepared = await w.prepare([evidenceId]);

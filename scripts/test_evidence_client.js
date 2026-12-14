@@ -754,11 +754,13 @@ async function run() {
     assert.deepEqual(route, {
       provider:'Publisher',kind:'publisher_version_of_record_pdf',url,doi:work.doi,
       ...(work.fulltext_pdf ? {sha256:work.fulltext_pdf.sha256,file_license_url:work.fulltext_pdf.license_url} : {}),
+      ...(work.provenance.publisher_pdf_sha256 ? {sha256:work.provenance.publisher_pdf_sha256} : {}),
       version:'version_of_record',version_context:work.provenance.version_of_record,license:work.provenance[notice],
       ...(licenseUrl ? {license_url:licenseUrl} : {}),
       source_fields:['work.publisher_pdf_url','work.provenance.' + field,'work.provenance.doi_url',
         'work.provenance.version_of_record','work.provenance.' + notice,
         ...(licenseUrl ? ['work.provenance.' + notice + '_url'] : []),
+        ...(work.provenance.publisher_pdf_sha256 ? ['work.provenance.publisher_pdf_sha256'] : []),
         ...(work.fulltext_pdf ? ['work.fulltext_pdf'] : [])],
       availability:'not_checked',
     });
@@ -772,6 +774,12 @@ async function run() {
   assert.deepEqual(publisherPdfIds, new Set(publisherPdfCases.map(([id]) => id)));
   const publisherFixture = structuredClone(catalog);
   const [jmaId, ijbId, rpeId] = publisherPdfCases.map(([id]) => id);
+  const rpeDigestFixture = structuredClone(catalog);
+  rpeDigestFixture.works.find(work => work.id === rpeId).provenance.publisher_pdf_sha256 = 'malformed';
+  const invalidDigest = createClient(rpeDigestFixture, loaded.search).fetch(rpeId);
+  assert.equal(publisherPdfs(invalidDigest)[0].sha256, undefined);
+  assert(invalidDigest.primary_sources.metadata_issues.some(issue =>
+    issue.reason === 'invalid_publisher_pdf_digest'));
   const fixtureWorks = new Map(publisherFixture.works.map(work => [work.id, work]));
   fixtureWorks.get(jmaId).provenance.doi_url = works.get(ijbId).doi_url;
   fixtureWorks.get(ijbId).publisher_pdf_url = works.get(rpeId).publisher_pdf_url;

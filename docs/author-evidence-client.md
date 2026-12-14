@@ -349,6 +349,9 @@ the reader can instead supply its exact `primary_url`, the `file_sha256` it
 computed from the original bytes and a location in that version. Check the
 paper identity and passage before binding. The writer carries the matched
 route as `reviewed_file`. The synchronous client does not fetch attachments.
+A checked digest on an original publisher URL identifies the bytes read.
+The route can carry that digest even when the publication has no recorded
+redistribution licence.
 Keep article-in-press, accepted manuscript, publisher text extract and
 version of record distinct. Check the extract's scope before using a table
 or figure. For a publisher PDF, `file_license_url` applies to those bytes

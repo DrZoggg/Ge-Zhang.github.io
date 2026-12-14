@@ -359,6 +359,8 @@ function primarySources(work) {
     const licenseField = pdfNotice ? 'publisher_pdf_license' : 'license';
     const license = source?.[licenseField];
     const licenseUrl = https(source?.[licenseField + '_url']);
+    const publisherDigest = source?.publisher_pdf_sha256;
+    const validDigest = typeof publisherDigest === 'string' && /^[0-9a-f]{64}$/.test(publisherDigest);
     if (work.evidence_status !== 'reviewed_v2'
         || !['Article', 'Letter', 'Correspondence'].includes(work.type)
         || !url || url.hostname === new URL(ORIGIN).hostname || url.port || url.search || url.hash
@@ -369,13 +371,19 @@ function primarySources(work) {
         || ((pdfNotice || present(source.license_url)) && !licenseUrl)) {
       issue('work.publisher_pdf_url', 'invalid_same_work_publisher_pdf_route');
     } else if (!routes.some(route => route.url === url.href)) {
+      if (present(publisherDigest) && (!validDigest || key !== 'publisher_pdf_url')) {
+        issue('work.provenance.publisher_pdf_sha256', 'invalid_publisher_pdf_digest');
+      }
+      const verifiedDigest = validDigest && key === 'publisher_pdf_url';
       routes.push({
         provider:'Publisher',kind:'publisher_version_of_record_pdf',url:url.href,
         doi:work.doi,version:'version_of_record',version_context:source.version_of_record,license,
         ...(licenseUrl ? {license_url:licenseUrl.href} : {}),
+        ...(verifiedDigest ? {sha256:publisherDigest} : {}),
         source_fields:['work.publisher_pdf_url','work.provenance.' + key,'work.provenance.doi_url',
           'work.provenance.version_of_record','work.provenance.' + licenseField,
-          ...(licenseUrl ? ['work.provenance.' + licenseField + '_url'] : [])],
+          ...(licenseUrl ? ['work.provenance.' + licenseField + '_url'] : []),
+          ...(verifiedDigest ? ['work.provenance.publisher_pdf_sha256'] : [])],
         availability:'not_checked',
       });
     }
@@ -495,7 +503,12 @@ function primarySources(work) {
       issue('work.fulltext_pdf', acceptedManuscript
         ? 'invalid_same_work_licensed_accepted_manuscript' : 'invalid_same_work_licensed_pdf');
     } else if (existing) {
-      existing.sha256 = pdf.sha256;
+      if (existing.sha256 && existing.sha256 !== pdf.sha256) {
+        issue('work.fulltext_pdf', 'conflicting_publisher_pdf_digest');
+        delete existing.sha256;
+      } else {
+        existing.sha256 = pdf.sha256;
+      }
       existing.source_fields.push('work.fulltext_pdf');
       existing.file_license_url = pdf.license_url;
     } else {
