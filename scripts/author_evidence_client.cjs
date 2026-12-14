@@ -227,6 +227,17 @@ function validS2(id) {
 function validOpenAlex(url) {
   return typeof url === 'string' && /^https:\/\/openalex\.org\/W[1-9][0-9]*$/.test(url);
 }
+const DOI_RESOLVER = /^https:\/\/(?:dx\.)?doi\.org\//i;
+function formalDoiKey(value) {
+  if (typeof value !== 'string') return null;
+  if (DOI_RESOLVER.test(value)) {
+    try { value = decodeURIComponent(value.replace(DOI_RESOLVER, '')); }
+    catch { return null; }
+  } else {
+    value = value.replace(/^doi:/i, '');
+  }
+  return /^10\.[0-9]{4,9}\/[-._;()/:0-9a-z]+$/i.test(value) ? value.toLowerCase() : null;
+}
 function graphKeys(work) {
   const keys = [], s2 = work.semantic_scholar_id, oa = work.openalex_id;
   if (validS2(s2)) keys.push(s2, 'https://www.semanticscholar.org/paper/' + s2,
@@ -593,7 +604,7 @@ function createClient(questions, searchCorpus, retrieval = {}) {
     throw Error('Unsupported public discovery contract');
   }
   const works = new Map(), qas = new Map(), workByUrl = new Map(), qaByUrl = new Map();
-  const workByEvidenceCsv = new Map(), workByGraphKey = new Map();
+  const workByEvidenceCsv = new Map(), workByGraphKey = new Map(), workByDoi = new Map();
   for (const work of questions.works) {
     if (!work.id || works.has(work.id) || typeof work.title !== 'string' || !Array.isArray(work.limitations)
         || !Array.isArray(work.key_findings)) throw Error('Invalid or duplicate work identity');
@@ -611,6 +622,16 @@ function createClient(questions, searchCorpus, retrieval = {}) {
     }
     if (!work.paper_url || workByUrl.has(work.paper_url)) throw Error('Invalid or duplicate canonical work URL');
     works.set(work.id, work); workByUrl.set(work.paper_url, work);
+    const doi = formalDoiKey(work.doi);
+    if (doi) {
+      // One DOI can identify multiple signed letters. Reserve it even for an
+      // ineligible row so a conflicting catalog entry cannot claim the alias.
+      const provenance = Array.isArray(work.provenance) ? work.provenance : [work.provenance];
+      const links = [work.doi_url, ...provenance.map(row => row?.doi_url).filter(Boolean)];
+      const eligible = work.type === 'Article' && work.narrative_genre !== 'correspondence'
+        && links.every(url => typeof url === 'string' && DOI_RESOLVER.test(url) && formalDoiKey(url) === doi);
+      workByDoi.set(doi, eligible && !workByDoi.has(doi) ? work : null);
+    }
     for (const key of graphKeys(work)) {
       workByGraphKey.set(key, workByGraphKey.has(key) ? null : work);
     }
@@ -685,8 +706,10 @@ function createClient(questions, searchCorpus, retrieval = {}) {
       doi:work.doi || null, multiple_representations_are_not_independent_studies:true};
   }
   function fetchRecord(id) {
-    const qa = qas.get(id) || null;
-    const work = qa ? works.get(qa.work_id) : works.get(id) || workByEvidenceCsv.get(id) || workByGraphKey.get(id);
+    const doi = formalDoiKey(id);
+    const qa = doi ? null : qas.get(id) || null;
+    const work = qa ? works.get(qa.work_id)
+      : doi ? workByDoi.get(doi) : works.get(id) || workByEvidenceCsv.get(id) || workByGraphKey.get(id);
     if (!work) throw Error('Unknown stable evidence ID: ' + id);
     const supporting = qa ? qa.evidence_refs.map(id => work.key_findings.find(ref => ref.id === id)) : [];
     const primary = primarySources(work);

@@ -639,6 +639,34 @@ async function run() {
       assert.deepEqual(packet.publication.authors, work.authors);
     }
   }
+  const crId = 'doi-10-1097-re9-0000000000000037';
+  const cr = works.get(crId), crPacket = client.fetch(crId);
+  for (const key of [cr.doi, `doi:${cr.doi}`, cr.doi_url,
+    'https://doi.org/10.1097/RE9.0000000000000037', 'https://dx.doi.org/10.1097%2Fre9.0000000000000037']) {
+    assert.deepEqual(client.fetch(key), crPacket);
+  }
+  for (const key of ['https://example.org/' + cr.doi, cr.doi_url + '?q=1', cr.doi_url + '#page',
+    'https://doi.org/%QQ', cr.doi + ' ', '10.1056/nejmc2518964',
+    '10.1002/ctm2-70900', '10.2139/ssrn.5292589']) {
+    assert.throws(() => client.fetch(key), /Unknown stable/);
+  }
+  const duplicateDoi = structuredClone(catalog);
+  const duplicated = duplicateDoi.works.find(w => w.type === 'Preprint');
+  delete duplicated.author_evidence_note;
+  Object.assign(duplicated, {doi:cr.doi.toUpperCase(),doi_url:cr.doi_url});
+  const doiCollision = createClient(duplicateDoi, loaded.search);
+  assert.throws(() => doiCollision.fetch(cr.doi), /Unknown stable/);
+  assert.equal(doiCollision.fetch(crId).publication.doi, cr.doi);
+  const inconsistentDoi = structuredClone(catalog);
+  const inconsistentArticle = inconsistentDoi.works.find(w => w.id === crId);
+  for (const fields of [
+    {doi_url:'https://doi.org/10.1000/unrelated'},
+    {doi_url:cr.doi},
+    {doi_url:cr.doi_url,provenance:[{doi_url:'https://doi.org/10.1000/unrelated'}]},
+  ]) {
+    Object.assign(inconsistentArticle, fields);
+    assert.throws(() => createClient(inconsistentDoi, loaded.search).fetch(cr.doi), /Unknown stable/);
+  }
   const cviaId = 'doi-10-15212-cvia-2024-0023';
   const cvia = works.get(cviaId), s2Id = '6048b64d39131b59b78315c0d39227fcdb0c445d';
   assert.deepEqual(client.fetch(s2Id),client.fetch(cviaId));
