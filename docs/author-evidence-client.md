@@ -340,6 +340,16 @@ limitations needed for that statement. Keep a plain-text record for each
 selected claim, with `id`, normalized `doi`, `text`, `primary_url` (the
 corresponding answer, finding, PMC or publisher URL) and `locator`. The
 author export remains a separate route even when the primary source was read.
+For a file in `packet.primary_sources.reading_routes` with a SHA-256 digest,
+the reader can instead supply its exact `primary_url`, the `file_sha256` it
+computed from the original bytes and a location in that version. Check the
+paper identity and passage before binding. The writer carries the matched
+route as `reviewed_file`. The synchronous client does not fetch attachments.
+Keep article-in-press, accepted manuscript, publisher text extract and
+version of record distinct. Check the extract's scope before using a table
+or figure. For a publisher PDF, `file_license_url` applies to those bytes
+when provided. The existing `license` and `license_url` can describe a
+different record, such as PMC. Retain both notices with their sources.
 After that review, bind the exact records and keep them in the calling workflow.
 
 ```js

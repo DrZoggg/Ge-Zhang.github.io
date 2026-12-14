@@ -328,7 +328,26 @@ function primarySources(work) {
     routes.push({provider:resolver ? 'DOI' : 'Publisher',kind:resolver ? 'doi_resolver' : 'publisher_source',
       url:publisher.url,source_fields:[publisher.field],availability:'not_checked'});
   }
-  if (Object.hasOwn(work, 'publisher_pdf_url')) {
+  // Optional file fields are explicitly null in the public question export.
+  // A registered file has a separate version and licence from the landing page.
+  const fileIdentity = work.evidence_status === 'reviewed_v2'
+    && typeof work.doi === 'string' && /^10\.\d{4,9}\/\S+$/.test(work.doi)
+    && typeof work.doi_url === 'string' && work.doi_url.toLowerCase() === 'https://doi.org/' + work.doi.toLowerCase()
+    && (!present(work.provenance?.doi_url) || work.provenance.doi_url === work.doi_url)
+    && /^[a-z0-9][a-z0-9-]*$/.test(work.id)
+    && work.paper_url === `${ORIGIN}/papers/${work.id}.html`;
+  const pdf = work.fulltext_pdf;
+  const remote = https(pdf?.url);
+  const registeredPublisherFile = fileIdentity && remote && remote.origin !== ORIGIN
+    && !remote.port && !remote.search && !remote.hash && remote.href === pdf.url
+    && pdf.url === work.publisher_pdf_url && pdf.source_url === publisher?.url
+    && remote.origin === https(pdf.source_url)?.origin
+    && (pdf.version === 'article_in_press'
+      ? pdf.source_url.endsWith('/' + work.doi.split('/').at(-1)) && pdf.url === pdf.source_url + '_reference.pdf'
+      : pdf.version === 'version_of_record' && work.provenance?.official_pdf_url === pdf.url
+        && work.provenance?.publisher_ojs_url === pdf.source_url
+        && pdf.source_url.endsWith('/' + work.doi.split('/').at(-1)));
+  if (work.publisher_pdf_url != null && !registeredPublisherFile) {
     const url = https(work.publisher_pdf_url), source = work.provenance;
     const key = ['publisher_pdf_url', 'formal_pdf_url']
       .find(field => source?.[field] === work.publisher_pdf_url);
@@ -443,33 +462,54 @@ function primarySources(work) {
       url:`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=${archiveId}&retmode=xml`,
       source_fields:pmcid.source_fields,availability:'not_checked'});
   }
-  if (Object.hasOwn(work, 'fulltext_pdf')) {
-    const pdf = work.fulltext_pdf;
+  if (pdf != null) {
     const acceptedManuscript = pdf?.version === 'publisher_accepted_manuscript';
     const versionOfRecord = pdf?.version === 'version_of_record';
-    const paper = https(work.paper_url), doiUrl = https(work.doi_url);
     const url = https(pdf?.url), source = https(pdf?.source_url);
-    const matchesDoi = typeof work.doi === 'string' && /^10\.\d{4,9}\/\S+$/.test(work.doi)
-      && doiUrl?.href.toLowerCase() === ('https://doi.org/' + work.doi.toLowerCase());
+    const archive = url?.href.match(/^https:\/\/pmc-oa-opendata\.s3\.amazonaws\.com\/((PMC\d+)\.[1-9]\d*)\/\1\.pdf$/);
+    const notice = work.provenance?.license?.match?.(/\bCC (BY(?:-NC)?(?:-ND|-SA)?) 4\.0\b/i)?.[1];
+    const archiveLicense = work.provenance?.license_url
+      || (notice && 'https://creativecommons.org/licenses/' + notice.toLowerCase() + '/4.0/');
+    const cloud = archive && archive[2] === pmcid.value && versionOfRecord
+      && pdf.license_url === archiveLicense
+      && pdf.url === url.href && pdf.source_url === pdf.url.replace(/\.pdf$/, '.xml');
+    const existing = routes.find(r => r.kind === 'publisher_version_of_record_pdf' && r.url === pdf.url);
+    // An article-level PMC notice can differ from the publisher's file.
+    const publisherCopy = existing && versionOfRecord && pdf.source_url === existing.url
+      && (existing.license_url === pdf.license_url ||
+          (pmcid.value && /article-level licen[cs]e in PMC/i.test(existing.license)));
+    const manuscript = work.provenance?.accepted_manuscript_url;
+    const hosted = url?.href === `${ORIGIN}/papers/${work.id}.pdf`
+      && pdf.url === url.href && (manuscript ? acceptedManuscript && manuscript === pdf.url : versionOfRecord)
+      && source?.origin === ORIGIN && /^\/assets\/fulltext\/[A-Za-z0-9._-]+\.pdf$/.test(source.pathname)
+      && source.href === pdf.source_url && !source.search && !source.hash
+      && (/\bCC BY-NC 4\.0\b/.test(work.provenance?.license)
+        ? versionOfRecord && pdf.license_url === 'https://creativecommons.org/licenses/by-nc/4.0/'
+        : pdf.license_url === 'https://creativecommons.org/licenses/by/4.0/');
     if (!pdf || typeof pdf !== 'object' || Array.isArray(pdf)
         || Object.keys(pdf).sort().join(',') !== 'license_url,sha256,source_url,url,version'
-        || !matchesDoi || !/^[a-z0-9][a-z0-9-]*$/.test(work.id)
-        || paper?.href !== `${ORIGIN}/papers/${work.id}.html`
-        || url?.href !== `${ORIGIN}/papers/${work.id}.pdf`
-        || source?.origin !== ORIGIN || !/^\/assets\/fulltext\/[A-Za-z0-9._-]+\.pdf$/.test(source.pathname)
-        || source.search || source.hash
-        || !(acceptedManuscript || versionOfRecord)
-        || pdf.license_url !== 'https://creativecommons.org/licenses/by/4.0/'
+        || !fileIdentity || !(hosted || cloud || registeredPublisherFile || publisherCopy)
+        || typeof pdf.license_url !== 'string'
+        || !/^https:\/\/creativecommons\.org\/licenses\/by(?:-nc)?(?:-nd|-sa)?\/4\.0\/$/.test(pdf.license_url)
         || typeof pdf.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(pdf.sha256)) {
       issue('work.fulltext_pdf', acceptedManuscript
         ? 'invalid_same_work_licensed_accepted_manuscript' : 'invalid_same_work_licensed_pdf');
+    } else if (existing) {
+      existing.sha256 = pdf.sha256;
+      existing.source_fields.push('work.fulltext_pdf');
+      existing.file_license_url = pdf.license_url;
     } else {
+      const kind = cloud ? 'pmc_archive_pdf' : registeredPublisherFile
+        ? (versionOfRecord ? 'publisher_record_pdf' : 'publisher_article_in_press_pdf')
+        : (versionOfRecord ? 'licensed_version_of_record_pdf' : 'licensed_accepted_manuscript_pdf');
       const route = {
-        provider:'Author site',kind:versionOfRecord ? 'licensed_version_of_record_pdf' : 'licensed_accepted_manuscript_pdf',
-        url:url.href,doi:work.doi,version:versionOfRecord ? pdf.version : 'accepted_manuscript',
+        provider:cloud ? 'PMC' : registeredPublisherFile ? 'Publisher' : 'Author site',kind,
+        url:url.href,doi:work.doi,version:acceptedManuscript ? 'accepted_manuscript' : pdf.version,
         license_url:pdf.license_url,sha256:pdf.sha256,
-        ...(versionOfRecord ? {source_url:source.href} : {}),
-        source_fields:['work.fulltext_pdf','work.paper_url','work.doi_url'],availability:'not_checked',
+        ...(!acceptedManuscript ? {source_url:source.href} : {}),
+        source_fields:['work.fulltext_pdf','work.paper_url','work.doi_url',
+          ...(cloud ? pmcid.source_fields : registeredPublisherFile ? ['work.publisher_pdf_url','work.publisher_url'] : [])],
+        availability:'not_checked',
       };
       // Keep the existing PMC XML API fallback last when the VoR is available.
       if (versionOfRecord && routes.at(-1)?.kind === 'full_text_xml_api') {
@@ -479,7 +519,25 @@ function primarySources(work) {
       }
     }
   }
-  if (Object.hasOwn(work, 'fulltext_html')) {
+  if (work.fulltext_text != null) {
+    const t = work.fulltext_text, url = https(t.url);
+    if (!fileIdentity || t.doi !== work.doi || t.version !== 'publisher_html_text_extract'
+        || t.content_type !== 'text/plain' || t.license_url !== 'https://creativecommons.org/licenses/by/4.0/'
+        || !url || url.origin !== ORIGIN || t.url !== ORIGIN + url.pathname
+        || !/^\/assets\/fulltext\/[A-Za-z0-9._-]+\.txt$/.test(url.pathname)
+        || !publisher || t.source_url !== publisher.url || work.provenance?.archived_publisher_article_text_url !== t.url
+        || work.provenance?.doi_url !== work.doi_url || typeof t.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(t.sha256)
+        || typeof t.captured_at !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(t.captured_at)
+        || !Number.isFinite(Date.parse(t.captured_at)) || typeof t.scope !== 'string' || !t.scope.trim()) {
+      issue('work.fulltext_text','invalid_bound_publisher_text');
+    } else {
+      routes.push({provider:'Author site',kind:'archived_publisher_text',url:t.url,source_url:t.source_url,
+        doi:t.doi,version:t.version,license_url:t.license_url,sha256:t.sha256,scope:t.scope,captured_at:t.captured_at,
+        source_fields:['work.fulltext_text','work.provenance.archived_publisher_article_text_url','work.doi_url'],
+        availability:'not_checked'});
+    }
+  }
+  if (work.fulltext_html != null) {
     const text = work.fulltext_html;
     const pdf = routes.find(route => route.kind === 'licensed_accepted_manuscript_pdf');
     const source = pdf && https(work.fulltext_pdf.source_url);

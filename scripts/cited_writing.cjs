@@ -156,14 +156,16 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
       if (reviewed === undefined) return result;
       const item = reviewed[i];
       const routes = [p.links.pmc_url, p.links.publisher_url, claim.read_from].filter(Boolean);
+      const file = reviewedFile(p, item);
       if (!item || item.id !== claim.id || item.doi !== claim.doi ||
-          !routes.includes(item.primary_url) || !item.locator?.trim() ||
+          !(file || routes.includes(item.primary_url)) || !item.locator?.trim() ||
           typeof item.text !== 'string' || !item.text.trim() ||
           /[\x00-\x1f\[\]\\`_~]|^\s*(?:[*>]\s|#|[-+]|\d+[.)]\s)|10\.\d{4,9}\/|https?:/i.test(item.text) ||
           /<(?![ =+\d.−-])/.test(item.text) ||
           item.binding !== binding(claim, p, item)) throw Error('Review claim, source and version again');
       return {...result, text:item.text, reviewed_at_source:item.primary_url,
-        reviewed_basis:item.primary_url === claim.read_from ? p.source_kind :
+        ...(file ? {reviewed_file:file} : {}),
+        reviewed_basis:file ? file.kind : item.primary_url === claim.read_from ? p.source_kind :
           (item.primary_url === p.links.pmc_url ? 'PMC' : 'publisher'),
         reviewed_locator:item.locator, binding:item.binding};
     });
@@ -223,11 +225,24 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
 }
 
 // A change detector, not a signature or an inference of scientific support.
+// A file review is additional to a summary or landing-page review. The reader
+// supplies the SHA-256 of the original bytes it actually read. The catalogue
+// alone cannot attest to an access, a licence grant or a supported claim.
+function reviewedFile(packet, item) {
+  if (!item || item.file_sha256 === undefined) return null;
+  const file = packet.primary_sources.reading_routes.find(r =>
+    r.url === item.primary_url && r.doi === item.doi && r.sha256 &&
+    r.sha256 === item.file_sha256 && r.version);
+  if (!file) throw Error('Reviewed file differs from selected source');
+  return file;
+}
+
 // Only the trusted review step sets this. Never compute it from a lossy export.
 function binding(claim, packet, item) {
+  const file = reviewedFile(packet, item);
   return digest(JSON.stringify([claim, packet.content_version.gold_content_sha256_from_export,
     packet.content_version.answer_sha256, packet.citation_source.sha256_lf,
-    item.id, item.doi, item.text, item.primary_url, item.locator]));
+    item.id, item.doi, item.text, item.primary_url, item.locator, ...(file ? [file] : [])]));
 }
 
 function formatReference(csl, type) {
