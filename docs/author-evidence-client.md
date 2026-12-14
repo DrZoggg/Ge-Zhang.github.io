@@ -376,9 +376,22 @@ continues to return JSON. No Pandoc installation is needed by the client.
 
 ```sh
 node scripts/cited_writing.cjs --pandoc < selection.json > draft.md
-pandoc -f markdown-smart --citeproc draft.md -o discussion.docx
+pandoc -f markdown-smart --citeproc --lua-filter=scripts/cited_docx.lua draft.md -o discussion.docx
 pandoc -f markdown-smart --citeproc -s draft.md -o discussion.html
 ```
+
+For a Word document that another tool will read back, run the bundled
+[Lua filter](../scripts/cited_docx.lua) **after** citeproc as shown above.
+Pandoc 3.14 can retain the visible in-text citation while dropping the
+bookmark around a bibliography paragraph when it reads a DOCX. The filter
+moves each single-paragraph CSL entry's original link target inside its
+paragraph. This keeps the text, order and DOI intact across a DOCX to HTML
+conversion. Word bookmark names can differ from the original citation keys.
+Keep the Markdown and CSL records for editing the references later.
+Multi-paragraph entries are left alone and need a separate check.
+For an older export with lost targets, regenerate from the checked Markdown.
+Run `python scripts/test_cited_docx.py` with Node and Pandoc on PATH to verify
+the links locally.
 
 The Markdown contains one inline citation key per selected claim and a YAML
 `references` list with the corresponding CSL records, without abstracts.
