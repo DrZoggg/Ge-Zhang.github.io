@@ -100,6 +100,25 @@ async function test() {
   const final = await w.deliver(input);
   assert.equal(final.claims[0].reviewed_at_source,p.links.pmc_url);
   assert.equal(final.claims[0].read_from,p.links.answer_url);
+  const abstractId = 'idebenone-ferroptosis#KF2';
+  const {claims:[abstractClaim],packets:[abstractPacket]} = await w.prepare([abstractId]);
+  assert.equal(abstractPacket.links.pmc_url,null);
+  function abstractReview(overrides = {}) {
+    const item = {id:abstractId,doi:abstractClaim.doi,primary_url:abstractPacket.links.pubmed_url,
+      locator:'Abstract, RSL3 result',
+      text:'Li and colleagues reported that idebenone inhibited RSL3-induced ferroptosis in their experimental study.',
+      ...overrides};
+    return {ids:[abstractId],reviewed:[{...item,binding:binding(abstractClaim,abstractPacket,item)}]};
+  }
+  const abstractOnly = await w.deliver(abstractReview());
+  assert.equal(abstractOnly.claims[0].reviewed_at_source,'https://pubmed.ncbi.nlm.nih.gov/36740037/');
+  assert.equal(abstractOnly.claims[0].reviewed_basis,'pubmed_abstract');
+  assert.equal(abstractOnly.bibliography[0].csl.DOI,'10.1016/j.ejphar.2023.175569');
+  assert.equal(abstractOnly.retained,1);
+  for (const overrides of [{primary_url:p.links.pubmed_url},{locator:'Figure 2'},
+    {doi:'10.1111/different'}]) {
+    await assert.rejects(w.deliver(abstractReview(overrides)),/Review claim, source and version again/);
+  }
   // A summary and a checked article extract are two distinct read origins.
   const evidenceId = 'doi-10-1016-j-medd-2026-100004--qa-3';
   const prepared = await w.prepare([evidenceId]);
