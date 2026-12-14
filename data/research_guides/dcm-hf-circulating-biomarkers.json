@@ -140,6 +140,11 @@
       "heading": "Which circRNA results came from discovery and which from external expression follow-up?",
       "text": "The plasma extracellular-vesicle discovery screen compared 3 DCM participants with 5 controls. Table 1 reports higher hsa_circ_0074698 expression (log₂ fold change +1.81, reported P=0.02). This candidate appears in the discovery table. Results 3.7 and Figure 5 describe qRT-PCR expression follow-up for nine other candidates in 6 DCM participants and 4 controls. Use the original discovery table for the hsa_circ_0074698 association and Figure 5 for the expression follow-up; neither is an estimate of clinical test accuracy.",
       "refs": {"circrna": ["KF1", "KF3", "KF6"]}
+    },
+    {
+      "heading": "Which result supports a circulating PLAUR difference in DCM-HF?",
+      "text": "In the Olink study’s plasma ELISA comparison, 30 participants with DCM-HF had higher levels of urokinase-type plasminogen activator receptor (uPAR, labeled Plaur in Figure 4E) than 35 age- and sex-matched healthy controls (P < 0.001). Figure 5 reports a separate ROC analysis of cardiac gene expression. When comparing this finding with soluble uPAR (suPAR) studies, check which circulating forms each assay detects.",
+      "refs": {"protein": ["KF3", "KF4"]}
     }
   ],
   "closing": "For empirical claims, cite the original article that supports the claim. This guide organizes selected sources and does not replace their versions of record."
