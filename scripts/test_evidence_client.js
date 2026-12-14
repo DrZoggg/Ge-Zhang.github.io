@@ -700,6 +700,52 @@ async function run() {
   ];
   const publisherPdfs = packet => packet.primary_sources.reading_routes
     .filter(route => route.kind === 'publisher_version_of_record_pdf');
+  const registered = catalog.works.filter(work => work.fulltext_pdf || work.fulltext_text);
+  for (const work of catalog.works) {
+    const {reading_routes,metadata_issues} = client.fetch(work.id).primary_sources;
+    assert.deepEqual(metadata_issues.filter(i => /pdf|fulltext/.test(i.field)), [], work.id);
+    for (const f of [work.fulltext_pdf, work.fulltext_text, work.fulltext_html].filter(Boolean)) {
+      const matches = reading_routes.filter(r => r.url === f.url);
+      assert.equal(matches.length, 1, work.id);
+      const [route] = matches;
+      assert.equal(route.sha256, f.sha256);
+      assert.equal(route.doi, work.doi);
+      assert.equal(route.file_license_url || route.license_url, f.license_url);
+      assert.equal(route.version, route.kind === 'licensed_accepted_manuscript_pdf' ? 'accepted_manuscript' : f.version);
+    }
+  }
+  assert(registered.length >= 11);
+  const broken = structuredClone(catalog);
+  const brokenById = new Map(broken.works.map(w => [w.id,w]));
+  const changed = [];
+  function corrupt(id, change, field='fulltext_pdf') {
+    const rec = brokenById.get(id);
+    changed.push([id, rec[field].url]);
+    Object.assign(rec[field],change);
+  }
+  corrupt('olink-dcm', {source_url:'https://example.org/not-archive.xml'});
+  corrupt('doi-10-1016-j-isci-2025-114320',works.get('olink-dcm').fulltext_pdf);
+  corrupt('doi-10-1038-s41698-026-01699-1',{version:'version_of_record'});
+  corrupt('doi-10-71321-fy14v342',{source_url:'https://example.org/article'});
+  corrupt('doi-10-1177-00368504261499186',{license_url:'https://creativecommons.org/licenses/by/4.0/'});
+  corrupt('doi-10-1016-j-medd-2026-100004',{doi:'10.1000/wrong'},'fulltext_text');
+  corrupt(cardiacId,{version:'version_of_record'});
+  const corruptClient = createClient(broken, loaded.search);
+  for (const [key,url] of changed) {
+    const primary = corruptClient.fetch(key).primary_sources;
+    assert(!primary.reading_routes.some(r => r.url === url || r.sha256), key);
+    assert(primary.metadata_issues.some(i=>i.field.startsWith('work.fulltext_')),key);
+  }
+  const licenses = structuredClone(catalog);
+  for (const key of ['olink-dcm',publisherPdfCases[0][0]]) {
+    licenses.works.find(w=>w.id===key).fulltext_pdf.license_url='https://creativecommons.org/licenses/by/4.0/';
+  }
+  const licenseCheck = createClient(licenses,loaded.search);
+  for (const key of ['olink-dcm',publisherPdfCases[0][0]]) {
+    const primary = licenseCheck.fetch(key).primary_sources;
+    assert(!primary.reading_routes.some(r=>r.sha256));
+    assert(primary.metadata_issues.some(i=>i.field==='work.fulltext_pdf'));
+  }
   for (const [id, url, field, licenseUrl, notice = 'license'] of publisherPdfCases) {
     const packet = client.fetch(id), work = works.get(id);
     const [route] = publisherPdfs(packet);
@@ -707,11 +753,13 @@ async function run() {
     assert.equal(work.publisher_pdf_url, url);
     assert.deepEqual(route, {
       provider:'Publisher',kind:'publisher_version_of_record_pdf',url,doi:work.doi,
+      ...(work.fulltext_pdf ? {sha256:work.fulltext_pdf.sha256,file_license_url:work.fulltext_pdf.license_url} : {}),
       version:'version_of_record',version_context:work.provenance.version_of_record,license:work.provenance[notice],
       ...(licenseUrl ? {license_url:licenseUrl} : {}),
       source_fields:['work.publisher_pdf_url','work.provenance.' + field,'work.provenance.doi_url',
         'work.provenance.version_of_record','work.provenance.' + notice,
-        ...(licenseUrl ? ['work.provenance.' + notice + '_url'] : [])],
+        ...(licenseUrl ? ['work.provenance.' + notice + '_url'] : []),
+        ...(work.fulltext_pdf ? ['work.fulltext_pdf'] : [])],
       availability:'not_checked',
     });
     const routes = packet.primary_sources.reading_routes;

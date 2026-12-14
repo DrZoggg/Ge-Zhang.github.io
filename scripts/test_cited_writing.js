@@ -100,6 +100,27 @@ async function test() {
   const final = await w.deliver(input);
   assert.equal(final.claims[0].reviewed_at_source,p.links.pmc_url);
   assert.equal(final.claims[0].read_from,p.links.answer_url);
+  // A summary and a checked article extract are two distinct read origins.
+  const evidenceId = 'doi-10-1016-j-medd-2026-100004--qa-3';
+  const prepared = await w.prepare([evidenceId]);
+  const packet = prepared.packets[0];
+  const file = packet.primary_sources.reading_routes.find(r=>r.kind==='archived_publisher_text');
+  const raw = require('node:fs').readFileSync(require('node:path').join(__dirname,'..',new URL(file.url).pathname));
+  const item = {id:evidenceId,doi:file.doi,primary_url:file.url,
+    file_sha256:require('node:crypto').createHash('sha256').update(raw).digest('hex'),
+    text:'The correspondence discusses selective prediction.',locator:'Article text'};
+  const signedFile = {...item,binding:binding(prepared.claims[0],packet,item)};
+  const result = await w.deliver({ids:[evidenceId],reviewed:[signedFile]});
+  assert.equal(result.claims[0].reviewed_basis,file.kind);
+  assert.equal(result.claims[0].reviewed_file.sha256,file.sha256);
+  assert.notEqual(result.claims[0].read_from,file.url);
+  assert.equal(result.bibliography[0].csl.DOI,file.doi);
+  for (const delta of [{file_sha256:undefined},{file_sha256:'0'.repeat(64)},{primary_url:p.links.pmc_url}]) {
+    await assert.rejects(w.deliver({ids:[evidenceId],reviewed:[{...signedFile,...delta}]}));
+  }
+  const edited = structuredClone(packet);
+  edited.primary_sources.reading_routes.find(r=>r.kind===file.kind).version = 'version_of_record';
+  assert.notEqual(binding(prepared.claims[0],edited,item),signedFile.binding);
   const missing = final.markdown.split('\n\n')[0].replace(' [1]','');
   const indented = await w.pandoc({ids:[id],reviewed:[review('    (a) Data & @key.')]});
   assert(indented.endsWith('\\(a) Data \\& \\@key. [@aihflevel]\n'));
