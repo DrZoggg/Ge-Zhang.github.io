@@ -156,16 +156,19 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
       if (reviewed === undefined) return result;
       const item = reviewed[i];
       const routes = [p.links.pmc_url, p.links.publisher_url, claim.read_from].filter(Boolean);
+      const pubmedAbstract = p.links.pubmed_url && item?.primary_url === p.links.pubmed_url &&
+        typeof item.locator === 'string' && /^abstract(?:[\s,.:;–—-]|$)/i.test(item.locator.trim());
       const file = reviewedFile(p, item);
       if (!item || item.id !== claim.id || item.doi !== claim.doi ||
-          !(file || routes.includes(item.primary_url)) || !item.locator?.trim() ||
+          !(file || pubmedAbstract || routes.includes(item.primary_url)) || !item.locator?.trim() ||
           typeof item.text !== 'string' || !item.text.trim() ||
           /[\x00-\x1f\[\]\\`_~]|^\s*(?:[*>]\s|#|[-+]|\d+[.)]\s)|10\.\d{4,9}\/|https?:/i.test(item.text) ||
           /<(?![ =+\d.−-])/.test(item.text) ||
           item.binding !== binding(claim, p, item)) throw Error('Review claim, source and version again');
       return {...result, text:item.text, reviewed_at_source:item.primary_url,
         ...(file ? {reviewed_file:file} : {}),
-        reviewed_basis:file ? file.kind : item.primary_url === claim.read_from ? p.source_kind :
+        reviewed_basis:file ? file.kind : pubmedAbstract ? 'pubmed_abstract' :
+          item.primary_url === claim.read_from ? p.source_kind :
           (item.primary_url === p.links.pmc_url ? 'PMC' : 'publisher'),
         reviewed_locator:item.locator, binding:item.binding};
     });

@@ -338,7 +338,11 @@ finding with its context. For original prose, first use `writer.prepare(ids)`.
 Review each statement against its actual source, including the figures and
 limitations needed for that statement. Keep a plain-text record for each
 selected claim, with `id`, normalized `doi`, `text`, `primary_url` (the
-corresponding answer, finding, PMC or publisher URL) and `locator`. The
+corresponding answer, finding, PMC or publisher URL) and `locator`. For
+claims checked against a formal abstract, use the exact matched PubMed
+URL with a locator beginning with `Abstract`, such as `Abstract, Results`.
+Delivery records `reviewed_basis: "pubmed_abstract"` and cites the formal DOI.
+Review the abstract for the specific claim before binding. The
 author export remains a separate route even when the primary source was read.
 For a file in `packet.primary_sources.reading_routes` with a SHA-256 digest,
 the reader can instead supply its exact `primary_url`, the `file_sha256` it
