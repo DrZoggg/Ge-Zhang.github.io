@@ -110,10 +110,11 @@ function createWriter(loaded, {live=false, fetchImpl} = {}) {
         && !Object.hasOwn(ids,'pmid')) {
       throw Error('Verify the signed item using its own PMID');
     }
-    // Typeset and nonbreaking hyphens between letters represent the same
-    // word boundary. Leave minus signs, ranges and other punctuation intact.
+    // Compare typographic variants only within words. Preserve primes,
+    // minus signs, ranges and the original source and publication titles.
     const titleKey = t => t.normalize('NFC').trim().replace(/\s+/g,' ')
-      .replace(/(\p{L})[\u2010\u2011](?=\p{L})/gu,'$1-').replace(/\.$/,'').toLowerCase();
+      .replace(/(\p{L})[\u2010\u2011](?=\p{L})/gu,'$1-')
+      .replace(/(\p{L})\u2019(?=\p{L})/gu,"$1'").replace(/\.$/,'').toLowerCase();
     if (row.title != null && (typeof row.title !== 'string' ||
         titleKey(row.title) !== titleKey(packet.publication.title))) throw Error('Review conflicting reference title');
     return packet;
