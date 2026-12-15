@@ -75,6 +75,17 @@ async function test() {
     assert.throws(()=>w.resolveReference({...vascular,title:vascular.title.replace('-',separator)}));
   }
   assert.throws(()=>w.resolveReference({...vascular,identifiers:{...vascular.identifiers,pmid:'39117613'}}));
+  const pubmedTitle = "Integrated multi-omics analysis revealed the molecular networks and potential targets of cellular senescence in Alzheimer's disease.";
+  const pubmedRef = {title:pubmedTitle,identifiers:{doi:'10.1093/hmg/ddae189',pmid:'39690817'}};
+  const matched = w.resolveReference(pubmedRef);
+  assert.equal(matched.publication.title,pubmedTitle.slice(0,-1).replace("'",'\u2019'));
+  for (const replacement of ['', ' ', '\u2032', '\u2018', '-']) {
+    assert.throws(()=>w.resolveReference({...pubmedRef,title:pubmedTitle.replace("'",replacement)}), /conflicting reference title/);
+  }
+  assert.throws(()=>w.resolveReference({...pubmedRef,identifiers:{...pubmedRef.identifiers,pmid:'39117613'}}));
+  const citedTitle = await w.deliver({ids:[matched.work_id+'#KF1'],references:[pubmedRef]});
+  assert.equal(citedTitle.claims[0].external_reference.title,pubmedTitle);
+  assert.equal(citedTitle.bibliography[0].csl.DOI,pubmedRef.identifiers.doi);
   const selected = [id,signed+'--qa-1','aihflevel#KF4'];
   const linked = await w.deliver({ids:selected,references:[article,letter,article]});
   assert.deepEqual(linked.claims.map(c=>c.external_reference.reference_id),['B18','B21','B18']);
