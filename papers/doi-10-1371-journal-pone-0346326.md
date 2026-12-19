@@ -368,8 +368,8 @@ Disproportionality signal, Spontaneous reporting, Report missingness, Term-count
 
 - DOI: https://doi.org/10.1371/journal.pone.0346326
 - Publisher: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0346326
-- Article Url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13048407/
-- PubMed: https://pubmed.ncbi.nlm.nih.gov/41931483/
+- Article Url: <https://pmc.ncbi.nlm.nih.gov/articles/PMC13048407/>
+- PubMed: <https://pubmed.ncbi.nlm.nih.gov/41931483/>
 - Doi Url: https://doi.org/10.1371/journal.pone.0346326
 - PMCID: PMC13048407
 - Official Bioc Url: https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC13048407/unicode

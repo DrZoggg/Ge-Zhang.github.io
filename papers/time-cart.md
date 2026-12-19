@@ -352,6 +352,7 @@ An author-controlled interpretation of a 2024 narrative review. Its cited experi
 ## Links
 
 - DOI: https://doi.org/10.1186/s12943-024-02047-2
+- [PubMed 38918817](https://pubmed.ncbi.nlm.nih.gov/38918817/)
 - HTML page: https://drgezhang.com/papers/time-cart.html
 - Google Scholar query: https://scholar.google.com/scholar?q=%22Deciphering%20the%20tumor%20immune%20microenvironment%20from%20a%20multidimensional%20omics%20perspective%3A%20insight%20into%20next-generation%20CAR-T%20cell%20immunotherapy%20and%20beyond%22
 - ORCID: https://orcid.org/0000-0002-3116-3246

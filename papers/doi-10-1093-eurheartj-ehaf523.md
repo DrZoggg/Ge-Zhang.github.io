@@ -501,6 +501,7 @@ This evidence page distinguishes associative human tissue observations from caus
 ## Links
 
 - DOI: https://doi.org/10.1093/eurheartj/ehaf523
+- [PubMed 40709729](https://pubmed.ncbi.nlm.nih.gov/40709729/)
 - HTML page: https://drgezhang.com/papers/doi-10-1093-eurheartj-ehaf523.html
 - Google Scholar query: https://scholar.google.com/scholar?q=%22The%20macrophage-derived%20motor%20protein%20KIF13B%20enhances%20MERTK-mediated%20efferocytosis%20and%20prevents%20atherosclerosis%20in%20mice%22
 - ORCID: https://orcid.org/0000-0002-3116-3246

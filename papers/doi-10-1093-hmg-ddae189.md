@@ -385,7 +385,7 @@ PC12 cells, Aβ1-42 exposure, CDKN2B and ITGAV expression
 - DOI: https://doi.org/10.1093/hmg/ddae189
 - Doi Url: https://doi.org/10.1093/hmg/ddae189
 - Publisher: https://academic.oup.com/hmg/article/34/5/381/7926367
-- PubMed: https://pubmed.ncbi.nlm.nih.gov/39690817/
+- PubMed: <https://pubmed.ncbi.nlm.nih.gov/39690817/>
 - Supplementary Data Url: https://academic.oup.com/hmg/article/34/5/381/7926367#supplementary-data
 - Finngen R9 Alzheimer Endpoint Url: https://r9.risteys.finngen.fi/endpoints/G6_ALZHEIMER
 - Blood Expression Geo Url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63061
