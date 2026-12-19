@@ -2537,9 +2537,20 @@ def render_publications_page(items, config, *, citation_metadata=None):
                 f'{" · ".join(links)}</div></article>'
             )
         sections.append(
-            f'<section class="year-group"><h2 class="year">{year or "Undated"}</h2>'
+            f'<section class="year-group" id="year-{year}">'
+            f'<div class="year-jump"><h2 class="year">{year or "Undated"}</h2>'
+            + ui('<a class="years-return" href="#publication-years">All years <span aria-hidden="true">↑</span></a>')
+            + '</div>'
             f'{"".join(rows)}</section>'
         )
+    years = ''.join(
+        f'<a href="#year-{year}">{year or "Undated"}</a>'
+        for year in sorted(by_year, reverse=True)
+    )
+    year_index = ui(
+        '<nav class="year-index" id="publication-years" aria-label="Publication years">'
+        f'<strong>Browse by year</strong>{years}</nav>'
+    )
     schema = {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
@@ -2576,9 +2587,12 @@ def render_publications_page(items, config, *, citation_metadata=None):
 <div class="meta"><a href="paper_index.json" type="application/json">Publication records and available full-text sources (JSON)</a></div></div>
 </div></section>
 <section class="publication-search"><label for="pubSearch">Search publications and evidence</label><input id="pubSearch" class="search" placeholder="Search title or journal..." aria-label="Search publications">
-{ui('<p>Search title, journal, DOI, authors and visible scientific evidence. Text relevance is not evidence strength.</p><p id="evidenceSearchStatus" role="status" aria-live="polite">Browse the complete publication list below, or search visible evidence text.</p><div id="evidenceResults"></div>')}
-<nav class="publication-shortcuts" aria-label="Publication browsing"><a href="#pubList">Browse all records</a><a href="research/questions.html">Scientific Question Index</a><a href="#scientific-questions">Selected questions</a></nav></section>
-<aside class="publication-discovery">{navigation_html(ROOT, items)}{ui(research_guides.navigation())}</aside><section class="publication-records"><div id="pubList">{''.join(sections)}</div></section>
+{ui('<p>Search title, journal, DOI, authors and visible scientific evidence. Text relevance is not evidence strength.</p><p id="evidenceSearchStatus" role="status" aria-live="polite">Browse the complete publication list below, or search visible evidence text.</p>')}
+<nav class="publication-shortcuts" aria-label="Publication browsing"><a href="#pubList">Browse all records</a><a href="research/questions.html">Scientific Question Index</a><a href="#scientific-questions">Selected questions</a></nav>
+{ui('<div id="evidenceResults"></div>')}</section>
+{year_index}
+<section class="publication-records"><div id="pubList">{''.join(sections)}</div></section>
+<aside class="publication-discovery">{navigation_html(ROOT, items)}{ui(research_guides.navigation())}</aside>
 <section class="identity-note"><div class="notice"><strong>Identity control:</strong> automated discovery links {html.escape(config["researcher_name"])} ({html.escape(config["researcher_name_zh"])}) to the exact ORCID iD rather than relying on the author name alone, reducing same-name misattribution.</div></section>
 
 <script type="application/ld+json">{safe_schema}</script>
