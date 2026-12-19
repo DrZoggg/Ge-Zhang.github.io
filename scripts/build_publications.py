@@ -2294,7 +2294,7 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
         if pilot or standalone_v2 else ''
     )
     rail_css = rail_skip = rail = ''
-    if is_v2 and not pilot and identifiers and citation_data:
+    if is_v2 and identifiers and citation_data:
         rail_css = ui('<link rel="stylesheet" href="../assets/reading-rail.css">')
         rail_skip = ui('<a class="skip-link reading-skip" href="#article-shortcuts">Skip to article shortcuts</a>')
         rail = ui(reading_rail(doi, journal, year, identifiers, deep_content, early_html + deep_html,
