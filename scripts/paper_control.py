@@ -3,8 +3,11 @@ import json
 import os
 import sys
 
+from build_changes import modifying, undo_on_error
 from build_publications import build_site
 from site_common import (
+    DEEP_GEO_PATH,
+    FEATURED_PATH,
     controller_reference,
     controller_token,
     deep_content_path,
@@ -15,7 +18,7 @@ from site_common import (
     save_deep_geo,
     save_featured,
 )
-from sync_common import is_withdrawn, load_master, norm_doi, norm_title, save_master
+from sync_common import MASTER, ROOT, is_withdrawn, load_master, norm_doi, norm_title, save_master
 from validate_site import validate_site
 
 
@@ -180,9 +183,15 @@ def move_featured(entries, index, position):
 
 
 def run_control(args):
-    master, _ = save_master(load_master())
-    if ensure_public_slugs(master):
-        master, _ = save_master(master)
+    with undo_on_error(ROOT):
+        return _run_control(args)
+
+
+def _run_control(args):
+    with modifying(MASTER):
+        master, _ = save_master(load_master())
+        if ensure_public_slugs(master):
+            master, _ = save_master(master)
 
     resolved = resolve_papers(args.paper, master)
     papers = resolved["papers"]
@@ -229,7 +238,8 @@ def run_control(args):
             else:
                 noop_count += 1
         if enabled_count:
-            save_deep_geo(deep_entries)
+            with modifying(DEEP_GEO_PATH):
+                save_deep_geo(deep_entries)
     elif args.deep_geo == "disable":
         target_tokens = {publication_token(target) for target in papers}
         disabled_count = len(target_tokens & deep_before_tokens)
@@ -239,7 +249,8 @@ def run_control(args):
                 entry for entry in deep_entries
                 if controller_token(entry) not in target_tokens
             ]
-            save_deep_geo(deep_entries)
+            with modifying(DEEP_GEO_PATH):
+                save_deep_geo(deep_entries)
             changed = True
     else:
         noop_count += len(papers)
@@ -316,7 +327,8 @@ def run_control(args):
                     notes.append(note)
 
         if featured_changed:
-            save_featured(featured_entries)
+            with modifying(FEATURED_PATH):
+                save_featured(featured_entries)
             changed = True
 
     build_result = build_site()
