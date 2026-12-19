@@ -1,4 +1,4 @@
-/* Loaded only on the two reviewed articles. Keep the document and its anchors
+/* Loaded on evidence pages with a reading rail. Keep the document and its anchors
    in reading order, with the optional shortcuts after the main text. */
 .reading-skip,.reading-rail{display:none}
 /* Leave room for short row labels and decimal measurements on phones. */
@@ -47,6 +47,7 @@
  body:has(#ev-findings:target,#ev-findings :target) .reading-rail [href="#ev-findings"],
  body:has(#ev-scope:target) .reading-rail [href="#ev-scope"],
  body:has(#evidence-matrix:target) .reading-rail [href="#evidence-matrix"],
+ body:has(#chronotherapy-evidence-matrix:target) .reading-rail [href="#chronotherapy-evidence-matrix"],
  body:has(#qa:target,#qa :target) .reading-rail [href="#qa"]{
   color:var(--accent);box-shadow:-3px 0 var(--accent);padding-left:12px;font-weight:600
  }
@@ -57,6 +58,26 @@
 @media screen and (min-width:1200px) and (max-width:1279px) and (min-height:700px){
  body{--desk:1152px;--rail:260px;--gap:28px}
  .reading-source{padding-inline:16px}
+}
+@media screen and (min-width:1200px) and (min-height:700px){
+ /* Long evidence IDs, source locators and compound names may exceed a column. */
+ .paper-geo-v2__table :is(th,td){
+  padding:10px clamp(6px,.88vw - 5px,11px);
+  font-size:clamp(.9375rem,1vw,1rem);line-height:1.5;
+ }
+ .paper-geo-v2__table thead th{font-weight:600;line-height:1.35;hyphens:auto}
+ .paper-geo-v2__table tbody :is(th,td){overflow-wrap:anywhere;min-width:8ch}
+ .paper-geo-v2__table tbody th{font-weight:600}
+ #evidence-matrix .paper-geo-v2__table :is(th,td):first-child{width:12%;min-width:9ch}
+ #evidence-matrix .paper-geo-v2__table :is(th,td):last-child{width:9%;min-width:9ch}
+ #evidence-matrix .paper-geo-v2__table tr>:nth-child(4){width:18%}
+ .paper-geo-v2__table tbody tr:is(:focus-within,:hover,:target) td{background:var(--soft)}
+}
+/* Keep labels visible through long rows. Retain the scroll container at large text sizes. */
+@media screen and (min-width:1200px) and (min-width:75em) and (min-height:700px){
+ .paper-geo-v2__table-wrap:has(>.paper-geo-v2__table){overflow:visible}
+ .paper-geo-v2__table thead{position:sticky;top:79px;z-index:1;box-shadow:0 1px var(--strong-line)}
+ .paper-geo-v2__table tbody :is(tr[id],a){scroll-margin-top:220px}
 }
 @media screen and (min-width:1200px) and (min-height:700px) and (max-height:810px){
  .paper-geo-v2__finding .paper-geo-v2__source{padding-top:8px;margin-block:8px}

@@ -18,8 +18,8 @@ async function main() {
       getAttribute: () => href,
       closest: (selector) => {
         if (selector === "#cite-this-paper") return area === "citation" ? section : null;
-        assert.equal(selector, "main .hero .links");
-        return area === "hero" ? {} : null;
+        assert.equal(selector, "main .hero .links, .reading-rail .reading-source");
+        return area === "hero" || area === "reading-source" ? {} : null;
       },
     };
     const target = { closest: (selector) => {
@@ -66,13 +66,18 @@ async function main() {
   clickLink(doiHref, "citation");
   clickLink(doiHref, "hero");
   assert.equal(events.length, 6, "The hero DOI click must emit the same event as the citation DOI click");
+  clickLink(doiHref, "reading-source");
+  assert.equal(events.length, 7, "The article DOI in the reading rail must emit the same event");
+  clickLink("https://doi.org/10.1234/reference", "reading-source");
+  clickLink("#cite-this-paper", "reading-source");
+  clickLink("https://pubmed.ncbi.nlm.nih.gov/101/", "reading-source");
   clickLink("https://doi.org/10.1234/reference", "hero");
   clickLink("https://doi.org/10.1234/reference", "citation");
   clickLink("https://doi.org/10.1234/reference", "reference");
   clickLink(doiHref, "reference");
   assert.deepEqual(events.map((entry) => entry.name), [
     "citation_copy", "citation_export", "citation_export", "citation_export", "citation_doi_click",
-    "citation_doi_click",
+    "citation_doi_click", "citation_doi_click",
   ]);
   for (const event of events) {
     assert.equal(event.type, "event");
@@ -80,7 +85,7 @@ async function main() {
     assert.equal(event.params.paper_path, "/papers/paper.html");
   }
   callbacks.click({ target: { closest: () => null } });
-  assert.equal(events.length, 6);
+  assert.equal(events.length, 7);
   console.log("CITATION INTERACTION TESTS PASS: copy, exports, original DOI links and ignored references");
 }
 

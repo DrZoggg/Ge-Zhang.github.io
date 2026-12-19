@@ -2062,12 +2062,15 @@ def reviewed_cardiff_preproof(content):
     return ()
 
 
-def reading_rail(doi, journal, year, identifiers):
+def reading_rail(doi, journal, year, identifiers, content, sections_html, has_abstract):
     """Use the same reviewed records as the article's identity section."""
-    sections = (('official-abstract', 'Abstract'), ('ev-summary', 'Evidence summary'),
-                ('ev-findings', 'Key findings'), ('ev-scope', 'Evidence scope'),
-                ('evidence-matrix', 'Evidence matrix'), ('qa', 'Questions'))
-    contents = ''.join(f'<a href="#{key}">{text}</a>' for key, text in sections)
+    findings = v2_article_label(content, "Key Findings").capitalize()
+    sections = (('ev-summary', 'Evidence summary'), ('ev-findings', findings), ('ev-scope', 'Evidence scope'),
+                ('evidence-matrix', 'Evidence matrix'), ('chronotherapy-evidence-matrix', 'Chronotherapy matrix'),
+                ('qa', 'Questions'))
+    contents = '<a href="#official-abstract">Abstract</a>' if has_abstract else ''
+    contents += ''.join(f'<a href="#{key}">{html.escape(text)}</a>' for key, text in sections
+                        if f' id="{key}"' in sections_html)
     records = ''.join(
         f'<a href="{html.escape(url, quote=True)}">{html.escape(label.replace("PMC ", "Full text · "))}</a>'
         for label, url in scholarly_discovery.identity_links(identifiers)
@@ -2291,11 +2294,11 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
         if pilot or standalone_v2 else ''
     )
     rail_css = rail_skip = rail = ''
-    if (slug in {'doi-10-1172-jci194175', 'apvs'} and is_v2 and not pilot
-            and identifiers and citation_data and official_abstract):
+    if is_v2 and not pilot and identifiers and citation_data:
         rail_css = ui('<link rel="stylesheet" href="../assets/reading-rail.css">')
         rail_skip = ui('<a class="skip-link reading-skip" href="#article-shortcuts">Skip to article shortcuts</a>')
-        rail = ui(reading_rail(doi, journal, year, identifiers))
+        rail = ui(reading_rail(doi, journal, year, identifiers, deep_content, early_html + deep_html,
+                               bool(official_abstract)))
     page = with_ga4_tag(f'''<!doctype html>
 {GENERATED_MARKER}
 <html lang="en"><head><meta charset="utf-8">
