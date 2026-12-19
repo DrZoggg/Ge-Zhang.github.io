@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import types
@@ -184,10 +185,27 @@ class OnlinePublicationDateTests(unittest.TestCase):
                     for name in ("render_bibtex", "render_ris", "render_csl_json"):
                         self.assertEqual(getattr(citations, name)(legacy_input).encode("utf-8"),
                                          getattr(self.old_citations, name)(old_record).encode("utf-8"))
-        expected_catalog = self.old_builder.render_publications_page(self.old_public, self.config)
+        # On the current layout, supplying metadata without first-online dates
+        # must leave the entire catalog byte-identical to the default call.
+        expected_catalog = builder.render_publications_page(self.old_public, self.config)
         actual_catalog = builder.render_publications_page(
             self.old_public, self.config, citation_metadata=self.old_metadata)
         self.assertEqual(actual_catalog.encode("utf-8"), expected_catalog.encode("utf-8"))
+        # Independently compare the frozen catalog's chronology and identities.
+        # Navigation changed and the Deep GEO label moved out of the byline.
+        legacy_catalog = self.old_builder.render_publications_page(self.old_public, self.config)
+        legacy_catalog = legacy_catalog.replace(' · <span class="badge">Deep GEO</span>', '')
+        for pattern, count in (
+            (r'<script type="application/ld\+json">.*?</script>', 1),
+            (r'<h2 class="year">.*?</h2>', 7),
+            (r'<article class="pub"[^>]*>', 77),
+            (r'<div class="pub-title">(<a [^>]*>.*?</a>)', 77),
+            (r'<div class="pub-meta">.*?</div>', 77),
+        ):
+            with self.subTest(catalog_field=pattern):
+                expected = re.findall(pattern, legacy_catalog, re.S)
+                self.assertEqual(len(expected), count)
+                self.assertEqual(re.findall(pattern, actual_catalog, re.S), expected)
         # Default callers still use the original three positional arguments.
         self.assertEqual(builder.paper_schema(self.publication(), self.publication()["paper_url"], self.config),
                          self.old_builder.paper_schema(self.publication(), self.publication()["paper_url"],
