@@ -361,7 +361,15 @@ function createEngine(MiniSearch,data,options={}){
  const scopeIndex=new MiniSearch({fields:['text'],processTerm:normalize,searchOptions:{fuzzy:false,prefix:false,combineWith:'AND'}});
  scopeIndex.addAll(data.documents.filter(d=>d.limitation));
  const mode=options.mode||'porter';
- const process=mode==='qa_weight'?t=>STOP.has(normalize(t))?null:normalize(t):mode==='porter'?t=>{t=normalize(t);return STOP.has(t)?null:/^[a-z]+$/.test(t)?porter(t):t;}:stem;
+ const transform=mode==='qa_weight'?t=>STOP.has(normalize(t))?null:normalize(t):mode==='porter'?t=>{t=normalize(t);return STOP.has(t)?null:/^[a-z]+$/.test(t)?porter(t):t;}:stem;
+ // The text and field indexes share a vocabulary. Only memoize terms while
+ // building the public corpus, never any input from a reader.
+ let vocabulary = new Map();
+ const process = term => {
+   if (!vocabulary) return transform(term);
+   if (!vocabulary.has(term)) vocabulary.set(term, transform(term));
+   return vocabulary.get(term);
+ };
  const groups=query=>[...new Set(tokens(query))].filter(raw=>process(raw)).map(raw=>({raw,key:process(raw),terms:new Set((ALIASES[raw]||[raw]).map(process).filter(Boolean))}));
  const genericTerms=new Set([...GENERIC].map(process));
  const records=data.documents.map(d=>({...d,question:d.category==='Q&A'?d.text.split('\n')[0]:'',answer:d.category==='Q&A'?d.text.split('\n').slice(1).join('\n'):'',body:d.category==='Q&A'?'':d.text}));
@@ -376,11 +384,25 @@ function createEngine(MiniSearch,data,options={}){
   const ct=p.fieldTokens.get(d.category)||new Set();ts.forEach(t=>ct.add(t));p.fieldTokens.set(d.category,ct);
   if(d.category==='Title'||d.category==='Concepts')ts.forEach(t=>topicTokens.add(t));
  });
+ vocabulary = null;
  for(const p of papers.values())for(const t of p.tokens)frequency.set(t,(frequency.get(t)||0)+1);
  const exactQuestions=new Map(data.documents.filter(d=>d.category==='Q&A').map(d=>[normalize(d.text.split('\n')[0]),d]));
  const exactTitles=new Set(data.documents.filter(d=>d.category==='Title'||d.category==='Journal').map(d=>normalize(d.text)));
  const envelope=(best,broader)=>{const r=[...best,...broader];r.bestMatches=best;r.broaderRelated=broader;return r;};
- return query=>{
+ const withContext=response=>{
+   for(const hit of response){
+    const context=(data.work_contexts||{})[doiOf(hit.doi||'')];
+    if(hit.result_kind==='paper'&&context)hit.studyContext=context;
+    if(hit.result_kind!=='paper'){
+     const docs=papers.get(objectKey(hit))?.docs||[];
+     const purpose=docs.find(d=>['Guide scope','Scope','Resource purpose'].includes(d.category));
+     const design=docs.find(d=>d.category==='Study design');
+     hit.resultContext=[purpose?.text,design?.text].filter(Boolean);
+    }
+   }
+   return response;
+  };
+ const run=query=>{
   const original=normalize(query);
   const adapted=queryAdapter?queryAdapter(String(query).normalize('NFKC')):null;
   const complete=response=>{
@@ -398,17 +420,7 @@ function createEngine(MiniSearch,data,options={}){
     }
    }
    if(adapted){response.queryAdaptation=adapted;for(const hit of response)hit.queryAdaptation=adapted;}
-   for(const hit of response){
-    const context=(data.work_contexts||{})[doiOf(hit.doi||'')];
-    if(hit.result_kind==='paper'&&context)hit.studyContext=context;
-    if(hit.result_kind!=='paper'){
-     const docs=papers.get(objectKey(hit))?.docs||[];
-     const purpose=docs.find(d=>['Guide scope','Scope','Resource purpose'].includes(d.category));
-     const design=docs.find(d=>d.category==='Study design');
-     hit.resultContext=[purpose?.text,design?.text].filter(Boolean);
-    }
-   }
-   return response;
+   return withContext(response);
   };
   if(!original)return complete(envelope([],[]));
   if(adapted?.diagnostics?.unmapped_cjk?.length){
@@ -451,6 +463,35 @@ function createEngine(MiniSearch,data,options={}){
   ranked.sort((a,b)=>b.score-a.score);
   return complete(envelope([],ranked.slice(0,3)));
  };
+ // Different passages can share a URL and field. Bind a history entry to
+ // the exact public records and context displayed in the original order.
+ run.snapshot=async groups=>{
+  if(!root.crypto?.subtle)return null;
+  try{
+   const records=groups.flat().map(([id])=>{
+    const doc=data.documents[id];
+    return [doc,data.work_contexts?.[doiOf(doc.doi||'')]];
+   });
+   const bytes=new TextEncoder().encode(JSON.stringify([groups,records]));
+   const digest=await root.crypto.subtle.digest('SHA-256',bytes);
+   return {groups,revision:Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')};
+  }catch(_){return null;} // A history snapshot is optional for live search.
+ };
+ run.restore=async saved=>{
+  const groups=saved.groups;
+  const snapshot=await run.snapshot(groups);
+  if(!snapshot||snapshot.revision!==saved.revision)return null;
+  const resolve=(rows,matchGroup)=>rows.map(([id,field])=>{
+   const doc=data.documents[id];
+   if(!doc||doc.id!==id)return null;
+   const exact=doc.doi&&['Exact DOI','DOI hyphen variant'].includes(field);
+   if(!exact&&doc.category!==field)return null;
+   return {...doc,category:field,matchGroup};
+  });
+  const restored=envelope(resolve(groups[0],'best'),resolve(groups[1],'broader'));
+  return restored.length&&restored.every(Boolean)?withContext(restored):null;
+ };
+ return run;
 }
 
 
@@ -460,6 +501,7 @@ function createEngine(MiniSearch,data,options={}){
   if (!box) return;
   const results = document.getElementById('evidenceResults');
   const status = document.getElementById('evidenceSearchStatus');
+  const directory = document.getElementById('evidenceResultIndex');
   // Resolve from this existing script so the same search works at / and /research/.
   const assetsBase = new URL('.', document.currentScript.src);
   let loading;
@@ -478,17 +520,110 @@ function createEngine(MiniSearch,data,options={}){
     return loading;
   }
   function node(tag, text) { const n = document.createElement(tag); n.textContent = text; return n; }
+  // MiniSearch document IDs identify the matched passages independently of
+  // rank. Keep the query out of fragment URLs, including after a new search.
+  const passageId = hit => 'evidence-hit-' + hit.id;
+  function resultIndex(groups) {
+    const index = node('nav', '');
+    index.className = 'evidence-result-index';
+    index.setAttribute('aria-label', 'Search result index');
+    const skip = node('a', 'Skip to research themes');
+    skip.href = '#research-topic-navigation';
+    skip.className = 'evidence-skip';
+    index.append(skip);
+    for (const [label, hits] of groups) {
+      if (!hits.length) continue;
+      const group = node('p', label);
+      group.append(node('span', 'Jump to result'));
+      const list = node('ol', '');
+      for (const hit of hits) {
+        const item = node('li', '');
+        const row = node('div', '');
+        const title = node('a', hit.title);
+        title.href = '#' + passageId(hit);
+        const guide = hit.result_kind === 'guide';
+        const resource = hit.result_kind === 'resource';
+        const status = hit.paper_status_label;
+        const kind = guide ? 'Guide' : resource ? 'Resource'
+          : status && status !== 'Deep GEO · Complete' ? status
+          : hit.category === 'Q&A' ? 'Paper Q&A' : 'Record';
+        const type = node('span', hit.limitation ? kind + ' · Limitation' : kind);
+        // A resource may reference a paper but does not own its DOI.
+        const doi = resource ? hit.source_doi : hit.doi;
+        const source = node('a', doi ? (resource ? 'Source DOI ' : 'DOI ') + doi
+          : guide ? 'Open guide' : resource ? 'Open resource' : 'Open record');
+        source.href = doi ? 'https://doi.org/' + doi : hit.url;
+        row.append(type, title, source);
+        item.append(row);
+        list.append(item);
+      }
+      index.append(group, list);
+    }
+    return index;
+  }
+  // This is a browse option, never a match. Reuse the published bilingual
+  // headings and their original order even if the search payload is offline.
+  function browseTopics(query) {
+    if (!directory) return;
+    const topics = document.getElementById('research-intents');
+    if (!topics) return;
+    const chinese = /\p{Script=Han}/u.test(query);
+    const fallback = node('details', '');
+    fallback.className = 'search-topic-fallback';
+    fallback.open = true;
+    if (chinese) fallback.lang = 'zh';
+    const list = node('ol', '');
+    for (const topic of topics.querySelectorAll('.intent-topic[id]')) {
+      const translated = chinese && topic.querySelector('.intent-translation[lang="zh"]');
+      const heading = translated || topic.querySelector('h3');
+      if (!heading) continue;
+      const link = node('a', heading.textContent);
+      link.href = '#' + topic.id;
+      if (chinese && !translated) link.lang = 'en';
+      const row = node('li', '');
+      row.append(link);
+      list.append(row);
+    }
+    if (!list.children.length) return;
+    const label = chinese ? '浏览全部研究主题' : 'Browse all research topics';
+    fallback.append(node('summary', label), list);
+    directory.append(fallback);
+  }
   let sequence = 0;
-  async function search() {
+  let previous = null;
+  function clearPassage() {
+    if (!directory || !root.history) return;
+    const hasTarget = /^#evidence-hit-\d+$/.test(root.location.hash);
+    if (!hasTarget && !root.history.state?.evidencePassages) return;
+    try {
+      const state = {...root.history.state, evidencePassages:null};
+      if (hasTarget) root.history.replaceState(state, '', root.location.pathname + root.location.search);
+      else root.history.replaceState(state, '');
+    } catch (_) { /* Search works without history access. */ }
+  }
+  async function search(saved = null) {
+    previous = null;
+    if (!saved) clearPassage();
     const current = ++sequence;
     const query = box.value;
     results.replaceChildren();
-    if (!normalize(query)) { status.textContent = 'Browse the complete publication list below, or search visible evidence text.'; return; }
+    const hasQuery = Boolean(saved || normalize(query));
+    if (directory) {
+      directory.replaceChildren();
+      directory.setAttribute('aria-busy', String(hasQuery));
+    }
+    if (!hasQuery) { status.textContent = 'Browse the complete publication list below, or search visible evidence text.'; return; }
     status.textContent = 'Loading local text search…';
     try {
       const engine = await load();
       if (current !== sequence) return;
-      const response = engine(query);
+      const response = saved ? await engine.restore(saved) : engine(query);
+      if (current !== sequence) return;
+      if (!response) {
+        clearPassage();
+        status.textContent = 'The evidence index has changed. Search again to see the current records.';
+        return;
+      }
       const groups = [['Best matches', response.bestMatches], ['Broader related evidence', response.broaderRelated]];
       const total = response.bestMatches.length + response.broaderRelated.length;
       status.textContent = total ? `${total} results — text relevance, not evidence strength.` : 'No matching results. No answer is generated. The complete list remains below.';
@@ -496,8 +631,25 @@ function createEngine(MiniSearch,data,options={}){
         const missed = [...new Set(response.topicAssessment.rejected_candidates.flatMap(row => row.missing_specific_identifiers.length ? row.missing_specific_identifiers : row.unmatched_topic_terms))];
         status.textContent = 'No suitable local result for the required topic terms' + (missed.length ? ': ' + missed.join(', ') : '') + '. Try a full name or synonym, or browse the complete works below. This is a local index match, not a conclusion about the scientific literature.';
       }
+      if (directory && total) {
+        const refs = groups.map(([, hits]) => hits.map(hit => [hit.id, hit.category]));
+        const snapshot = saved || await engine.snapshot(refs);
+        if (current !== sequence) return;
+        previous = snapshot;
+        if (saved) {
+          status.textContent = 'Previous results · ' + total + ' · Enter a new search or clear these results.';
+          const clear = node('button', 'Clear results');
+          clear.type = 'button';
+          clear.className = 'btn';
+          clear.addEventListener('click', () => { box.value = ''; search(); box.focus(); });
+          directory.append(clear);
+        }
+        directory.append(resultIndex(groups));
+      }
+      if (!total) browseTopics(query);
       groups.forEach(([label, papers]) => { if (!papers.length) return; results.append(node('h2', label)); papers.forEach(hit => {
         const card = node('article', ''); card.className = 'evidence-search-result';
+        if (directory) { card.id = passageId(hit); card.tabIndex = -1; }
         const heading = node('h3', ''); const link = node('a', hit.title); link.href = hit.url; heading.append(link); card.append(heading);
         const label = hit.result_kind === 'guide' ? 'Research guide — source-linked evidence comparison'
           : hit.result_kind === 'resource' ? hit.resource_type + ' — research resource' : 'Research record';
@@ -548,9 +700,42 @@ function createEngine(MiniSearch,data,options={}){
         results.append(card);
       }); });
     } catch (_) {
-      if (current === sequence) status.textContent = 'Search unavailable. All publications and links remain available below; please try again.';
+      if (current === sequence) {
+        status.textContent = 'Search unavailable. All publications and links remain available below; please try again.';
+        browseTopics(query);
+      }
+    } finally {
+      if (directory && current === sequence) directory.setAttribute('aria-busy', 'false');
     }
   }
-  box.addEventListener('input', search);
+  box.addEventListener('input', () => search());
+  if (directory && root.history) {
+    // Keep only public passage references on the departing browser entry.
+    // Never persist the user's words, scores, matched terms or article text.
+    root.addEventListener('pagehide', () => {
+      if (!previous && !root.history.state?.evidencePassages) return;
+      try {
+        root.history.replaceState({...root.history.state, evidencePassages:previous}, '');
+      } catch (_) { /* History access can be unavailable in a sandbox. */ }
+    });
+    root.addEventListener('pageshow', async event => {
+      if (event.persisted || sequence || root.performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+      const saved = root.history.state?.evidencePassages;
+      if (!Array.isArray(saved?.groups) || saved.groups.length !== 2 || !saved.groups.every(Array.isArray)) return;
+      const anchor = root.location.hash.slice(1);
+      await search(saved);
+      if (sequence !== 1) return;
+      if (!previous) {
+        box.scrollIntoView({block:'center'});
+        return;
+      }
+      if (root.location.hash.slice(1) !== anchor) return;
+      const target = document.getElementById(anchor);
+      if (target && results.contains(target)) {
+        if (document.activeElement === document.body) target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+      }
+    });
+  }
 })(typeof window === 'undefined' ? globalThis : window);
 
