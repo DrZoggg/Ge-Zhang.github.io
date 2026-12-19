@@ -736,6 +736,9 @@ def render_task_workspace(workspace, guide_url, section_id, refs, md_refs):
     return '\n'.join(body), md
 
 
+CELL_GUIDE = 'https://drgezhang.com/research/atherosclerosis-cell-mechanisms.html'
+
+
 def render_research_use(use, studies, guide_url=None):
     """Public, source-linked answer, metric table and research uses in HTML/MD."""
     esc = html.escape
@@ -782,11 +785,18 @@ def render_research_use(use, studies, guide_url=None):
         body.append('<li><strong><a href="#' + study['id'] + '">' + esc(row['role'])
                     + '</a>:</strong> ' + esc(row['text']) + ' ' + refs(row['source_ids']) + '</li>')
         md.append('- **[' + row['role'] + '](' + study['paper_url'] + '):** ' + row['text'] + ' ' + md_refs(row['source_ids']))
-    body.append('</ul><div class="comparison" role="region" aria-label="Model evaluation evidence" tabindex="0"><table><caption>'
-                + esc(use['comparison']['caption']) + '</caption><thead><tr><th>Paper / design</th><th>Population</th>'
-                + '<th>Endpoint / horizon</th><th>Validation</th><th>Reported evaluation</th><th>Original source</th></tr></thead><tbody>')
-    md += ['### ' + use['comparison']['caption'], '| Paper / design | Population | Endpoint / horizon | Validation | Reported evaluation | Original source |',
-           '| --- | --- | --- | --- | --- | --- |']
+    mechanism = guide_url == CELL_GUIDE
+    headings = (('Study / design', 'Population or model', 'Readouts', 'Evidence and limits', 'Sample sizes and timing', 'Original source')
+                if mechanism else
+                ('Paper / design', 'Population', 'Endpoint / horizon', 'Validation', 'Reported evaluation', 'Original source'))
+    label = ('id="cell-type-mechanisms-comparison" aria-labelledby="mechanism-caption"'
+             if mechanism else 'aria-label="Model evaluation evidence"')
+    caption = '<caption id="mechanism-caption">' if mechanism else '<caption>'
+    body.append('</ul><div class="comparison" role="region" ' + label + ' tabindex="0"><table>' + caption
+                + esc(use['comparison']['caption']) + '</caption><thead><tr>'
+                + ''.join('<th>' + heading + '</th>' for heading in headings) + '</tr></thead><tbody>')
+    md.append('### ' + use['comparison']['caption'])
+    table_md = ['| ' + ' | '.join(headings) + ' |', '| --- | --- | --- | --- | --- | --- |']
     for row in use['comparison']['rows']:
         study = study_by_id[row['work_id']]
         body.append('<tr><th scope="row"><a href="' + esc(study['paper_url'], quote=True) + '">' + esc(study['title'])
@@ -797,13 +807,16 @@ def render_research_use(use, studies, guide_url=None):
         cells = ['[' + study['title'] + '](' + study['paper_url'] + '); ' + row['design']]
         cells += [row[key] for key in ('population', 'endpoint', 'validation', 'metrics')]
         cells += ['[' + row['doi'] + '](' + study['doi_url'] + ') ' + md_refs(row['source_ids'])]
-        md.append('| ' + ' | '.join(cell.replace('|', '\\|') for cell in cells) + ' |')
+        table_md.append('| ' + ' | '.join(cell.replace('|', '\\|') for cell in cells) + ' |')
+    # Markdown tables require adjacent lines. Preserve the other guides verbatim.
+    md.append(('\n' if mechanism else '\n\n').join(table_md))
     body.append('</tbody></table></div><p>' + esc(use['comparison_note']) + ' ' + refs(use['comparison_note_source_ids']) + '</p><h3>Research applications</h3><ul>')
     md += [use['comparison_note'] + ' ' + md_refs(use['comparison_note_source_ids']), '### Research applications']
     for row in use['research_uses']:
         body.append('<li><strong>' + esc(row['use']) + ':</strong> ' + esc(row['text']) + ' ' + refs(row['source_ids']) + '</li>')
         md.append('- **' + row['use'] + ':** ' + row['text'] + ' ' + md_refs(row['source_ids']))
-    body.append('</ul><h3>Sources and locators</h3><ol>')
+    source_anchor = ' id="mechanism-sources"' if mechanism else ''
+    body.append('</ul><h3' + source_anchor + '>Sources and locators</h3><ol>')
     md.append('### Sources and locators')
     for source in use['sources']:
         locator_doi = source['doi'] if (guide_url == 'https://drgezhang.com/research/cardiovascular-prediction-evidence.html'
@@ -840,6 +853,21 @@ def render_comparison(packet):
             '<div class="comparison" role="region" aria-label="Research task comparison" tabindex="0"><table><caption>Different research tasks and evidence types</caption><thead><tr><th>Research task</th><th>Reviewed design</th><th>Reviewed evidence type</th></tr></thead><tbody>']
     md = ['# ' + packet['title'], '**Selected author evidence guide**' if contribution_first else '**Selected evidence comparison — not a research article**',
           '[Canonical comparison](' + url + ')', '## ' + packet['question'], packet['scope'], packet['reading_rule']]
+    if url == CELL_GUIDE:
+        # The same research question already opens the bilingual synthesis.
+        require(packet['question'] == packet['research_use']['question'], 'Mechanism guide questions differ')
+        body[0] = ('<nav class="guide-tools" aria-label="Guide resources">'
+                   '<a class="brand" href="../index.html">Ge Zhang</a>'
+                   + link('Publications', '../publications.html') + link('Questions', 'questions.html')
+                   + link('Markdown', url[:-5]+'.md') + link('Source matrix JSON', url[:-5]+'.json') + '</nav>')
+        title = esc(packet['title']).replace('smooth-muscle', '<span>smooth-muscle</span>')
+        body[1:3] = [
+            '<div class="mechanism-intro">' + body[1] + '<h1>' + title + '</h1>'
+            '<nav aria-label="In this guide"><a class="btn primary" href="#cell-type-mechanisms-comparison">'
+            'Compare studies <span aria-hidden="true">↓</span></a>'
+            '<a href="#cell-type-mechanisms">Research question</a>'
+            '<a href="#mechanism-sources">Sources and locators</a></nav></div>']
+        md = [line for line in md if line != '## ' + packet['question']]
     if packet.get('evidence_navigation'):
         navigation_html, navigation_md = render_evidence_navigation(packet['evidence_navigation'])
         body.insert(-1, navigation_html)
@@ -903,7 +931,8 @@ def render_comparison(packet):
     head += '<link rel="canonical" href="'+url+'"><link rel="alternate" type="text/markdown" href="'+url[:-5]+'.md">'
     head += '<link rel="alternate" type="application/json" href="'+url[:-5]+'.json">'
     head += '<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script>'
-    page = with_theme_shell(head + GUIDE_READING_STYLE + '</head><body><main>\n' + '\n'.join(body) + '\n</main></body></html>\n', guide=True)
+    extra = '<link rel="stylesheet" href="../assets/mechanisms.css">' if url == CELL_GUIDE else ''
+    page = with_theme_shell(head + GUIDE_READING_STYLE + extra + '</head><body><main>\n' + '\n'.join(body) + '\n</main></body></html>\n', guide=True)
     validate_page(page, url)
     return with_research_measurement(page), '\n\n'.join(md)+'\n', json.dumps(packet,ensure_ascii=False,indent=2)+'\n'
 

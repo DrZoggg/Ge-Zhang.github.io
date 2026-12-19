@@ -4,8 +4,6 @@
 
 [Canonical comparison](https://drgezhang.com/research/atherosclerosis-cell-mechanisms.html)
 
-## Which cell-type-specific pathways regulate smooth-muscle inflammation and macrophage efferocytosis?
-
 A source-linked research-use guide to two complementary cell-specific mechanisms in experimental atherosclerosis: VSMC matrix/inflammatory regulation and macrophage efferocytosis. Original mouse/cell studies, human plaque observations and external review entry points retain their distinct roles.
 
 Start with the cell function and experimental perturbation needed for the argument, then compare molecular, functional and plaque-composition readouts. Follow the original DOI and figure or abstract locator supporting that role.
@@ -45,12 +43,9 @@ Start with the cell function and experimental perturbation needed for the argume
 
 ### Two cell-specific mechanisms: perturbation, functional readout and plaque endpoint
 
-| Paper / design | Population | Endpoint / horizon | Validation | Reported evaluation | Original source |
-
+| Study / design | Population or model | Readouts | Evidence and limits | Sample sizes and timing | Original source |
 | --- | --- | --- | --- | --- | --- |
-
 | [Vascular smooth muscle cell-derived KIF13B inhibits proinflammatory responses to protect against atherosclerosis](https://drgezhang.com/papers/doi-10-1172-jci194175.html); Mechanistic mouse and primary-cell perturbation/rescue study with associative human plaque and multi-omic evidence. | Paired carotid plaque regions from 6 patients; independent human plaque datasets; male AAV8-PCSK9 VSMC-Kif13b models and primary human aortic smooth-muscle cells. | Plaque burden/composition; collagen and matrix/contractile features; inflammatory VSMC readouts; KCTD10-dependent KLF4 ubiquitination and turnover. | Convergent mouse genetics, HASMC gain/loss and KLF4/KCTD10 rescue; human plaque evidence is associative. Pooled single-cell state evidence has one library per genotype. | Primary VSMC-specific mouse comparison: 20-week Western diet, n=8/group (Figure 2). Key HASMC biochemical/rescue assays generally n=3 biological replicates (Figures 6–8); matrix and inflammatory phenotypes are read together. | [10.1172/jci194175](https://doi.org/10.1172/jci194175) [1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12987658/) |
-
 | [The macrophage-derived motor protein KIF13B enhances MERTK-mediated efferocytosis and prevents atherosclerosis in mice](https://drgezhang.com/papers/doi-10-1093-eurheartj-ehaf523.html); Mechanistic preclinical study combining myeloid/marrow mouse perturbation, macrophage functional assays and human tissue association. | Lyz2-Cre conditional mice and donor-marrow recipients; BMDMs and THP-1 cells; human arterial-wall and carotid-plaque tissue observations. | Efferocytosis and MERTK protein regulation; lesion/necrotic-core, macrophage and apoptotic-cell outcomes; plasma lipids in the specified genetic models. | Myeloid deletion and marrow transfer support the tested myeloid/hematopoietic contribution; they are not macrophage-exclusive. MERTK restoration rescues the BMDM phenotype in cells; the exact proposed ITCH-to-CBL step remains incomplete. | Conditional model: n=9 controls versus n=6 deletion mice; marrow transfer n=6/group, each after 12-week Western diet (Figure 4). BMDM MERTK-restoration efferocytosis assay n=10/group (Figure 5). | [10.1093/eurheartj/ehaf523](https://doi.org/10.1093/eurheartj/ehaf523) [2](https://pubmed.ncbi.nlm.nih.gov/40709729/) |
 
 Choose the study by the cell function and perturbation that support the intended claim. Human plaque observations are associative; the functional pathway evidence comes from the stated mouse and cell experiments. Keep the global Kif13b/Ldlr lipid increase separate from the conditional or marrow comparisons. The two papers do not establish a single cross-cell cascade or a head-to-head intervention ranking. [1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12987658/) [2](https://pubmed.ncbi.nlm.nih.gov/40709729/)
