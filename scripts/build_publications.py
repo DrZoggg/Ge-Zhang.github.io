@@ -7,6 +7,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 
+from build_changes import ensure_directory, modifying
 from citation_common import (
     CITATION_METADATA_PATH,
     CITATIONS_DIR,
@@ -55,6 +56,7 @@ from site_common import (
     validate_controller_entries,
 )
 from sync_common import (
+    MASTER,
     ROOT,
     exact_name_match,
     is_withdrawn,
@@ -170,7 +172,8 @@ def write_text_if_changed(path, content):
     previous = path.read_text(encoding="utf-8") if path.is_file() else None
     changed = previous != content
     if changed:
-        path.write_text(content, encoding="utf-8")
+        with modifying(path):
+            path.write_text(content, encoding="utf-8")
     return changed
 
 
@@ -2690,9 +2693,10 @@ def write_machine_indexes(items, deep_items, config, discovery_fields):
             for item in items
         ],
     }
-    (ROOT / "paper_index.json").write_text(
-        json.dumps(paper_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    with modifying(ROOT / "paper_index.json") as path:
+        path.write_text(
+            json.dumps(paper_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
     short_lines = [
         f"# {config['researcher_name']} Academic Hub",
         "",
@@ -2716,7 +2720,8 @@ def write_machine_indexes(items, deep_items, config, discovery_fields):
         doi_text = f" — DOI: {item['doi']}" if item.get("doi") else ""
         short_lines.append(f"- [{item['title']}]({item['paper_url']}){doi_text}")
     short_lines.append("")
-    (ROOT / "llms.txt").write_text("\n".join(short_lines), encoding="utf-8")
+    with modifying(ROOT / "llms.txt") as path:
+        path.write_text("\n".join(short_lines), encoding="utf-8")
     full_lines = [
         f"# {config['researcher_name']} Academic Hub — Full Publication Index",
         "",
@@ -2742,7 +2747,8 @@ def write_machine_indexes(items, deep_items, config, discovery_fields):
                 "",
             ]
         )
-    (ROOT / "llms-full.txt").write_text("\n".join(full_lines), encoding="utf-8")
+    with modifying(ROOT / "llms-full.txt") as path:
+        path.write_text("\n".join(full_lines), encoding="utf-8")
 
 
 def build_site():
@@ -2752,9 +2758,10 @@ def build_site():
     search_overrides = search_metadata.load(ROOT)
     today = datetime.now(timezone.utc).date().isoformat()
     html_changed = {}
-    master, _ = save_master(load_master())
-    if ensure_public_slugs(master):
-        master, _ = save_master(master)
+    with modifying(MASTER):
+        master, _ = save_master(load_master())
+        if ensure_public_slugs(master):
+            master, _ = save_master(master)
     featured_entries = load_featured()
     deep_entries = load_deep_geo()
     master_by_token = index_master(master)
@@ -2794,7 +2801,7 @@ def build_site():
     resolve_research_clusters(deep_contents, public_by_doi)
     limited_notes = limited_evidence.load(public_items)
     evidence_dir = ROOT / "assets/evidence"
-    evidence_dir.mkdir(parents=True, exist_ok=True)
+    ensure_directory(evidence_dir)
     expected_evidence_files = set()
     for item in public_items:
         content = deep_contents.get(publication_token(item))
@@ -2805,7 +2812,8 @@ def build_site():
             payload = render_csv(item, content, item["paper_url"]).encode("utf-8")
             target = evidence_dir / name
             if not target.exists() or target.read_bytes() != payload:
-                target.write_bytes(payload)
+                with modifying(target):
+                    target.write_bytes(payload)
     stale = {p.name for p in evidence_dir.glob("*.csv")} - expected_evidence_files
     if stale:
         raise ValueError("Unexpected evidence exports (review membership before removal): " + ", ".join(sorted(stale)))
@@ -2829,8 +2837,8 @@ def build_site():
     missing_legacy = sorted(set(LEGACY_DEEP_SLUGS) - expected_slugs)
     if missing_legacy:
         raise ValueError("Protected legacy paper slug(s) missing: " + ", ".join(missing_legacy))
-    PAPERS_DIR.mkdir(parents=True, exist_ok=True)
-    DEEP_CONTENT_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_directory(PAPERS_DIR)
+    ensure_directory(DEEP_CONTENT_DIR)
     for item in public_items:
         token = publication_token(item)
         deep_content = deep_contents.get(token)
@@ -2866,7 +2874,7 @@ def build_site():
                 identifiers=scholarly_ids.get(norm_doi(item.get('doi'))),
             ),
         )
-    CITATIONS_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_directory(CITATIONS_DIR)
     expected_citation_files = set()
     for record in citation_by_slug.values():
         if record is None:
@@ -2889,12 +2897,14 @@ def build_site():
         if path.stem not in expected_slugs and GENERATED_MARKER in path.read_text(
             encoding="utf-8", errors="ignore"
         ):
-            path.unlink()
+            with modifying(path):
+                path.unlink()
 
-    (ROOT / "publications.json").write_text(
-        json.dumps(public_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    with (ROOT / "publication_inventory.csv").open(
+    with modifying(ROOT / "publications.json") as path:
+        path.write_text(
+            json.dumps(public_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    with modifying(ROOT / "publication_inventory.csv") as path, path.open(
         "w", encoding="utf-8-sig", newline=""
     ) as handle:
         writer = csv.DictWriter(
@@ -2940,7 +2950,7 @@ def build_site():
     for topic_id in TOPIC_METADATA:
         route = topic_path(topic_id)
         path = ROOT / route
-        path.parent.mkdir(parents=True, exist_ok=True)
+        ensure_directory(path.parent)
         url = absolute(config['site_url'], route)
         html_changed[url] = write_public_html_if_changed(
             path, scholarly_discovery.render_research_topic(topic_id, config, question_discovery),
@@ -3032,12 +3042,13 @@ def build_site():
         + "\n</urlset>\n"
     )
     write_text_if_changed(ROOT / "sitemap.xml", sitemap)
-    (ROOT / "robots.txt").write_text(
-        "User-agent: *\n"
-        "Allow: /\n"
-        f"Sitemap: {absolute(config['site_url'], 'sitemap.xml')}\n",
-        encoding="utf-8",
-    )
+    with modifying(ROOT / "robots.txt") as path:
+        path.write_text(
+            "User-agent: *\n"
+            "Allow: /\n"
+            f"Sitemap: {absolute(config['site_url'], 'sitemap.xml')}\n",
+            encoding="utf-8",
+        )
     result = {
         "master": len(master),
         "public": len(public_items),

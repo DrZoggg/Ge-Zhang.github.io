@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTROLLER = ["python", "scripts/paper_control.py"]
 
 
-def copy_fixture(temp_root, name):
+def copy_fixture(temp_root, name, *, source=ROOT):
     target = temp_root / name
     shutil.copytree(
-        ROOT,
+        source,
         target,
         ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", "_site"),
     )
@@ -104,13 +104,42 @@ def assert_failed_without_changes(repo, args, expected):
     assert digest(repo) == before
 
 
+def pending_fixture(temp_root):
+    """Create unreviewed articles in the disposable copy, independent of live coverage."""
+    repo = copy_fixture(temp_root, "source")
+    master = repo / "data/publications_master.json"
+    records = load(master)
+    ids = set()
+    for i in range(1, 11):
+        slug = f"offline-fixture-{i:02}"
+        doi = "10.9999/" + slug
+        assert all(row.get("slug") != slug and token(row) != "doi:" + doi for row in records)
+        record = dict(
+            title=f"Offline controller fixture {i:02}", year=2027,
+            journal="Offline Fixture", type="Article", doi=doi, slug=slug,
+            authors=["Test Author"], researcher_author_positions=[],
+            url="https://doi.org/" + doi, sources=["Offline fixture"],
+        )
+        records.append(record)
+        ids.add(token(record))
+    master.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    run_python(repo, "scripts/build_publications.py")
+    run_python(repo, "scripts/validate_site.py")
+    return repo, ids
+
+
 def main():
     with tempfile.TemporaryDirectory() as temp:
         temp_root = Path(temp)
-        source = copy_fixture(temp_root, "source")
+        source, pending_ids = pending_fixture(temp_root)
         public, withdrawn, enabled, disabled, nonfeatured = paper_sets(source)
+        disabled = [item for item in disabled if token(item) in pending_ids]
+        assert len(disabled) == len(pending_ids) == 10
+        public = [item for item in public if token(item) not in pending_ids]
+        nonfeatured = [item for item in nonfeatured if token(item) not in pending_ids]
+        assert nonfeatured
 
-        deep = copy_fixture(temp_root, "deep")
+        deep = copy_fixture(temp_root, "deep", source=source)
         single = disabled[0]
         assert not (deep / "data/deep_geo" / f"{single['slug']}.json").exists()
         single_run = run(
@@ -159,7 +188,7 @@ def main():
                 relative = Path("papers") / f"{item['slug']}.{suffix}"
                 assert (deep / relative).read_bytes() == (source / relative).read_bytes()
 
-        pending_featured = copy_fixture(temp_root, "pending_featured")
+        pending_featured = copy_fixture(temp_root, "pending_featured", source=source)
         deep_controller = pending_featured / "data/deep_geo_papers.json"
         deep_data = load(deep_controller)
         deep_data["papers"].append({"doi": single["doi"]})
@@ -292,7 +321,7 @@ def main():
         run(deep, "--paper", preserved["doi"], "--deep-geo", "enable")
         assert hashlib.sha256(content.read_bytes()).hexdigest() == content_hash
 
-        errors = copy_fixture(temp_root, "errors")
+        errors = copy_fixture(temp_root, "errors", source=source)
         valid_pair = "\n".join(item["doi"] for item in disabled[:2])
         assert_failed_without_changes(
             errors,

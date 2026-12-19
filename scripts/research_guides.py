@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from build_changes import ensure_directory, modifying
 from sync_common import ROOT, is_withdrawn
 from paper_discovery import scientific_content
 from theme_shell import with_theme_shell, without_theme_shell
@@ -320,8 +321,9 @@ def build(root=ROOT, *, search_overrides=None):
         previous = path.read_text(encoding='utf-8') if path.exists() else None
         different = previous != text
         if different:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding='utf-8')
+            ensure_directory(path.parent)
+            with modifying(path):
+                path.write_text(text, encoding='utf-8')
         if extension == 'html':
             changed = previous is None or (
                 without_theme_shell(without_ga4_tag(previous))
@@ -958,8 +960,9 @@ def build_comparisons(root=ROOT, validate_only=False, *, search_overrides=None):
                         if path.exists() else None)
             if validate_only: require(previous == text, 'Comparison differs from source-bound rendering: '+ext)
             elif previous != text:
-                if is_csv: path.write_bytes(text.encode('utf-8'))
-                else: path.write_text(text,encoding='utf-8')
+                with modifying(path):
+                    if is_csv: path.write_bytes(text.encode('utf-8'))
+                    else: path.write_text(text,encoding='utf-8')
             if ext == 'html':
                 changed[comparison_url(data)] = previous is None or (
                     without_theme_shell(without_ga4_tag(previous))
