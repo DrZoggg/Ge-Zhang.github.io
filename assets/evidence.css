@@ -7,3 +7,10 @@
 .evidence-actions button { font:inherit; cursor:pointer; padding:.4rem .7rem; }
 .evidence-copy-status { font-size:.9rem; }
 .evidence-copy-fallback { width:100%; min-height:16rem; white-space:pre-wrap; font:inherit; }
+/* Deep links from search can target individual findings and questions inside a section. */
+@media screen {
+  :is(.paper-geo-v2__finding, .paper-geo-v2__qa, #paper-discovery, li[id^="cu"])[id] { scroll-margin-top:108px; }
+}
+@media screen and (max-width:767px) {
+  :is(.paper-geo-v2__finding, .paper-geo-v2__qa, #paper-discovery, li[id^="cu"])[id] { scroll-margin-top:16px; }
+}

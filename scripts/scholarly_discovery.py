@@ -628,21 +628,26 @@ def render_questions(rows, config, discovery=None):
 <meta name="description" content="Browse reviewed scientific questions, key findings and original article citations from this research program.">
 <link rel="canonical" href="{url}"><link rel="alternate" type="application/json" href="questions.json">
 <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/question-discovery.css">
-<script src="../assets/evidence-search.js" defer></script></head><body class="scientific-discovery">
+<script src="../assets/evidence-search.js" defer></script></head><body class="scientific-discovery" data-question-directory>
 <header><nav><a class="brand" href="../index.html">{escape(config['researcher_name'])}</a><div class="navlinks"><a href="../publications.html">All publications</a></div></nav></header>
 <main class="wrap"><section class="discovery-intro"><div class="eyebrow">Research discovery</div><h1>Scientific questions</h1>
 <p class="lead">Browse reviewed findings and original-paper sources by question.</p>
 </section>
-<section class="discovery-search" aria-labelledby="discovery-search-title"><h2 id="discovery-search-title">Find evidence</h2>
+<section class="discovery-search" aria-labelledby="discovery-search-title">
+<div class="discovery-query"><h2 id="discovery-search-title">Find evidence</h2>
 <label for="pubSearch">Question, concept, title or DOI</label>
 <input id="pubSearch" type="search" autocomplete="off" placeholder="Question, research concept or DOI" aria-describedby="evidenceSearchStatus">
 <p id="evidenceSearchStatus" role="status" aria-live="polite">No answer is generated and query text is not sent to a server.</p>
 <noscript><p>Interactive search needs JavaScript. Every indexed question and work link remains in the HTML below.</p></noscript>
+</div>
+<div id="evidenceResultIndex"></div>
 {intent_navigation}
 <p class="discovery-shortcuts"><a href="#reviewed-focused-questions">Focused questions</a> · <a href="#all-paper-records">All works</a> · <a href="questions.json">Machine-readable question index</a> · <a href="../publications.html">Publications</a></p>
 <div id="evidenceResults"></div></section>
+<div class="discovery-coverage">
 <p><a href="../llms-full.txt" type="text/plain">All works (text)</a></p>
 <p>{counts}</p>
+</div>
 {directories}{intent_layer}
 <div class="question-index">{''.join(cards)}</div>{extra}</main>
 <footer><div class="wrap">{escape(config['researcher_name'])} · Academic evidence hub</div></footer></body></html>

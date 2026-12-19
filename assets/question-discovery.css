@@ -35,3 +35,278 @@
 .scientific-discovery .intent-study{margin:14px 0}
 .scientific-discovery .intent-evidence .links{display:block;line-height:1.8;margin-bottom:0}
 @media(max-width:700px){.scientific-discovery .intent-navigation ol{grid-template-columns:1fr}.scientific-discovery .intent-evidence{padding:16px 14px}}
+
+/* Only the full Questions directory has this marker. Topic pages share this
+   sheet and their reading layout stays independent. */
+@media screen {
+  [data-question-directory]{
+    --directory-width:min(92%,1560px);
+    --directory-gap:clamp(28px,3.6vw,64px);
+    --bg:#0a1f30;--card:#102a3b;--text:#eff6f8;--muted:#b5cdd6;
+    --accent:#88e1d2;--accent-hover:#b7efe8;--soft:#153748;
+    --line:#294858;--strong-line:#648c9b;--focus:var(--accent);
+  }
+  :root[data-theme="light"] [data-question-directory]{
+    --bg:#f4f8f8;--card:#fff;--text:#0d2739;--muted:#476471;
+    --accent:#165c74;--accent-hover:#08445b;--soft:#e4f1f1;
+    --line:#c9dcdf;--strong-line:#69909a;
+  }
+  @media (min-width:2200px){
+    [data-question-directory]{--directory-width:1700px}
+  }
+  @media (max-width:1199px){
+    [data-question-directory]{--directory-width:calc(100% - 64px)}
+  }
+  @media (max-width:959px){
+    [data-question-directory]{--directory-width:calc(100% - 48px)}
+  }
+  @media (max-width:719px){
+    [data-question-directory]{--directory-width:calc(100% - 36px)}
+  }
+  [data-question-directory] header{padding:0}
+  [data-question-directory] :is(header nav,main.wrap,footer .wrap){
+    width:var(--directory-width);max-width:none;padding-inline:0;
+  }
+  [data-question-directory] main.wrap{
+    background:transparent;box-shadow:none;margin-top:0;line-height:1.65;
+    overflow-wrap:anywhere;
+  }
+  [data-question-directory] :is(.theme-toggle,.navlinks a,.eyebrow){font-size:.9rem}
+  [data-question-directory] :is(main [id],main a,main summary){scroll-margin-top:104px}
+  [data-question-directory] .discovery-intro{padding:clamp(24px,3vw,48px) 0 24px}
+  [data-question-directory] .discovery-intro h1{
+    margin:6px 0 0;font-size:clamp(2.1rem,4.35vw,4.6rem);line-height:1.1;
+  }
+  [data-question-directory] .discovery-intro .lead{
+    margin:10px 0 0;line-height:1.45;font-size:clamp(1rem,1.3vw,1.25rem);
+  }
+
+  /* The search field has its own measure. Opening the theme chooser gives
+     its full list both columns, including when the search has no matches. */
+  [data-question-directory] .discovery-search{
+    max-width:none;padding:20px 0 16px;border-block:1px solid var(--line);
+  }
+  [data-question-directory] .discovery-query{
+    display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;
+    gap:10px 20px;min-width:0;
+  }
+  [data-question-directory] #discovery-search-title{margin:0;font-size:1.55rem}
+  [data-question-directory] .discovery-query label{color:var(--muted);font-size:.95rem}
+  [data-question-directory] .discovery-query :is(input,p,noscript){grid-column:1/-1}
+  [data-question-directory] #pubSearch{
+    min-width:0;max-width:900px;margin:0;padding:12px 16px;min-height:54px;
+    font-size:1.0625rem;border-radius:5px;
+  }
+  [data-question-directory] #pubSearch::placeholder{color:var(--muted);opacity:1}
+  [data-question-directory] #evidenceSearchStatus{margin:0;line-height:1.5;max-width:76ch}
+  [data-question-directory] .intent-picker{margin:16px 0 0;min-width:0}
+  [data-question-directory] .intent-picker>summary{
+    min-height:54px;padding:12px 16px;border-radius:5px;line-height:1.65;
+  }
+  [data-question-directory] .intent-picker>summary::marker{color:var(--accent)}
+  [data-question-directory] .intent-picker>summary:hover{border-color:var(--strong-line)}
+  [data-question-directory] .discovery-shortcuts{
+    min-width:0;margin:4px 0 0;line-height:1.4;color:var(--muted);font-size:.95rem;text-wrap:balance;
+  }
+  [data-question-directory] .discovery-shortcuts a{
+    display:inline-block;max-width:100%;padding:11px 0;min-height:44px;
+  }
+  [data-question-directory] .discovery-coverage{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+    gap:4px 24px;padding:10px 0;color:var(--muted);font-size:.95rem;
+  }
+  [data-question-directory] .discovery-coverage p{margin:0}
+  [data-question-directory] .discovery-coverage a{display:inline-flex;align-items:center;min-height:44px}
+  @media (min-width:960px){
+    [data-question-directory] :is(.discovery-search,.discovery-intro){
+      display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);column-gap:var(--directory-gap);
+    }
+    [data-question-directory] .discovery-intro h1{grid-column:1}
+    [data-question-directory] .discovery-intro .lead{grid-column:2;grid-row:2;align-self:end;margin:0 0 5px;max-width:40ch}
+    [data-question-directory] .discovery-query{grid-column:1;grid-row:1/3;align-self:start}
+    [data-question-directory] .intent-picker:not([open]){margin:0;grid-column:2;grid-row:1;align-self:end}
+    [data-question-directory] .intent-picker:not([open])+.discovery-shortcuts{grid-column:2;grid-row:2;align-self:start}
+    [data-question-directory] :is(#evidenceResultIndex,#evidenceResults,.intent-picker[open],.intent-picker[open]+.discovery-shortcuts){
+      grid-column:1/-1;min-width:0;
+    }
+    [data-question-directory] .discovery-search:has(.intent-picker[open]) .discovery-query{grid-column:1/-1}
+  }
+
+  /* The same hits drive both sets of links. Their ranks are native list
+     markers, and long titles and identifiers can wrap independently. */
+  /* Reserve the first screen when the reader starts a search. Otherwise
+     late data pushes a visible guide out from under the pointer. */
+  [data-question-directory] #evidenceResultIndex[aria-busy="true"]{
+    min-block-size:max(320px,68svh);padding-top:24px;
+  }
+  [data-question-directory] #evidenceResultIndex[aria-busy="true"]::before{
+    content:"";display:block;block-size:240px;border-block-start:2px solid var(--accent);
+    --row:linear-gradient(transparent 35px,var(--line) 35px 44px,transparent 44px);
+    background:
+      var(--row) 2% 0 / 4% 80px repeat-y,
+      var(--row) 23% 0 / 54% 80px repeat-y,
+      var(--row) 97% 0 / 18% 80px repeat-y,
+      linear-gradient(var(--card) 79px,var(--line) 79px) 0 0 / 100% 80px repeat-y;
+  }
+  [data-question-directory] .search-topic-fallback{margin-block:20px 0}
+  [data-question-directory] .search-topic-fallback summary{
+    color:var(--accent);border-top:1px solid var(--strong-line);padding-block:14px;
+  }
+  [data-question-directory] .search-topic-fallback ol{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));
+    column-gap:var(--directory-gap);margin:0;padding:0;list-style:none;counter-reset:topic;
+  }
+  [data-question-directory] .search-topic-fallback li{
+    counter-increment:topic;display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);
+  }
+  [data-question-directory] .search-topic-fallback li::before{
+    content:counter(topic,decimal-leading-zero);color:var(--muted);
+    flex:0 0 2.3ch;white-space:nowrap;overflow-wrap:normal;
+    font-size:.85rem;font-variant-numeric:tabular-nums;
+  }
+  [data-question-directory] .search-topic-fallback li a{
+    display:block;min-width:0;min-height:44px;line-height:1.5;padding-block:12px;
+  }
+  [data-question-directory] .search-topic-fallback:lang(zh) a{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7;
+  }
+  .evidence-result-index{position:relative;padding:20px 0 8px;font-variant-numeric:tabular-nums}
+  .evidence-result-index .evidence-skip:not(:focus){
+    position:absolute;inset:0 0 auto;clip-path:inset(50%);pointer-events:none;
+  }
+  .evidence-result-index .evidence-skip:focus{
+    position:absolute;inset:0 0 auto;z-index:1;background:var(--card);
+    padding:12px 16px;font-weight:600;text-align:left;
+  }
+  .evidence-result-index p{
+    display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+    gap:4px 16px;margin:0 0 8px;font-weight:600;
+  }
+  .evidence-result-index p span{font-weight:400}
+  .evidence-result-index ol{
+    margin:0 0 16px;padding:0;counter-reset:result;
+    background:var(--card);border-top:2px solid var(--accent);
+  }
+  .evidence-result-index li{
+    display:grid;grid-template-columns:2.25rem minmax(0,1fr);align-items:baseline;
+    gap:12px;padding:8px 20px;border-bottom:1px solid var(--line);counter-increment:result;
+  }
+  .evidence-result-index li::before{
+    content:counter(result,decimal-leading-zero);font-size:.95rem;color:var(--accent);
+  }
+  .evidence-result-index li:is(:hover,:focus-within){background:var(--soft)}
+  .evidence-result-index li>div{
+    display:grid;grid-template-columns:6rem minmax(0,1fr) minmax(17rem,24%);
+    align-items:baseline;gap:20px;
+  }
+  .evidence-result-index span{font-size:.9rem;color:var(--muted)}
+  .evidence-result-index a{display:block;min-height:44px;line-height:1.4;padding-block:10px}
+  .evidence-result-index a:first-of-type{color:var(--text);font-size:1.1rem;font-weight:600}
+  .evidence-result-index a:last-of-type{font-size:.98rem;text-align:right}
+  [data-question-directory] #evidenceResults>h2{
+    font-size:clamp(1.7rem,2.5vw,2.25rem);margin:20px 0;
+  }
+  [data-question-directory] .evidence-search-result{
+    padding:clamp(16px,2.4vw,36px);background:var(--card);margin:0 0 24px;
+    border-top:1px solid var(--strong-line);
+  }
+  [data-question-directory] .evidence-search-result:focus{
+    outline:3px solid var(--focus);outline-offset:4px;
+  }
+  [data-question-directory] .evidence-search-result h3{
+    font-size:clamp(1.25rem,2vw,1.75rem);max-width:72ch;line-height:1.3;
+  }
+  [data-question-directory] .evidence-search-result :is(p,details){max-width:72ch}
+  [data-question-directory] .evidence-search-result .badge{font-size:.875rem}
+  [data-question-directory] .evidence-search-study-context{margin:18px 0}
+  [data-question-directory] .evidence-search-study-context dt{font-weight:600;padding-top:8px}
+  [data-question-directory] .evidence-search-study-context dd{margin:0;max-width:72ch;padding:8px 0}
+  [data-question-directory] .evidence-search-study-context ul{margin:0;padding-left:1.25em}
+  [data-question-directory] .evidence-search-excerpt{white-space:pre-line}
+  @media (min-width:960px){
+    [data-question-directory] .evidence-search-study-context{
+      display:grid;grid-template-columns:minmax(12rem,23%) minmax(0,1fr);gap:4px 28px;
+    }
+    [data-question-directory] .evidence-search-study-context :is(dt,dd){border-top:1px solid var(--line)}
+  }
+  @media (max-width:959px){
+    .evidence-result-index li{gap:4px;padding-inline:12px}
+    .evidence-result-index li>div{grid-template-columns:minmax(0,1fr) minmax(13rem,30%);gap:2px 12px}
+    .evidence-result-index span{grid-column:1/-1}
+    .evidence-result-index a{padding:4px 0}
+  }
+  @media (max-width:719px){
+    [data-question-directory] .discovery-query{display:block}
+    [data-question-directory] .discovery-query label{display:block;margin:6px 0}
+    [data-question-directory] #pubSearch{margin-bottom:8px;padding-inline:12px;font-size:1rem}
+    [data-question-directory] .intent-picker>summary{padding:10px 12px}
+    .evidence-result-index{padding:12px 0 0}
+    .evidence-result-index p{line-height:1.35;column-gap:6px;font-size:1rem}
+    .evidence-result-index li{display:block;line-height:1.35;padding:10px 10px 2px}
+    .evidence-result-index li>div{display:inline}
+    .evidence-result-index li::before,.evidence-result-index li span{margin-right:8px}
+    .evidence-result-index a:first-of-type{display:inline;font-size:1rem;padding:0;line-height:1.35}
+    .evidence-result-index a:last-of-type{text-align:left;display:flex;align-items:center}
+  }
+  /* Keep the long static catalogue navigable without scripting. */
+  [data-question-directory] :is(#focused-evidence-guides,#reviewed-focused-questions,#all-paper-records){
+    padding:24px 0 40px;
+  }
+  [data-question-directory] :is(#focused-evidence-guides,#reviewed-focused-questions,#all-paper-records)>h2{margin:0 0 10px}
+  [data-question-directory] #focused-evidence-guides ul{
+    margin:24px 0 0;list-style:none;padding:0;
+  }
+  [data-question-directory] #focused-evidence-guides a{
+    display:block;padding:14px 0;line-height:1.45;font-weight:500;
+  }
+  [data-question-directory] :is(#reviewed-focused-questions,#all-paper-records)>ol{
+    padding-left:1.75em;font-variant-numeric:tabular-nums;
+  }
+  [data-question-directory] :is(#reviewed-focused-questions,#all-paper-records)>ol>li{
+    padding:16px 0;min-width:0;
+  }
+  [data-question-directory] :is(#focused-evidence-guides,#reviewed-focused-questions,#all-paper-records) li{
+    border-top:1px solid var(--line);
+  }
+  [data-question-directory] :is(#reviewed-focused-questions,#all-paper-records)>ol>li::marker{
+    color:var(--muted);font-size:.9rem;
+  }
+  [data-question-directory] :is(#reviewed-focused-questions,#all-paper-records) span{
+    color:var(--muted);font-size:.93rem;
+  }
+  [data-question-directory] #all-paper-records li>a:first-child{display:block;font-weight:600}
+  [data-question-directory] .question-index{max-width:none}
+  [data-question-directory] .question-index .card{padding:clamp(16px,2vw,28px);border-radius:6px}
+  [data-question-directory] .intent-focused{padding:0}
+  [data-question-directory] .intent-focused>h4{font-size:1.24rem}
+  [data-question-directory] .intent-evidence{border-left-color:var(--accent);margin:0 0 16px}
+  [data-question-directory] :is(.intent-layer,.question-index) :is(p,li){max-width:72ch}
+  @media (min-width:1100px){
+    [data-question-directory] :is(#focused-evidence-guides>ul,#reviewed-focused-questions>ol,#all-paper-records>ol,.question-index){
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--directory-gap);
+    }
+    [data-question-directory] :is(#reviewed-focused-questions,#all-paper-records)>ol{column-gap:calc(var(--directory-gap) + 1.75em)}
+    [data-question-directory] .question-index{column-gap:24px}
+    [data-question-directory] .intent-focused{
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 var(--directory-gap);
+      grid-template-rows:auto auto 1fr;
+      align-items:start;border-top:1px solid var(--line);padding-top:24px;margin-top:24px;
+    }
+    [data-question-directory] .intent-focused>h4{grid-row:1}
+    [data-question-directory] .intent-focused>.intent-translation{grid-row:2}
+    [data-question-directory] .intent-focused>:nth-child(n+3){grid-column:2}
+    [data-question-directory] .intent-focused>:nth-child(3){grid-row:1/4}
+  }
+  @media (max-width:767px),(max-height:560px){
+    [data-question-directory] header{position:relative}
+    [data-question-directory] :is(main [id],main a,main summary){scroll-margin-top:16px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .evidence-result-index li{transition:background-color .15s ease}
+  }
+}
+@media print{
+  [data-question-directory] :is(.discovery-query,.discovery-shortcuts,.intent-picker,.evidence-result-index,.search-topic-fallback){display:none}
+  [data-question-directory] .evidence-search-result{break-inside:auto}
+  [data-question-directory] .evidence-search-result h3{break-after:avoid}
+}
