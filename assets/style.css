@@ -341,6 +341,9 @@ code,pre{color:var(--text);background:var(--soft)}
 .theme-guide-header~main thead{background:var(--table-head)}
 /* Let evidence worksheets use the desktop margins, keeping the surrounding prose narrow. */
 @media screen {
+ .worksheet-links {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+ .task-workspace>p[tabindex],.task-workspace>.comparison {scroll-margin-top:24px}
+ .task-workspace>p[tabindex]:focus-visible {outline:3px solid var(--focus);outline-offset:5px}
  .theme-guide-header~main .task-workspace,
  .theme-guide-header~main .research-use li[id] {scroll-margin-top:108px}
  .theme-guide-header~main .research-use li[id]:target {
@@ -355,6 +358,12 @@ code,pre{color:var(--text);background:var(--soft)}
  .task-workspace>.comparison td:last-child a:is(:hover,:focus-visible) {
    color:var(--accent-hover);background:var(--button-hover);
  }
+}
+@media screen and (max-width:767px) {
+ .theme-guide-header+main:has(.worksheet-links)>h1+h2 {
+   font:400 1.125rem/1.45 var(--body);color:var(--muted);letter-spacing:normal;margin-bottom:18px;
+ }
+ .task-workspace a[download] {display:inline-block;padding-block:9px}
 }
 /* Place the display control beside the guide links so only column labels stick. */
 @media screen and (min-width:768px) {
