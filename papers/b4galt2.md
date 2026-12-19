@@ -383,6 +383,7 @@ This evidence page uses the official correction-aware version of record. Model c
 ## Links
 
 - DOI: https://doi.org/10.1136/jitc-2024-010787
+- [PubMed 40010763](https://pubmed.ncbi.nlm.nih.gov/40010763/)
 - HTML page: https://drgezhang.com/papers/b4galt2.html
 - Google Scholar query: https://scholar.google.com/scholar?q=%22Novel%20post-translational%20modification%20learning%20signature%20reveals%20B4GALT2%20as%20an%20immune%20exclusion%20regulator%20in%20lung%20adenocarcinoma%22
 - ORCID: https://orcid.org/0000-0002-3116-3246

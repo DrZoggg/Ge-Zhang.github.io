@@ -405,8 +405,8 @@ transcriptomic subtyping, repeated measurements
 - DOI: https://doi.org/10.1038/s41598-024-65236-5
 - Doi Url: https://doi.org/10.1038/s41598-024-65236-5
 - Publisher: https://www.nature.com/articles/s41598-024-65236-5
-- PubMed: https://pubmed.ncbi.nlm.nih.gov/38898215/
-- Pmc Url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11187219/
+- PubMed: <https://pubmed.ncbi.nlm.nih.gov/38898215/>
+- Pmc Url: <https://pmc.ncbi.nlm.nih.gov/articles/PMC11187219/>
 - Gse59867 Url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59867
 - Gse70049 Url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70049
 - Review Basis: Evidence synthesis from the cited main text, figure legends and designated primary records. No independent reanalysis of participant-level data. Unavailable supplementary or figure-only details are not reconstructed.

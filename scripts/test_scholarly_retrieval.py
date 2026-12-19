@@ -4,7 +4,40 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scholarly_discovery import reviewed_backlinks, backlink_html, validate_backlink_html, load_identifiers, index_fields
+from scholarly_discovery import reviewed_backlinks, backlink_html, validate_backlink_html, load_identifiers, index_fields, markdown_record_links
+
+
+class MarkdownRecordTests(unittest.TestCase):
+    doi = '10.1234/study'
+    pubmed = 'https://pubmed.ncbi.nlm.nih.gov/101/'
+    pmc = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC201/'
+    ids = {'pmid': '101', 'pmcid': 'PMC201', 'publisher_url': 'https://publisher.example/test'}
+
+    def test_only_missing_links_from_reviewed_citation(self):
+        citation = dict(doi=self.doi, verified_sources=[self.pubmed, self.pmc, self.ids['publisher_url']])
+        self.assertEqual(markdown_record_links(self.doi, citation, self.ids, ['PMID: 101']),
+                         [f'- [PubMed 101]({self.pubmed})', f'- [PubMed Central · PMC201]({self.pmc})'])
+        self.assertEqual(markdown_record_links(self.doi, citation, self.ids, [self.pmc]),
+                         [f'- [PubMed 101]({self.pubmed})'])
+        self.assertEqual(markdown_record_links(self.doi, citation, self.ids, [self.pubmed, self.pmc]), [])
+
+    def test_commonmark_accession_urls_preserve_text_and_host(self):
+        from build_publications import markdown_provenance_value
+        records = {self.pubmed, self.pmc}
+        for url in (self.pubmed, self.pmc):
+            self.assertEqual(markdown_provenance_value('article_url', url, self.doi, '', records), f'<{url}>')
+        for url in (self.pubmed.replace('.gov/', '.gov.example/'), self.pmc + '?q=extra', 'See ' + self.pubmed):
+            self.assertEqual(markdown_provenance_value('article_url', url, self.doi, '', records), url)
+        self.assertEqual(markdown_provenance_value('pmcid', 'PMC201', self.doi, self.pmc, records),
+                         f'[PMC201]({self.pmc})')
+
+    def test_unverified_and_conflicting_sources_do_not_add_links(self):
+        for citation in [None, dict(doi=self.doi), dict(doi='10.1234/other', verified_sources=[self.pubmed]),
+                         dict(doi=self.doi, pmid='102', verified_sources=[self.pubmed]),
+                         dict(doi=self.doi, pmcid='PMC202', verified_sources=[self.pmc]),
+                         dict(doi=self.doi, verified_sources=[self.pubmed.replace('.gov/', '.gov.example/')])]:
+            with self.subTest(citation=citation):
+                self.assertEqual(markdown_record_links(self.doi, citation, self.ids, []), [])
 
 
 class RetrievalTests(unittest.TestCase):

@@ -132,6 +132,26 @@ def identity_links(row):
     return links
 
 
+def markdown_record_links(doi, citation, identifiers, lines):
+    """Carry missing, verified scholarly record links into the paper's Links section."""
+    if not doi or not citation or citation.get('doi') != doi or not identifiers:
+        return []
+    records = {}
+    for key in ('pmid', 'pmcid'):
+        value = identifiers.get(key)
+        if value and citation.get(key) in (None, value):
+            records[key] = value
+    verified = citation.get('verified_sources', [])
+    body = '\n'.join(lines)
+    links = []
+    for label, url in identity_links(records):
+        if url in verified and url not in body:
+            if label.startswith('PMC '):
+                label = 'PubMed Central · ' + records['pmcid']
+            links.append(f'- [{label}]({url})')
+    return links
+
+
 def identifier_html(row):
     if not row: return ''
     links = identity_links(row)

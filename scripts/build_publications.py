@@ -1710,7 +1710,16 @@ def render_research_cluster_markdown(cluster):
     return parts
 
 
-def render_deep_v2_markdown(content, related_papers, *, pmc_url="", trial_registry_context=None):
+def markdown_provenance_value(key, value, doi, pmc_url, record_urls):
+    if key == "pmcid" and pmc_url:
+        return f"[{value}]({pmc_url})"
+    # CommonMark needs explicit autolinks for standalone accession URLs.
+    if key.endswith("_url") and value != pmc_url and value in record_urls:
+        return f"<{value}>"
+    return research_guides.supporting_locator(value, doi, markdown=True)
+
+
+def render_deep_v2_markdown(content, related_papers, *, pmc_url="", trial_registry_context=None, record_urls=()):
     study = content["study_profile"]
     profile_type = study["profile_type"]
     model = content.get("model_profile") or {}
@@ -1900,7 +1909,7 @@ def render_deep_v2_markdown(content, related_papers, *, pmc_url="", trial_regist
             "",
             f"- DOI: {doi_url(content['doi'])}",
             *[
-                f"- {v2_label(key)}: " + (f"[{value}]({pmc_url})" if key == "pmcid" and pmc_url else research_guides.supporting_locator(value, content['doi'], markdown=True))
+                f"- {v2_label(key)}: " + markdown_provenance_value(key, value, content['doi'], pmc_url, record_urls)
                 for key, value in content["provenance"].items()
             ],
             "",
@@ -1921,10 +1930,10 @@ def render_deep_html(content, *, related_papers=None, early_summary=False, pmc_u
     return render_deep_v1_html(content)
 
 
-def render_deep_markdown(content, *, related_papers=None, pmc_url="", trial_registry_context=None):
+def render_deep_markdown(content, *, related_papers=None, pmc_url="", trial_registry_context=None, record_urls=()):
     if content.get("version") == 2:
         return render_deep_v2_markdown(content, related_papers or [], pmc_url=pmc_url,
-                                       trial_registry_context=trial_registry_context)
+                                       trial_registry_context=trial_registry_context, record_urls=record_urls)
     return render_deep_v1_markdown(content)
 
 
@@ -2431,7 +2440,15 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
             lines.append(context)
         if evidence_presentation.migrated_limited_v2(doi):
             lines.extend(['<a id="limited-evidence"></a>', ""])
+        record_urls = set()
+        if is_v2 and citation_data and citation_data.get("doi") == doi:
+            export = citation_export_record(citation_data, {doi: identifiers or {}})
+            accessions = {key: export.get(key) for key in ("pmid", "pmcid")}
+            # The abstract or early access section can already link the same record.
+            record_urls = {url for _, url in scholarly_discovery.identity_links(accessions)
+                           if not any(f"]({url})" in line for line in lines)}
         lines.append(render_deep_markdown(deep_content, related_papers=related_papers,
+                                         record_urls=record_urls,
                                          pmc_url=verified_pmc_provenance(publication, deep_content),
                                          trial_registry_context=trial_registry_context))
     elif official_abstract:
@@ -2453,6 +2470,8 @@ def render_paper_markdown(publication, *, config, deep_content=None, public_by_d
             *([f"- [Full text PDF · Accepted manuscript]({citation_data['fulltext_pdf']['url']}) (publisher accepted manuscript; Publish Ahead of Print)"]
               if citation_data and citation_data.get("fulltext_pdf", {}).get("version") == "publisher_accepted_manuscript" else []),
             *([f"- DOI: {doi_url(doi)}"] if doi else []),
+            *(scholarly_discovery.markdown_record_links(doi, citation_data, identifiers, lines)
+              if is_v2 else []),
             f"- HTML page: {html_url}",
             f"- Google Scholar query: {scholar_url(title)}",
             f"- ORCID: https://orcid.org/{config['orcid']}",

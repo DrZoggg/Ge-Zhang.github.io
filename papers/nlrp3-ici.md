@@ -451,7 +451,7 @@ B16F10 melanoma, cardiac single-cell RNA sequencing, bulk RNA sequencing, flow c
 - DOI: https://doi.org/10.1136/jitc-2024-010127
 - Doi Url: https://doi.org/10.1136/jitc-2024-010127
 - Publisher: https://jitc.bmj.com/content/13/1/e010127
-- PubMed: https://pubmed.ncbi.nlm.nih.gov/39773567/
+- PubMed: <https://pubmed.ncbi.nlm.nih.gov/39773567/>
 - Pmc Url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11749606/
 - Model Timing Comparison Url: https://drgezhang.com/assets/research/nlrp3-ici-model-timing.md
 - Model Timing Comparison Csv Url: https://drgezhang.com/assets/research/nlrp3-ici-model-timing.csv
