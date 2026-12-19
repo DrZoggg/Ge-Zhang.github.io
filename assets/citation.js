@@ -19,7 +19,8 @@ document.addEventListener('click', (event) => {
   const link = event.target.closest?.('a[href]');
   if (!link) return;
   const citationSection = link.closest('#cite-this-paper');
-  const section = citationSection || (link.closest('main .hero .links') && document.getElementById('cite-this-paper'));
+  const section = citationSection ||
+    (link.closest('main .hero .links, .reading-rail .reading-source') && document.getElementById('cite-this-paper'));
   if (!section) return;
   const href = link.getAttribute('href') || '';
   const doiHref = citationDoiHref(section);
