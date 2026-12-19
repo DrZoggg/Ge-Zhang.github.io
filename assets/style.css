@@ -339,6 +339,85 @@ code,pre{color:var(--text);background:var(--soft)}
 .theme-guide-header~main aside{border-left-color:var(--strong-line);background:var(--soft)}
 .theme-guide-header~main th,.theme-guide-header~main td{border-color:var(--line)}
 .theme-guide-header~main thead{background:var(--table-head)}
+/* Let evidence worksheets use the desktop margins, keeping the surrounding prose narrow. */
+@media screen {
+ .theme-guide-header~main .task-workspace,
+ .theme-guide-header~main .research-use li[id] {scroll-margin-top:108px}
+ .theme-guide-header~main .research-use li[id]:target {
+   background:var(--soft);outline:2px solid var(--strong-line);outline-offset:5px;
+ }
+ .task-workspace>.comparison:focus-visible {outline:3px solid var(--focus);outline-offset:5px}
+ .task-workspace>.comparison td:last-child a {
+   display:inline-block;min-width:30px;padding:4px;text-align:center;
+   font-variant-numeric:tabular-nums;text-underline-offset:3px;text-decoration:underline;
+   scroll-margin-block:100px 28px;
+ }
+ .task-workspace>.comparison td:last-child a:is(:hover,:focus-visible) {
+   color:var(--accent-hover);background:var(--button-hover);
+ }
+}
+/* Place the display control beside the guide links so only column labels stick. */
+@media screen and (min-width:768px) {
+ .theme-guide-header:has(+ main .task-workspace) {
+   position:absolute;inset:24px max(24px,50% - 536px) auto auto;padding:0;border:0;
+ }
+ .theme-guide-header:has(+ main .task-workspace) nav {min-height:44px;padding:0}
+ .theme-guide-header+main:has(.task-workspace)>nav:first-child {
+   padding:7px 112px 18px 0;border-bottom:1px solid var(--line);line-height:30px;
+ }
+ .theme-guide-header+main:has(.task-workspace)>.eyebrow {
+   margin:36px 0 12px;font-size:.75rem;font-weight:600;letter-spacing:.13em;
+   text-transform:uppercase;color:var(--accent);
+ }
+ .theme-guide-header+main:has(.task-workspace)>h1 {
+   font-size:clamp(2.4rem,3.5vw,3.25rem);text-wrap:balance;letter-spacing:-.035em;
+ }
+ .theme-guide-header+main:has(.task-workspace)>h1+h2 {
+   margin:16px 0 28px;max-width:74ch;color:var(--muted);
+   font:400 clamp(1.2rem,1.45vw,1.4rem)/1.45 var(--body);letter-spacing:normal;text-wrap:balance;
+ }
+ .theme-guide-header+main:has(.task-workspace) :is(.task-workspace,.research-use li[id]) {
+   scroll-margin-top:28px;
+ }
+ .task-workspace a[download] {
+   display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:5px;
+   background:var(--card);font-size:1rem;
+ }
+ .task-workspace a[download]:hover {background:var(--button-hover);border-color:var(--strong-line)}
+}
+@media screen and (min-width:1200px) {
+ .theme-guide-header~main .task-workspace>.comparison {
+   --sheet:clamp(1140px,92.6vw,1720px);
+   width:var(--sheet);max-width:none;margin-inline:calc((100% - var(--sheet))/2);
+   overflow:visible;scroll-margin-top:20px;
+ }
+ .task-workspace>.comparison table {
+   border-collapse:separate;border-spacing:0;line-height:1.5;font-size:clamp(15px,.9vw,16px);
+   font-variant-numeric:tabular-nums;
+ }
+ .task-workspace>.comparison caption {
+   padding:16px 0;border-top:2px solid var(--strong-line);font:600 1.25rem/1.35 var(--display);
+ }
+ .theme-guide-header~main .task-workspace>.comparison :is(th,td) {
+   padding:13px clamp(8px,.7vw,14px);min-width:clamp(120px,9.8vw,170px);
+   overflow-wrap:break-word;border-width:0 1px 1px 0;
+ }
+ .theme-guide-header~main .task-workspace>.comparison th:first-child {border-left-width:1px}
+ .theme-guide-header~main .task-workspace>.comparison :is(th,td):last-child {
+   width:96px;min-width:86px;text-align:center;
+ }
+ .task-workspace>.comparison thead th {background:var(--table-head);line-height:1.35;font-weight:600}
+ .task-workspace>.comparison tbody th {color:var(--accent);font-weight:600}
+ .task-workspace>.comparison tbody tr:nth-child(even) {background:var(--card)}
+ .task-workspace>.comparison tbody tr:is(:hover,:focus-within) {background:var(--soft)}
+ .task-workspace>.comparison tbody tr:focus-within th {box-shadow:inset 3px 0 var(--focus)}
+}
+@media screen and (min-width:1200px) and (min-height:600px) {
+ .theme-guide-header:has(+ main .task-workspace)+main .task-workspace>.comparison thead th {
+   position:sticky;top:0;z-index:1;
+ }
+ .task-workspace>.comparison td:last-child a {scroll-margin-block-start:128px}
+}
 .home{position:relative;isolation:isolate}
 .home::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--ambient-opacity);background-image:radial-gradient(circle,var(--ambient-star) .6px,transparent .9px),radial-gradient(circle,var(--ambient-star) .5px,transparent .8px),radial-gradient(ellipse at 75% 25%,var(--ambient-glow),transparent 55%);background-size:97px 113px,137px 151px,100% 100%;background-position:0 0,43px 31px,0 0}
 .home header{background:var(--bg)}
