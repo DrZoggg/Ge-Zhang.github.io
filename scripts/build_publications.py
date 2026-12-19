@@ -2050,6 +2050,25 @@ def reviewed_cardiff_preproof(content):
     return ()
 
 
+def reading_rail(doi, journal, year, identifiers):
+    """Use the same reviewed records as the article's identity section."""
+    sections = (('official-abstract', 'Abstract'), ('ev-summary', 'Evidence summary'),
+                ('ev-findings', 'Key findings'), ('ev-scope', 'Evidence scope'),
+                ('evidence-matrix', 'Evidence matrix'), ('qa', 'Questions'))
+    contents = ''.join(f'<a href="#{key}">{text}</a>' for key, text in sections)
+    records = ''.join(
+        f'<a href="{html.escape(url, quote=True)}">{html.escape(label.replace("PMC ", "Full text · "))}</a>'
+        for label, url in scholarly_discovery.identity_links(identifiers)
+        if label.startswith(('PMC ', 'PubMed '))
+    )
+    return ('<aside class="reading-rail" aria-label="Article shortcuts">'
+            '<nav id="article-shortcuts" aria-label="On this page"><strong>On this page</strong>'
+            + contents + '</nav><div class="reading-source"><strong>Original article</strong>'
+            f'<p>{html.escape(str(journal))} · {html.escape(str(year))}</p>'
+            f'<a href="{html.escape(doi_url(doi), quote=True)}">{html.escape(doi)}</a>'
+            + records + '<a class="btn" href="#cite-this-paper">Cite &amp; export</a></div></aside>')
+
+
 def render_paper_html(publication, *, config, deep_content=None, public_by_doi=None,
                       citation_data=None, official_abstract=None, presentation=None, identifiers=None,
                       reviewed_backlinks=None, limited_note=None, trial_registry_context=None,
@@ -2259,6 +2278,12 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
         )
         if pilot or standalone_v2 else ''
     )
+    rail_css = rail_skip = rail = ''
+    if (slug in {'doi-10-1172-jci194175', 'apvs'} and is_v2 and not pilot
+            and identifiers and citation_data and official_abstract):
+        rail_css = ui('<link rel="stylesheet" href="../assets/reading-rail.css">')
+        rail_skip = ui('<a class="skip-link reading-skip" href="#article-shortcuts">Skip to article shortcuts</a>')
+        rail = ui(reading_rail(doi, journal, year, identifiers))
     page = with_ga4_tag(f'''<!doctype html>
 {GENERATED_MARKER}
 <html lang="en"><head><meta charset="utf-8">
@@ -2273,7 +2298,7 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
 <meta property="og:type" content="article">
 <meta property="og:url" content="{html.escape(canonical, quote=True)}">
 {chr(10).join(citation)}
-<link rel="stylesheet" href="../assets/style.css">{'<script defer src="../assets/citation.js"></script>' if citation_data else ''}{ui('<link rel="stylesheet" href="../assets/evidence.css"><script defer src="../assets/evidence-reuse.js"></script>') if is_v2 else ''}{evidence_presentation.STYLESHEET if pilot else ''}</head><body>
+<link rel="stylesheet" href="../assets/style.css">{'<script defer src="../assets/citation.js"></script>' if citation_data else ''}{ui('<link rel="stylesheet" href="../assets/evidence.css"><script defer src="../assets/evidence-reuse.js"></script>') if is_v2 else ''}{evidence_presentation.STYLESHEET if pilot else ''}{rail_css}</head><body>{rail_skip}
 <header><nav><a class="brand" href="../index.html">{html.escape(config["researcher_name"])}</a><div class="navlinks"><a href="../index.html#research">Research</a><a href="../publications.html">All publications</a><a href="../index.html#profiles">Profiles</a></div></nav></header>
 <main class="wrap">{'<article>' if pilot else ''}
 <section class="hero" style="grid-template-columns:1fr"><div>
@@ -2286,7 +2311,7 @@ def render_paper_html(publication, *, config, deep_content=None, public_by_doi=N
 {limited_evidence.render_html(limited_note)}{patent_evidence.render_html(patent_evidence.load(publication))}{notice_html}{scholarly_discovery.identifier_html(identifiers)}{scholarly_discovery.backlink_html(reviewed_backlinks)}
 <section><div class="links"><a class="btn" href="../publications.html">All Publications</a> <a class="btn" href="../index.html">Homepage</a></div></section>
 <script type="application/ld+json">{safe_schema}</script>
-{'</article>' if pilot else ''}</main><footer><div class="wrap">© {html.escape(config["researcher_name"])} · Academic website · ORCID: {html.escape(config["orcid"])}</div></footer>
+{'</article>' if pilot else ''}</main>{rail}<footer><div class="wrap">© {html.escape(config["researcher_name"])} · Academic website · ORCID: {html.escape(config["orcid"])}</div></footer>
 </body></html>
 ''')
     if search_fields is None:
