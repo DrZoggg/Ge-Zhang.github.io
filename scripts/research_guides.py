@@ -711,9 +711,9 @@ def render_task_workspace(workspace, guide_url, section_id, refs, md_refs):
     shown = workspace['display_columns']
     body = ['<section id="' + section_id + '-task-workspace" class="task-workspace"><h3>'
             + esc(workspace['title']) + '</h3><p>' + esc(workspace['intro']) + '</p>',
-            '<p><a href="' + esc(csv_url, quote=True) + '" download>Download completed worksheet (CSV)</a> · '
+            '<p id="' + section_id + '-downloads" tabindex="-1"><a href="' + esc(csv_url, quote=True) + '" download>Download completed worksheet (CSV)</a> · '
             '<a href="' + esc(blank_url, quote=True) + '" download>Download blank worksheet (CSV)</a></p>',
-            '<div class="comparison" role="region" aria-label="' + esc(workspace['title'], quote=True)
+            '<div id="' + section_id + '-worksheet" class="comparison" role="region" aria-label="' + esc(workspace['title'], quote=True)
             + '" tabindex="0"><table><caption>' + esc(workspace['title']) + '</caption><thead><tr>'
             + ''.join('<th scope="col">' + esc(labels[key]) + '</th>' for key in shown)
             + '<th scope="col">Sources</th></tr></thead><tbody>']
@@ -855,6 +855,13 @@ def render_comparison(packet):
             '<div class="comparison" role="region" aria-label="Research task comparison" tabindex="0"><table><caption>Different research tasks and evidence types</caption><thead><tr><th>Research task</th><th>Reviewed design</th><th>Reviewed evidence type</th></tr></thead><tbody>']
     md = ['# ' + packet['title'], '**Selected author evidence guide**' if contribution_first else '**Selected evidence comparison — not a research article**',
           '[Canonical comparison](' + url + ')', '## ' + packet['question'], packet['scope'], packet['reading_rule']]
+    use = packet.get('research_use')
+    if use and use.get('task_workspace'):
+        sid = esc(use['id'], quote=True)
+        # Keep the two native fragment links between the research question and scope.
+        body.insert(3, '<nav class="worksheet-links" aria-label="Study comparison">'
+                    '<a class="btn primary" href="#' + sid + '-worksheet">Compare studies</a>'
+                    '<a class="btn" href="#' + sid + '-downloads">Get CSV files</a></nav>')
     if url == CELL_GUIDE:
         # The same research question already opens the bilingual synthesis.
         require(packet['question'] == packet['research_use']['question'], 'Mechanism guide questions differ')
@@ -881,8 +888,8 @@ def render_comparison(packet):
                     + link(source['title'], source['doi_url']) + '</p><p>'
                     + esc(source['summary']) + '</p></section>')
         md += ['## ' + heading, '[' + source['title'] + '](' + source['doi_url'] + ')', source['summary']]
-    if packet.get('research_use'):
-        synthesis_html, synthesis_md = render_research_use(packet['research_use'], packet['studies'], url)
+    if use:
+        synthesis_html, synthesis_md = render_research_use(use, packet['studies'], url)
         # Keep every legacy guide byte-identical when the optional section is absent.
         body.insert(-1, synthesis_html)
         md += synthesis_md

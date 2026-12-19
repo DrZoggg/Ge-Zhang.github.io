@@ -273,6 +273,7 @@ class TaskWorkspaceTests(unittest.TestCase):
         self.assertEqual(g.render_research_use(packet,self.studies,self.url), (old_html,old_md))
         self.assertNotIn('.worksheet.csv',old_html)
         self.assertNotIn('task-workspace',old_html)
+        self.assertNotIn('worksheet-links',old_html)
         self.assertEqual([row['work_id'] for row in packet['comparison']['rows']],
                          [s['id'] for s in self.studies])
 
@@ -286,6 +287,13 @@ class TaskWorkspaceTests(unittest.TestCase):
                          [s['id'] for s in self.studies])
         self.assertNotIn('work_id',use['task_workspace']['examples'][1])
         self.assertIn('fixture-use-source-external-source',page)
+        for suffix in ('worksheet', 'downloads'):
+            target = 'fixture-use-' + suffix
+            self.assertEqual(page.count('id="' + target + '"'), 1)
+            self.assertEqual(page.count('href="#' + target + '"'), 1)
+            self.assertLess(page.index('href="#' + target + '"'), page.index('id="scope"'))
+        self.assertIn('id="fixture-use-downloads" tabindex="-1"', page)
+        self.assertIn('id="fixture-use-worksheet" class="comparison" role="region"', page)
         self.assertIn('[4](https://doi.org/10.1000/external)',md)
         self.assertIn('Fixture &lt;scope &amp; evidence&gt;.',page)
         self.assertNotIn('HIDDEN_DETAIL_KEEP_IN_EXPORT',page)
